@@ -1,0 +1,33 @@
+id: robust-video-matting
+name: Robust Video Matting (RVM) MobileNetV3 / ResNet50
+category: person-segmentation
+subtask: portrait-seg
+org: ByteDance (Peter Lin)
+year: 2021
+links:
+  code: https://github.com/PeterL1n/RobustVideoMatting
+  paper: https://arxiv.org/abs/2108.11515
+license:
+  code: GPL-3.0
+  weights: GPL-3.0
+  class: copyleft
+input: "video frames, any resolution (downsample ratio set per input)"
+formats: [pytorch, onnx, tfjs, coreml, tensorflow]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: ok
+  gpu: good
+  server: good
+speed:
+  - device: "RTX 3090, fp16"
+    value: "HD 172 FPS, 4K 154 FPS"
+    source: https://github.com/PeterL1n/RobustVideoMatting
+status: candidate
+test_priority: medium
+summary:
+  en: "A recurrent matting model: it carries memory from frame to frame, so its person mask stays stable in video without a tracker. Choose it for covering presenters or vloggers smoothly in live or offline video, if GPL is acceptable."
+  ar: "نموذج فصل متكرر (recurrent) يحمل ذاكرة من إطار إلى آخر، فيبقى قناع الشخص مستقرًا في الفيديو دون متتبع. اختره لتغطية المقدّمين وصانعي المحتوى بسلاسة في الفيديو المباشر أو المسجّل، إن قبلت ترخيص GPL."
+caveats:
+  en: "GPL-3.0. Built for one or a few foreground people; one mask for everyone, so no per-person choice."
+  ar: "ترخيص GPL-3.0. صُمم لشخص أو أشخاص قليلين في المقدمة، ويعطي قناعًا واحدًا للجميع فلا يمكن الاختيار بين الأشخاص."

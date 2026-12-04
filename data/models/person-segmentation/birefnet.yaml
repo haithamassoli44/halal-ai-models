@@ -1,0 +1,36 @@
+id: birefnet
+name: BiRefNet (general / lite / portrait / matting)
+category: person-segmentation
+subtask: portrait-seg
+org: ZhengPeng7
+year: 2024
+links:
+  code: https://github.com/ZhengPeng7/BiRefNet
+  onnx: https://huggingface.co/onnx-community/BiRefNet_lite-ONNX
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+size:
+  file_mb: 115
+  note: "lite fp16 ONNX (fp32 224 MB); the full Swin-L model is several times larger"
+input: "1024×1024"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: no
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+speed:
+  - device: "RTX 4090, fp16, 1024²"
+    value: "about 17 FPS"
+    source: https://github.com/ZhengPeng7/BiRefNet
+status: candidate
+test_priority: low
+summary:
+  en: "The highest-quality open foreground matte. Choose it for still images or slow offline work where the cover must follow hair and fingers exactly."
+  ar: "أعلى جودة مفتوحة لفصل المقدمة عن الخلفية. اختره للصور الثابتة أو العمل المسبق البطيء حين يجب أن تتبع التغطية الشعر والأصابع بدقة."
+caveats:
+  en: "Heavy and not temporally stable; overkill for video. It segments the salient foreground, not every person."
+  ar: "ثقيل وغير مستقر زمنيًا، ومبالغ فيه للفيديو. ويقطع العنصر البارز في المقدمة لا كل شخص في الصورة."

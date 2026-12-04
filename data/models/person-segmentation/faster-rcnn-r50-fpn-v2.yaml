@@ -1,0 +1,54 @@
+id: faster-rcnn-r50-fpn-v2
+name: Faster R-CNN ResNet-50 FPN v2 (torchvision)
+category: person-segmentation
+subtask: detection
+org: PyTorch / torchvision
+year: 2022
+links:
+  code: https://github.com/pytorch/vision
+  docs: https://docs.pytorch.org/vision/main/models/generated/torchvision.models.detection.fasterrcnn_resnet50_fpn_v2.html
+license:
+  code: BSD-3-Clause
+  weights: BSD-3-Clause
+  class: permissive
+  note: "torchvision weights, COCO-trained."
+size:
+  params_m: 43.7
+  file_mb: 167
+input: "any; Mubah runs it at a 1280 long side"
+formats: [pytorch, onnx]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95
+    value: "46.7"
+    dataset: COCO val2017
+    source: https://docs.pytorch.org/vision/main/models/generated/torchvision.models.detection.fasterrcnn_resnet50_fpn_v2.html
+  - metric: raw person boxes on a crowd photo (no ground truth)
+    value: "72 at 1280 (D-FINE-S: 36 at 960)"
+    dataset: Mubah detector spike
+    source: https://github.com/haithamassoli/mubah/blob/main/docs/decisions.md
+speed:
+  - device: "M3 Mac, PyTorch MPS fp32"
+    value: "307 ms per frame at 1280"
+    source: https://github.com/haithamassoli/mubah/tree/main/scratch/spike_det
+  - device: "M3 Mac, whole Mubah job (thorough preset, every frame)"
+    value: "25.1× the clip length"
+    source: https://github.com/haithamassoli/mubah/blob/main/docs/perf.md
+used_in:
+  - project: Mubah
+    role: shipped
+    link: https://github.com/haithamassoli/mubah
+status: shipped
+test_priority: high
+pick: [server]
+summary:
+  en: "A classic two-stage detector that keeps working at high resolution: in Mubah's crowd photo it found twice as many people as the DETRs. Choose it for slow, thorough offline jobs where small people in crowds matter more than speed."
+  ar: "كاشف كلاسيكي بمرحلتين يبقى فعالًا بالدقة العالية: وجد في صورة الحشد عند Mubah ضعف عدد الأشخاص الذي وجدته نماذج DETR. اختره للمعالجة المسبقة البطيئة الدقيقة، حين يكون الأشخاص الصغار في الحشود أهم من السرعة."
+caveats:
+  en: "Slow (about 25× the video length end to end on an M3) and not practical on phones or in a browser. Mubah's crowd figure is a box count, not recall against ground truth."
+  ar: "بطيء (نحو 25 ضعف طول الفيديو من البداية إلى النهاية على M3)، وغير عملي على الهواتف أو في المتصفح. ورقم الحشد عند Mubah عدد مستطيلات لا نسبة استدعاء مقابل بيانات مرجعية."

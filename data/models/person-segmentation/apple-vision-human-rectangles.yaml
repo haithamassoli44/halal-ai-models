@@ -1,0 +1,56 @@
+id: apple-vision-human-rectangles
+name: Apple Vision human rectangles (VNDetectHumanRectanglesRequest)
+category: person-segmentation
+subtask: platform-api
+org: Apple
+year: 2019
+links:
+  docs: https://developer.apple.com/documentation/vision/vndetecthumanrectanglesrequest
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Built into iOS/macOS. Revision 3 ships with iOS 27."
+size:
+  file_mb: 0
+  note: "in the OS"
+input: "any image; optional upperBodyOnly"
+formats: [api]
+runs_on:
+  phone: good
+  browser: no
+  cpu: ok
+  gpu: good
+  server: no
+quality:
+  - metric: person recall (IoU ≥ 0.5), revision 2
+    value: "25.8 % full body; 37.8 % full ∪ upper body"
+    dataset: Sitr COCO person-recall set (796 people)
+    note: "small people 1.6 %, back views 43.5 %; YOLOX-S got 85.1 % on the same set"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+  - metric: principal people found (rev 2 / rev 3)
+    value: "7/11 / 10/11"
+    dataset: Naqi Apple review, 107 frames
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+speed:
+  - device: "M3 Mac, Vision, quiet run, 1280 px"
+    value: "2.7 ms p50"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+  - device: "M3 Mac, Vision, 360×640 frames (rev 2 / rev 3)"
+    value: "6.44 / 8.78 ms"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: medium
+summary:
+  en: "Free person boxes built into iOS and macOS. Revision 3 (iOS 27) is much better than revision 2 and was one of Naqi's two recommended starting points; keep it as a zero-download fallback, not as the main detector."
+  ar: "مستطيلات أشخاص مجانية مدمجة في iOS وmacOS. المراجعة 3 (iOS 27) أفضل بكثير من المراجعة 2، وكانت إحدى نقطتَي البداية اللتين أوصى بهما Naqi؛ احتفظ بها احتياطًا لا يحتاج تنزيلًا، لا كاشفًا رئيسيًا."
+caveats:
+  en: "Revision 2 found only 25.8 % of people on Sitr's COCO set and almost no small people (1.6 %); adding body pose added under one point at 2× the cost. It also missed a three-panel collage in Naqi's review. Sitr rejected it as the primary detector."
+  ar: "وجدت المراجعة 2 نسبة 25.8٪ فقط من الأشخاص في مجموعة Sitr من COCO، ولم تكد تجد الأشخاص الصغار (1.6٪)؛ وإضافة وضعية الجسم زادت أقل من نقطة بضعف الكلفة. وفاتها أيضًا مشهد مجمّع من ثلاث لقطات في مراجعة Naqi. رفضها Sitr كاشفًا رئيسيًا."

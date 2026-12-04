@@ -1,0 +1,43 @@
+id: mobileclip-zero-shot
+name: MobileCLIP / MobileCLIP2 zero-shot (S0)
+category: gender-recognition
+subtask: zero-shot
+org: Apple
+year: 2025
+links:
+  code: https://github.com/apple/ml-mobileclip
+  weights: https://huggingface.co/apple/MobileCLIP2-S0
+  onnx: https://huggingface.co/Xenova/mobileclip_s0
+license:
+  code: Apple custom licence (repo LICENSE)
+  weights: Apple AMLR (research use)
+  class: non-commercial
+  note: "Apple's Machine Learning Research licence allows research use only."
+size:
+  note: "MobileCLIP2-S0: 11.4M image encoder + 63.4M text encoder; S1–S4, B and L are larger"
+input: "Image or person crop with text prompts"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+used_in:
+  - project: Naqi (Android)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/perf-plan-v4.md
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+  - project: Mubah
+    role: rejected
+    link: https://github.com/haithamassoli/mubah/blob/main/docs/decisions.md
+status: rejected
+test_priority: medium
+summary:
+  en: "The fastest CLIP-style encoder for phones, with an 11M image tower. Technically the best zero-shot option on a phone, but its licence is research-only."
+  ar: "أسرع مُرمِّز من نمط CLIP للهواتف، ببرج صور من 11 مليون معامل. تقنيًا أفضل خيار بلا تدريب على الهاتف، لكن ترخيصه للبحث فقط."
+caveats:
+  en: "Sitr and Mubah rejected it for its research-only licence. Naqi rejected CLIP-style zero-shot on Android because transformer glue ran poorly on ARM CPUs and because of documented demographic bias. No gender numbers are published."
+  ar: "رفضه Sitr وMubah لأن ترخيصه للبحث فقط. ورفض Naqi التصنيف بلا تدريب من نمط CLIP على Android لأن طبقات المحوِّلات تعمل ببطء على معالجات ARM، وبسبب التحيّز الموثَّق. لا توجد أرقام منشورة عن الجنس."

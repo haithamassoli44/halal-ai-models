@@ -1,0 +1,37 @@
+id: yolo-wholebody34-gender
+name: YOLO-Wholebody34 male/female classes (PINTO)
+category: gender-recognition
+subtask: body
+org: Katsuya Hyodo (PINTO0309)
+year: 2025
+links:
+  code: https://github.com/PINTO0309/PINTO_model_zoo/tree/main/471_YOLO-Wholebody34
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "README says MIT; it is trained with a YOLOv9 fork, so check the upstream training-code licence. Labels are the author's own on COCO images."
+size:
+  file_mb: 2.4
+  note: "N variant; T, S, C and E are larger (sizes not listed)"
+input: "Whole frame; one detector returns body, adult/child, male/female, face, head and more (34 classes)"
+formats: [onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: female AP / male AP
+    value: "T 0.717 / 0.768; S 0.887 / 0.894; N 0.430 / 0.593"
+    dataset: author's labels on COCO val
+    source: https://github.com/PINTO0309/PINTO_model_zoo/tree/main/471_YOLO-Wholebody34
+status: candidate
+test_priority: high
+summary:
+  en: "The male and female classes of PINTO's whole-body detector, which labels each detected body from its whole appearance (a child class too). Could merge person detection and gender in one pass; the detector itself is described under person segmentation."
+  ar: "فئتا «ذكر» و«أنثى» في كاشف الجسم الكامل من PINTO، الذي يصنّف كل جسم يكشفه من مظهره كله (وفيه فئة للأطفال أيضًا). قد يدمج كشف الأشخاص وتصنيف الجنس في مرور واحد؛ والكاشف نفسه موصوف في فئة تقطيع الأشخاص."
+caveats:
+  en: "Female AP is lower than male AP in every variant, the wrong direction for a women filter; the N model's 0.43 is too weak. Detection AP is not the same as 'women shown', so it needs our directional test. Listed in Naqi's plan, never run."
+  ar: "دقة الإناث أقل من دقة الذكور في كل النسخ، وهذا عكس ما يحتاجه مرشّح يغطي النساء؛ ونسخة N بدقة 0.43 أضعف من أن تُعتمد. ودقة الكشف ليست هي نسبة «النساء الظاهرات»، فيلزمه اختبارنا لاتجاه الخطأ. مدرج في خطة Naqi ولم يُشغَّل."

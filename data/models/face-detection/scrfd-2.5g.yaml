@@ -1,0 +1,43 @@
+id: scrfd-2.5g
+name: SCRFD-2.5G
+category: face-detection
+subtask: face
+org: InsightFace (Guo et al.)
+year: 2021
+links:
+  code: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+  paper: https://arxiv.org/abs/2105.04714
+license:
+  code: MIT
+  weights: InsightFace non-commercial research only
+  class: non-commercial
+  note: "Trained on WIDER FACE."
+size:
+  params_m: 0.67
+  file_mb: 2.8
+  note: "PyTorch checkpoint (2.8 MB; 3.3 MB for the keypoint version, 0.82M params). ONNX export is similar."
+input: "640×640 (VGA) in the paper"
+formats: [onnx, pytorch, ncnn, mnn]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP
+    value: "77.87 (easy 93.78, medium 92.16)"
+    dataset: WIDER FACE val
+    source: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+speed:
+  - device: "GPU (model not stated in the README), VGA"
+    value: "4.2 ms"
+    source: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+status: candidate
+test_priority: high
+summary:
+  en: "A 3 MB detector with a higher WIDER hard AP than YuNet (77.9 vs 75.0) at phone cost. A strong choice for its size if the non-commercial weights are acceptable to you."
+  ar: "كاشف بحجم 3 MB نتيجته على WIDER hard أعلى من YuNet ‏(77.9 مقابل 75.0) بكلفة تناسب الهاتف. خيار قوي لحجمه إن كان ترخيص الأوزان غير التجاري مقبولًا لك."
+caveats:
+  en: "Non-commercial weights block app-store or paid use. Naqi's Android plan kept SCRFD as an offline reference only for this reason."
+  ar: "ترخيص الأوزان غير التجاري يمنع نشره في متاجر التطبيقات أو استعماله في منتج مدفوع، ولهذا أبقته خطة Naqi على أندرويد مرجعًا للمقارنة فقط."

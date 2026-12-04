@@ -1,0 +1,41 @@
+id: bot-sort
+name: BoT-SORT (optional Re-ID)
+category: tracking
+subtask: appearance
+org: Aharon, Orfaig, Bobrovsky
+year: 2022
+links:
+  code: https://github.com/NirAharon/BoT-SORT
+  paper: https://arxiv.org/abs/2206.14651
+license:
+  code: MIT
+  weights: varies (Re-ID model)
+  class: permissive
+  note: "Tracker code MIT. The optional FastReID weights are trained on person Re-ID datasets with their own terms; check before shipping them."
+size:
+  note: "no model without Re-ID; with Re-ID it runs a CNN per box"
+input: "per-frame boxes (+ crops for Re-ID)"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: MOT17 test MOTA / IDF1 / HOTA (with Re-ID)
+    value: "80.5 / 80.2 / 65.0"
+    dataset: MOT17 test (private detector)
+    source: https://github.com/NirAharon/BoT-SORT
+  - metric: MOT17 test MOTA / IDF1 / HOTA (motion + camera compensation only)
+    value: "80.6 / 79.5 / 64.6"
+    dataset: MOT17 test
+    source: https://github.com/NirAharon/BoT-SORT
+status: candidate
+test_priority: medium
+summary:
+  en: "ByteTrack plus camera-motion compensation, with an optional Re-ID model. Choose it for handheld or panning footage; the Re-ID part helps keep a person's gender vote attached after they leave and return."
+  ar: "ByteTrack مع تعويض حركة الكاميرا، ونموذج Re-ID اختياري للتعرف على المظهر. اختره للّقطات المحمولة باليد أو التي تتحرك فيها الكاميرا؛ وجزء Re-ID يساعد على بقاء تصويت الجنس مرتبطًا بالشخص بعد خروجه وعودته."
+caveats:
+  en: "Camera-motion compensation (image registration) costs real CPU time on phones; Re-ID adds a network per person per frame. It is the Ultralytics default tracker, but the original repo is MIT."
+  ar: "تعويض حركة الكاميرا (مطابقة الصور) يستهلك وقتًا حقيقيًا من معالج الهاتف، وRe-ID يضيف شبكة لكل شخص في كل إطار. وهو المتتبع الافتراضي في Ultralytics، لكن مستودعه الأصلي بترخيص MIT."

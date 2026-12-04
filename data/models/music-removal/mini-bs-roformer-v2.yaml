@@ -1,0 +1,38 @@
+id: mini-bs-roformer-v2
+name: Mini-BS-RoFormer V2 (46.8M)
+category: music-removal
+subtask: vocal-separation
+org: HiDolen (community)
+year: 2025
+links:
+  weights: https://huggingface.co/HiDolen/Mini-BS-RoFormer-V2-46.8M
+license:
+  code: CC-BY-NC-4.0
+  weights: CC-BY-NC-4.0
+  class: non-commercial
+  note: "The whole Hugging Face repo is tagged CC BY-NC 4.0."
+size:
+  params_m: 46.8
+  file_mb: 94
+  note: "94 MB safetensors."
+input: "44.1 kHz stereo"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: no
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "10.86 dB (mean of 4 stems 10.03 dB)"
+    dataset: MUSDB18-HQ validation (model card)
+    source: https://huggingface.co/HiDolen/Mini-BS-RoFormer-V2-46.8M
+status: candidate
+test_priority: medium
+summary:
+  en: "A small BS-RoFormer (94 MB) with strong vocals. It is the RoFormer most likely to run on a desktop CPU, so choose it to test RoFormer-class quality without a GPU."
+  ar: "نموذج BS-RoFormer صغير (94 MB) بجودة أصوات قوية، وهو أقرب نماذج RoFormer إلى العمل على معالج الحاسوب. اختره لتجربة جودة من فئة RoFormer دون بطاقة رسوميات."
+caveats:
+  en: "The score is on the MUSDB18-HQ validation split, not the test set, so it is not comparable with paper numbers. It needs about 8.3 TFLOPs per 30 s of audio, many times htdemucs. Non-commercial."
+  ar: "النتيجة مقيسة على قسم التحقق من MUSDB18-HQ لا على قسم الاختبار، فلا تُقارن بأرقام الأوراق البحثية. يحتاج نحو 8.3 TFLOPs لكل 30 ثانية من الصوت، أي أضعاف htdemucs. وترخيصه غير تجاري."

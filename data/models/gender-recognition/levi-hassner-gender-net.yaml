@@ -1,0 +1,38 @@
+id: levi-hassner-gender-net
+name: Levi & Hassner gender_net (Caffe, Adience)
+category: gender-recognition
+subtask: face
+org: Gil Levi, Tal Hassner
+year: 2015
+links:
+  paper: https://www.cv-foundation.org/openaccess/content_cvpr_workshops_2015/W08/papers/Levi_Age_and_Gender_2015_CVPR_paper.pdf
+  docs: https://talhassner.github.io/home/publication/2015_CVPR
+license:
+  code: none stated
+  weights: none stated
+  class: unclear
+  note: "No licence in the release; trained on Adience (research use)."
+size:
+  file_mb: 45.6
+  note: "gender_net.caffemodel"
+input: "227×227 crop from a 256 px face"
+formats: [caffe]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (over-sample / single crop)
+    value: "86.8 ± 1.4 % / 85.9 ± 1.4 %"
+    dataset: Adience
+    source: https://www.cv-foundation.org/openaccess/content_cvpr_workshops_2015/W08/papers/Levi_Age_and_Gender_2015_CVPR_paper.pdf
+status: candidate
+test_priority: low
+summary:
+  en: "The classic 2015 baseline that OpenCV tutorials load with cv2.dnn. Use it only as a floor to compare newer models against."
+  ar: "خط الأساس الكلاسيكي من عام 2015 الذي تحمّله دروس OpenCV عبر cv2.dnn. لا تستعمله إلا حدًّا أدنى تقارن به النماذج الأحدث."
+caveats:
+  en: "The paper says most errors come from blur, low resolution, occlusion and babies or young children. Outdated and unlicensed."
+  ar: "تذكر الورقة أن معظم الأخطاء سببها الضبابية والدقة المنخفضة والحجب والرضّع وصغار الأطفال. قديم وبلا ترخيص."

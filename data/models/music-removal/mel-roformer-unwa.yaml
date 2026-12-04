@@ -1,0 +1,39 @@
+id: mel-roformer-unwa
+name: Kim Mel-Band RoFormer fine-tunes by unwa (FT, Big Beta, InstVoc Duality, BS HyperACE…)
+category: music-removal
+subtask: vocal-separation
+org: pcunwa (community)
+year: 2025
+links:
+  weights: https://huggingface.co/pcunwa/Kim-Mel-Band-Roformer-FT
+  code: https://github.com/ZFTurbo/Music-Source-Separation-Training
+  paper: https://arxiv.org/abs/2310.01809
+license:
+  code: MIT (ZFTurbo MSST)
+  weights: none stated
+  class: unclear
+  note: "The pcunwa Hugging Face repos carry no licence tag. They are fine-tunes of Kim's MIT-tagged checkpoint, on undisclosed data."
+size:
+  file_mb: 913
+  note: "About 913 MB per Mel-Band checkpoint (Kim-FT size). The family spans FT, FT2, FT2 bleedless and FT3, Big Beta 4/5e/6/6X, InstVoc Duality v1/v2, Inst v1/v1e/v1e+/v2, and the BS-RoFormer Revive, Resurrection and HyperACE models."
+input: "44.1 kHz stereo"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: no
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "11.39 dB (BS HyperACE v2); Big Beta 5e 10.59 dB"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+status: candidate
+test_priority: medium
+summary:
+  en: "A family of community fine-tunes of Kim's Mel-Band RoFormer, some tuned for 'fullness' (more vocal air) and some 'bleedless' (less instrument bleed). For music removal prefer the bleedless or vocals-target versions."
+  ar: "مجموعة من النسخ المضبوطة بدقة من Mel-Band RoFormer الخاص بـ Kim، أعدّها مستخدم من المجتمع: بعضها مضبوط على «الامتلاء» (يحفظ نَفَس الصوت أكثر) وبعضها على «عدم التسرّب» (يترك من الآلات أقل). لإزالة الموسيقى فضّل نسخ عدم التسرّب أو النسخ الموجّهة للأصوات."
+caveats:
+  en: "'Fullness' versions keep more of the voice but also more instrument bleed. There is no weights licence."
+  ar: "نسخ «الامتلاء» تحفظ من الصوت أكثر، لكنها تُبقي أيضًا قدرًا أكبر من تسرّب الآلات. ولا يوجد ترخيص معلن للأوزان."

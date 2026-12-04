@@ -1,0 +1,41 @@
+id: silero-vad
+name: Silero VAD
+category: music-detection
+subtask: vad
+org: Silero
+year: 2021
+links:
+  code: https://github.com/snakers4/silero-vad
+  web: https://github.com/ricky0123/vad
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+size:
+  file_mb: 2.2
+  note: "v6 ONNX 2.2 MB (a 16 kHz-only ONNX is 1.25 MB); JIT 2.2 MB."
+input: "8 or 16 kHz mono, 32 ms chunks (512 samples at 16 kHz)"
+formats: [pytorch, onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: speech F1
+    value: "95.0"
+    dataset: InaGVAD test (French TV and radio)
+    source: https://github.com/ina-foss/inaVAMOS
+speed:
+  - device: "1 CPU thread"
+    value: "under 1 ms per 30+ ms chunk"
+    source: https://github.com/snakers4/silero-vad
+status: candidate
+test_priority: medium
+summary:
+  en: "The standard small open VAD, with a well-used browser package. Choose it to answer 'is someone speaking?', for example to stop a mute rule from muting speech; it does not detect music."
+  ar: "كاشف الكلام المفتوح الصغير المعتاد، وله حزمة مستخدمة على نطاق واسع في المتصفح. اختره للإجابة عن «هل يتكلم أحد؟»، مثلًا لمنع قاعدة الكتم من كتم الكلام؛ وهو لا يكشف الموسيقى."
+caveats:
+  en: "Not a music detector. Instruments and singing can raise its speech probability, so 'no speech' does not mean 'no music', and 'speech' does not mean 'no music'."
+  ar: "ليس كاشفًا للموسيقى. قد ترفع الآلات والغناء احتمال الكلام عنده، فغياب الكلام لا يعني غياب الموسيقى، ووجود الكلام لا يعني غيابها."

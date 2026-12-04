@@ -1,0 +1,45 @@
+id: sitr-createml-gender
+name: Sitr Create ML scene print + logistic regression
+category: gender-recognition
+subtask: face
+org: Sitr project
+year: 2026
+links:
+  docs: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+license:
+  code: GPL-3.0
+  weights: GPL-3.0
+  class: copyleft
+  note: "A 6.8 KB logistic-regression head of Sitr's own on top of Apple's built-in Vision feature print, which ships with macOS/iOS and cannot be taken elsewhere. Trained on FairFace 1.25 (CC BY 4.0)."
+size:
+  note: "6.8 KB head plus the feature extractor built into the OS"
+input: "360×360 face crop, Apple platforms only"
+formats: [coreml]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: "no"
+quality:
+  - metric: accuracy / Unknown (P < 0.80)
+    value: "88.9 % / 17.7 %"
+    dataset: "Sitr Commons set, 334 single-face images"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+    note: "profile 73.0 %, child 82.6 %, hijab 94.8 %; FairFace 762 faces 87.3 %"
+speed:
+  - device: "M3 Mac, Core ML, CPU + Neural Engine (preliminary, noisy)"
+    value: "6.1–6.2 ms per crop"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: low
+summary:
+  en: "A home-grown Apple-only classifier made with Create ML on top of the OS image features. Tiny to ship, but clearly weaker than a trained network."
+  ar: "مصنف محلي الصنع لأجهزة Apple فقط، بُني بأداة Create ML فوق ميزات الصور المدمجة في النظام. حجمه صغير جدًا، لكنه أضعف بوضوح من شبكة مدرَّبة."
+caveats:
+  en: "Rejected by Sitr: 88.9 % accuracy with 17.7 % Unknown, and only 73 % on profile faces. Runs only where Apple's feature extractor exists."
+  ar: "رفضه Sitr: دقة 88.9 % مع 17.7 % «غير معروف»، و73 % فقط على الوجوه الجانبية. لا يعمل إلا حيث يوجد مستخرج الميزات من Apple."

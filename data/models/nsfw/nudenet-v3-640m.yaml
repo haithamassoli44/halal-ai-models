@@ -1,0 +1,49 @@
+id: nudenet-v3-640m
+name: NudeNet v3 detector (640m)
+category: nsfw
+subtask: detector
+org: notAI-tech
+year: 2024
+links:
+  code: https://github.com/notAI-tech/NudeNet
+  weights: https://github.com/notAI-tech/NudeNet/releases/tag/v3.4-weights
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Ultralytics YOLOv8m fine-tune (AGPL). Same training-data concern as nudenet-v3: Naqi's benchmark plan cites C3P's 2025-10-22 report of about 680 known or suspected child sexual abuse images in the NudeNet dataset."
+size:
+  file_mb: 103.5
+  note: "ONNX; the .pt is 52 MB"
+input: "640x640, letterboxed"
+formats: [onnx, pytorch, coreml]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: BELLY_EXPOSED detections
+    value: "9 (320n: 0)"
+    dataset: "Naqi 53 s test Short with an exposed-abdomen shot, threshold 0.2"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+speed:
+  - device: "M3 Mac, Core ML (all compute units)"
+    value: "7.1 ms/frame median"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+  - device: "M3 Mac, ONNX Runtime CPU 1 thread"
+    value: "827 ms/frame median"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+used_in:
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: medium
+summary:
+  en: "The larger NudeNet v3 detector with the same 18 exposed/covered labels; it finds small regions in wide shots that 320n misses. Choose it for offline scans on a GPU or Apple silicon, subject to the same licence and data concerns."
+  ar: "كاشف NudeNet v3 الأكبر بالتسميات الثماني عشرة نفسها (مكشوف/مغطى)؛ يجد مناطق صغيرة في اللقطات الواسعة يفوتها 320n. اختره للفحص المسبق على بطاقة رسوميات أو Apple silicon، مع المخاوف نفسها بشأن الترخيص والبيانات."
+caveats:
+  en: "Very slow on a plain CPU (about 0.8 s per frame on one M3 core); fine with Core ML or CUDA. Not shipped anywhere by Naqi."
+  ar: "بطيء جدًا على المعالج المركزي وحده (نحو 0.8 ثانية للإطار على نواة M3 واحدة)؛ ومناسب مع Core ML أو CUDA. لم يستخدمه Naqi في أي إصدار."

@@ -1,0 +1,48 @@
+id: freepik-nsfw-eva02
+name: Freepik nsfw_image_detector (EVA02-B)
+category: nsfw
+subtask: classifier
+org: Freepik
+year: 2025
+links:
+  weights: https://huggingface.co/Freepik/nsfw_image_detector
+  onnx: https://huggingface.co/sitatech/freepik_nsfw_detector_onnx
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on 100k synthetically labelled images."
+size:
+  params_m: 86
+  file_mb: 172.7
+  note: "safetensors; community ONNX port exists"
+input: "448x448"
+formats: [pytorch, safetensors, onnx]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy on "low" severity NSFW
+    value: "98.3 % (Falconsai 31.3 %, AdamCodd 89.7 %)"
+    dataset: Freepik's benchmark
+    source: https://huggingface.co/Freepik/nsfw_image_detector
+  - metric: F1 (independent)
+    value: "81.1"
+    dataset: "independent results (KidsNanny, UnsafeBench); best open model per Naqi"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+speed:
+  - device: "RTX 3090, BF16"
+    value: "10 ms/image (tensor input), 28 ms (from PIL)"
+    source: https://huggingface.co/Freepik/nsfw_image_detector
+status: candidate
+test_priority: high
+pick: [gpu, server]
+summary:
+  en: "Four severity levels (neutral, low, medium, high) instead of a yes/no answer, and by far the best reported score on mild content. Choose it on a GPU for offline scans, for strictness settings a user can pick, and as a teacher to train a small phone model."
+  ar: "أربعة مستويات شدة (محايد، منخفض، متوسط، مرتفع) بدل إجابة نعم/لا، وأفضل نتيجة معلنة بفارق كبير على المحتوى الخفيف. اختره على بطاقة رسوميات للفحص المسبق، ولإعدادات تشدد يختارها المستخدم، ومعلّمًا لتدريب نموذج صغير للهاتف."
+caveats:
+  en: "EVA02-Base at 448 px is too heavy for live phone use. Its \"low\" level is Freepik's definition of mild NSFW, not a modesty standard; check where swimwear and tight clothing land before relying on it."
+  ar: "EVA02-Base بدقة 448 بكسل أثقل من الاستخدام المباشر على الهاتف. مستوى «low» فيه هو تعريف Freepik للمحتوى غير اللائق الخفيف، لا معيارًا للاحتشام؛ تحقق من تصنيفه لملابس السباحة والملابس الضيقة قبل الاعتماد عليه."

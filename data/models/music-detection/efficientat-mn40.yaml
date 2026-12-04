@@ -1,0 +1,35 @@
+id: efficientat-mn40
+name: EfficientAT mn40 (and mn20 / mn30)
+category: music-detection
+subtask: audio-tagging
+org: Schmid, Koutini, Widmer (JKU Linz)
+year: 2023
+links:
+  code: https://github.com/fschmid56/EfficientAT
+  paper: https://arxiv.org/abs/2211.04772
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on AudioSet (YouTube clips)."
+size:
+  params_m: 68.4
+  note: "mn40: 68.4M, 8.0 GMACs. mn20: 17.9M, 2.1 GMACs, mAP 47.8. mn30: 39.1M, mAP 48.2. dymn20: 40.0M, 2.2 GMACs, mAP 49.1. A 9-model ensemble reaches 49.8."
+input: "32 kHz mono, 128 mel bands"
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "48.7 (mn40_as_ext)"
+    dataset: AudioSet eval
+    source: https://github.com/fschmid56/EfficientAT
+status: candidate
+test_priority: low
+summary:
+  en: "The wide EfficientAT models, for offline labelling where accuracy matters more than size. Choose dymn20 or mn40 as a cheap teacher or judge on a GPU."
+  ar: "نماذج EfficientAT العريضة، للتوسيم خارج التشغيل الحي حين تهمّ الدقة أكثر من الحجم. اختر dymn20 أو mn40 معلِّمًا أو حَكَمًا رخيصًا على بطاقة الرسوميات."

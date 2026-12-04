@@ -1,0 +1,38 @@
+id: beats
+name: BEATs
+category: music-detection
+subtask: audio-tagging
+org: Chen et al. (Microsoft)
+year: 2022
+links:
+  code: https://github.com/microsoft/unilm/tree/master/beats
+  paper: https://arxiv.org/abs/2212.09058
+license:
+  code: MIT
+  weights: not stated
+  class: unclear
+  note: "The unilm repo is MIT; checkpoints are OneDrive downloads with no separate licence. Trained on AudioSet."
+size:
+  params_m: 90
+  note: "ViT-Base size (approximate). Pre-trained and AudioSet fine-tuned checkpoints for iter1–iter3+."
+input: "16 kHz mono, 128 mel bands"
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "50.6 (ensemble)"
+    dataset: AudioSet eval (AS-2M, no external data)
+    source: https://arxiv.org/abs/2212.09058
+status: candidate
+test_priority: high
+summary:
+  en: "A strong self-supervised audio encoder, often used as a feature extractor for fine-tuning. Choose it on a GPU when you want to train your own recitation-vs-music head on top of good general audio features."
+  ar: "مُرمِّز صوتي قوي مدرَّب ذاتيًا، يُستخدم كثيرًا مستخرِجًا للسمات قبل الضبط الدقيق. اختره على بطاقة الرسوميات إن أردت تدريب طبقة خاصة بك تميّز التلاوة من الموسيقى فوق سمات صوتية عامة جيدة."
+caveats:
+  en: "Weights have no stated licence. Heavy for CPU. A frame-level BEATs checkpoint trained on strong labels is in PretrainedSED."
+  ar: "لا ترخيص معلنًا للأوزان. ثقيل على المعالج. وتوجد نسخة من BEATs تُخرج نتائج لكل إطار، مدرَّبة على وسوم دقيقة زمنيًا، ضمن PretrainedSED."

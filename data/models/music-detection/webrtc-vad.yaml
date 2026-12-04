@@ -1,0 +1,32 @@
+id: webrtc-vad
+name: WebRTC VAD
+category: music-detection
+subtask: vad
+org: Google (WebRTC project)
+year: 2011
+links:
+  code: https://webrtc.googlesource.com/src
+  docs: https://github.com/wiseman/py-webrtcvad
+license:
+  code: BSD-3-Clause
+  weights: BSD-3-Clause
+  class: permissive
+  note: "py-webrtcvad wrapper is MIT."
+size:
+  note: "A small GMM in C, no model file."
+input: "8–48 kHz mono, 10/20/30 ms frames"
+formats: [cpp]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The classic signal-model VAD from WebRTC, basically free to run. Use it only as a cheap baseline; Silero and TEN VAD are more accurate."
+  ar: "كاشف الكلام التقليدي من WebRTC، تكلفة تشغيله شبه معدومة. استخدمه خط أساس رخيصًا فقط؛ Silero وTEN VAD أدق منه."
+caveats:
+  en: "Not a music detector, and it tends to call music speech."
+  ar: "ليس كاشفًا للموسيقى، ويميل إلى عدّ الموسيقى كلامًا."

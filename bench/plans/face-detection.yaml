@@ -1,0 +1,69 @@
+# Starting point only: a handful of models to prove the harness end to end.
+# The full queue of models to test is docs/test-queue.md.
+category: face-detection
+task: detection
+dataset:
+  # WIDER FACE val subset + Wikimedia Commons faces tagged hijab/niqab/profile/child/low-light + cartoon faces.
+  # Video clips (as frames with sequence/frame/track_id) give id_switches. See bench/datasets.md.
+  manifest: data/face-detection/faces-eval.jsonl
+metrics: [recall, precision, f1, per_tag_recall, id_switches]
+timing: {warmup: 3, repeats: 3}
+options:
+  iou_threshold: 0.5
+  score_threshold: 0.5   # a model entry may override with its own score_threshold
+  class_filter: face
+  min_box_px: 16         # smaller faces are ignored: too small to matter for blurring
+models:
+  - id: yunet
+    adapter: onnx_detector
+    config:
+      path: work/models/face_detection_yunet_2023mar.onnx
+      input_size: 640
+      postprocess: yunet       # not written yet: raises NotImplementedError
+      class_names: [face]
+
+  - id: blazeface-short
+    adapter: command
+    config:
+      command: null
+      todo: >-
+        Write a wrapper using MediaPipe Tasks FaceDetector (blaze_face_short_range.tflite) that writes
+        <output_dir>/result.json as {"boxes": [{"box": [x1, y1, x2, y2], "score": s, "label": "face"}]}.
+      outputs: {type: json}
+
+  - id: scrfd-500m
+    adapter: onnx_detector
+    config:
+      path: work/models/insightface/scrfd_500m_bnkps.onnx
+      input_size: 640
+      postprocess: scrfd       # not written yet
+      class_names: [face]
+
+  - id: scrfd-2.5g
+    adapter: onnx_detector
+    config:
+      path: work/models/insightface/scrfd_2.5g_bnkps.onnx
+      input_size: 640
+      postprocess: scrfd       # not written yet
+      class_names: [face]
+
+  - id: retinaface-mnet025
+    adapter: onnx_detector
+    config:
+      path: work/models/retinaface_mnet025.onnx
+      input_size: 640
+      postprocess: retinaface  # not written yet
+      class_names: [face]
+
+  - id: yolov8n-face
+    adapter: onnx_detector
+    config:
+      # YOLOv8-style export with one class and 5 keypoints: output (1, 4 + 1 + 15, N). Exports differ between
+      # forks; check the output shape with onnxruntime before trusting the numbers.
+      path: work/models/yolov8n-face.onnx
+      input_size: 640
+      resize: letterbox
+      scale: 255.0
+      postprocess: yolo
+      num_classes: 1
+      class_names: [face]

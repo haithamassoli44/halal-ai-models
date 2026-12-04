@@ -1,0 +1,38 @@
+id: deim-d-fine
+name: DEIM (D-FINE / RT-DETRv2 based) N / S / M
+category: person-segmentation
+subtask: detection
+org: Intellindust AI Lab
+year: 2024
+links:
+  code: https://github.com/Intellindust-AI-Lab/DEIM
+  paper: https://arxiv.org/abs/2412.04234
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Code is Apache-2.0; the README names no separate weight licence. COCO-trained."
+size:
+  params_m: 4
+  note: "DEIM-D-FINE-N; S 10M, M 19M"
+input: "640×640"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (DEIM-D-FINE N / S / M)
+    value: "43.0 / 49.0 / 52.7"
+    dataset: COCO val2017
+    source: https://github.com/Intellindust-AI-Lab/DEIM
+status: candidate
+test_priority: medium
+summary:
+  en: "D-FINE retrained with a better matching scheme: the same model sizes and speed, about half a point more AP. Choose it over D-FINE once someone exports it for your runtime."
+  ar: "نسخة من D-FINE أُعيد تدريبها بطريقة مطابقة أفضل: الأحجام والسرعة نفسها، مع نحو نصف نقطة زيادة في الدقة. اختره بدل D-FINE حين يتوفر تصدير له لمحرك التشغيل الذي تستخدمه."
+caveats:
+  en: "No ready ONNX or transformers.js port was found; you export it yourself."
+  ar: "لم نجد نسخة جاهزة بصيغة ONNX أو لـ transformers.js، فعليك تصديره بنفسك."

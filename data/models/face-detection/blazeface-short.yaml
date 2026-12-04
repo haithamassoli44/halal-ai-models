@@ -1,0 +1,42 @@
+id: blazeface-short
+name: BlazeFace short-range (MediaPipe)
+category: face-detection
+subtask: face
+org: Google (MediaPipe)
+year: 2019
+links:
+  weights: https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Short-Range
+  docs: https://developers.google.com/edge/mediapipe/solutions/vision/face_detector
+  paper: https://arxiv.org/abs/1907.05047
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  file_mb: 0.23
+  note: "blaze_face_short_range.tflite, fp16 (229,746 bytes)"
+input: "128×128 RGB"
+formats: [tflite, mediapipe, tfjs]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: average recall / precision (perceived gender groups)
+    value: "98.4% / 99.9%"
+    dataset: Google fairness set of consented selfie-style AR images (model card)
+    source: https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Short-Range
+speed:
+  - device: "Pixel 6, CPU / GPU (MediaPipe Tasks, end to end)"
+    value: "2.94 ms / 7.41 ms"
+    source: https://developers.google.com/edge/mediapipe/solutions/vision/face_detector
+status: candidate
+test_priority: low
+summary:
+  en: "A tiny selfie-camera face detector, the default model in MediaPipe's Face Detector. Choose it only for webcam or video-call frames where faces are large and close."
+  ar: "كاشف وجوه صغير جدًا مصمم لكاميرا السيلفي، وهو النموذج الافتراضي في Face Detector من MediaPipe. لا تختره إلا لإطارات كاميرا الويب أو مكالمات الفيديو حيث الوجوه كبيرة وقريبة."
+caveats:
+  en: "The model card limits it to faces within about 2 m whose box is at least 20% of the image side, and caps the number of detections. It is out of scope for crowds and faces turned away. Naqi ruled it out on these grounds without benchmarking it. Wrong tool for films."
+  ar: "تحصره بطاقة النموذج في الوجوه الأقرب من مترين تقريبًا التي لا يقل مستطيلها عن 20% من ضلع الصورة، وتضع حدًا أعلى لعدد الوجوه المكتشفة، وتستثني الحشود والوجوه المُشيحة عن الكاميرا. استبعده Naqi لهذه الأسباب دون قياس. لا يصلح للأفلام."

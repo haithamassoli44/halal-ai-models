@@ -1,0 +1,50 @@
+id: d-fine-m
+name: D-FINE-M
+category: person-segmentation
+subtask: detection
+org: USTC (Peterande)
+year: 2024
+links:
+  code: https://github.com/Peterande/D-FINE
+  paper: https://arxiv.org/abs/2410.13842
+  weights: https://huggingface.co/ustc-community/dfine-medium-coco
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-only weights; Objects365-pretrained variants may carry dataset terms."
+size:
+  params_m: 19
+input: "640×640"
+formats: [pytorch, onnx]
+runs_on:
+  phone: no
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95
+    value: "52.3"
+    dataset: COCO val2017
+    source: https://github.com/Peterande/D-FINE
+  - metric: raw person boxes on a crowd photo (no ground truth)
+    value: "28 at 640, 37 at 960"
+    dataset: Mubah detector spike
+    source: https://github.com/haithamassoli/mubah/tree/main/scratch/spike_det
+speed:
+  - device: "M3 Mac, PyTorch MPS fp32"
+    value: "82.0 ms at 640, 153.7 ms at 960"
+    source: https://github.com/haithamassoli/mubah/tree/main/scratch/spike_det
+  - device: "T4 GPU, TensorRT"
+    value: "5.62 ms"
+    source: https://github.com/Peterande/D-FINE
+used_in:
+  - project: Mubah
+    role: measured
+    link: https://github.com/haithamassoli/mubah
+status: measured
+test_priority: low
+summary:
+  en: "The medium D-FINE. Mubah measured it and found no crowd-recall gain over D-FINE-S at 1.6× the time, so prefer D-FINE-S unless a benchmark says otherwise."
+  ar: "النسخة المتوسطة من D-FINE. قاسها Mubah ولم يجد تحسنًا في الحشود فوق D-FINE-S مع زمن أطول بـ 1.6 مرة، ففضّل D-FINE-S ما لم يقل قياس آخر غير ذلك."

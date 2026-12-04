@@ -1,0 +1,35 @@
+id: pe-core-linear-probe
+name: Meta Perception Encoder (PE-Core) + linear probe
+category: gender-recognition
+subtask: zero-shot
+org: Meta FAIR
+year: 2025
+links:
+  code: https://github.com/facebookresearch/perception_models
+  weights: https://huggingface.co/facebook/PE-Core-B16-224
+  docs: https://huggingface.co/facebook/PE-Core-G14-448
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+input: "Person crop; a small linear head trained on frozen image features (or zero-shot with text prompts)"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: gender accuracy, frozen G14 + linear probe
+    value: "96.00 %"
+    dataset: "Awiros real-world CCTV benchmark, 35,831 person crops, indoor and night"
+    source: https://huggingface.co/Awiros/person-attribute-recognition
+status: candidate
+test_priority: high
+summary:
+  en: "An Apache-licensed image encoder family (T16 to G14) whose frozen features reach 96 % gender accuracy on hard body crops with only a linear head. The strongest evidence that encoder + probe works without faces."
+  ar: "عائلة مُرمِّزات صور بترخيص Apache (من T16 إلى G14)، تبلغ ميزاتها المجمّدة 96 % دقة في الجنس على صور أجسام صعبة برأس خطي فقط. أقوى دليل على أن المُرمِّز مع رأس بسيط يعمل دون وجوه."
+caveats:
+  en: "The 96 % is for the huge G14 model; the small T16/S16/B16 variants have no gender numbers and need our own probe and test. The probe has to be trained, ideally on LAGENDA (CC BY 2.0) bodies plus veiled examples."
+  ar: "نسبة 96 % للنموذج الضخم G14؛ أما النسخ الصغيرة T16 وS16 وB16 فلا أرقام لها في الجنس، وتحتاج إلى رأس واختبار منا. ويجب تدريب الرأس، والأفضل على أجسام LAGENDA (ترخيص CC BY 2.0) مع أمثلة لمحجبات."

@@ -1,0 +1,33 @@
+id: visionguardrail-4b
+name: VisionGuardrail 4B / 9B
+category: nsfw
+subtask: vlm-guard
+org: prithivMLmods
+year: 2026
+links:
+  weights: https://huggingface.co/prithivMLmods/VisionGuardrail-4B
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Fine-tuned from Qwen3.5-4B on the ImageShield-Guardrail-Pro dataset. Marked experimental and for research and content-safety use."
+size:
+  params_m: 4000
+  file_mb: 9079
+  note: "bf16 safetensors; GGUF quantizations exist for 4B and 9B"
+input: "image + prompt"
+formats: [pytorch, safetensors, ggml]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: ok
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A Qwen3.5-based safe/unsafe image judge with an Apache licence and GGUF builds. Naqi's Apple plan notes that its strict prompt already flags cleavage, swimwear and lingerie, so choose it as an offline labeller for modesty data."
+  ar: "حَكَم صور (آمن/غير آمن) مبني على Qwen3.5 بترخيص Apache ونسخ GGUF. تذكر خطة Naqi لأجهزة Apple أن موجّهه المتشدد يُعلِّم أصلًا إظهار أعلى الصدر وملابس السباحة والملابس الداخلية، فاختره لتوسيم بيانات الاحتشام مسبقًا."
+caveats:
+  en: "Experimental release with no published accuracy. Slow per image; use it on sampled frames or to build a training set, not live."
+  ar: "إصدار تجريبي بلا دقة منشورة. بطيء لكل صورة؛ استخدمه على إطارات منتقاة أو لبناء مجموعة تدريب، لا للاستخدام المباشر."

@@ -1,0 +1,45 @@
+id: apple-vision-person-segmentation
+name: Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)
+category: person-segmentation
+subtask: platform-api
+org: Apple
+year: 2021
+links:
+  docs: https://developer.apple.com/documentation/vision/vngeneratepersonsegmentationrequest
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Built into iOS/macOS; free to use in apps under Apple's SDK terms. Nothing to download."
+size:
+  file_mb: 0
+  note: "in the OS"
+input: "any image; quality levels fast / balanced / accurate"
+formats: [api]
+runs_on:
+  phone: good
+  browser: no
+  cpu: ok
+  gpu: good
+  server: no
+quality:
+  - metric: body-interior points covered (fast / balanced / accurate)
+    value: "28/28, 25/28, 26/28"
+    dataset: Naqi Apple review, 3 hard cases from two YouTube Shorts
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+speed:
+  - device: "M3 Mac, Vision (fast / balanced / accurate)"
+    value: "8.30 / 18.88 / 60.67 ms per frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+used_in:
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: medium
+summary:
+  en: "A free, zero-download person mask on iPhone and Mac; the 'fast' level is quick enough for video. Choose it when you want to cover everyone in an Apple app without bundling a model."
+  ar: "قناع أشخاص مجاني لا يحتاج تنزيلًا على iPhone والماك، ومستوى «fast» سريع بما يكفي للفيديو. اختره إن أردت تغطية الجميع في تطبيق Apple دون تضمين نموذج."
+caveats:
+  en: "One mask for all people, so it cannot spare men or women selectively. Apple-only. Naqi tested it but shipped YOLO11n-seg as one model for every iOS version it supports."
+  ar: "قناع واحد لكل الأشخاص، فلا يمكنه استثناء الرجال أو النساء انتقائيًا. ولأجهزة Apple فقط. اختبره Naqi لكنه اعتمد YOLO11n-seg نموذجًا واحدًا لكل إصدارات iOS التي يدعمها."

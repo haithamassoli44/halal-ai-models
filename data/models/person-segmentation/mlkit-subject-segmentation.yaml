@@ -1,0 +1,33 @@
+id: mlkit-subject-segmentation
+name: ML Kit Subject Segmentation
+category: person-segmentation
+subtask: platform-api
+org: Google
+year: 2024
+links:
+  docs: https://developers.google.com/ml-kit/vision/subject-segmentation
+license:
+  code: ML Kit terms
+  weights: ML Kit terms
+  class: proprietary
+  note: "Closed SDK, beta; the model downloads through Google Play services."
+input: "still images only"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: no
+  cpu: no
+  gpu: no
+  server: no
+speed:
+  - device: "Pixel 7 Pro"
+    value: "about 200 ms per image"
+    source: https://developers.google.com/ml-kit/vision/subject-segmentation
+status: candidate
+test_priority: low
+summary:
+  en: "Gives a separate mask per subject (people, pets, objects) on Android. Usable for covering people in photos, not video."
+  ar: "يعطي قناعًا منفصلًا لكل عنصر (أشخاص وحيوانات وأشياء) على Android. يصلح لتغطية الأشخاص في الصور لا في الفيديو."
+caveats:
+  en: "Beta, Android only, still images only, and it does not label which subject is a person."
+  ar: "تجريبي، وعلى Android فقط، وللصور الثابتة فقط، ولا يحدد أي العناصر شخص."

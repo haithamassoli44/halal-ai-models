@@ -1,0 +1,107 @@
+# Starting point only: a handful of models to prove the harness end to end.
+# The full queue of models to test is docs/test-queue.md.
+category: person-segmentation
+task: segmentation
+dataset:
+  # COCO val2017 person subset (permissively licensed Flickr photos only) with merged person masks and boxes,
+  # tagged small/back/partial/crowd, plus Commons hijab/niqab images. See bench/datasets.md.
+  manifest: data/person-segmentation/coco-person-eval.jsonl
+metrics: [coverage, over_cover, mask_iou, per_tag_coverage, recall, precision]
+timing: {warmup: 3, repeats: 3}
+options:
+  iou_threshold: 0.5
+  score_threshold: 0.3
+  class_filter: person
+  min_box_px: 40         # as in Sitr: GT boxes shorter than 40 px are not counted for box recall
+models:
+  # Box detectors: scored on box recall and on how much of the person the filled boxes cover.
+  - id: yolox-s
+    adapter: onnx_detector
+    config:
+      # Megvii legacy export: BGR, raw 0-255, letterbox padded with 114, grid decode outside the graph.
+      path: work/models/yolox_s.onnx
+      input_size: 640
+      resize: letterbox
+      channel_order: BGR
+      scale: 1.0
+      postprocess: yolox
+      decoded: false
+      num_classes: 80
+      class_names: {0: person}
+
+  - id: yolox-nano
+    adapter: onnx_detector
+    config:
+      path: work/models/yolox_nano.onnx
+      input_size: 416
+      resize: letterbox
+      channel_order: BGR
+      scale: 1.0
+      postprocess: yolox
+      decoded: false
+      num_classes: 80
+      class_names: {0: person}
+
+  - id: d-fine-s
+    adapter: onnx_detector
+    config:
+      # Official export (inputs images + orig_target_sizes). With remap_mscoco_category, person is COCO id 1;
+      # check against the export you use.
+      path: work/models/dfine_s_coco.onnx
+      input_size: 640
+      resize: stretch
+      scale: 255.0
+      postprocess: detr
+      nms_iou: null
+      class_names: {1: person}
+
+  - id: rt-detrv2-r18
+    adapter: onnx_detector
+    config:
+      path: work/models/rtdetrv2_r18vd_coco.onnx
+      input_size: 640
+      resize: stretch
+      scale: 255.0
+      postprocess: detr
+      nms_iou: null
+      class_names: {1: person}   # check, as for d-fine-s
+
+  # Instance segmenters.
+  - id: rtmdet-ins-s
+    adapter: onnx_detector
+    config:
+      path: work/models/rtmdet-ins_s.onnx
+      input_size: 640
+      postprocess: rtmdet_ins    # not written yet: raises NotImplementedError
+      class_names: {0: person}
+
+  - id: yolo11n-seg
+    adapter: onnx_detector
+    config:
+      # Boxes only for now: output0 is (1, 4 + 80 + 32, N); the 32 mask coefficients and the proto output are
+      # not decoded, so this row is scored with box covers (mask_source = boxes).
+      path: work/models/yolo11n-seg.onnx
+      input_size: 640
+      resize: letterbox
+      scale: 255.0
+      postprocess: yolo
+      num_classes: 80
+      class_names: {0: person}
+
+  - id: mediapipe-selfie-multiclass
+    adapter: command
+    config:
+      command: null
+      todo: >-
+        Write a wrapper using MediaPipe Tasks ImageSegmenter (selfie_multiclass_256x256.tflite) that writes
+        <output_dir>/mask.png with every non-background class as person.
+      outputs: {type: mask_png}
+
+  - id: sam2.1-tiny
+    adapter: command
+    config:
+      command: null
+      todo: >-
+        SAM 2.1 tiny needs prompts. Write a wrapper: person boxes from a fixed detector (say which) -> SAM 2.1
+        masks -> <output_dir>/mask.png. Report the detector in the model notes.
+      outputs: {type: mask_png}

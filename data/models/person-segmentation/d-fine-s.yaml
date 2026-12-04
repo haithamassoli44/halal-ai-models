@@ -1,0 +1,58 @@
+id: d-fine-s
+name: D-FINE-S
+category: person-segmentation
+subtask: detection
+org: USTC (Peterande)
+year: 2024
+links:
+  code: https://github.com/Peterande/D-FINE
+  paper: https://arxiv.org/abs/2410.13842
+  weights: https://huggingface.co/ustc-community/dfine-small-coco
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-only weights used by Mubah; the Objects365-pretrained variants may carry Objects365 dataset terms."
+size:
+  params_m: 10
+input: "640×640 (Mubah also runs 960)"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95
+    value: "48.5"
+    dataset: COCO val2017
+    source: https://github.com/Peterande/D-FINE
+  - metric: raw person boxes on a crowd photo (no ground truth)
+    value: "31 at 640, 36 at 960, 16 at 1280"
+    dataset: Mubah detector spike, 6 Commons photos
+    note: "640-trained DETRs collapse above ~960; never scale them to 1280"
+    source: https://github.com/haithamassoli/mubah/blob/main/docs/decisions.md
+speed:
+  - device: "M3 Mac, PyTorch MPS fp32"
+    value: "51.3 ms at 640, 93.9 ms at 960"
+    source: https://github.com/haithamassoli/mubah/tree/main/scratch/spike_det
+  - device: "M3 Mac, whole Mubah job (fast preset, every 3rd frame, incl. htdemucs)"
+    value: "5.5× the clip length (60 s 1080p clip in 327.6 s)"
+    source: https://github.com/haithamassoli/mubah/blob/main/docs/perf.md
+  - device: "T4 GPU, TensorRT"
+    value: "3.49 ms"
+    source: https://github.com/Peterande/D-FINE
+used_in:
+  - project: Mubah
+    role: shipped
+    link: https://github.com/haithamassoli/mubah
+status: shipped
+test_priority: high
+pick: [gpu]
+summary:
+  en: "Mubah's shipped detector for its fast and balanced presets: Apache, NMS-free and about as accurate as YOLO11s. Choose it for offline video on a GPU or Apple silicon when you want a permissive model with modern accuracy."
+  ar: "الكاشف الذي يستخدمه Mubah في إعداديه السريع والمتوازن: ترخيصه Apache، ولا يحتاج NMS، ودقته تقارب YOLO11s. اختره لمعالجة الفيديو مسبقًا على بطاقة رسوميات أو Apple silicon إن أردت نموذجًا بترخيص متساهل بدقة حديثة."
+caveats:
+  en: "Do not run it above about 960 px: on Mubah's crowd photo it found 16 people at 1280 against 36 at 960. On transformers 5.13 the MPS backend needs a patch (float64 position embeddings). Phone and browser use need your own ONNX/Core ML export; only the N size has a ready transformers.js port."
+  ar: "لا تشغّله بدقة أعلى من نحو 960 بكسل: وجد في صورة الحشد عند Mubah 16 شخصًا بدقة 1280 مقابل 36 بدقة 960. ويحتاج إلى ترقيع مع MPS في transformers 5.13 (تضمينات موضعية بنوع float64). واستخدامه على الهاتف أو المتصفح يتطلب تصديرًا بنفسك إلى ONNX أو Core ML، ولا توجد نسخة جاهزة لـ transformers.js إلا للحجم N."

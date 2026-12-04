@@ -1,0 +1,58 @@
+id: gtcrn
+name: GTCRN
+category: music-removal
+subtask: speech-enhancement
+org: Rong et al.
+year: 2024
+links:
+  code: https://github.com/Xiaobin-Rong/gtcrn
+  onnx: https://github.com/k2-fsa/sherpa-onnx/releases/tag/speech-enhancement-models
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Weights are in the MIT repo; sherpa-onnx (Apache-2.0) ships an ONNX build."
+size:
+  params_m: 0.048
+  file_mb: 0.54
+  note: "48.2K params, 33 MMACs per second of audio; 536 KB ONNX (gtcrn_simple.onnx)."
+input: "16 kHz mono, streaming"
+formats: [pytorch, onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: speech SI-SDR, music 0 dB under speech
+    value: "5.96 dB mean (htdemucs 8.87 dB)"
+    dataset: Naqi, 96 speech-over-music mixes (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-t0.md
+  - metric: music left in a 4.5-minute vlog
+    value: "29.25 s (htdemucs 5.85 s)"
+    dataset: Naqi vlog, YAMNet as judge
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-t0.md
+  - metric: PESQ
+    value: "2.87"
+    dataset: VCTK-DEMAND (paper)
+    source: https://github.com/Xiaobin-Rong/gtcrn
+speed:
+  - device: "Mac arm64, ORT CPU"
+    value: "36 ms per second of audio (0.09x htdemucs)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-t0.md
+  - device: "Intel i5-12400, streaming"
+    value: "RTF 0.07"
+    source: https://github.com/Xiaobin-Rong/gtcrn
+used_in:
+  - project: Naqi (Android)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: rejected
+test_priority: low
+summary:
+  en: "An ultra-light (48K-parameter) streaming speech enhancer. Naqi tried it as a 'fast music removal' mode and turned it down, so consider it only for live denoising of speech."
+  ar: "محسّن كلام فائق الخفة (48 ألف معامل) يعمل بالبث. جرّبه نقي وضعًا «سريعًا لإزالة الموسيقى» ثم رفضه، فلا تفكّر فيه إلا لإزالة الضجيج من الكلام حيًا."
+caveats:
+  en: "It left 29 s of music in a 4.5-minute vlog, five times what htdemucs left, and it lowers speech quality. It runs at 16 kHz only."
+  ar: "ترك 29 ثانية من الموسيقى في مقطع مدته 4.5 دقائق، أي خمسة أضعاف ما تركه htdemucs، وخفّض جودة الكلام. ويعمل بتردد 16 kHz فقط."

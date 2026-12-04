@@ -1,0 +1,43 @@
+id: scrfd-34g
+name: SCRFD-34G
+category: face-detection
+subtask: face
+org: InsightFace (Guo et al.)
+year: 2021
+links:
+  code: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+  paper: https://arxiv.org/abs/2105.04714
+license:
+  code: MIT
+  weights: InsightFace non-commercial research only
+  class: non-commercial
+  note: "Trained on WIDER FACE."
+size:
+  params_m: 9.8
+  file_mb: 39.7
+  note: "PyTorch checkpoint"
+input: "640×640 (VGA) in the paper"
+formats: [pytorch, onnx]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP
+    value: "85.29 (easy 96.06, medium 94.92)"
+    dataset: WIDER FACE val
+    source: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+speed:
+  - device: "GPU (model not stated in the README), VGA"
+    value: "11.7 ms"
+    source: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+status: candidate
+test_priority: low
+summary:
+  en: "The largest SCRFD. Choose it for offline server jobs where every small face counts and the licence is not an issue."
+  ar: "أكبر نماذج SCRFD. اختره لمهام المعالجة المسبقة على الخادم حين يهم التقاط كل وجه صغير ولا يشكل الترخيص عائقًا."
+caveats:
+  en: "Non-commercial weights; only +2 hard AP over SCRFD-10G for about 2.4× the time."
+  ar: "الأوزان لغير الاستخدام التجاري، ولا يضيف إلا نقطتين على WIDER hard مقارنة بـ SCRFD-10G مقابل نحو 2.4 ضعف الزمن."

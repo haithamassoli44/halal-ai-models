@@ -1,0 +1,55 @@
+id: yolo26n-seg
+name: YOLO26n / s / m-seg (Ultralytics)
+category: person-segmentation
+subtask: instance-seg
+org: Ultralytics
+year: 2026
+links:
+  code: https://github.com/ultralytics/ultralytics
+  docs: https://docs.ultralytics.com/models/yolo26/
+  web: https://huggingface.co/qualcomm/YOLO26-Segmentation
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "AGPL-3.0 or Ultralytics Enterprise. COCO-trained."
+size:
+  params_m: 2.7
+  file_mb: 5.5
+  note: "n-seg Core ML fp16 weights as measured by Naqi; ONNX fp32 9.29 MB; s 10.4M, m 23.6M params"
+input: "640×640"
+formats: [pytorch, onnx, coreml, tflite, tfjs, openvino, ncnn]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO mask mAP50-95 (box), n / s / m
+    value: "33.9 (39.6) / 40.0 (47.3) / 44.1 (52.5)"
+    dataset: COCO val2017
+    source: https://docs.ultralytics.com/models/yolo26/
+  - metric: principal people found / body points
+    value: "10/11, 26/28; face→body association 6/8"
+    dataset: Naqi Apple review, 107 frames
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+speed:
+  - device: "M3 Mac, Core ML, all compute units"
+    value: "7.84 ms per frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+  - device: "Snapdragon 8 Elite, NPU (Qualcomm AI Hub, n-seg)"
+    value: "1.7–3.5 ms"
+    source: https://huggingface.co/qualcomm/YOLO26-Segmentation
+used_in:
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: medium
+summary:
+  en: "Ultralytics' newest segmenter, with the best mask AP among the AGPL nano models. Choose it when you want silhouettes at YOLO speed and can live with AGPL."
+  ar: "أحدث نموذج تقطيع من Ultralytics، وأعلى دقة أقنعة بين نماذج nano بترخيص AGPL. اختره إن أردت حدود الأشخاص بسرعة YOLO وتقبل AGPL."
+caveats:
+  en: "AGPL. In Naqi's Apple review it gave two overlapping boxes for one person and paired faces with bodies less reliably than YOLO11n-seg (6/8 vs 8/8). With all compute units, one frame dropped from 2 detections to 1."
+  ar: "ترخيص AGPL. في مراجعة Naqi على Apple أعطى مستطيلين متداخلين لشخص واحد، وكان ربطه للوجوه بالأجسام أضعف من YOLO11n-seg (6/8 مقابل 8/8). وعند استخدام كل وحدات الحساب نقص أحد الإطارات من اكتشافين إلى واحد."

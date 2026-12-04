@@ -1,0 +1,34 @@
+id: demucs-mdx-extra
+name: Demucs MDX models (mdx, mdx_extra, mdx_q, mdx_extra_q)
+category: music-removal
+subtask: vocal-separation
+org: Meta AI
+year: 2021
+links:
+  code: https://github.com/facebookresearch/demucs
+  paper: https://arxiv.org/abs/2111.03600
+license:
+  code: MIT
+  weights: research only (maintainer statement)
+  class: non-commercial
+  note: "The same terms as htdemucs (demucs issue #327). mdx_extra was trained with extra data that includes the MUSDB18 test set, so its MUSDB scores are not a fair test."
+input: "44.1 kHz stereo"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+used_in:
+  - project: Musicless
+    role: rejected
+    link: https://github.com/ieasybooks/musicless
+status: rejected
+test_priority: low
+summary:
+  en: "Demucs models from the 2021 Music Demixing Challenge: mdx won track A, and the _q variants are quantised and smaller. They are legacy now, and htdemucs is better."
+  ar: "نماذج Demucs من تحدي فصل الموسيقى لعام 2021: فاز mdx بالمسار A، والنسخ المنتهية بـ _q مكمّمة وأصغر حجمًا. هي نماذج قديمة الآن، وhtdemucs أفضل منها."
+caveats:
+  en: "nomusic, the predecessor of Musicless, removed them in June 2026 as 'slower (or merely compact), not better'. mdx_extra_q also needs the extra diffq dependency."
+  ar: "أزالها nomusic، سلف Musicless، في يونيو 2026 لأنها «أبطأ (أو أصغر فقط)، وليست أفضل». ويحتاج mdx_extra_q أيضًا إلى مكتبة diffq الإضافية."

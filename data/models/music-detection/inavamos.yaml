@@ -1,0 +1,55 @@
+id: inavamos
+name: inaVAMOS
+category: music-detection
+subtask: speech-music
+org: Pelloin, Bekkali, Dehak, Doukhan (INA, France)
+year: 2026
+links:
+  code: https://github.com/ina-foss/inaVAMOS
+  weights: https://huggingface.co/ina-foss/ssl-music-detection-music2vec
+  paper: https://lrec.elra.info/lrec2026-main-802
+license:
+  code: Pantagruel Research-only License
+  weights: Pantagruel Research-only License
+  class: non-commercial
+  note: "Research and non-commercial use only; the licence also covers models distilled from its outputs. Music model trained on the train splits of MIREX2015, OpenBMAT and Seyerlehner."
+size:
+  file_mb: 80
+  note: "About 80 MB for both detectors (shared music2vec CNN plus first transformer layer, with small MLP heads)."
+input: "16 kHz mono; decisions every 20 ms, 30 s windows"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: music F1 (frame-level)
+    value: "92.9"
+    dataset: MIREX2015 + OpenBMAT + Seyerlehner (mean)
+    source: https://github.com/ina-foss/inaVAMOS
+    note: "OpenBMAT 89.9; its own test splits, scored by its authors"
+  - metric: speech F1
+    value: "97.1"
+    dataset: InaGVAD test (French TV and radio)
+    source: https://github.com/ina-foss/inaVAMOS
+speed:
+  - device: "RTX 3080 Laptop GPU"
+    value: "257× real time (speech + music)"
+    source: https://github.com/ina-foss/inaVAMOS
+  - device: "laptop CPU (Core i9-11950H)"
+    value: "about 30× real time"
+    source: https://github.com/ina-foss/inaVAMOS
+used_in:
+  - project: Musicless
+    role: rejected
+    link: https://github.com/ieasybooks/musicless/pull/61
+status: rejected
+test_priority: medium
+summary:
+  en: "INA's 2026 successor to inaSpeechSegmenter: separate speech and music detectors every 20 ms, so it outputs speech, music and speech+music. The best published music-detection numbers here; choose it for offline research and labelling only."
+  ar: "خليفة inaSpeechSegmenter من INA (2026): كاشفان منفصلان للكلام والموسيقى كل 20 ms، فيُخرج كلامًا أو موسيقى أو كلامًا مع موسيقى. أفضل أرقام منشورة لكشف الموسيقى هنا؛ اختره للبحث والتوسيم خارج التشغيل الحي فقط."
+caveats:
+  en: "Research-only licence, which is why Musicless rejected it; it also restricts models trained on its outputs. The music detector fires on singing like the others; recitation is untested. Trained and scored on French and Western broadcast data."
+  ar: "ترخيصه بحثي فقط، ولهذا رفضه Musicless، ويقيّد أيضًا النماذج المدرَّبة على مخرجاته. كاشف الموسيقى فيه يستجيب للغناء كغيره، ولم تُختبر التلاوة. دُرِّب وقُيِّم على بيانات بثّ فرنسية وغربية."

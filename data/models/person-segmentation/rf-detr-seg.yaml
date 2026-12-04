@@ -1,0 +1,41 @@
+id: rf-detr-seg
+name: RF-DETR-Seg Nano / Small / Medium / Large
+category: person-segmentation
+subtask: instance-seg
+org: Roboflow
+year: 2025
+links:
+  code: https://github.com/roboflow/rf-detr
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "All Seg sizes are Apache-2.0. COCO-trained."
+size:
+  params_m: 33.6
+  note: "N; S 33.7M, M 35.7M, L 36.2M"
+input: "312 (N) / 384 (S) / 432 (M) / 504 (L)"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO mask mAP50-95 (N / S / M / L)
+    value: "40.3 / 43.1 / 45.3 / 47.1"
+    dataset: COCO val2017
+    source: https://github.com/roboflow/rf-detr
+speed:
+  - device: "T4 GPU, TensorRT (N / S / M / L)"
+    value: "3.4 / 4.4 / 5.9 / 8.8 ms"
+    source: https://github.com/roboflow/rf-detr
+status: candidate
+test_priority: high
+summary:
+  en: "The best Apache instance segmenter we found: Nano's mask AP (40.3) is level with YOLO26s-seg (40.0). Choose it as the permissive replacement for YOLO-seg on a GPU, Apple silicon or a server; untested by us."
+  ar: "أفضل نموذج تقطيع أشخاص بترخيص Apache وجدناه: دقة أقنعة Nano ‏(40.3) تعادل YOLO26s-seg ‏(40.0). اختره بديلًا بترخيص متساهل لـ YOLO-seg على بطاقة رسوميات أو Apple silicon أو خادم، ولم نختبره بعد."
+caveats:
+  en: "About 34M parameters even for Nano; no phone or browser timing yet. Masks still leave gaps at clothing edges, so dilate them or cover the box."
+  ar: "نحو 34 مليون معامل حتى في Nano، ولا توجد أزمنة على هاتف أو متصفح بعد. وتبقى في الأقنعة فجوات عند حواف الملابس، فوسّعها أو غطِّ المستطيل."

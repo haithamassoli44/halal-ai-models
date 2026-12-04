@@ -1,0 +1,39 @@
+id: ced-base
+name: CED-Base
+category: music-detection
+subtask: audio-tagging
+org: Dinkel et al. (Xiaomi)
+year: 2023
+links:
+  code: https://github.com/RicherMans/CED
+  weights: https://huggingface.co/mispeech/ced-base
+  paper: https://arxiv.org/abs/2308.11957
+  demo: https://huggingface.co/spaces/mispeech/ced-base
+license:
+  code: GPL-3.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Weights and ONNX are Apache-2.0, so running the ONNX with your own inference code avoids the GPL; only the training code is GPL-3.0."
+size:
+  params_m: 86
+  file_mb: 86.9
+  note: "Official fp32 ONNX."
+input: "16 kHz mono, 64 mel bands, variable length"
+formats: [pytorch, onnx, safetensors]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "50.0"
+    dataset: AudioSet eval (AS-2M training)
+    source: https://huggingface.co/mispeech/ced-base
+status: candidate
+test_priority: high
+pick: [gpu, server]
+summary:
+  en: "The most accurate single tagger here with a permissive ONNX download. Choose it for offline labelling and as the reference judge on a GPU or server, or for fine-tuning a recitation-aware head."
+  ar: "أدق مصنِّف منفرد هنا مع ملف ONNX بترخيص متساهل. اختره للتوسيم خارج التشغيل الحي وحَكَمًا مرجعيًا على بطاقة رسوميات أو خادم، أو أساسًا لتدريب طبقة تميّز التلاوة."

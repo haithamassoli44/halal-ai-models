@@ -1,0 +1,32 @@
+id: deepsort
+name: DeepSORT
+category: tracking
+subtask: appearance
+org: Wojke, Bewley, Paulus
+year: 2017
+links:
+  code: https://github.com/nwojke/deep_sort
+  paper: https://arxiv.org/abs/1703.07402
+license:
+  code: GPL-3.0
+  weights: GPL-3.0 (repo)
+  class: copyleft
+  note: "Ships a small Re-ID CNN (mars-small128) trained on the MARS person Re-ID dataset."
+size:
+  note: "Re-ID CNN giving a 128-d appearance vector per box"
+input: "per-frame boxes + person crops"
+formats: [tensorflow]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "SORT plus a small appearance network, the classic way to re-identify a person after occlusion. Superseded by BoT-SORT and Deep OC-SORT; listed for reference."
+  ar: "SORT مع شبكة مظهر صغيرة، وهي الطريقة الكلاسيكية للتعرف على الشخص من جديد بعد الحجب. تجاوزه BoT-SORT وDeep OC-SORT؛ أدرجناه مرجعًا."
+caveats:
+  en: "GPL-3.0; the Re-ID model is old TensorFlow 1 and runs per box, which hurts on phones."
+  ar: "ترخيص GPL-3.0، ونموذج Re-ID قديم مبني على TensorFlow 1 ويعمل لكل مستطيل، وهذا مكلف على الهواتف."

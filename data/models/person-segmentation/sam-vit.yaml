@@ -1,0 +1,33 @@
+id: sam-vit
+name: Segment Anything (SAM) ViT-B / L / H
+category: person-segmentation
+subtask: promptable-seg
+org: Meta AI
+year: 2023
+links:
+  code: https://github.com/facebookresearch/segment-anything
+  paper: https://arxiv.org/abs/2304.02643
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on SA-1B."
+size:
+  params_m: 636
+  note: "ViT-H; ViT-B and ViT-L are smaller"
+input: "1024×1024; box / point prompts"
+formats: [pytorch, onnx]
+runs_on:
+  phone: no
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The original promptable segmenter. Superseded by SAM 2.1 (better and faster, and it handles video); listed for reference."
+  ar: "نموذج التقطيع بالتلقين الأصلي. تجاوزه SAM 2.1 (أفضل وأسرع ويتعامل مع الفيديو)؛ أدرجناه مرجعًا."
+caveats:
+  en: "Image-only and slow; the ONNX export covers only the light decoder, the encoder still runs separately."
+  ar: "للصور فقط وبطيء، والتصدير إلى ONNX يشمل المفكك الخفيف فقط، ويبقى المشفّر منفصلًا."

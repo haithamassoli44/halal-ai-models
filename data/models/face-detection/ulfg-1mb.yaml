@@ -1,0 +1,48 @@
+id: ulfg-1mb
+name: Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)
+category: face-detection
+subtask: face
+org: Linzaer
+year: 2019
+links:
+  code: https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on WIDER FACE (cleaned)."
+size:
+  file_mb: 1.04
+  note: "slim fp32 (RFB 1.11 MB); about 300 KB as int8 MNN"
+input: "320×240 or 640×480"
+formats: [pytorch, onnx, ncnn, mnn, caffe, tflite, paddle]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP (RFB, 640×480)
+    value: "0.579 (easy 0.855, medium 0.822)"
+    dataset: WIDER FACE val
+    source: https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB
+  - metric: WIDER FACE hard AP (slim, 640×480)
+    value: "0.539 (easy 0.853, medium 0.819)"
+    dataset: WIDER FACE val
+    source: https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB
+speed:
+  - device: "iPhone 6s Plus, MNN, slim 320×240"
+    value: "6.3 ms"
+    source: https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB
+  - device: "Raspberry Pi 4, MNN int8, 320×240"
+    value: "9.5–29 ms"
+    source: https://github.com/Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB
+status: candidate
+test_priority: low
+summary:
+  en: "A very fast 1 MB detector with ports to almost every runtime. Only for very weak devices with large, close faces; YuNet is as small and finds far more small faces."
+  ar: "كاشف سريع جدًا بحجم 1 MB له منافذ لكل بيئات التشغيل تقريبًا. لا يصلح إلا للأجهزة الضعيفة جدًا مع وجوه كبيرة وقريبة، فـ YuNet بالحجم نفسه ويلتقط وجوهًا صغيرة أكثر بكثير."
+caveats:
+  en: "Poor hard-set recall (0.54–0.58 at 640, much lower at 320): tiny and distant faces are missed."
+  ar: "التقاطه ضعيف في مجموعة WIDER hard ‏(0.54–0.58 عند 640، وأقل بكثير عند 320)، فتفوته الوجوه الصغيرة والبعيدة."

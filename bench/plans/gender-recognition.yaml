@@ -1,0 +1,74 @@
+# Starting point only: a handful of models to prove the harness end to end.
+# The full queue of models to test is docs/test-queue.md.
+category: gender-recognition
+task: classification
+dataset:
+  # Wikimedia Commons faces (hijab, niqab, profile, child, low-light) + a FairFace validation subset.
+  # Items carry `box`: a square of 1.4x the face box's longer side, as in Sitr. See bench/datasets.md.
+  manifest: data/gender-recognition/faces-eval.jsonl
+metrics: [accuracy, gender_errors, unknown_rate, per_tag_accuracy, confusion]
+timing: {warmup: 3, repeats: 3}
+options:
+  modality: image
+  labels: [woman, man]
+  unknown_threshold: null   # Sitr uses 0.80; set it to report an "unknown" rate instead of forcing a choice
+models:
+  - id: insightface-genderage
+    adapter: onnx_image_classifier
+    config:
+      # genderage.onnx from the buffalo_l pack (non-commercial weights). InsightFace aligns the face with its own
+      # transform (box scaled by 1.5 to 96 px); the manifest crop + stretch here is close but not identical.
+      path: work/models/insightface/genderage.onnx
+      input_size: 96
+      scale: 1.0
+      mean: [0, 0, 0]
+      std: [1, 1, 1]
+      output_slice: [0, 2]       # third value is age
+      labels: [female, male]
+      label_map: {female: woman, male: man}
+
+  - id: fairface-vit-dima806
+    adapter: hf_pipeline
+    config:
+      task: image-classification
+      model: dima806/fairface_gender_image_detection
+      revision: a8e129dc622dafa08bd2ee2e0fd05759850ae14e   # the revision Sitr converted
+      label_map: {Female: woman, Male: man, female: woman, male: man}
+
+  - id: sitr-mnv3l-128
+    adapter: onnx_image_classifier
+    config:
+      # blur-extension/models/classifier.onnx from github.com/haithamassoli/Sitr: input `image` [N,3,128,128]
+      # raw RGB 0-255 (normalisation in-graph), output `logits` [N,2] = [woman, man].
+      path: work/models/sitr/classifier.onnx
+      input_size: 128
+      scale: 1.0
+      mean: [0, 0, 0]
+      std: [1, 1, 1]
+      labels: [woman, man]
+
+  - id: mivolo-v2
+    adapter: command
+    config:
+      command: null
+      todo: >-
+        Write a wrapper for iitolstykh/mivolo_v2 (transformers, trust_remote_code); it needs face and body crops.
+        Write <output_dir>/result.json as {"scores": {"woman": p, "man": 1 - p}}.
+      outputs: {type: json}
+
+  - id: siglip2-zero-shot
+    adapter: hf_pipeline
+    config:
+      task: zero-shot-image-classification
+      model: google/siglip2-base-patch16-224
+      candidate_labels: ["a photo of a woman", "a photo of a man"]
+      label_map: {"a photo of a woman": woman, "a photo of a man": man}
+
+  - id: openclip-zero-shot
+    adapter: hf_pipeline
+    config:
+      # OpenCLIP ViT-B/32 LAION-2B weights in transformers format. Other OpenCLIP models need an open_clip wrapper.
+      task: zero-shot-image-classification
+      model: laion/CLIP-ViT-B-32-laion2B-s34B-b79K
+      candidate_labels: ["a photo of a woman", "a photo of a man"]
+      label_map: {"a photo of a woman": woman, "a photo of a man": man}

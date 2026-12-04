@@ -1,0 +1,68 @@
+# Starting point only: a handful of models to prove the harness end to end.
+# The full queue of models to test is docs/test-queue.md.
+category: music-removal
+task: separation
+dataset:
+  # DnR v3 eval subset (dialogue / music / effects), 44.1 kHz. A MUSDB18-HQ test manifest can be swapped in.
+  # See bench/datasets.md. Lives under bench/data/ (gitignored).
+  manifest: data/music-removal/dnr-v3-eval.jsonl
+metrics: [sdr, si_sdr, sdr_improvement, music_leakage]
+timing: {warmup: 0, repeats: 1}   # items are minutes long; the first item includes one-time start-up cost
+options:
+  sample_rate: 44100
+models:
+  - id: htdemucs
+    adapter: demucs_torch
+    config: {model: htdemucs, keep: [vocals], device: auto}
+
+  - id: htdemucs-ft
+    adapter: demucs_torch
+    config: {model: htdemucs_ft, keep: [vocals], device: auto}
+
+  # The next four run through python-audio-separator (MIT, pip install audio-separator).
+  # Check file names with `audio-separator --list_models`; output names look like <input>_(Vocals)_<model>.wav.
+  - id: mel-band-roformer-kim
+    adapter: command
+    config:
+      command: [audio-separator, "{input}", --model_filename, vocals_mel_band_roformer.ckpt,
+                --model_file_dir, "{bench}/work/models/audio-separator", --output_dir, "{output_dir}",
+                --output_format, WAV]
+      outputs: {type: stems, speech: "*(Vocals)*.wav", music: "*(Instrumental)*.wav"}
+
+  - id: bs-roformer-viperx-1297
+    adapter: command
+    config:
+      command: [audio-separator, "{input}", --model_filename, model_bs_roformer_ep_317_sdr_12.9755.ckpt,
+                --model_file_dir, "{bench}/work/models/audio-separator", --output_dir, "{output_dir}",
+                --output_format, WAV]
+      outputs: {type: stems, speech: "*(Vocals)*.wav", music: "*(Instrumental)*.wav"}
+
+  - id: mdx23c
+    adapter: command
+    config:
+      command: [audio-separator, "{input}", --model_filename, MDX23C-8KFFT-InstVoc_HQ.ckpt,
+                --model_file_dir, "{bench}/work/models/audio-separator", --output_dir, "{output_dir}",
+                --output_format, WAV]
+      outputs: {type: stems, speech: "*(Vocals)*.wav", music: "*(Instrumental)*.wav"}
+
+  - id: uvr-mdx-net-voc-ft
+    adapter: command
+    config:
+      command: [audio-separator, "{input}", --model_filename, UVR-MDX-NET-Voc_FT.onnx,
+                --model_file_dir, "{bench}/work/models/audio-separator", --output_dir, "{output_dir}",
+                --output_format, WAV]
+      outputs: {type: stems, speech: "*(Vocals)*.wav", music: "*(Instrumental)*.wav"}
+
+  - id: spleeter-2stems
+    adapter: command
+    config:
+      # spleeter stops at 600 s by default; -d raises the limit. Writes <output_dir>/<name>/{vocals,accompaniment}.wav
+      command: [spleeter, separate, -p, "spleeter:2stems", -d, "36000", -o, "{output_dir}", "{input}"]
+      outputs: {type: stems, speech: vocals.wav, music: accompaniment.wav}
+
+  - id: open-unmix-umxl
+    adapter: command
+    config:
+      # openunmix CLI; check flags with `umx --help`. Writes one wav per target under <output_dir>/<name>/.
+      command: [umx, "{input}", --model, umxl, --outdir, "{output_dir}"]
+      outputs: {type: stems, speech: vocals.wav, music: [drums.wav, bass.wav, other.wav]}

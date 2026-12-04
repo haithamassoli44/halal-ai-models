@@ -1,0 +1,34 @@
+id: syntheticbot-clip-face-attribute
+name: syntheticbot/clip-face-attribute-classifier (CLIP ViT-L/14)
+category: gender-recognition
+subtask: face
+org: syntheticbot (Hugging Face)
+links:
+  weights: https://huggingface.co/syntheticbot/clip-face-attribute-classifier
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Fine-tuned from OpenAI CLIP ViT-L/14 (MIT) on FairFace (CC BY 4.0)."
+size:
+  params_m: 303
+  file_mb: 1210
+  note: safetensors
+input: "224×224 face crop"
+formats: [safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: gender accuracy (model card)
+    value: "96.38 %"
+    dataset: FairFace
+    source: https://huggingface.co/syntheticbot/clip-face-attribute-classifier
+status: candidate
+test_priority: low
+summary:
+  en: "A large CLIP ViT-L/14 fine-tune with the highest permissive FairFace gender score we found. An offline teacher or reference, not a live model."
+  ar: "ضبط دقيق كبير لنموذج CLIP ViT-L/14 حقق أعلى نتيجة لجنس الوجه على FairFace بين النماذج المتساهلة الترخيص التي وجدناها. يصلح معلّمًا أو مرجعًا للمعالجة المسبقة، لا للاستعمال المباشر."

@@ -1,0 +1,29 @@
+id: norfair
+name: Norfair
+category: tracking
+subtask: motion
+org: Tryolabs
+year: 2020
+links:
+  code: https://github.com/tryolabs/norfair
+license:
+  code: BSD-3-Clause
+  class: permissive
+size:
+  note: "no model: Kalman filter with a user-defined distance"
+input: "any points or boxes"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A small Python tracking library where you choose the distance function (boxes, keypoints, embeddings). Handy for quick desktop prototypes; prefer roboflow/trackers for benchmarked algorithms."
+  ar: "مكتبة تتبع صغيرة بلغة Python تختار فيها دالة المسافة (مستطيلات أو نقاط مفصلية أو تضمينات). مفيدة للنماذج الأولية السريعة على الحاسوب؛ وفضّل roboflow/trackers للخوارزميات المقيسة."
+caveats:
+  en: "No published MOT benchmark; Python only."
+  ar: "لا توجد نتائج MOT منشورة له، وهو بلغة Python فقط."

@@ -1,0 +1,42 @@
+id: ced-tiny
+name: CED-Tiny
+category: music-detection
+subtask: audio-tagging
+org: Dinkel et al. (Xiaomi)
+year: 2023
+links:
+  code: https://github.com/RicherMans/CED
+  weights: https://huggingface.co/mispeech/ced-tiny
+  paper: https://arxiv.org/abs/2308.11957
+  onnx: https://github.com/k2-fsa/sherpa-onnx/releases/tag/audio-tagging-models
+license:
+  code: GPL-3.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Training code is GPL-3.0; the Hugging Face weights and ONNX file are Apache-2.0, so running the ONNX with your own inference code avoids the GPL. Trained on AudioSet (YouTube clips)."
+size:
+  params_m: 5.5
+  file_mb: 6.7
+  note: "Official fp32 ONNX on Hugging Face; sherpa-onnx ships an int8 build with Android, iOS and desktop examples."
+input: "16 kHz mono, 64 mel bands, variable length (no padding to 10 s needed)"
+formats: [pytorch, onnx, safetensors]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "48.1"
+    dataset: AudioSet eval (AS-2M training)
+    source: https://huggingface.co/mispeech/ced-tiny
+status: candidate
+test_priority: high
+pick: [phone, browser]
+summary:
+  en: "A 5.5M-parameter transformer tagger with the best mAP in its size class and a ready ONNX file. Choose it as the phone or browser gate if you want more accuracy than YAMNet without exporting anything yourself."
+  ar: "مصنِّف محوِّل بـ5.5 مليون معامل، الأعلى mAP في فئة حجمه، ومعه ملف ONNX جاهز. اختره بوابةً على الهاتف أو المتصفح إن أردت دقة أعلى من YAMNet دون تصدير أي شيء بنفسك."
+caveats:
+  en: "Not yet measured on a phone or on recitation. It outputs the same AudioSet classes as YAMNet, so the Chant/Singing class-list issue applies."
+  ar: "لم يُقَس بعد على هاتف ولا على التلاوة. يُخرج فئات AudioSet نفسها التي يُخرجها YAMNet، فمشكلة فئتَي Chant وSinging قائمة فيه أيضًا."

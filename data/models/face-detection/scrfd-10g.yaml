@@ -1,0 +1,49 @@
+id: scrfd-10g
+name: SCRFD-10G (InsightFace det_10g)
+category: face-detection
+subtask: face
+org: InsightFace (Guo et al.)
+year: 2021
+links:
+  code: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+  paper: https://arxiv.org/abs/2105.04714
+  weights: https://github.com/deepinsight/insightface/tree/master/python-package
+license:
+  code: MIT
+  weights: InsightFace non-commercial research only
+  class: non-commercial
+  note: "Shipped inside buffalo_l, whose models are for non-commercial research. Trained on WIDER FACE."
+size:
+  params_m: 4.23
+  file_mb: 16.9
+  note: "det_10g.onnx from buffalo_l, with keypoints (16,923,827 bytes). 3.86M params without keypoints."
+input: "640×640 (VGA) in the paper; Naqi server runs 640 px"
+formats: [onnx, pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP (10G_KPS, the det_10g build)
+    value: "82.80 (easy 95.40, medium 94.01)"
+    dataset: WIDER FACE val
+    source: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+speed:
+  - device: "GPU (model not stated in the README), VGA"
+    value: "5.0 ms"
+    source: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+used_in:
+  - project: Naqi (server)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/server/naqi_analyze.py
+status: shipped
+test_priority: high
+pick: [gpu, server]
+summary:
+  en: "The most widely deployed accurate face detector (InsightFace's default), shipped on Naqi's GPU server. Choose it for offline video on a GPU when non-commercial weights are acceptable."
+  ar: "أكثر كواشف الوجوه الدقيقة انتشارًا (الافتراضي في InsightFace)، ويعمل في خادم Naqi على بطاقة رسوميات. اختره لمعالجة الفيديو مسبقًا على بطاقة رسوميات إن كان ترخيص الأوزان غير التجاري مقبولًا."
+caveats:
+  en: "Non-commercial weights. Naqi runs it at threshold 0.35 with no minimum face size, because 0.5 with a size floor missed small faces on screens and in crowds. For a permissive alternative at this tier, test CenterFace, RetinaFace-ResNet50 or DamoFD-10G."
+  ar: "الأوزان لغير الاستخدام التجاري. يشغّله Naqi بعتبة 0.35 ودون حد أدنى لحجم الوجه، لأن العتبة 0.5 مع حد أدنى للحجم فوّتت وجوهًا صغيرة على الشاشات وفي الحشود. للبديل ذي الترخيص المتساهل في هذه الفئة جرّب CenterFace أو RetinaFace-ResNet50 أو DamoFD-10G."

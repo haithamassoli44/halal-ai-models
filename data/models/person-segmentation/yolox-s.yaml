@@ -1,0 +1,58 @@
+id: yolox-s
+name: YOLOX-S
+category: person-segmentation
+subtask: detection
+org: Megvii
+year: 2021
+links:
+  code: https://github.com/Megvii-BaseDetection/YOLOX
+  paper: https://arxiv.org/abs/2107.08430
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+size:
+  params_m: 9.0
+  file_mb: 18.2
+  note: "Core ML fp16 at 1280×768 as shipped by Sitr; the .pth is 72.1 MB"
+input: "640×640 upstream; Sitr ships 1280×768"
+formats: [pytorch, onnx, coreml, ncnn, openvino]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: person recall (IoU ≥ 0.5)
+    value: "85.1 % (677/796)"
+    dataset: Sitr COCO person-recall set, 1280×768 input
+    note: "small 78.4 %, back view 91.8 %, partial 83.3 %, crowd regions 96.7 %"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+  - metric: person recall at 640×384
+    value: "72.2 %"
+    dataset: same set
+    note: "input size, not capture size, is the lever"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+  - metric: COCO box mAP50-95
+    value: "40.5"
+    dataset: COCO val2017
+    source: https://github.com/Megvii-BaseDetection/YOLOX
+speed:
+  - device: "M3 Mac, Core ML, CPU + Neural Engine, 1280×768 (quiet run)"
+    value: "15.2 ms p50, 16.9 ms p95"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+used_in:
+  - project: Sitr (macOS)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr
+status: shipped
+test_priority: high
+pick: [cpu, gpu]
+summary:
+  en: "Sitr's shipped screen-blur detector: Apache-licensed and the best-measured person detector in our sibling projects (85 % recall, 78 % on small people at 1280×768). Choose it on Apple silicon or any desktop when you want a permissive detector with known recall."
+  ar: "الكاشف الذي يستخدمه Sitr لحجب الشاشة: ترخيصه Apache، وهو أفضل كاشف أشخاص قيس في مشاريعنا الشقيقة (استدعاء 85٪، و78٪ للأشخاص الصغار بدقة 1280×768). اختره على Apple silicon أو أي حاسوب إن أردت كاشفًا بترخيص متساهل معروف الاستدعاء."
+caveats:
+  en: "Needs a large input (1280×768) for small people, which costs about 4× the compute of 640. Sitr had to rewrite the SPP pooling to keep every op on the Neural Engine (132–185 ms before the fix)."
+  ar: "يحتاج مدخلًا كبيرًا (1280×768) ليجد الأشخاص الصغار، وهذا يكلف نحو أربعة أضعاف حساب دقة 640. واضطر Sitr إلى إعادة كتابة طبقات SPP لتبقى كل العمليات على المحرك العصبي (كان الزمن 132–185 ملي ثانية قبل الإصلاح)."

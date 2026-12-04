@@ -1,0 +1,32 @@
+id: nudenet-v2
+name: NudeNet v2 classifier and detector (legacy)
+category: nsfw
+subtask: detector
+org: notAI-tech
+year: 2019
+links:
+  code: https://github.com/notAI-tech/NudeNet
+  weights: https://github.com/notAI-tech/NudeNet/releases/tag/v0
+license:
+  code: AGPL-3.0
+  weights: unclear
+  class: copyleft
+  note: "The repository is AGPL-3.0 today; the 2019 release assets carry no separate licence. Same NudeNet dataset concern as v3."
+size:
+  file_mb: 83
+  note: "classifier ONNX/TFLite; the v2 detector checkpoints are about 146 MB"
+formats: [tflite, onnx, tensorflow]
+runs_on:
+  phone: ok
+  browser: "?"
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The older NudeNet safe/unsafe classifier and part detector. Superseded by v3; listed only for completeness."
+  ar: "مصنف NudeNet القديم (آمن/غير آمن) وكاشف الأجزاء القديم. حلّ محله الإصدار الثالث؛ مدرج للاكتمال فقط."
+caveats:
+  en: "Larger and older than v3 with fewer useful labels, plus the same licence and training-data questions."
+  ar: "أكبر وأقدم من الإصدار الثالث وتسمياته المفيدة أقل، ويحمل أسئلة الترخيص وبيانات التدريب نفسها."

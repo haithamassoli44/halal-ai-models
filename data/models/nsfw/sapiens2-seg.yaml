@@ -1,0 +1,35 @@
+id: sapiens2-seg
+name: Sapiens2 body-part segmentation (0.4B–5B)
+category: nsfw
+subtask: clothing-parsing
+org: Meta
+year: 2026
+links:
+  weights: https://huggingface.co/facebook/sapiens2-seg-0.4b
+  code: https://github.com/facebookresearch/sapiens2
+  paper: https://arxiv.org/abs/2604.21681
+license:
+  code: Sapiens2 License
+  weights: Sapiens2 License
+  class: custom
+  note: "Custom Meta licence: royalty-free use and redistribution, with a list of banned uses (for example surveillance); read it before shipping."
+size:
+  params_m: 398
+  file_mb: 1626
+  note: "0.4B backbone, safetensors; 0.8B, 1B and 5B versions exist"
+input: "1024x768"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: "no"
+  gpu: ok
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "Meta's human-centric model with 29 per-pixel classes that separate clothing (apparel, upper and lower clothing) from visible body parts (torso, upper and lower arms and legs, face and neck, hands, feet). Choose it on a server as the most detailed way to measure how much of a person is uncovered, or to label training data."
+  ar: "نموذج Meta المتخصص في الإنسان، بتسع وعشرين فئة على مستوى البكسل تفصل الملابس (لباس عام، ملابس علوية وسفلية) عن أجزاء الجسم الظاهرة (الجذع، أعلى الذراعين وأسفلهما، الساقان، الوجه والرقبة، اليدان، القدمان). اختره على خادم لأدق قياس لما ظهر من جسم الشخص، أو لتوسيم بيانات التدريب."
+caveats:
+  en: "Very heavy (1.26 TFLOPs for the 0.4B backbone at 1024x768). Too slow for live use, and the licence restricts some uses."
+  ar: "ثقيل جدًا (1.26 TFLOPs لعمود 0.4B بدقة 1024x768). أبطأ من الاستخدام المباشر، والترخيص يقيّد بعض الاستخدامات."

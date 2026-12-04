@@ -1,0 +1,32 @@
+id: open-unmix-umxhq
+name: Open-Unmix umxhq / umx
+category: music-removal
+subtask: vocal-separation
+org: Inria / Sony
+year: 2019
+links:
+  code: https://github.com/sigsep/open-unmix-pytorch
+  paper: https://doi.org/10.21105/joss.01667
+license:
+  code: MIT
+  weights: none stated
+  class: unclear
+  note: "No separate weights licence is stated (only umxl is marked non-commercial). Trained on MUSDB18-HQ (umxhq) or MUSDB18 (umx), which are licensed for non-commercial research."
+input: "44.1 kHz stereo magnitude spectrogram"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR (median of frames, median of tracks)
+    value: "6.25 dB (umx 6.32 dB)"
+    dataset: MUSDB18 test (README)
+    source: https://github.com/sigsep/open-unmix-pytorch
+status: candidate
+test_priority: low
+summary:
+  en: "The MUSDB-only Open-Unmix models: the pretrained weights are a weak baseline. Choose the recipe, not the weights, if you want to train a custom live model, since upstream notes a unidirectional variant can be trained for streaming."
+  ar: "نماذج Open-Unmix المدرّبة على MUSDB وحدها، وأوزانها الجاهزة نقطة مقارنة ضعيفة. اعتمد طريقة تدريبها لا أوزانها إن أردت بناء نموذج حي خاص بك، إذ يذكر مطوّروها أنه يمكن تدريب نسخة أحادية الاتجاه للبث."

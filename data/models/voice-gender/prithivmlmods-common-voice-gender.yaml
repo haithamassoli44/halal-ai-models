@@ -1,0 +1,43 @@
+id: prithivmlmods-common-voice-gender
+name: Common-Voice-Gender-Detection (prithivMLmods, wav2vec2-base)
+category: voice-gender
+subtask: classifier
+org: prithivMLmods
+year: 2025
+links:
+  weights: https://huggingface.co/prithivMLmods/Common-Voice-Gender-Detection
+  onnx: https://huggingface.co/prithivMLmods/Common-Voice-Gender-Detection-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Fine-tune of facebook/wav2vec2-base-960h (English LibriSpeech pre-training) on Common Voice (CC0). An Indian-English variant (Common-Voice-Gender-Detection-IND-En, 99.46% on its own split) has the same size and ONNX builds."
+size:
+  params_m: 94.6
+  file_mb: 66.5
+  note: "q4f16 ONNX; int8 95.4 MB, bnb4 84.6 MB, fp32 378 MB"
+input: "16 kHz mono speech"
+formats: [safetensors, pytorch, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: balanced accuracy (third party)
+    value: "0.959"
+    dataset: FLEURS test, 12 languages (measured by EmpirioLabs)
+    source: https://huggingface.co/empiriolabsai/speaker-gender
+  - metric: accuracy
+    value: "98.46%"
+    dataset: 6,545 Common Voice clips (author's split)
+    source: https://huggingface.co/prithivMLmods/Common-Voice-Gender-Detection
+status: candidate
+test_priority: high
+summary:
+  en: "A mid-sized wav2vec2-base classifier with 66–95 MB ONNX builds that held up well in an independent multilingual test (0.959 on FLEURS). The middle option when ECAPA is too weak and XLS-R 300M is too heavy, for example offline on a phone."
+  ar: "مصنِّف متوسط الحجم مبني على wav2vec2-base، بنسخ ONNX بين 66 و95 MB، وصمد جيدًا في اختبار مستقل متعدد اللغات (0.959 على FLEURS). هو الحل الوسط حين يكون ECAPA ضعيفًا ونموذج XLS-R 300M ثقيلًا، كالمعالجة المسبقة على الهاتف."
+caveats:
+  en: "The base model was pre-trained on English only. EmpirioLabs notes that its read-speech test resembles this model's training data, so that score may be inflated; FLEURS is the fairer number."
+  ar: "النموذج الأساسي مدرَّب مسبقًا على الإنجليزية وحدها. وتنبّه EmpirioLabs إلى أن مجموعة الكلام المقروء في اختبارها تشبه بيانات تدريب هذا النموذج فقد تكون نتيجته عليها مضخّمة، ورقم FLEURS أنصف."

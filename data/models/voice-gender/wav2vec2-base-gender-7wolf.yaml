@@ -1,0 +1,38 @@
+id: wav2vec2-base-gender-7wolf
+name: wav2vec2-base gender classification (7wolf)
+category: voice-gender
+subtask: classifier
+org: 7wolf
+year: 2024
+links:
+  weights: https://huggingface.co/7wolf/wav2vec2-base-gender-classification
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Training data not stated."
+size:
+  params_m: 94.6
+  file_mb: 378
+  note: "fp32 safetensors; no ONNX build published"
+input: "16 kHz mono speech"
+formats: [safetensors, pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy
+    value: "98.92%"
+    dataset: unstated evaluation set
+    source: https://huggingface.co/7wolf/wav2vec2-base-gender-classification
+status: candidate
+test_priority: low
+summary:
+  en: "Another wav2vec2-base fine-tune with an auto-generated card. Only worth testing as an extra data point next to the prithivMLmods model, which has the same size and is better documented."
+  ar: "نموذج آخر مبني على wav2vec2-base ببطاقة مولّدة آليًا. لا يستحق الاختبار إلا كنقطة مقارنة إضافية بجانب نموذج prithivMLmods الذي له الحجم نفسه وتوثيق أفضل."
+caveats:
+  en: "Unknown training and evaluation data, so its 98.92% says little."
+  ar: "بيانات التدريب والتقييم مجهولة، فرقم 98.92% لا يدل على الكثير."

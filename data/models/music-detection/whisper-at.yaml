@@ -1,0 +1,42 @@
+id: whisper-at
+name: Whisper-AT
+category: music-detection
+subtask: audio-tagging
+org: Gong et al. (MIT)
+year: 2023
+links:
+  code: https://github.com/YuanGongND/whisper-at
+  paper: https://arxiv.org/abs/2307.03183
+license:
+  code: BSD-2-Clause
+  weights: BSD-2-Clause
+  class: permissive
+  note: "Sits on OpenAI Whisper (MIT). Tagging head trained on AudioSet."
+size:
+  note: "Adds a 3.8M (tiny) to 40M (large) tagging head on top of a frozen Whisper model."
+input: "16 kHz mono; tags every 10 s by default (any multiple of 0.4 s)"
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "42.1 (large-v1); tiny 36.5"
+    dataset: AudioSet eval
+    source: https://github.com/YuanGongND/whisper-at
+speed:
+  - device: "any (relative)"
+    value: "under 1% extra over Whisper transcription"
+    source: https://arxiv.org/abs/2307.03183
+status: candidate
+test_priority: medium
+pick: [server]
+summary:
+  en: "Whisper with an audio-tagging head, so one pass gives both the transcript and music tags. Choose it on a server when you already transcribe lectures or khutbahs for subtitles."
+  ar: "نموذج Whisper مع طبقة لتصنيف الأصوات، فتمريرة واحدة تعطي النص المفرَّغ ووسوم الموسيقى معًا. اختره على الخادم إن كنت تفرّغ الدروس أو الخطب لعمل الترجمة النصية أصلًا."
+caveats:
+  en: "Lower mAP than dedicated taggers, and the tag window is coarse. Only worth it if Whisper runs anyway."
+  ar: "دقته أدنى من المصنِّفات المتخصصة، ونافذة الوسوم واسعة. لا يستحق إلا إن كان Whisper يعمل أصلًا."

@@ -1,0 +1,49 @@
+id: openvino-age-gender-retail-0013
+name: OpenVINO age-gender-recognition-retail-0013
+category: gender-recognition
+subtask: face
+org: Intel (Open Model Zoo)
+year: 2018
+links:
+  docs: https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/age-gender-recognition-retail-0013/README.md
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Training data undisclosed (Intel internal). Open Model Zoo is in maintenance mode."
+size:
+  params_m: 2.138
+  file_mb: 8.6
+  note: "Naqi's ONNX (opset 12) conversion: fp32 8,555,017 B; dynamic int8 2.2 MB (slower on CPU)"
+input: "62×62 BGR face crop; adults 18–75; yaw/pitch within ±45°"
+formats: [openvino, onnx]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: female-track accuracy / women exposed (Women mode)
+    value: "62.0 % / 28.4 %"
+    dataset: "Naqi vlog bench, 82 face tracks (same set as InsightFace genderage: 94.8 % / 4.5 %)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gen-t0.md
+  - metric: gender accuracy (Intel)
+    value: "95.80 % (age MAE 6.99)"
+    dataset: Intel internal set, about 20k subjects
+    source: https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/age-gender-recognition-retail-0013/README.md
+used_in:
+  - project: Naqi (Android)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gen-t0.md
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: low
+summary:
+  en: "A tiny Apache-licensed age and gender model from Intel, built for retail cameras. Looks ideal on paper, but it failed badly on real video of a woman."
+  ar: "نموذج صغير للعمر والجنس من Intel بترخيص Apache، صُمّم لكاميرات المتاجر. يبدو مثاليًا على الورق، لكنه فشل فشلًا كبيرًا على فيديو حقيقي لامرأة."
+caveats:
+  en: "Rejected by Naqi: it showed 28 % of women in Women mode, and 11 of 12 non-face crops voted male. Intel says it is not for children. Sitr also rejected it for undisclosed data."
+  ar: "رفضه Naqi: أظهر 28 % من النساء في وضع «النساء»، وصوّتت 11 من 12 صورة ليست وجوهًا على أنها ذكر. وتقول Intel إنه لا يصلح للأطفال. ورفضه Sitr أيضًا لأن بيانات تدريبه غير معلنة."

@@ -1,0 +1,33 @@
+id: sam3
+name: SAM 3 / SAM 3.1
+category: person-segmentation
+subtask: promptable-seg
+org: Meta AI
+year: 2025
+links:
+  code: https://github.com/facebookresearch/sam3
+  weights: https://huggingface.co/facebook/sam3
+license:
+  code: SAM License
+  weights: SAM License (gated)
+  class: custom
+  note: "Custom Meta licence, not open source in the OSI sense: royalty-free and commercial use is not excluded, but it bans military/ITAR uses and redistribution must include the agreement. Weights are gated on Hugging Face."
+size:
+  params_m: 848
+input: "images or video; text prompts ('woman', 'person') or boxes/points"
+formats: [pytorch, onnx]
+runs_on:
+  phone: no
+  browser: no
+  cpu: no
+  gpu: ok
+  server: good
+status: candidate
+test_priority: medium
+pick: [server]
+summary:
+  en: "One model that takes a text prompt such as 'woman' and returns every matching person as a mask, tracked through the video. Choose it for offline server jobs and for labelling data to train smaller models; SAM 3.1 adds faster multi-object tracking for crowds."
+  ar: "نموذج واحد يأخذ وصفًا نصيًا مثل «امرأة» ويعيد كل شخص مطابق قناعًا يُتتبَّع عبر الفيديو. اختره للمعالجة المسبقة على الخادم ولتوسيم البيانات لتدريب نماذج أصغر؛ ويضيف SAM 3.1 تتبعًا أسرع لعدة أشخاص في الحشود."
+caveats:
+  en: "Needs a CUDA GPU with lots of memory; not for phones or browsers. Text prompts like 'woman' carry the same bias and error risks as any gender classifier, so check them before trusting a selective cover. Only the tracker part has a community ONNX port."
+  ar: "يحتاج بطاقة رسوميات CUDA بذاكرة كبيرة، ولا يصلح للهواتف أو المتصفحات. والأوصاف النصية مثل «امرأة» تحمل مخاطر التحيز والخطأ نفسها التي في أي مصنف للجنس، فتحقق منها قبل الاعتماد على تغطية انتقائية. ولا يوجد تصدير مجتمعي إلى ONNX إلا لجزء التتبع."

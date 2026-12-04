@@ -1,0 +1,56 @@
+id: sitr-mnv3l-128
+name: Sitr MobileNetV3-Large 128 (distilled face gender)
+category: gender-recognition
+subtask: face
+org: Sitr project
+year: 2026
+links:
+  code: https://github.com/haithamassoli/Sitr/tree/main/blur-extension
+  weights: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/models/classifier.onnx
+  docs: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/licenses/SOURCE-classifier.md
+license:
+  code: GPL-3.0
+  weights: GPL-3.0
+  class: copyleft
+  note: "Weights are Sitr's own and share its GPL-3.0 licence. Backbone timm mobilenetv3_large_100.ra_in1k (Apache-2.0); data FairFace 1.25 (CC BY 4.0); teacher dima806 ViT (Apache-2.0)."
+size:
+  file_mb: 17
+  note: "fp32 ONNX (16,806,706 B). An int8 build is 4.7 MB but ran slower in ONNX Runtime Web WASM 1.31, so fp32 ships."
+input: "128×128 face crop (YuNet box, 1.4× square), RGB 0–255 normalised in the graph; output logits [woman, man], P(woman) = sigmoid(l0 − l1); below 0.80 either way = Unknown"
+formats: [onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: women shown as men / men covered
+    value: "1.2 % / 15.4 % (Commons); 2.3 % / 9.4 % (FairFace val)"
+    dataset: "232 Wikimedia Commons portraits (3-view rule); 10,919 FairFace val faces (2-view rule)"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+  - metric: accuracy
+    value: "95.7 % (Commons), 94.7 % (FairFace val)"
+    dataset: same sets
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+  - metric: women shown, whole extension pipeline (hide women, strict)
+    value: "1 of 299 (0.3 %); 42 of 67 men still shown"
+    dataset: "366 Commons photos, YOLOX-Nano + YuNet + this model"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+speed:
+  - device: "M3 Mac, Chrome for Testing 152, ONNX Runtime Web WASM, 1 thread / 4 threads"
+    value: "18 ms / 6 ms per face"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+used_in:
+  - project: Sitr (browser extension)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+status: shipped
+test_priority: high
+pick: [browser, cpu]
+summary:
+  en: "Sitr's own 17 MB face-gender model, distilled from the dima806 ViT on all of FairFace and tuned so that a woman is rarely shown as a man. Choose it for browsers and plain CPUs: it is fast in WASM and has the best directional error numbers we have."
+  ar: "نموذج Sitr الخاص لجنس الوجه بحجم 17 MB، مقطَّر من نموذج ViT الخاص بـ dima806 على FairFace كاملة، ومضبوط بحيث يندر أن تظهر امرأة على أنها رجل. اختره للمتصفح ولمعالج الحاسوب: سريع في WASM ولديه أفضل أرقام اتجاه الخطأ التي لدينا."
+caveats:
+  en: "Face only, with lower accuracy on children (81–90 %), profiles and blurry frames. It pays for few leaks by covering many men (15 % on Commons). Never measured on a phone. GPL-3.0, so embedding it in closed software is not allowed. An earlier 224 px Core ML fine-tune (sitr_mnv3, 8.5 MB, 0.8 ms on the M3 Neural Engine) was under-trained: 78.1 % on Commons with 42.5 % Unknown."
+  ar: "يعتمد على الوجه فقط، ودقته أقل مع الأطفال (81 إلى 90 %) والوجوه الجانبية والإطارات الضبابية. ثمن قلة التسريب أنه يغطي رجالًا كثيرين (15 % على مجموعة Commons). لم يُقس على هاتف قط. ترخيصه GPL-3.0، فلا يجوز تضمينه في برنامج مغلق. وكانت نسخة سابقة بدقة 224 بكسل لـ Core ML (sitr_mnv3، 8.5 MB، 0.8 ms على المحرك العصبي في M3) ناقصة التدريب: 78.1 % على Commons مع 42.5 % «غير معروف»."

@@ -1,0 +1,47 @@
+id: owenelliott-image-safety-classifier
+name: OwenElliott image-safety-classifier (SwiftFormer xs/s/m/l)
+category: nsfw
+subtask: classifier
+org: Owen Elliott
+year: 2026
+links:
+  weights: https://huggingface.co/OwenElliott/image-safety-classifier-xs
+  coreml: https://huggingface.co/InspiratioNULL/image-safety-classifier-s-CoreML
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Base SwiftFormer weights are Apache-2.0. Fine-tuned on a proprietary set of about 320k scraped web images."
+size:
+  params_m: 3.5
+  file_mb: 13.1
+  note: "xs ONNX with preprocessing built in; s 6.1M / 23.7 MB, m 12.1M / 46.3 MB, l 28.5M"
+input: "224x224, 0-255 pixels (normalisation baked into the ONNX)"
+formats: [pytorch, safetensors, onnx, coreml]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (self-reported, 3 classes)
+    value: "97.76 % (xs) to 98.20 % (l)"
+    dataset: author's own ~320k-image set
+    source: https://huggingface.co/OwenElliott/image-safety-classifier-s
+speed:
+  - device: "Mac host CPU, ONNX Runtime (xs)"
+    value: "9.38 ms/frame (0.78x the speed of the GantMan gate)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/video-performance-plan-v2.md
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: high
+summary:
+  en: "Small three-class classifier (SFW, NSFW, NSFL/gore) whose NSFW class explicitly includes \"highly suggestive\" images. Choose it on Apple devices, where the Core ML port uses the Neural Engine, or when you also want a gore signal."
+  ar: "مصنف صغير بثلاث فئات (لائق، غير لائق، دموي) تشمل فئة NSFW فيه صراحةً الصور «الموحية جدًا». اختره على أجهزة Apple حيث تستفيد نسخة Core ML من المحرك العصبي، أو إن أردت إشارة للمشاهد الدموية أيضًا."
+caveats:
+  en: "On a CPU (Naqi's Mac host test) it was 22 % slower than the 2020 GantMan model: only 84 of 362 graph nodes run on XNNPACK. Its 0.7 ms figure is on the iPhone Neural Engine. Accuracy is on the author's data only."
+  ar: "على المعالج المركزي (اختبار Naqi على حاسوب Mac) كان أبطأ بنسبة 22٪ من نموذج GantMan القديم: 84 عقدة فقط من 362 تعمل على XNNPACK. رقم 0.7 ملي ثانية المنشور مقاس على المحرك العصبي في iPhone. الدقة مقاسة على بيانات المؤلف فقط."

@@ -1,0 +1,30 @@
+id: tostai-nsfw-large
+name: TostAI nsfw-image-detection-large (FocalNet)
+category: nsfw
+subtask: classifier
+org: TostAI
+year: 2024
+links:
+  weights: https://huggingface.co/TostAI/nsfw-image-detection-large
+license:
+  code: CC-BY-NC-SA-4.0
+  weights: CC-BY-NC-SA-4.0
+  class: non-commercial
+size:
+  file_mb: 348.6
+  note: "FocalNet-base safetensors"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "FocalNet-base classifier with three levels (safe, questionable, unsafe). The middle level is interesting for modesty filtering, but the licence makes it a reference only."
+  ar: "مصنف FocalNet-base بثلاثة مستويات (آمن، مشكوك فيه، غير آمن). المستوى الأوسط مثير للاهتمام لتصفية الاحتشام، لكن الترخيص يجعله مرجعًا فقط."
+caveats:
+  en: "CC BY-NC-SA, no published accuracy. Naqi lists it as licence-blocked."
+  ar: "ترخيص CC BY-NC-SA، ولا دقة منشورة له. يصنفه Naqi محجوبًا بسبب الترخيص."

@@ -1,0 +1,36 @@
+id: mobilesam
+name: MobileSAM / MobileSAMv2
+category: person-segmentation
+subtask: promptable-seg
+org: Kyung Hee University
+year: 2023
+links:
+  code: https://github.com/ChaoningZhang/MobileSAM
+  paper: https://arxiv.org/abs/2306.14289
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 9.66
+  note: "total; the image encoder is about 5M"
+input: "1024×1024; box / point prompts"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: ok
+  gpu: good
+  server: good
+speed:
+  - device: "GPU (README, unnamed)"
+    value: "about 12 ms per image"
+    source: https://github.com/ChaoningZhang/MobileSAM
+status: candidate
+test_priority: medium
+summary:
+  en: "SAM with a tiny encoder, for turning a person box into a mask on light hardware. Choose it to refine boxes into outlines on still images or keyframes."
+  ar: "نسخة من SAM بمشفّر صغير، لتحويل مستطيل الشخص إلى قناع على عتاد خفيف. اختره لتحويل المستطيلات إلى حدود دقيقة في الصور الثابتة أو الإطارات المفتاحية."
+caveats:
+  en: "Image-only: no video memory, so masks are recomputed per frame and can flicker. About 3 s per image on an i5 CPU per the README."
+  ar: "للصور فقط: لا ذاكرة للفيديو، فيُعاد حساب القناع في كل إطار وقد يرتجف. ونحو 3 ثوانٍ للصورة على معالج i5 حسب المستودع."

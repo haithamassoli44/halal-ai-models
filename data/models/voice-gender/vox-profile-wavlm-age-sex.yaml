@@ -1,0 +1,35 @@
+id: vox-profile-wavlm-age-sex
+name: Vox-Profile WavLM-Large age & sex
+category: voice-gender
+subtask: classifier
+org: Feng et al. (Vox-Profile)
+year: 2025
+links:
+  weights: https://huggingface.co/tiantiaf/wavlm-large-age-sex
+  code: https://github.com/tiantiaf0627/vox-profile-release
+  paper: https://openreview.net/pdf?id=qmGQoZfkEN
+license:
+  code: unstated
+  weights: OpenRAIL (no commercial use)
+  class: non-commercial
+  note: "The model card lists commercial use as out of scope; the GitHub repo reports no standard licence. Trained on Common Voice, TIMIT and VoxCeleb (age-enriched). Use restrictions also exclude surveillance and privacy-invasive applications."
+size:
+  params_m: 317.8
+  file_mb: 1271
+  note: "fp32 safetensors; WavLM-Large with LoRA"
+input: "16 kHz mono speech"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A research benchmark model (WavLM-Large) that predicts sex and age together. Only worth a look on a GPU as a second opinion next to audEERING; the licence rules out commercial use."
+  ar: "نموذج بحثي (WavLM-Large) من معيار Vox-Profile يتنبأ بالجنس والعمر معًا. لا يستحق النظر إلا على بطاقة رسوميات كرأي ثانٍ بجانب نموذج audEERING، وترخيصه يمنع الاستخدام التجاري."
+caveats:
+  en: "No headline accuracy on the card; numbers are in the paper only. The card lists English only. 1.27 GB."
+  ar: "لا تذكر البطاقة دقة صريحة، والأرقام في الورقة البحثية وحدها. وبطاقته لا تذكر إلا الإنجليزية. حجمه 1.27 GB."

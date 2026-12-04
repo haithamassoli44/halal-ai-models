@@ -1,0 +1,38 @@
+# Starting point only: a handful of models to prove the harness end to end.
+# The full queue of models to test is docs/test-queue.md.
+category: voice-gender
+task: classification
+dataset:
+  # Common Voice (CC0) clips with self-reported gender, balanced per language (ar, en, ur, id, tr, ...),
+  # 16 kHz mono. Tags: language, child, noisy. See bench/datasets.md.
+  manifest: data/voice-gender/commonvoice-eval.jsonl
+metrics: [accuracy, gender_errors, unknown_rate, per_tag_accuracy, confusion]
+timing: {warmup: 1, repeats: 1}
+options:
+  modality: audio
+  sample_rate: 16000
+  labels: [woman, man]
+models:
+  - id: ina-speech-segmenter
+    adapter: command
+    config:
+      # Segments with male/female labels; the label with the most speech time wins.
+      command: [ina_speech_segmenter.py, -i, "{input}", -o, "{output_dir}", -d, smn, -g, "true"]
+      outputs: {type: segments_csv, file: "*.csv", delimiter: "\t", columns: {label: labels, start: start, end: stop}}
+      label_map: {female: woman, male: man}
+
+  - id: wav2vec2-gender-alefiury
+    adapter: hf_pipeline
+    config:
+      task: audio-classification
+      model: alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeech
+      label_map: {female: woman, male: man}
+
+  - id: ecapa-voice-gender
+    adapter: command
+    config:
+      command: null
+      todo: >-
+        Write a wrapper around JaesungHuh/voice-gender-classifier (ECAPA-TDNN, code from its GitHub repo) that
+        writes <output_dir>/result.json as {"scores": {"woman": p, "man": 1 - p}}.
+      outputs: {type: json}

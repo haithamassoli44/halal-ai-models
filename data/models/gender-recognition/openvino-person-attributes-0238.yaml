@@ -1,0 +1,34 @@
+id: openvino-person-attributes-0238
+name: OpenVINO person-attributes-recognition-crossroad-0238
+category: gender-recognition
+subtask: body
+org: Intel (Open Model Zoo)
+links:
+  docs: https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/person-attributes-recognition-crossroad-0238/README.md
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 21.8
+input: "160×80 BGR person crop; standing people, under 20 % occlusion, at least 80 px wide; outputs is_male, has_bag, has_hat, has_longhair…"
+formats: [openvino]
+runs_on:
+  phone: ok
+  browser: "?"
+  cpu: good
+  gpu: ok
+  server: ok
+quality:
+  - metric: is_male F1
+    value: "0.80"
+    dataset: Intel internal
+    source: https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/person-attributes-recognition-crossroad-0238/README.md
+status: candidate
+test_priority: low
+summary:
+  en: "A permissive Intel person-attribute model with an is_male output. Easy on CPUs, but its published gender F1 is weak."
+  ar: "نموذج من Intel لسمات الأشخاص بترخيص متساهل، فيه مخرج is_male. خفيف على المعالج المركزي، لكن مقياس F1 المنشور للجنس ضعيف."
+caveats:
+  en: "is_male F1 of 0.80 is far below what a filter needs. Naqi's experience with Intel's face model (0013) was poor on real video. Open Model Zoo is in maintenance mode."
+  ar: "قيمة F1 البالغة 0.80 لـ is_male أقل بكثير مما يحتاجه المرشِّح. وكانت تجربة Naqi مع نموذج الوجه من Intel (0013) سيئة على الفيديو الحقيقي. ومستودع Open Model Zoo في وضع الصيانة فقط."

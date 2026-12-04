@@ -1,0 +1,35 @@
+id: pitch-f0-heuristic
+name: Pitch (F0) threshold heuristic (pYIN / CREPE / autocorrelation)
+category: voice-gender
+subtask: heuristic
+links:
+  code: https://github.com/maxrmorrison/torchcrepe
+  docs: https://librosa.org/doc/main/generated/librosa.pyin.html
+  paper: https://arxiv.org/abs/1802.06182
+license:
+  code: ISC (librosa), MIT (torchcrepe)
+  weights: MIT (CREPE); none for pYIN
+  class: permissive
+size:
+  note: "pYIN and autocorrelation have no weights; CREPE / torchcrepe add a small pitch network (tiny and full sizes)"
+input: "any mono audio; frame-wise F0 in Hz plus a voiced flag"
+formats: [pytorch, tfjs]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: typical speaking F0
+    value: "adult men 90–155 Hz, adult women 165–255 Hz"
+    dataset: phonetics reference, not a classifier test
+    source: https://en.wikipedia.org/wiki/Voice_frequency
+status: candidate
+test_priority: medium
+summary:
+  en: "Track the voice's pitch and call a voiced stretch female when its median F0 is above about 160 Hz. Costs almost nothing and runs anywhere, including Web Audio; use it as a pre-filter or a sanity check, not as the final decision."
+  ar: "تتبّع طبقة الصوت ثم اعتبر المقطع المجهور أنثويًا إذا تجاوز وسيط التردد الأساسي (F0) نحو 160 Hz. كلفته شبه معدومة ويعمل في أي مكان، حتى في Web Audio؛ استخدمه مرشِّحًا أوليًا أو فحصًا مساعدًا، لا حكمًا نهائيًا."
+caveats:
+  en: "A heuristic, not a trained model, and no published accuracy for this use. Children and many women overlap with high-pitched men, low-voiced women and excited or shouting men; singing, Qur'an-style melodic recitation and adhan move F0 far outside speaking ranges; background music and a second speaker corrupt the pitch track. Expect many errors near the threshold."
+  ar: "قاعدة تقريبية لا نموذج مدرَّب، ولا دقة منشورة له في هذا الاستخدام. أصوات الأطفال والنساء تتداخل مع أصوات الرجال ذوي الطبقة العالية، وأصوات بعض النساء منخفضة، والرجل المنفعل أو الصائح يرتفع صوته؛ والغناء والتلاوة المجوَّدة والأذان تُخرج التردد بعيدًا عن نطاق الكلام؛ والموسيقى الخلفية أو متكلم ثانٍ يفسدان تتبع الطبقة. توقّع أخطاء كثيرة قرب العتبة."

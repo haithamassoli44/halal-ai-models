@@ -1,0 +1,32 @@
+id: erax-nsfw
+name: EraX-NSFW / EraX-Anti-NSFW (YOLO11 n/s/m)
+category: nsfw
+subtask: detector
+org: EraX AI
+year: 2024
+links:
+  weights: https://huggingface.co/erax-ai/EraX-Anti-NSFW-V1.1
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "The card says Apache-2.0, but these are Ultralytics YOLO11 fine-tunes, which Ultralytics treats as AGPL. Trained on 40k private images collected from the internet."
+size:
+  file_mb: 5.5
+  note: "YOLO11n .pt (s 19.2 MB, m 40.5 MB); V1.0 and Anti-NSFW V1.1 have the same sizes"
+input: "640x640"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "YOLO11 detectors for explicit regions and a whole-scene \"make_love\" class, with a mode that masks the entire image. Choose it only as an explicit-content backstop; it has no labels for immodest clothing."
+  ar: "كواشف YOLO11 للمناطق الصريحة مع فئة للمشهد كاملًا (make_love)، ووضع يحجب الصورة كلها. اختره صمام أمان للمحتوى الصريح فقط؛ فلا تسميات فيه للباس غير المحتشم."
+caveats:
+  en: "Explicit-only classes. Metrics are not published (\"coming soon\"). Shipped as Ultralytics .pt only, and the licence is effectively AGPL."
+  ar: "فئاته للصريح فقط. لم تُنشر مقاييسه («قريبًا»). متاح بصيغة Ultralytics .pt فقط، وترخيصه فعليًا AGPL."

@@ -1,0 +1,30 @@
+id: bodypix
+name: BodyPix 2.0 (TensorFlow.js)
+category: person-segmentation
+subtask: portrait-seg
+org: Google (TensorFlow.js)
+year: 2019
+links:
+  code: https://github.com/tensorflow/tfjs-models
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  note: "MobileNetV1 or ResNet50 backbones; download depends on the configuration"
+input: "variable"
+formats: [tfjs]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: ok
+  gpu: good
+  server: ok
+status: candidate
+test_priority: low
+summary:
+  en: "An old browser person segmenter that can also split the body into 24 parts. Deprecated in favour of the TF.js body-segmentation package (MediaPipe Selfie); listed for completeness."
+  ar: "نموذج قديم لتقطيع الأشخاص في المتصفح، ويستطيع أيضًا تقسيم الجسم إلى 24 جزءًا. أُوقف لصالح حزمة body-segmentation في TF.js (المبنية على MediaPipe Selfie)؛ أدرجناه للاكتمال."
+caveats:
+  en: "Deprecated and unmaintained."
+  ar: "متوقف وغير مصان."

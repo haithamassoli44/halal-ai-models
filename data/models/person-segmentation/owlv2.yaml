@@ -1,0 +1,33 @@
+id: owlv2
+name: OWLv2 B/16 / L/14
+category: person-segmentation
+subtask: open-vocab
+org: Google
+year: 2023
+links:
+  code: https://github.com/google-research/scenic
+  paper: https://arxiv.org/abs/2306.09683
+  onnx: https://huggingface.co/Xenova/owlv2-base-patch16-ensemble
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  file_mb: 128
+  note: "B/16 q4f16 ONNX (fp32 614 MB)"
+input: "960×960 + text or image queries"
+formats: [jax, pytorch, onnx, transformers-js]
+runs_on:
+  phone: no
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "An open-vocabulary detector that also accepts an example image as the query. Choose it for offline experiments; it is too heavy for live covering."
+  ar: "كاشف بمفردات مفتوحة يقبل أيضًا صورة مثال بدل النص. اختره للتجارب والمعالجة المسبقة، فهو أثقل من أن يُستخدم للتغطية المباشرة."
+caveats:
+  en: "Heavy; no LVIS or COCO number was verified for this catalogue."
+  ar: "ثقيل، ولم نتحقق من رقم LVIS أو COCO له في هذا الدليل."

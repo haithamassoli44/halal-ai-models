@@ -1,0 +1,44 @@
+id: rizvandwiki-gender-classification
+name: rizvandwiki/gender-classification (ViT, HuggingPics)
+category: gender-recognition
+subtask: face
+org: rizvandwiki (Hugging Face)
+year: 2022
+links:
+  weights: https://huggingface.co/rizvandwiki/gender-classification
+  onnx: https://huggingface.co/onnx-community/gender-classification-ONNX
+  tflite: https://huggingface.co/SynthAIzer/gender-classification-tflite
+license:
+  code: none stated
+  weights: none stated
+  class: unclear
+  note: "No licence on the model card; trained on images scraped from web search (HuggingPics). The TFLite port is of gender-classification-2 (99.11 % on its own small val set)."
+size:
+  params_m: 85.8
+  file_mb: 49.7
+  note: "onnx-community q4f16 ONNX; fp32 343 MB; TFLite fp16 port of the -2 model 171.8 MB"
+input: "224×224 image"
+formats: [safetensors, onnx, transformers-js, tflite]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (model card)
+    value: "92.44 %"
+    dataset: HuggingPics web-scraped val set
+    source: https://huggingface.co/rizvandwiki/gender-classification
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: low
+summary:
+  en: "The most downloaded gender model on Hugging Face, with ready ONNX and TFLite ports. Avoid it as a default: it has no licence and unknown, scraped training data."
+  ar: "أكثر نماذج الجنس تنزيلًا على Hugging Face، وله نسخ جاهزة بصيغتي ONNX وTFLite. تجنّبه خيارًا افتراضيًا: لا ترخيص له، وبيانات تدريبه مجهولة جُمعت من الويب."
+caveats:
+  en: "Sitr rejected it on licence and data grounds. Its score is on its own scraped validation set."
+  ar: "رفضه Sitr لأسباب تتعلق بالترخيص والبيانات. ورقمه مقيس على مجموعة تحقق جُمعت بالطريقة نفسها."

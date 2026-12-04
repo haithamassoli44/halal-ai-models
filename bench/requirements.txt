@@ -1,0 +1,5 @@
+# Core: enough for `python -m halalbench list | report`, manifests, metrics and the `command` adapter.
+numpy>=1.24
+pyyaml>=6.0
+soundfile>=0.12      # wav/flac reading (needs libsndfile, bundled in the wheels)
+pillow>=10.0         # images and masks

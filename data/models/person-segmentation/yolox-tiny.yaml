@@ -1,0 +1,51 @@
+id: yolox-tiny
+name: YOLOX-Tiny
+category: person-segmentation
+subtask: detection
+org: Megvii
+year: 2021
+links:
+  code: https://github.com/Megvii-BaseDetection/YOLOX
+  paper: https://arxiv.org/abs/2107.08430
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+size:
+  params_m: 5.06
+  file_mb: 10.3
+  note: "Core ML fp16 as converted by Sitr; the .pth is 40.8 MB"
+input: "416×416 upstream; Sitr tried 640×384 and 1280×768"
+formats: [pytorch, onnx, coreml, ncnn, openvino]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: person recall (IoU ≥ 0.5)
+    value: "78.9 % at 1280×768; 71.0 % at 640×384"
+    dataset: Sitr COCO person-recall set (200 images, 796 people ≥ 40 px)
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+  - metric: COCO box mAP50-95
+    value: "32.8"
+    dataset: COCO val2017
+    source: https://github.com/Megvii-BaseDetection/YOLOX
+speed:
+  - device: "M3 Mac, Core ML, Neural Engine, 1280×768 (noisy run)"
+    value: "17.9 ms p50"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr
+status: rejected
+test_priority: medium
+summary:
+  en: "A mid-step between YOLOX-Nano and YOLOX-S. Choose it for phones that cannot afford YOLOX-S but need better recall than Nano."
+  ar: "خطوة وسطى بين YOLOX-Nano وYOLOX-S. اختره للهواتف التي لا تتحمل YOLOX-S وتحتاج استدعاءً أفضل من Nano."
+caveats:
+  en: "Sitr rejected it for its Mac app because recall (78.9 %) fell below the 85 % floor it set; on small people it found 69.5 % against 78.4 % for YOLOX-S."
+  ar: "رفضه Sitr في تطبيق الماك لأن نسبة الاستدعاء (78.9٪) كانت دون الحد الأدنى الذي وضعه (85٪)؛ ووجد 69.5٪ من الأشخاص الصغار مقابل 78.4٪ لـ YOLOX-S."

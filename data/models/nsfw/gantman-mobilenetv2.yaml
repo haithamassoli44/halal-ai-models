@@ -1,0 +1,76 @@
+id: gantman-mobilenetv2
+name: GantMan nsfw_model MobileNetV2 1.4-224
+category: nsfw
+subtask: classifier
+org: GantMan (Gant Laborde)
+year: 2020
+links:
+  code: https://github.com/GantMan/nsfw_model
+  weights: https://github.com/GantMan/nsfw_model/releases/tag/1.2.0
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "LICENSE.md is MIT with a preamble about third-party material, so GitHub shows NOASSERTION. Naqi's NOTICE still lists it as unresolved; Naqi's benchmark plan reads LICENSE.md as MIT. Trained on 60+ GB of web images gathered with nsfw_data_scraper; the data is not distributed."
+size:
+  file_mb: 5.1
+  note: "Naqi's static INT8 ONNX (per-channel QDQ). The fp32 ONNX is 17.3 MB; the upstream release zip is about 100 MB."
+input: "224x224 RGB, 0-1 scaling, no mean/std"
+formats: [keras, tensorflow, tfjs, onnx, coreml]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (self-reported)
+    value: "~91.5 %"
+    dataset: "author's data; via Naqi"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md
+  - metric: INT8 recall of the fp32 covered timeline
+    value: "99.2 %"
+    dataset: "643 s video, Galaxy S23 (INT8 covers 16.2 s more than fp32)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/app/src/main/java/com/haithamassoli/naqi/ml/Models.kt
+  - metric: INT8 vs fp32 top-class agreement
+    value: "96.1 %"
+    dataset: "360 real video frames"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/app/src/main/java/com/haithamassoli/naqi/ml/Models.kt
+speed:
+  - device: "Galaxy S23, ONNX Runtime XNNPACK 4 threads, INT8 (p50 sustained)"
+    value: "6.0 ms/frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/baseline-2026-10.md
+  - device: "Galaxy S23, in app, INT8"
+    value: "7.5 ms/frame (+3.2 ms pre/post)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+  - device: "M3 Mac, Core ML NeuralNetwork, fp32 batch 1"
+    value: "0.67 ms/frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/apple-port/spec-inference-apple.md
+  - device: "M3 Mac, ONNX Runtime CPU 4 threads, INT8"
+    value: "2.3 ms/frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/apple-port/spec-inference-apple.md
+used_in:
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (web)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Windows)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (server)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: shipped
+test_priority: high
+pick: [phone, browser, cpu]
+summary:
+  en: "Five-class whole-frame classifier (drawings, hentai, neutral, porn, sexy) that Naqi ships on every platform as its scene gate. The separate \"sexy\" class makes it one of the few small models that can be tuned toward a stricter modesty threshold; choose it for live or on-device use."
+  ar: "مصنف للإطار كاملًا بخمس فئات (رسوم، رسوم إباحية، محايد، إباحي، مثير) يستخدمه Naqi على كل المنصات بوابةً للمشاهد. وجود فئة «sexy» المستقلة يجعله من النماذج الصغيرة القليلة التي يمكن ضبطها نحو عتبة احتشام أشد؛ اختره للاستخدام المباشر أو على الجهاز."
+caveats:
+  en: "Its false-cover rate has never been measured, and Naqi's beach, gym, lingerie and cartoon QA sets are still pending. Older 2020 model trained on scraped web images; lower input sizes (192 px and below) lose much of the accuracy, and fp16 on XNNPACK fails on Android."
+  ar: "لم يُقس معدل التغطية الخاطئة فيه قط، ومجموعات اختبار Naqi للشواطئ والصالات الرياضية والملابس الداخلية والرسوم ما زالت معلّقة. نموذج قديم (2020) دُرّب على صور ويب مجمّعة آليًا؛ تصغير المدخل إلى 192 بكسل أو أقل يفقده كثيرًا من دقته، وصيغة fp16 على XNNPACK تفشل في أندرويد."

@@ -1,0 +1,30 @@
+id: inafaceanalyzer
+name: inaFaceAnalyzer (ResNet-50 age + gender)
+category: gender-recognition
+subtask: face
+org: INA (French National Audiovisual Institute)
+year: 2022
+links:
+  code: https://github.com/ina-foss/inaFaceAnalyzer
+license:
+  code: MIT
+  weights: shipped with the package (licence not stated separately; unverified)
+  class: unclear
+size:
+  note: "ResNet-50 backbone"
+input: "Face crops from video, with face tracking"
+formats: [keras, onnx]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A face-gender toolkit built for analysing TV archives, with a full video pipeline and tracking. A useful reference design for offline video jobs."
+  ar: "أداة لتحليل جنس الوجوه صُمّمت لدراسة أرشيف التلفزيون، فيها سلسلة معالجة كاملة للفيديو مع تتبّع. تصميم مرجعي مفيد لمعالجة الفيديو مسبقًا."
+caveats:
+  en: "The README claims competitive results with reduced bias, but we did not verify the numbers."
+  ar: "يدّعي ملف README نتائج منافسة مع تحيّز أقل، لكننا لم نتحقق من الأرقام."

@@ -1,0 +1,43 @@
+id: damofd
+name: DamoFD (0.5G / 2.5G / 10G / 34G)
+category: face-detection
+subtask: face
+org: Alibaba DAMO Academy (Liu et al.)
+year: 2023
+links:
+  code: https://github.com/ly19965/DamoFD
+  paper: https://openreview.net/forum?id=NkJOhtNKX91
+  weights: https://github.com/ly19965/FaceMaas/tree/master/face_project/face_detection/DamoFD
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on WIDER FACE. Weights are on Google Drive and ModelScope."
+size:
+  params_m: 0.44
+  note: "DamoFD-2.5G. 0.5G 0.26M, 10G 1.27M, 34G 6.24M params (keypoint versions slightly larger)."
+input: "VGA (SCRFD protocol)"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP (2.5G)
+    value: "78.70 (easy 92.82, medium 91.48)"
+    dataset: WIDER FACE val
+    source: https://github.com/ly19965/DamoFD
+  - metric: WIDER FACE hard AP (0.5G / 10G / 34G)
+    value: "71.03 / 84.07 / 85.08"
+    dataset: WIDER FACE val
+    source: https://github.com/ly19965/DamoFD
+status: candidate
+test_priority: medium
+summary:
+  en: "A NAS-designed SCRFD successor (ICLR 2023) that matches or beats SCRFD at each size, with Apache-2.0 code. The most promising permissive replacement for SCRFD if the weights' terms check out."
+  ar: "خليفة لـ SCRFD صُمم بالبحث الآلي عن البنية (ICLR 2023)، يعادل SCRFD أو يتفوق عليه في كل حجم، وشيفرته بترخيص Apache-2.0. أكثر بدائل SCRFD المتساهلة ترخيصًا وعدًا إن ثبتت شروط الأوزان."
+caveats:
+  en: "No ONNX export is published; you need ModelScope or the repo's PyTorch code. Listed in Naqi's Apple plan but never tested."
+  ar: "لا يوجد تصدير ONNX منشور، فتحتاج إلى ModelScope أو شيفرة PyTorch في المستودع. مدرج في خطة Naqi لأجهزة Apple ولم يُختبر."

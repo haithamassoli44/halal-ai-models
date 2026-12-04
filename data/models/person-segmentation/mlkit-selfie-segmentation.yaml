@@ -1,0 +1,29 @@
+id: mlkit-selfie-segmentation
+name: ML Kit Selfie Segmentation
+category: person-segmentation
+subtask: platform-api
+org: Google
+year: 2021
+links:
+  docs: https://developers.google.com/ml-kit/vision/selfie-segmentation
+license:
+  code: ML Kit terms
+  weights: ML Kit terms
+  class: proprietary
+  note: "Closed SDK, free to use under Google's ML Kit / Google APIs terms; blocks F-Droid style fully-open builds."
+input: "camera frames or bitmaps"
+formats: [api]
+runs_on:
+  phone: good
+  browser: no
+  cpu: no
+  gpu: no
+  server: no
+status: candidate
+test_priority: low
+summary:
+  en: "Google's packaged selfie segmenter for Android and iOS, a wrapper around the MediaPipe selfie model. Choose it only if your app already uses ML Kit; otherwise use the MediaPipe model directly."
+  ar: "نموذج Google الجاهز لتقطيع صور السيلفي على Android وiOS، وهو غلاف لنموذج MediaPipe Selfie. لا تختره إلا إن كان تطبيقك يستخدم ML Kit أصلًا، وإلا فاستخدم نموذج MediaPipe مباشرة."
+caveats:
+  en: "Same limits as the MediaPipe Selfie Segmenter: close-up people only, one mask for everyone."
+  ar: "له حدود MediaPipe Selfie Segmenter نفسها: للأشخاص القريبين فقط، وقناع واحد للجميع."

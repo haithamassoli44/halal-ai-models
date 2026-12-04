@@ -1,0 +1,40 @@
+id: panns-mobilenet
+name: PANNs MobileNetV1 / V2
+category: music-detection
+subtask: audio-tagging
+org: Kong et al. (University of Surrey, ByteDance)
+year: 2020
+links:
+  code: https://github.com/qiuqiangkong/audioset_tagging_cnn
+  weights: https://zenodo.org/records/3987831
+  paper: https://arxiv.org/abs/1912.10211
+license:
+  code: MIT
+  weights: CC-BY-4.0
+  class: permissive
+  note: "Trained on AudioSet (YouTube clips)."
+size:
+  params_m: 4.8
+  file_mb: 23.6
+  note: "MobileNetV1 (4.8M, 3.6 G multiply-adds); MobileNetV2 is 4.1M, 20.8 MB, mAP 38.3. Cnn10 (25 MB, mAP 38.0) is a similar-size plain CNN."
+input: "32 kHz mono, clip-level"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "38.9"
+    dataset: AudioSet eval
+    source: https://github.com/qiuqiangkong/audioset_tagging_cnn
+status: candidate
+test_priority: low
+summary:
+  en: "Small PANNs models from the same family as CNN14. Superseded: EfficientAT and CED reach higher mAP at the same or smaller size, so choose these only if you already use the PANNs code."
+  ar: "نماذج PANNs صغيرة من عائلة CNN14 نفسها. تجاوزها غيرها: EfficientAT وCED يبلغان mAP أعلى بالحجم نفسه أو أصغر، فلا تخترها إلا إن كنت تستخدم شيفرة PANNs أصلًا."
+caveats:
+  en: "PyTorch only; you have to export ONNX or TFLite and port the 32 kHz mel front-end yourself."
+  ar: "متاحة بصيغة PyTorch فقط، وعليك تصديرها إلى ONNX أو TFLite ونقل حساب طيف mel بتردد 32 kHz بنفسك."

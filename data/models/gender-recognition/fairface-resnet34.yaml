@@ -1,0 +1,40 @@
+id: fairface-resnet34
+name: FairFace ResNet-34 (official)
+category: gender-recognition
+subtask: face
+org: Kimmo Kärkkäinen, Jungseock Joo (UCLA)
+year: 2021
+links:
+  code: https://github.com/dchen236/FairFace
+  paper: https://arxiv.org/abs/1908.04913
+license:
+  code: none stated
+  weights: none stated
+  class: unclear
+  note: "The repo has no licence (all rights reserved by default). The FairFace dataset itself is CC BY 4.0."
+input: "224×224 dlib-aligned face, padding 0.25"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: gender accuracy
+    value: "94.2–94.4 %"
+    dataset: FairFace test
+    source: https://arxiv.org/abs/1908.04913
+    note: "cross-dataset: UTKFace 94.0 %, LFWA+ 92.0–93.0 %, CelebA 98.1 %"
+used_in:
+  - project: Naqi (Android)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/plan-censor-who.md
+status: rejected
+test_priority: medium
+summary:
+  en: "The reference model from the FairFace paper, trained on race-balanced faces and tested across datasets. A good research baseline, but the code has no licence."
+  ar: "النموذج المرجعي من ورقة FairFace، مدرَّب على وجوه متوازنة الأعراق ومختبر على عدة مجموعات بيانات. خط أساس بحثي جيد، لكن الكود بلا ترخيص."
+caveats:
+  en: "Naqi set it aside before testing because a roughly 90 MB model was five times its per-frame budget on a phone. Needs a dlib-detectable frontal face."
+  ar: "استبعده Naqi قبل اختباره لأن نموذجًا بحجم 90 MB تقريبًا يتجاوز ميزانية الإطار على الهاتف بخمسة أضعاف. ويحتاج إلى وجه أمامي يستطيع dlib كشفه."

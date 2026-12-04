@@ -1,0 +1,49 @@
+id: empiriolabs-speaker-gender
+name: Speaker Gender (EmpirioLabs, XLS-R 300M)
+category: voice-gender
+subtask: classifier
+org: EmpirioLabs
+year: 2026
+links:
+  weights: https://huggingface.co/empiriolabsai/speaker-gender
+  onnx: https://huggingface.co/empiriolabsai/speaker-gender/tree/main/onnx
+  demo: https://huggingface.co/spaces/empiriolabsai/speech-and-text-classifiers
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Fine-tune of facebook/wav2vec2-xls-r-300m. Card lists 43 tested languages including Arabic, Urdu, Persian, Turkish, Bengali, Uyghur and Uzbek; no Malay or Indonesian."
+size:
+  params_m: 316
+  file_mb: 356.5
+  note: "int8 ONNX (scores within 0.001 of fp32 per the card); safetensors 1.26 GB"
+input: "16 kHz mono, 2–15 s of one person speaking"
+formats: [safetensors, pytorch, onnx, transformers-js]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: balanced accuracy, Arabic
+    value: "0.997"
+    dataset: Arabic read speech, unseen speakers (vendor-measured)
+    source: https://huggingface.co/empiriolabsai/speaker-gender
+  - metric: balanced accuracy
+    value: "0.973"
+    dataset: read speech, 40 languages (54,660 clips)
+    source: https://huggingface.co/empiriolabsai/speaker-gender
+  - metric: balanced accuracy
+    value: "0.971"
+    dataset: FLEURS test, 12 languages
+    source: https://huggingface.co/empiriolabsai/speaker-gender
+status: candidate
+test_priority: high
+pick: [cpu, gpu, server]
+summary:
+  en: "A wav2vec2 XLS-R 300M classifier tested on 43 languages, with 0.997 balanced accuracy reported on Arabic read speech and an Apache-2.0 licence. The best bet for Arabic and other non-English content on a desktop, GPU or server."
+  ar: "مصنِّف مبني على wav2vec2 XLS-R 300M اختُبر على 43 لغة، وتُذكر له دقة متوازنة 0.997 على الكلام العربي المقروء، بترخيص Apache-2.0. هو الخيار الأرجح للمحتوى العربي وغير الإنجليزي على الحاسوب أو بطاقة الرسوميات أو الخادم."
+caveats:
+  en: "All numbers are the vendor's own, on read speech. The card puts children, singing, whispering, overlapping speakers and heavy noise out of scope, and all three models it compares label FLEURS Japanese female clips as male. 356 MB int8 is too big for a phone."
+  ar: "كل الأرقام من قياس الشركة نفسها وعلى كلام مقروء. تستثني البطاقة أصوات الأطفال والغناء والهمس وتداخل المتكلمين والضجيج الشديد، والنماذج الثلاثة التي تقارنها تصنّف مقاطع النساء باليابانية في FLEURS أصواتَ رجال. وحجم نسخة int8 البالغ 356 MB أكبر من أن يناسب الهاتف."

@@ -1,0 +1,40 @@
+name: Suggest a model / اقترح نموذجًا
+description: A model we should add or test. / نموذج نضيفه أو نختبره.
+labels: [model-suggestion]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Model name / اسم النموذج
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / الفئة
+      options:
+        - Music removal / إزالة الموسيقى
+        - Music detection / كشف الموسيقى
+        - Gender recognition (image) / التعرف على الذكر والأنثى
+        - Face detection / كشف الوجوه
+        - Person detection & segmentation / كشف الأشخاص وتقطيعهم
+        - Tracking / التتبع
+        - NSFW / immodest scenes / المشاهد غير المحتشمة
+        - Voice gender / جنس الصوت
+        - Other / أخرى
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (repo, Hugging Face, paper) / الرابط
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Licence of code and weights, if known / ترخيص الشيفرة والأوزان إن عُرف
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is worth adding, and on which devices it runs / لماذا يستحق الإضافة، وعلى أي أجهزة يعمل

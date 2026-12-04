@@ -1,0 +1,47 @@
+id: mediapipe-selfie-segmenter
+name: MediaPipe Selfie Segmenter (square / landscape)
+category: person-segmentation
+subtask: portrait-seg
+org: Google
+year: 2021
+links:
+  docs: https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter
+  weights: https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Square
+  web: https://huggingface.co/qualcomm/MediaPipe-Selfie-Segmentation
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 0.106
+  file_mb: 0.25
+  note: "fp16 TFLite"
+input: "256×256 (square) or 144×256 (landscape)"
+formats: [tflite, mediapipe, tfjs]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: mask IoU
+    value: "96.5 %"
+    dataset: Google's 1,594-image evaluation set (model card)
+    note: "female 96.25 %, male 96.86 %"
+    source: https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Square
+speed:
+  - device: "Pixel 6, CPU"
+    value: "33.5 ms (whole pipeline)"
+    source: https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter
+  - device: "Snapdragon 8 Elite, NPU (Qualcomm AI Hub)"
+    value: "0.12–0.38 ms"
+    source: https://huggingface.co/qualcomm/MediaPipe-Selfie-Segmentation
+status: candidate
+test_priority: medium
+summary:
+  en: "A 250 KB model that cuts one or two people near the camera out of the background, made for video calls. Choose it to cover a presenter or a person in a selfie-style video; not for wide shots."
+  ar: "نموذج بحجم 250 كيلوبايت يفصل شخصًا أو شخصين قريبين من الكاميرا عن الخلفية، صُمم لمكالمات الفيديو. اختره لتغطية مقدّم أو شخص في فيديو بأسلوب السيلفي، لا للقطات الواسعة."
+caveats:
+  en: "The model card rules out people more than 4 m from the camera and multiple people at very different scales. It gives one mask for all people, so it cannot spare anyone."
+  ar: "تستبعد بطاقة النموذج الأشخاص الأبعد من 4 أمتار عن الكاميرا وتعدد الأشخاص بأحجام متباينة. ويعطي قناعًا واحدًا لكل الأشخاص، فلا يمكنه استثناء أحد من التغطية."

@@ -1,0 +1,39 @@
+id: lucid-nsfw-4class
+name: Lucid nsfw-4class
+category: nsfw
+subtask: classifier
+org: darshan12222 (Lucid extension)
+year: 2026
+links:
+  weights: https://huggingface.co/darshan12222/lucid-nsfw-4class
+  code: https://github.com/darshanbajgain/lucid
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Fine-tuned from Marqo nsfw-image-detection-384 on about 5.6k images."
+size:
+  params_m: 5.6
+  file_mb: 22.5
+  note: "fp32 ONNX"
+input: "384x384"
+formats: [onnx]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: macro F1 (held-out val)
+    value: "0.825 (suggestive class 0.731)"
+    dataset: author's held-out split
+    source: https://huggingface.co/darshan12222/lucid-nsfw-4class
+status: candidate
+test_priority: low
+summary:
+  en: "Marqo's tiny ViT re-trained into four classes (explicit, gore, neutral, suggestive) for a browser extension that blurs social-media thumbnails. Choose it to try a \"suggestive\" class in the browser."
+  ar: "نموذج ViT الصغير من Marqo أعيد تدريبه على أربع فئات (صريح، دموي، محايد، موحٍ) لإضافة متصفح تحجب الصور المصغرة في مواقع التواصل. اختره لتجربة فئة «suggestive» في المتصفح."
+caveats:
+  en: "Very new and almost unused; trained on only a few thousand images, and the suggestive class is its weakest (F1 0.73)."
+  ar: "جديد جدًا ويكاد لا يُستخدم؛ دُرّب على بضعة آلاف من الصور فقط، وفئة الموحي هي الأضعف فيه (F1 0.73)."

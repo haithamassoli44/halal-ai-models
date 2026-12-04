@@ -1,0 +1,48 @@
+id: bandit-v2
+name: Bandit v2 (DnR v3, multilingual)
+category: music-removal
+subtask: dialogue-separation
+org: Watcharasupat, Wu, Orife (Netflix / Georgia Tech)
+year: 2024
+links:
+  code: https://github.com/kwatcharasupat/bandit-v2
+  weights: https://zenodo.org/records/12701995
+  paper: https://arxiv.org/abs/2407.07275
+license:
+  code: Apache-2.0
+  weights: CC-BY-SA-4.0
+  class: copyleft
+  note: "The Zenodo weights are CC BY-SA 4.0 (share-alike). Trained on DnR v3: speech from 30+ languages, music and sound effects."
+size:
+  file_mb: 447
+  note: "446.7 MB per checkpoint. There are language-specific checkpoints (eng, fra, deu, spa, cmn, fao) and one 'multi' checkpoint."
+input: "48 kHz mono"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: dialogue / music / effects SNR (median)
+    value: "15.8 / 10.3 / 10.0 dB (multi model)"
+    dataset: DnR v3 test, multi variant (paper, Table IV)
+    source: https://arxiv.org/abs/2407.07275
+  - metric: speech / music / effects SDR
+    value: "12.29 / 9.06 / 10.82 dB"
+    dataset: DnR v3 test (MVSEP leaderboard)
+    source: https://mvsep.com/algorithms/64
+speed:
+  - device: "Intel Xeon CPU (cited in Naqi's plan)"
+    value: "RTF 1.34"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+status: candidate
+test_priority: high
+pick: [server]
+summary:
+  en: "A cinematic separator that splits a soundtrack into dialogue, music and effects. It is the closest open model to 'keep the talking and the sound effects, drop the music', songs included, and our candidate server pick for films and TV, to test first."
+  ar: "فاصل سينمائي يقسم الصوت إلى حوار وموسيقى ومؤثرات، وهو أقرب نموذج مفتوح إلى «أبقِ الكلام والمؤثرات واحذف الموسيقى» بما فيها الأغاني. هو اختيارنا على الخادم للأفلام والمسلسلات، مرشّحًا يجب اختباره أولًا."
+caveats:
+  en: "Arabic is thin in DnR v3: about 4 hours of Levantine Arabic from one male speaker. DnR v3 removes vocals from its music stem, so a sung song is out of distribution, and singing may land in either stem. Test it on nasheeds, songs and Qur'an recitation before relying on it. It is mono only."
+  ar: "العربية قليلة في DnR v3: نحو أربع ساعات من اللهجة الشامية بصوت رجل واحد. ويحذف DnR v3 الأصوات البشرية من مسار الموسيقى، فالأغنية المغنّاة خارج ما تدرّب عليه النموذج، وقد يقع الغناء في أي من المسارين. اختبره على الأناشيد والأغاني وتلاوة القرآن قبل الاعتماد عليه. ويعمل على قناة واحدة (mono) فقط."

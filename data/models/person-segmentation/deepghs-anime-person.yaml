@@ -1,0 +1,30 @@
+id: deepghs-anime-person
+name: deepghs anime_person_detection
+category: person-segmentation
+subtask: detection
+org: deepghs (dghs-imgutils)
+year: 2023
+links:
+  weights: https://huggingface.co/deepghs/anime_person_detection
+  code: https://github.com/deepghs/imgutils
+license:
+  code: MIT
+  weights: MIT (model card) / AGPL in practice
+  class: copyleft
+  note: "The card says MIT, but the models are YOLOv8 trained with Ultralytics, which treats trained weights as AGPL derivatives."
+input: "640"
+formats: [onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A person detector for anime and cartoon drawings, where COCO detectors fail. Choose it for children's cartoons, alongside a normal detector for live action."
+  ar: "كاشف أشخاص لرسوم الأنمي والرسوم المتحركة، حيث تفشل كواشف COCO. اختره لرسوم الأطفال المتحركة، إلى جانب كاشف عادي للتصوير الحي."
+caveats:
+  en: "No published accuracy. Licence is contradictory (MIT card, Ultralytics training)."
+  ar: "لا توجد دقة منشورة. والترخيص متناقض (البطاقة تقول MIT، والتدريب تم بـ Ultralytics)."

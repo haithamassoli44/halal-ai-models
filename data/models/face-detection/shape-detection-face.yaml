@@ -1,0 +1,31 @@
+id: shape-detection-face
+name: Shape Detection API FaceDetector (browser)
+category: face-detection
+subtask: platform-api
+org: W3C WICG / Chromium
+year: 2019
+links:
+  docs: https://developer.chrome.com/docs/capabilities/shape-detection
+license:
+  code: Browser API
+  weights: OS-provided
+  class: proprietary
+  note: "The browser forwards to the operating system's detector, so behaviour differs per OS."
+size:
+  file_mb: 0
+  note: "Nothing to download"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+status: candidate
+test_priority: low
+summary:
+  en: "A browser-native face detector that calls the OS detector with no model download. Interesting for extensions, but face detection is still behind a flag in Chrome."
+  ar: "كاشف وجوه أصيل في المتصفح يستدعي كاشف نظام التشغيل دون تنزيل نموذج. مثير للاهتمام للإضافات، لكن كشف الوجوه في Chrome ما زال لا يعمل إلا بتفعيل خيار تجريبي."
+caveats:
+  en: "Behind the experimental-web-platform-features flag for face detection; results differ by OS and some platforms do not implement it. Not usable for a public extension today."
+  ar: "كشف الوجوه فيه لا يعمل إلا بتفعيل الخيار التجريبي experimental-web-platform-features، والنتائج تختلف حسب نظام التشغيل، وبعض المنصات لا تدعمه. لا يصلح لإضافة عامة اليوم."

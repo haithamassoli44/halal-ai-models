@@ -1,0 +1,106 @@
+# Categories, in display order. `dir` is the folder under categories/.
+# Subtask ids are the allowed values of a model's `subtask` field.
+
+- id: music-removal
+  dir: 01-music-removal
+  icon: "🎵"
+  name: {en: "Music removal", ar: "إزالة الموسيقى"}
+  blurb:
+    en: "Keep speech (and vocals), drop the instruments."
+    ar: "إبقاء الكلام (والأصوات البشرية) وحذف الآلات الموسيقية."
+  subtasks:
+    vocal-separation: {en: "Vocal / instrumental separation", ar: "فصل الصوت البشري عن الموسيقى"}
+    dialogue-separation: {en: "Dialogue / music / effects separation", ar: "فصل الحوار عن الموسيقى والمؤثرات"}
+    speech-enhancement: {en: "Speech enhancement / denoising", ar: "تحسين الكلام وإزالة الضجيج"}
+    query-separation: {en: "Text- or query-based separation", ar: "فصل حسب وصف نصي أو استعلام"}
+
+- id: music-detection
+  dir: 02-music-detection
+  icon: "🔎"
+  name: {en: "Music detection", ar: "كشف الموسيقى"}
+  blurb:
+    en: "Find where music plays, to mute it or to run separation only there."
+    ar: "تحديد مواضع الموسيقى لكتمها أو لتشغيل الفصل عليها فقط."
+  subtasks:
+    audio-tagging: {en: "General audio tagging (AudioSet)", ar: "تصنيف صوتي عام (AudioSet)"}
+    speech-music: {en: "Speech / music segmentation", ar: "تقسيم الكلام والموسيقى"}
+    vad: {en: "Voice activity detection", ar: "كشف وجود الكلام"}
+    audio-text: {en: "Audio-text embeddings (zero-shot)", ar: "تضمين صوت ونص (بلا تدريب مسبق)"}
+
+- id: gender-recognition
+  dir: 03-gender-recognition
+  icon: "🚻"
+  name: {en: "Gender recognition (image)", ar: "التعرف على الذكر والأنثى (صورة)"}
+  blurb:
+    en: "Decide whether a detected person is a woman or a man, from the face, the body, or both."
+    ar: "تحديد ما إذا كان الشخص المكتشف امرأة أو رجلًا، من الوجه أو الجسم أو كليهما."
+  subtasks:
+    face: {en: "From a face crop", ar: "من صورة الوجه"}
+    body: {en: "From the body / person crop", ar: "من صورة الجسم كاملًا"}
+    face-body: {en: "Face and body together", ar: "من الوجه والجسم معًا"}
+    zero-shot: {en: "Zero-shot (CLIP-style)", ar: "بلا تدريب مسبق (نمط CLIP)"}
+    vlm: {en: "Small vision-language models", ar: "نماذج لغة ورؤية صغيرة"}
+
+- id: face-detection
+  dir: 04-face-detection
+  icon: "🙂"
+  name: {en: "Face detection (for face blurring)", ar: "كشف الوجوه (لحجبها)"}
+  blurb:
+    en: "Find every face in a frame so it can be blurred or covered."
+    ar: "إيجاد كل وجه في الإطار لتمويهه أو تغطيته."
+  subtasks:
+    face: {en: "Face detection", ar: "كشف الوجوه"}
+    anime-face: {en: "Cartoon / anime faces", ar: "وجوه الرسوم المتحركة"}
+    platform-api: {en: "Built-in platform APIs", ar: "واجهات مدمجة في النظام"}
+
+- id: person-segmentation
+  dir: 05-person-segmentation
+  icon: "🧍"
+  name: {en: "Person detection & segmentation (for body blurring)", ar: "كشف الأشخاص وتقطيعهم (لحجب الجسم)"}
+  blurb:
+    en: "Find whole people, as a box or as an outline, so the entire body can be covered."
+    ar: "إيجاد الأشخاص كاملين، كمستطيل أو كحدود دقيقة، لتغطية الجسم بالكامل."
+  subtasks:
+    detection: {en: "Person detection (boxes)", ar: "كشف الأشخاص (مستطيلات)"}
+    instance-seg: {en: "Instance segmentation (outlines)", ar: "تقطيع الأشخاص (حدود دقيقة)"}
+    portrait-seg: {en: "Selfie / portrait segmentation and matting", ar: "تقطيع الصور الشخصية وفصل الخلفية"}
+    promptable-seg: {en: "Promptable segmentation (SAM family)", ar: "تقطيع بالتلقين (عائلة SAM)"}
+    open-vocab: {en: "Open-vocabulary detection (text prompts)", ar: "كشف بمفردات مفتوحة (وصف نصي)"}
+    platform-api: {en: "Built-in platform APIs", ar: "واجهات مدمجة في النظام"}
+
+- id: tracking
+  dir: 06-tracking
+  icon: "🎯"
+  name: {en: "Tracking (keep covers stable in video)", ar: "التتبع (ثبات التغطية في الفيديو)"}
+  blurb:
+    en: "Follow each person across frames so a cover does not flicker or slip."
+    ar: "متابعة كل شخص عبر الإطارات حتى لا ترتجف التغطية أو تنزلق."
+  subtasks:
+    motion: {en: "Motion-only trackers", ar: "متتبعات تعتمد على الحركة فقط"}
+    appearance: {en: "Trackers with appearance (Re-ID)", ar: "متتبعات تعتمد على المظهر"}
+    mask-propagation: {en: "Mask propagation", ar: "نشر الأقنعة عبر الإطارات"}
+
+- id: nsfw
+  dir: 07-nsfw
+  icon: "🚫"
+  name: {en: "Immodest / NSFW scene detection", ar: "كشف المشاهد غير المحتشمة"}
+  blurb:
+    en: "Flag frames that should be covered entirely, or find exposed regions."
+    ar: "تحديد الإطارات التي يجب تغطيتها كاملة، أو المناطق المكشوفة فيها."
+  subtasks:
+    classifier: {en: "Whole-image classifiers", ar: "مصنفات للصورة كاملة"}
+    detector: {en: "Region detectors", ar: "كواشف للمناطق"}
+    clothing-parsing: {en: "Clothing / human parsing", ar: "تحليل الملابس وأجزاء الجسم"}
+    vlm-guard: {en: "Vision-language safety models", ar: "نماذج أمان بالرؤية واللغة"}
+
+- id: voice-gender
+  dir: 08-voice-gender
+  icon: "🗣️"
+  name: {en: "Voice gender", ar: "جنس الصوت"}
+  blurb:
+    en: "Tell a woman's voice from a man's, for users who want to mute or flag one of them."
+    ar: "تمييز صوت المرأة من صوت الرجل، لمن يريد كتم أحدهما أو التنبيه عليه."
+  subtasks:
+    classifier: {en: "Utterance classifiers", ar: "مصنفات للمقطع الصوتي"}
+    segmenter: {en: "Segmenters (who speaks when)", ar: "مقسّمات زمنية (من يتكلم ومتى)"}
+    heuristic: {en: "Signal heuristics (pitch)", ar: "قواعد إشارية (طبقة الصوت)"}

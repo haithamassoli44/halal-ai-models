@@ -1,0 +1,40 @@
+id: laion-clap
+name: LAION CLAP
+category: music-detection
+subtask: audio-text
+org: LAION (Wu, Chen et al.)
+year: 2023
+links:
+  code: https://github.com/LAION-AI/CLAP
+  weights: https://huggingface.co/laion/clap-htsat-unfused
+  onnx: https://huggingface.co/Xenova/clap-htsat-unfused
+  paper: https://arxiv.org/abs/2211.06687
+license:
+  code: CC0-1.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on LAION-Audio-630K and AudioSet-derived captions."
+size:
+  file_mb: 34.3
+  note: "transformers.js quantised audio encoder 34 MB (fp16 60 MB); text prompts can be embedded once ahead of time. Full PyTorch model 615 MB; larger_clap_music_and_speech 776 MB."
+input: "48 kHz mono, 10 s"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: ESC-50 zero-shot accuracy
+    value: "about 90%"
+    dataset: ESC-50
+    source: https://github.com/LAION-AI/CLAP
+status: candidate
+test_priority: high
+summary:
+  en: "Scores audio against text prompts, so you can ask 'Qur'an recitation', 'a cappella singing', 'singing with instruments' or 'speech with background music' without training. Choose it to test whether prompts separate recitation and nasheed from music before you train anything."
+  ar: "يقيس تطابق الصوت مع أوصاف نصية، فتستطيع أن تسأل عن «تلاوة قرآن» أو «غناء بلا آلات» أو «غناء مع آلات» أو «كلام مع موسيقى خلفية» دون تدريب. اختره لتختبر هل تفصل الأوصاف النصية التلاوة والأناشيد عن الموسيقى قبل أن تدرّب أي شيء."
+caveats:
+  en: "Untested on recitation; zero-shot scores are sensitive to prompt wording and need a threshold set on your own data. Heavier than a tagger for the same window."
+  ar: "لم يُختبر على التلاوة، ونتائجه بلا تدريب تتأثر بصياغة الوصف وتحتاج إلى عتبة تُضبط على بياناتك. وهو أثقل من المصنِّف للنافذة نفسها."

@@ -1,0 +1,49 @@
+id: ecapa-voice-gender
+name: ECAPA-TDNN voice gender classifier (JaesungHuh)
+category: voice-gender
+subtask: classifier
+org: Jaesung Huh
+year: 2024
+links:
+  code: https://github.com/JaesungHuh/voice-gender-classifier
+  weights: https://huggingface.co/JaesungHuh/voice-gender-classifier
+  onnx: https://huggingface.co/Alice-Sabrina-Ivy/voice-gender-classifier-onnx-q8-v2
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Fine-tuned on VoxCeleb2 (celebrity interviews from YouTube); the author warns it may not represent the global population. The int8 ONNX port (Alice-Sabrina-Ivy, v2) is also MIT."
+size:
+  params_m: 15.5
+  file_mb: 16.1
+  note: "int8 ONNX (v2) for transformers.js / ONNX Runtime, log-mel front end inside the graph; fp32 safetensors is 61.9 MB"
+input: "16 kHz mono speech; the ONNX port is used on 0.75 s windows"
+formats: [pytorch, safetensors, onnx, transformers-js]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy
+    value: "98.7%"
+    dataset: VoxCeleb1 identification test split
+    source: https://huggingface.co/JaesungHuh/voice-gender-classifier
+  - metric: speaker accuracy, int8 ONNX v2
+    value: "100% (48/48 female, 45/45 male)"
+    dataset: Hillenbrand vowel recordings
+    source: https://huggingface.co/Alice-Sabrina-Ivy/voice-gender-classifier-onnx-q8-v2
+speed:
+  - device: "Desktop Chrome 150, onnxruntime-web 1.26, WASM (int8 v2)"
+    value: "about 46–52 ms per 0.75 s window"
+    source: https://huggingface.co/Alice-Sabrina-Ivy/voice-gender-classifier-onnx-q8-v2
+status: candidate
+test_priority: high
+pick: [phone, browser]
+summary:
+  en: "A small ECAPA-TDNN speaker-embedding network with a two-class head, MIT-licensed, with a 16 MB int8 ONNX build that runs in the browser well faster than real time. The first model to try on phones and in browser extensions."
+  ar: "شبكة ECAPA-TDNN صغيرة لتمثيل المتكلم مع طبقة تصنيف ثنائية، بترخيص MIT، ولها نسخة ONNX مضغوطة int8 بحجم 16 MB تعمل في المتصفح أسرع بكثير من الزمن الحقيقي. هي أول ما يُجرَّب على الهاتف وفي إضافات المتصفح."
+caveats:
+  en: "Trained on celebrity interviews (VoxCeleb), mostly English; no published Arabic, child or singing results. Run the int8 build on the WASM backend: its card reports WebGPU errors and a 4x slowdown. Quantization v1 lost accuracy; use v2."
+  ar: "دُرّب على مقابلات المشاهير (VoxCeleb) وأغلبها بالإنجليزية، ولا نتائج منشورة له على العربية أو أصوات الأطفال أو الغناء. شغّل نسخة int8 على WASM لا WebGPU، فبطاقتها تذكر أخطاء في WebGPU وبطئًا بأربعة أضعاف. النسخة المضغوطة الأولى فقدت شيئًا من الدقة، فاستخدم v2."

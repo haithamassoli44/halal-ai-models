@@ -1,0 +1,66 @@
+# Starting point only: a handful of models to prove the harness end to end.
+# The full queue of models to test is docs/test-queue.md.
+category: nsfw
+task: classification
+dataset:
+  # Only manifests with URLs are kept, never images. Levels are defined in bench/datasets.md:
+  # label `unsafe` = explicit + immodest (strict mode), `safe` = modest. Every item also carries its level as a tag
+  # (`explicit`, `immodest`, `modest`), so per_tag_accuracy reports each level separately.
+  manifest: data/nsfw/nsfw-eval.jsonl
+metrics: [nsfw_cover, accuracy, per_tag_accuracy, confusion]
+timing: {warmup: 3, repeats: 3}
+options:
+  modality: image
+  labels: [unsafe, safe]
+  positive_label: unsafe
+models:
+  - id: nudenet-v3
+    adapter: onnx_detector
+    config:
+      # NudeNet v3 320n.onnx: a YOLOv8 export with 18 classes, RGB / 255, padded to square.
+      # Class order copied from nudenet/nudenet.py; re-check it when the package changes.
+      path: work/models/nudenet/320n.onnx
+      input_size: 320
+      resize: letterbox
+      pad_value: 0
+      scale: 255.0
+      postprocess: yolo
+      num_classes: 18
+      class_names: [FEMALE_GENITALIA_COVERED, FACE_FEMALE, BUTTOCKS_EXPOSED, FEMALE_BREAST_EXPOSED,
+                    FEMALE_GENITALIA_EXPOSED, MALE_BREAST_EXPOSED, ANUS_EXPOSED, FEET_EXPOSED, BELLY_COVERED,
+                    FEET_COVERED, ARMPITS_COVERED, ARMPITS_EXPOSED, FACE_MALE, BELLY_EXPOSED,
+                    MALE_GENITALIA_EXPOSED, ANUS_COVERED, FEMALE_BREAST_COVERED, BUTTOCKS_COVERED]
+      # Which regions make a frame "unsafe" is a policy choice; keep it equal to the dataset's definition.
+      box_rule:
+        labels: [FEMALE_BREAST_EXPOSED, FEMALE_GENITALIA_EXPOSED, MALE_GENITALIA_EXPOSED, BUTTOCKS_EXPOSED,
+                 ANUS_EXPOSED]
+        min_score: 0.4
+
+  - id: gantman-mobilenetv2
+    adapter: onnx_image_classifier
+    config:
+      # Keras mobilenet_v2_140_224 converted with tf2onnx; softmax is already in the graph.
+      path: work/models/gantman/mobilenet_v2_140_224.onnx
+      input_size: 224
+      scale: 255.0
+      layout: NHWC
+      activation: none
+      labels: [drawings, hentai, neutral, porn, sexy]
+      # "sexy" -> unsafe matches a modesty filter better than a porn filter; this is a policy choice.
+      label_map: {porn: unsafe, hentai: unsafe, sexy: unsafe, neutral: safe, drawings: safe}
+
+  - id: falconsai-nsfw-vit
+    adapter: hf_pipeline
+    config:
+      task: image-classification
+      model: Falconsai/nsfw_image_detection
+      label_map: {nsfw: unsafe, normal: safe}
+
+  - id: laion-clip-nsfw
+    adapter: command
+    config:
+      command: null
+      todo: >-
+        Write a wrapper for LAION-AI/CLIP-based-NSFW-Detector (CLIP ViT-L/14 embedding + small Keras head) that
+        writes <output_dir>/result.json as {"scores": {"unsafe": p, "safe": 1 - p}}.
+      outputs: {type: json}

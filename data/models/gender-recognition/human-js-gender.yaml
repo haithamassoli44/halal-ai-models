@@ -1,0 +1,37 @@
+id: human-js-gender
+name: Human (vladmandic) face description models
+category: gender-recognition
+subtask: face
+org: Vladimir Mandic
+year: 2025
+links:
+  code: https://github.com/vladmandic/human
+  docs: https://github.com/vladmandic/human/wiki/Models
+license:
+  code: MIT
+  weights: inherited from each original model
+  class: unclear
+  note: "Models were not re-trained, so each inherits its source's licence and bias. The gender and SSR-Net heads were trained on IMDB-WIKI (academic only)."
+size:
+  file_mb: 6.7
+  note: "FaceRes (default, age + gender + descriptor, 224 px); FaceRes-deep 13.9 MB; GEAR 1.5 MB; SSR-Net gender 158 KB; Oarriaga gender 198 KB"
+input: "Face crop from Human's own detector"
+formats: [tfjs]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: medium
+summary:
+  en: "An all-in-one browser SDK (version 3.3.6) with face detection, several gender heads and body pose, on WebGPU, WebGL or WASM. The quickest way to try face gender in a web page."
+  ar: "حزمة متكاملة للمتصفح (الإصدار 3.3.6) فيها كشف الوجه وعدة رؤوس لتصنيف الجنس وتقدير وضعية الجسم، وتعمل عبر WebGPU أو WebGL أو WASM. أسرع طريق لتجربة جنس الوجه في صفحة ويب."
+caveats:
+  en: "No published accuracy. Sitr rejected its gender and gender-ssrnet-imdb heads because of IMDB-WIKI data; FaceRes and GEAR were not tested."
+  ar: "لا توجد دقة منشورة. رفض Sitr رأسَي gender وgender-ssrnet-imdb بسبب بيانات IMDB-WIKI، ولم يُختبر FaceRes ولا GEAR."

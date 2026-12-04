@@ -1,0 +1,32 @@
+id: yolo-face-person
+name: YOLO Face+Person Detector (YOLOv8x)
+category: face-detection
+subtask: face
+org: iitolstykh (MiVOLO authors)
+year: 2025
+links:
+  weights: https://huggingface.co/iitolstykh/YOLO-Face-Person-Detector
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Trained on about 150k proprietary images."
+size:
+  params_m: 68.2
+  file_mb: 136
+  note: "fp16 weights"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "One heavy YOLOv8x pass returns both face and person boxes; it is the detector in front of MiVOLO. Choose it for offline server work where you need faces and bodies together."
+  ar: "تمريرة واحدة لنموذج YOLOv8x ثقيل تعطي مستطيلات الوجوه والأشخاص معًا، وهو الكاشف الذي يسبق MiVOLO. اختره للمعالجة المسبقة على الخادم حين تحتاج الوجوه والأجسام معًا."
+caveats:
+  en: "No accuracy numbers are published. AGPL and proprietary training data."
+  ar: "لا أرقام دقة منشورة. الترخيص AGPL وبيانات التدريب مغلقة."

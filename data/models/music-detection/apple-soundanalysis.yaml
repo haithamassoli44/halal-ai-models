@@ -1,0 +1,36 @@
+id: apple-soundanalysis
+name: Apple SoundAnalysis built-in classifier
+category: music-detection
+subtask: audio-tagging
+org: Apple
+year: 2021
+links:
+  docs: https://developer.apple.com/documentation/soundanalysis
+license:
+  code: Apple SDK terms
+  weights: Apple SDK terms
+  class: proprietary
+  note: "Part of iOS 15+ / macOS 12+; nothing to download or redistribute."
+size:
+  file_mb: 0
+  note: "Built into the OS (SNClassifierIdentifierVersion1)."
+input: "any sample rate; configurable window duration"
+formats: [api]
+runs_on:
+  phone: good
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: "no"
+quality:
+  - metric: labels
+    value: "303, incl. music, singing, choir_singing, humming, speech; no chant label"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md
+status: candidate
+test_priority: medium
+summary:
+  en: "Apple's on-device sound classifier, free on every iPhone and Mac. Choose it for an iOS or macOS gate with no model download; it has no Chant label, so test how it scores recitation."
+  ar: "مصنِّف الأصوات المدمج في أجهزة Apple، مجاني على كل iPhone وMac. اختره بوابةً على iOS أو macOS دون تنزيل نموذج؛ ولا توجد فيه فئة Chant، فاختبر كيف يصنّف التلاوة."
+caveats:
+  en: "Apple platforms only (a Mac counts for desktop). No published accuracy figures. Naqi listed it as a candidate but never measured it in the app."
+  ar: "يعمل على منصات Apple فقط (يُحسب Mac ضمن الحواسيب). لا توجد أرقام دقة منشورة. أدرجه نقي مرشّحًا ولم يقِسه في التطبيق."

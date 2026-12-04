@@ -1,0 +1,69 @@
+id: fairface-vit-dima806
+name: FairFace gender ViT-B/16 (dima806)
+category: gender-recognition
+subtask: face
+org: dima806 (Hugging Face)
+year: 2024
+links:
+  weights: https://huggingface.co/dima806/fairface_gender_image_detection
+  onnx: https://huggingface.co/onnx-community/fairface_gender_image_detection-ONNX
+  docs: https://github.com/haithamassoli/Sitr/blob/main/Models/dist/SOURCE.md
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on FairFace (CC BY 4.0, race-balanced); base google/vit-base-patch16-224-in21k is Apache-2.0."
+size:
+  params_m: 85.8
+  file_mb: 86
+  note: "Sitr's Core ML int8-weight build is 86.2 MB (fp16 171.7 MB, fp32 safetensors 343 MB). onnx-community ONNX: int8 87.3 MB, q4f16 49.7 MB."
+input: "224×224 face crop (Sitr: largest face box, 1.4× square), RGB; output [P(woman), P(man)]"
+formats: [safetensors, onnx, transformers-js, coreml]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy / Unknown (P < 0.80), Sitr Commons faces
+    value: "93.7 % / 3.6 %"
+    dataset: "Sitr Commons set, 334 single-face images (general, hijab, child, low-light, profile)"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+    note: "per tag: hijab 97.0 %, child 92.8 %, profile 89.2 %, low-light 88.5 %"
+  - metric: misclassification among confident answers (shipped app pipeline)
+    value: "5.6 % (14/252)"
+    dataset: "sitr-bench on Commons faces, 488 labelled"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/bench.md
+    note: "13 of 14 errors had P ≥ 0.90, so a higher threshold does not help; Sitr's own target is ≤ 2 %"
+  - metric: women shown as men / men covered (browser test, 3-view rule)
+    value: "2.4 % / 4.6 % (Commons); 3.1 % / 6.9 % (FairFace val)"
+    dataset: "232 Commons portraits; 10,919 FairFace val faces"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+  - metric: accuracy (model card)
+    value: "93.42 % (female recall 0.905, male recall 0.960)"
+    dataset: FairFace, author's 10k split
+    source: https://huggingface.co/dima806/fairface_gender_image_detection
+speed:
+  - device: "M3 Mac, Core ML int8, CPU + Neural Engine, p50 / p95"
+    value: "5.74 / 6.98 ms per crop"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+  - device: "M3 Mac, Chrome, ONNX Runtime Web WASM, 1 / 4 threads (int8 ONNX)"
+    value: "970–1700 ms / 370–415 ms per face"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+used_in:
+  - project: Sitr (macOS)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr/blob/main/Models/dist/SOURCE.md
+  - project: Sitr (browser extension)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+status: shipped
+test_priority: high
+pick: [gpu]
+summary:
+  en: "A permissive FairFace-trained ViT, shipped in Sitr for macOS as an 86 MB Core ML int8 model at about 6 ms per face on the Neural Engine. The best measured face classifier on hijab faces; choose it on Apple silicon or a GPU."
+  ar: "نموذج ViT بترخيص متساهل مدرَّب على FairFace، مستخدم في Sitr لنظام macOS بصيغة Core ML int8 بحجم 86 MB وبنحو 6 ms للوجه على المحرك العصبي. أفضل مصنف وجوه قيس على صور المحجبات؛ اختره على Apple silicon أو بطاقة رسوميات."
+caveats:
+  en: "Misses about 1 woman in 10 on its own model card (female recall 0.905), and its errors are confident. Face only. Too slow in browser WASM (0.4–1.7 s per face), so Sitr's extension replaced it with a distilled MobileNetV3. Part of the int8 graph falls back to the CPU on Apple silicon."
+  ar: "يخطئ في نحو امرأة من كل عشر بحسب بطاقته (استدعاء الإناث 0.905)، وأخطاؤه واثقة. يعتمد على الوجه فقط. بطيء جدًا في المتصفح عبر WASM (0.4 إلى 1.7 ثانية للوجه)، لذا استبدلت به إضافة Sitr نموذج MobileNetV3 مقطَّرًا. وجزء من الرسم الحسابي int8 يعود إلى المعالج المركزي على Apple silicon."

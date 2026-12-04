@@ -1,0 +1,35 @@
+id: open-unmix-umxl
+name: Open-Unmix umxl
+category: music-removal
+subtask: vocal-separation
+org: Inria / Sony (Stöter, Uhlich, Liutkus, Mitsufuji)
+year: 2021
+links:
+  code: https://github.com/sigsep/open-unmix-pytorch
+  paper: https://doi.org/10.21105/joss.01667
+license:
+  code: MIT
+  weights: CC-BY-NC-SA-4.0
+  class: non-commercial
+  note: "The README says the umxl weights are 'only licensed for non-commercial use (CC BY-NC-SA 4.0)'. Trained on a private dataset of compressed stems."
+input: "44.1 kHz stereo magnitude spectrogram"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR (median of frames, median of tracks)
+    value: "7.21 dB"
+    dataset: MUSDB18 test (README)
+    source: https://github.com/sigsep/open-unmix-pytorch
+status: candidate
+test_priority: low
+summary:
+  en: "The classic open baseline: a light BiLSTM spectrogram model that runs easily on a CPU and once ran in a WASM demixer. Choose it only as a reference point; newer models are much cleaner."
+  ar: "النموذج المرجعي المفتوح الكلاسيكي: نموذج طيفي خفيف بطبقات BiLSTM يعمل بسهولة على المعالج، وسبق تشغيله في أداة فصل تعمل بـ WASM. لا تختره إلا نقطةً للمقارنة، فالنماذج الأحدث أنقى بكثير."
+caveats:
+  en: "Its bidirectional LSTM cannot stream or run live. The weights are non-commercial (NC-SA), which is why Naqi dropped it."
+  ar: "طبقات LSTM ثنائية الاتجاه فيه لا تسمح بالبث أو التشغيل الحي. وأوزانه غير تجارية (NC-SA)، ولهذا أسقطه نقي."

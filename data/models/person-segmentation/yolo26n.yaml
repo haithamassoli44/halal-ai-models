@@ -1,0 +1,54 @@
+id: yolo26n
+name: YOLO26n / s / m detect (Ultralytics)
+category: person-segmentation
+subtask: detection
+org: Ultralytics
+year: 2026
+links:
+  code: https://github.com/ultralytics/ultralytics
+  docs: https://docs.ultralytics.com/models/yolo26/
+  onnx: https://huggingface.co/onnx-community/yolo26n-ONNX
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "AGPL-3.0 or Ultralytics Enterprise. COCO-trained."
+size:
+  params_m: 2.4
+  file_mb: 9.9
+  note: "n ONNX fp32 (int8 2.85 MB); s 9.5M, m 20.4M params"
+input: "640×640"
+formats: [pytorch, onnx, coreml, tflite, tfjs, openvino, ncnn]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (n / s / m)
+    value: "40.9 / 48.6 / 53.1"
+    dataset: COCO val2017
+    source: https://docs.ultralytics.com/models/yolo26/
+speed:
+  - device: "M3 Mac, ONNX Runtime CPU, 4 threads"
+    value: "25.4–25.7 ms per frame (p50)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/body-10fps-2026-10.md
+  - device: "Galaxy S23, CPU (ONNX Runtime), 10 fps sampling"
+    value: "52.4 s analysis for a 53.3 s Short (every frame: 154.7 s)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/body-10fps-2026-10.md
+  - device: "CPU, ONNX (Ultralytics docs; n / s / m)"
+    value: "38.9 / 87.2 / 220 ms"
+    source: https://docs.ultralytics.com/models/yolo26/
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: medium
+summary:
+  en: "The newest Ultralytics detector: NMS-free and quick on CPU (about 1.4× faster per inference than YOLO11n-seg on the S23). Choose it for the fastest AGPL box detector."
+  ar: "أحدث كاشف من Ultralytics: لا يحتاج NMS وسريع على المعالج (أسرع بنحو 1.4 مرة لكل استدلال من YOLO11n-seg على S23). اختره إن أردت أسرع كاشف مستطيلات وتقبل AGPL."
+caveats:
+  en: "AGPL. It was Naqi Android's body mode v1 (2026-10-02) and was replaced ten days later by YOLO11n-seg, which also gives masks and associated faces to bodies better on Apple (8/8 vs 6/8)."
+  ar: "ترخيص AGPL. كان أساس وضع الجسم الأول في Naqi على Android (2026-10-02)، ثم استُبدل بعد عشرة أيام بـ YOLO11n-seg الذي يعطي الأقنعة أيضًا وربط الوجوه بالأجسام أفضل في اختبار Apple (8/8 مقابل 6/8)."

@@ -1,0 +1,40 @@
+id: scnet-xl
+name: SCNet large / XL / XL IHF
+category: music-removal
+subtask: vocal-separation
+org: Tong et al. (large); MVSEP / ZFTurbo (XL); becruily (XL IHF)
+year: 2024
+links:
+  code: https://github.com/starrytong/SCNet
+  paper: https://arxiv.org/abs/2401.13276
+  weights: https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/docs/pretrained_models.md
+license:
+  code: MIT
+  weights: none stated
+  class: unclear
+  note: "SCNet-large is a Google Drive link in the MIT repo. The XL checkpoints come through MVSEP and MSST. No weights licence is stated, and the training data is MUSDB18-HQ or undisclosed."
+size:
+  params_m: 41.2
+  note: "41.2M is SCNet-large; the XL size is not published."
+input: "44.1 kHz stereo"
+formats: [pytorch, onnx]
+runs_on:
+  phone: no
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "11.11 dB (XL IHF); XL 10.96 dB"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+  - metric: vocals SDR / mean of 4 stems
+    value: "10.86 / 9.69 dB (SCNet-large)"
+    dataset: MUSDB18-HQ test (cSDR, paper, no extra data)
+    source: https://arxiv.org/abs/2401.13276
+status: candidate
+test_priority: medium
+summary:
+  en: "Larger SCNet versions that reach RoFormer-level vocals at a fraction of the size. They are a good GPU or desktop candidate between htdemucs and the RoFormers."
+  ar: "نسخ أكبر من SCNet تصل إلى جودة RoFormer في الأصوات بجزء صغير من حجمها. هي مرشّح جيد لبطاقات الرسوميات والحواسيب، يقع بين htdemucs ونماذج RoFormer."

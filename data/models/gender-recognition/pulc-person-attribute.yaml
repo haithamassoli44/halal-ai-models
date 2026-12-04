@@ -1,0 +1,44 @@
+id: pulc-person-attribute
+name: PaddleClas PULC person_attribute (PP-LCNet)
+category: gender-recognition
+subtask: body
+org: Baidu PaddlePaddle
+year: 2022
+links:
+  code: https://github.com/PaddlePaddle/PaddleClas
+  docs: https://github.com/PaddlePaddle/PaddleClas/blob/release/2.5/docs/en/PULC/PULC_person_attribute_en.md
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on PA-100K, a research-only pedestrian dataset."
+size:
+  file_mb: 7.1
+  note: "PPLCNet_x1_0 distilled. Variants: MobileNetV3_small_x0_35 1.7 MB, SwinT 111 MB, Res2Net200 293 MB."
+input: "Pedestrian (whole person) crop, 256×192; 26 attributes incl. Female, orientation Front/Side/Back, hat, skirt/dress"
+formats: [paddle, onnx]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: mA over all 26 attributes
+    value: "78.59 %"
+    dataset: PA-100K
+    source: https://github.com/PaddlePaddle/PaddleClas/blob/release/2.5/docs/en/PULC/PULC_person_attribute_en.md
+    note: "the Female attribute alone is not reported"
+speed:
+  - device: "Intel Xeon CPU (PaddleClas docs)"
+    value: "2.01 ms per crop"
+    source: https://github.com/PaddlePaddle/PaddleClas/blob/release/2.5/docs/en/PULC/PULC_person_attribute_en.md
+status: candidate
+test_priority: high
+pick: [phone, cpu]
+summary:
+  en: "A 7 MB whole-person attribute model that outputs Female plus a Back/Side/Front orientation, so it works when the face is hidden. Our candidate pick for a body vote on phones and CPUs; it must be measured first."
+  ar: "نموذج لسمات الشخص كاملًا بحجم 7 MB يُخرج سمة «أنثى» مع اتجاه الشخص (ظهر/جانب/أمام)، فيعمل حين يكون الوجه مخفيًا. مرشّحنا للتصويت من الجسم على الهاتف ومعالج الحاسوب؛ ويجب قياسه أولًا."
+caveats:
+  en: "Trained on surveillance-style pedestrian photos from China, not on hijab, abaya or thobe, and not on video frames from social media. No per-attribute Female accuracy is published. Needs Paddle2ONNX to leave the Paddle runtime. Listed in Naqi's plan, never run."
+  ar: "دُرِّب على صور مشاة بأسلوب كاميرات المراقبة من الصين، لا على الحجاب أو العباءة أو الثوب، ولا على إطارات فيديو من وسائل التواصل. لا توجد دقة منشورة لسمة «أنثى» وحدها. يحتاج إلى Paddle2ONNX للخروج من بيئة Paddle. مدرج في خطة Naqi ولم يُشغَّل."

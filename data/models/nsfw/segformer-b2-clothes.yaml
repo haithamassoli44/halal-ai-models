@@ -1,0 +1,38 @@
+id: segformer-b2-clothes
+name: SegFormer-B2 clothes (mattmdjaga)
+category: nsfw
+subtask: clothing-parsing
+org: mattmdjaga
+year: 2022
+links:
+  weights: https://huggingface.co/mattmdjaga/segformer_b2_clothes
+  code: https://github.com/mattmdjaga/segformer_b2_clothes
+license:
+  code: Apache-2.0
+  weights: NVIDIA SegFormer licence (non-commercial)
+  class: non-commercial
+  note: "The card's licence is \"other\": SegFormer weights fall under NVIDIA's non-commercial licence. Fine-tuned on the ATR human-parsing dataset."
+size:
+  file_mb: 110
+  note: "fp32 ONNX in the repo"
+input: "RGB image, any size (512 px works well)"
+formats: [pytorch, safetensors, onnx, transformers-js]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: mIoU
+    value: "0.69 (mean accuracy 0.80)"
+    dataset: ATR eval split
+    source: https://huggingface.co/mattmdjaga/segformer_b2_clothes
+status: candidate
+test_priority: medium
+summary:
+  en: "Per-pixel human parsing with 18 labels: clothing (upper clothes, skirt, pants, dress, scarf, hat) and bare body parts (face, left/right arm, left/right leg). Choose it as a building block for an \"exposed skin\" score on a person crop."
+  ar: "تحليل للإنسان على مستوى البكسل بـ 18 تسمية: الملابس (علوية، تنورة، بنطال، فستان، وشاح، قبعة) وأجزاء الجسم الظاهرة (الوجه، الذراعان، الساقان). اختره لبنةً لحساب نسبة «الجلد المكشوف» في صورة شخص مقصوصة."
+caveats:
+  en: "Non-commercial weights. Trained on fashion-style single-person images, so crowds, small people and unusual poses will suffer. It labels limbs, not whether they are covered by sleeves, so the modesty rule is up to you."
+  ar: "أوزانه غير تجارية. دُرّب على صور أزياء لشخص واحد، فيضعف مع الحشود والأشخاص الصغار والوضعيات غير المعتادة. يسمّي الأطراف ولا يحكم على الاحتشام، فقاعدة الاحتشام عليك أنت."

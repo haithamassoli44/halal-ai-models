@@ -1,0 +1,38 @@
+id: ced-mini
+name: CED-Mini / CED-Small
+category: music-detection
+subtask: audio-tagging
+org: Dinkel et al. (Xiaomi)
+year: 2023
+links:
+  code: https://github.com/RicherMans/CED
+  weights: https://huggingface.co/mispeech/ced-mini
+  paper: https://arxiv.org/abs/2308.11957
+  onnx: https://github.com/k2-fsa/sherpa-onnx/releases/tag/audio-tagging-models
+license:
+  code: GPL-3.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Weights and ONNX are Apache-2.0, so running the ONNX with your own inference code avoids the GPL; only the training code is GPL-3.0."
+size:
+  params_m: 9.6
+  file_mb: 10.9
+  note: "CED-Mini ONNX 10.9 MB. CED-Small: 22M params, ONNX 22.8 MB, mAP 49.6."
+input: "16 kHz mono, 64 mel bands, variable length"
+formats: [pytorch, onnx, safetensors]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "49.0"
+    dataset: AudioSet eval (AS-2M training)
+    source: https://huggingface.co/mispeech/ced-mini
+status: candidate
+test_priority: medium
+summary:
+  en: "The middle CED sizes. Choose Mini for a browser or desktop gate when Tiny misses too much; Small is close to Base at a quarter of its size."
+  ar: "الأحجام المتوسطة من CED. اختر Mini بوابةً في المتصفح أو على الحاسوب إن فاتت Tiny أشياء كثيرة، وSmall قريب من Base بربع حجمه."

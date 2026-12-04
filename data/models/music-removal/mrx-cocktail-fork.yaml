@@ -1,0 +1,35 @@
+id: mrx-cocktail-fork
+name: MRX (Cocktail Fork)
+category: music-removal
+subtask: dialogue-separation
+org: MERL (Petermann, Wichern, Wang, Le Roux)
+year: 2022
+links:
+  code: https://github.com/merlresearch/cocktail-fork-separation
+  paper: https://arxiv.org/abs/2110.09958
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "The repo, including its 4 checkpoints, is MIT. Trained on DnR (English LibriSpeech, FMA music, FSD50K effects)."
+input: "44.1 kHz"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: speech / music / effects SI-SDR
+    value: "12.5 / 4.2 / 5.7 dB"
+    dataset: DnR test (paper)
+    source: https://github.com/merlresearch/cocktail-fork-separation
+status: candidate
+test_priority: medium
+summary:
+  en: "The lightest cinematic dialogue/music/effects separator with released weights, and the only one under a permissive licence. Choose it to try dialogue separation on a CPU."
+  ar: "أخف فاصل سينمائي للحوار والموسيقى والمؤثرات بأوزان منشورة، والوحيد بترخيص متساهل. اختره لتجربة فصل الحوار على المعالج."
+caveats:
+  en: "Its music stem is weak (4.2 dB SI-SDR), and it scored -2.49 dB on real film audio at the CDX'23 challenge, as noted by Naqi. Trained on English only."
+  ar: "مسار الموسيقى فيه ضعيف (4.2 dB SI-SDR)، وسجّل ‎-2.49 dB على صوت أفلام حقيقية في تحدي CDX'23 كما يذكر نقي. ومدرّب على الإنجليزية فقط."

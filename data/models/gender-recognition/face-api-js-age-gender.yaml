@@ -1,0 +1,37 @@
+id: face-api-js-age-gender
+name: face-api.js age_gender_model
+category: gender-recognition
+subtask: face
+org: Vincent Mühler (justadudewhohacks)
+year: 2019
+links:
+  code: https://github.com/justadudewhohacks/face-api.js
+license:
+  code: MIT
+  weights: MIT (bundled)
+  class: permissive
+  note: "Weights ship in the MIT repo; training data is not documented. The upstream repo is unmaintained (last npm release 2020) and the @vladmandic/face-api fork is archived."
+size:
+  file_mb: 0.42
+  note: "429,708 B"
+input: "Face crop, about 112×112 (unverified)"
+formats: [tfjs]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (README)
+    value: "95 % overall; 69 % at ages 0–3, 80 % at 4–8, 88 % at 9–18"
+    dataset: "UTK, Chalearn, Wiki, CACD"
+    source: https://github.com/justadudewhohacks/face-api.js
+status: candidate
+test_priority: medium
+summary:
+  en: "A 0.4 MB TensorFlow.js age and gender model with detectors in the same library. A cheap per-face prefilter for web pages; pair it with strict mode."
+  ar: "نموذج TensorFlow.js للعمر والجنس بحجم 0.4 MB مع كواشف للوجه في المكتبة نفسها. مرشّح أولي رخيص لكل وجه في صفحات الويب؛ استعمله مع الوضع الصارم."
+caveats:
+  en: "Very weak on children (69 % at ages 0–3). Unmaintained."
+  ar: "ضعيف جدًا مع الأطفال (69 % من عمر 0 إلى 3 سنوات). لم يعد يُصان."

@@ -1,0 +1,38 @@
+id: rf-detr-atto-pico
+name: RF-DETR Atto / Femto / Pico
+category: person-segmentation
+subtask: detection
+org: Roboflow
+year: 2026
+links:
+  code: https://github.com/roboflow/rf-detr
+license:
+  code: PML-1.0
+  weights: PML-1.0
+  class: non-commercial
+  note: "Roboflow Platform Model License (rfdetr[plus]); commercial use only through Roboflow or an Enterprise licence."
+size:
+  params_m: 7.4
+  note: "Atto; Femto 7.9M, Pico 8.4M"
+input: "380 / 384 / 560"
+formats: [pytorch, onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (Atto / Femto / Pico)
+    value: "30.5 / 37.8 / 41.6"
+    dataset: COCO val2017
+    source: https://github.com/roboflow/rf-detr
+speed:
+  - device: "T4 GPU, TensorRT (Atto / Femto / Pico)"
+    value: "1.0 / 1.4 / 1.7 ms"
+    source: https://github.com/roboflow/rf-detr
+status: candidate
+test_priority: low
+summary:
+  en: "Small RF-DETR sizes aimed at phones. Technically attractive, but the licence ties them to Roboflow; prefer D-FINE-N or YOLOX-Nano."
+  ar: "أحجام صغيرة من RF-DETR موجهة للهواتف. جذابة تقنيًا، لكن ترخيصها يربطها بمنصة Roboflow؛ ففضّل D-FINE-N أو YOLOX-Nano."

@@ -1,0 +1,32 @@
+id: qwen3-5-0-8b
+name: Qwen3.5-0.8B (multimodal)
+category: gender-recognition
+subtask: vlm
+org: Alibaba Qwen
+year: 2026
+links:
+  weights: https://huggingface.co/Qwen/Qwen3.5-0.8B
+  onnx: https://huggingface.co/onnx-community/Qwen3.5-0.8B-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 870
+  note: "0.8B; 2B (2.27B) and 4B sizes exist"
+input: "Image + question"
+formats: [safetensors, onnx, transformers-js, ggml]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A sub-1B natively multimodal Apache model with a transformers.js ONNX port. The smallest VLM worth testing as an on-device second opinion."
+  ar: "نموذج متعدد الوسائط أصلًا بأقل من مليار معامل وترخيص Apache، وله نسخة ONNX لمكتبة transformers.js. أصغر نموذج رؤية ولغة يستحق الاختبار رأيًا ثانيًا على الجهاز."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

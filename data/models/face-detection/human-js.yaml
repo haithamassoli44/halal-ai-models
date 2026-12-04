@@ -1,0 +1,27 @@
+id: human-js
+name: vladmandic/human (BlazeFace-back + FaceMesh)
+category: face-detection
+subtask: face
+org: Vladimir Mandic
+year: 2020
+links:
+  code: https://github.com/vladmandic/human
+license:
+  code: MIT
+  weights: various (bundled models)
+  class: permissive
+formats: [tfjs]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: ok
+  gpu: ok
+  server: ok
+status: candidate
+test_priority: low
+summary:
+  en: "An all-in-one TensorFlow.js toolkit (face, mesh, body pose, selfie segmentation) for WebGPU, WebGL or WASM. Choose it if a browser project wants faces and bodies from one library."
+  ar: "مجموعة أدوات شاملة بـ TensorFlow.js (الوجه وشبكة الوجه ووضعية الجسم وتقطيع الصور الشخصية) تعمل على WebGPU أو WebGL أو WASM. اخترها إن أراد مشروع متصفح الوجوه والأجسام من مكتبة واحدة."
+caveats:
+  en: "Its face detector is a BlazeFace variant, so it shares BlazeFace's weakness on small faces. Last pushed December 2025."
+  ar: "كاشف الوجوه فيها نسخة من BlazeFace، فيرث ضعفه مع الوجوه الصغيرة. آخر تحديث في ديسمبر 2025."

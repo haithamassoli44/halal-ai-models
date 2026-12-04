@@ -1,0 +1,37 @@
+id: mel-roformer-becruily
+name: becruily Mel-Band / BS-RoFormer models (vocals, deux, karaoke, 124-band duality)
+category: music-removal
+subtask: vocal-separation
+org: becruily (community)
+year: 2025
+links:
+  weights: https://huggingface.co/becruily/mel-band-roformer-karaoke
+  code: https://github.com/ZFTurbo/Music-Source-Separation-Training
+license:
+  code: MIT (ZFTurbo MSST)
+  weights: none stated
+  class: unclear
+  note: "The becruily Hugging Face repos carry no licence tag. The training data is not disclosed."
+size:
+  note: "The karaoke checkpoint is about 1.7 GB; the other sizes are not published."
+input: "44.1 kHz stereo"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: no
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "12.25 dB (BS-RoFormer 124-band duality; instrumental 18.47 dB); MelBand deux 11.35 dB"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+status: candidate
+test_priority: medium
+summary:
+  en: "Community RoFormer checkpoints that sit near the top of the Multisong leaderboard among downloadable models. Try them on a GPU if Kim's model is not clean enough."
+  ar: "نماذج RoFormer من المجتمع تقع قرب قمة ترتيب Multisong بين النماذج القابلة للتنزيل. جرّبها على بطاقة رسوميات إن لم يكن نموذج Kim نقيًا بما يكفي."
+caveats:
+  en: "The karaoke models split lead from backing vocals; they do not remove music better. There is no weights licence."
+  ar: "نماذج الكاريوكي تفصل الصوت الرئيسي عن أصوات الخلفية، ولا تزيل الموسيقى أفضل من غيرها. ولا يوجد ترخيص معلن للأوزان."

@@ -1,0 +1,40 @@
+id: sort
+name: SORT
+category: tracking
+subtask: motion
+org: Bewley et al.
+year: 2016
+links:
+  code: https://github.com/abewley/sort
+  paper: https://arxiv.org/abs/1602.00763
+license:
+  code: GPL-3.0
+  class: copyleft
+  note: "The reference code is GPL-3.0; roboflow/trackers has an Apache-2.0 clean-room SORT."
+size:
+  note: "no model: Kalman filter + Hungarian IoU matching"
+input: "per-frame boxes from any detector"
+formats: [pytorch]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: MOT15 MOTA
+    value: "34.0"
+    dataset: 2D MOT 2015 train sequences
+    source: https://github.com/abewley/sort
+  - metric: MOT17 HOTA (roboflow/trackers reimplementation, default parameters)
+    value: "58.4"
+    dataset: MOT17, YOLOX detections
+    source: https://github.com/roboflow/trackers
+status: candidate
+test_priority: low
+summary:
+  en: "The simplest Kalman + IoU tracker that every later motion tracker builds on. Use ByteTrack instead, which adds low-confidence matching for almost no extra cost."
+  ar: "أبسط متتبع بـ Kalman وIoU، وعليه بُنيت كل متتبعات الحركة اللاحقة. استخدم ByteTrack بدلًا منه، فهو يضيف مطابقة المستطيلات منخفضة الثقة بكلفة شبه معدومة."
+caveats:
+  en: "Drops a track as soon as the detector misses it for a few frames, which is exactly when a cover must stay. Reference code is GPL."
+  ar: "يُسقط المسار حين يخفق الكاشف بضعة إطارات، وهذا بالضبط الوقت الذي يجب أن تبقى فيه التغطية. والشيفرة المرجعية بترخيص GPL."

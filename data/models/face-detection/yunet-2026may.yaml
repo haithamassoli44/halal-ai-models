@@ -1,0 +1,33 @@
+id: yunet-2026may
+name: YuNet 2026may (dynamic input)
+category: face-detection
+subtask: face
+org: OpenCV
+year: 2026
+links:
+  code: https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+  weights: https://huggingface.co/pollen-robotics/face_detection_yunet_2026may
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Same WIDER FACE training data as YuNet 2023mar."
+size:
+  file_mb: 0.23
+  note: "ONNX fp32. A re-export of the 2023mar weights with symbolic height and width."
+input: "Any H×W (dynamic), no resize needed"
+formats: [onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "The 2023mar YuNet weights re-exported with dynamic input for OpenCV 5's ONNX Runtime engine; now the zoo default. Choose it when you want to run YuNet at the frame's native aspect ratio instead of a fixed square."
+  ar: "أوزان YuNet نسخة 2023mar نفسها بعد تصديرها بمدخل ديناميكي لمحرك ONNX Runtime في OpenCV 5، وهي الآن النسخة الافتراضية في OpenCV Zoo. اخترها إن أردت تشغيل YuNet بنسبة أبعاد الإطار الأصلية بدل مربع ثابت."
+caveats:
+  en: "No new accuracy numbers: expect 2023mar quality. Naqi's plan mentions YuNet-n / YuNet-s variants (55–76k params, WIDER hard 0.75–0.81) under this name; the OpenCV Zoo page we checked does not list them (unverified)."
+  ar: "لا أرقام دقة جديدة له، فتوقّع جودة نسخة 2023mar. تذكر خطة Naqi نسختين YuNet-n وYuNet-s (55–76 ألف معامل، و0.75–0.81 على WIDER hard) بهذا الاسم، لكن صفحة OpenCV Zoo التي راجعناها لا تذكرهما (غير موثّق)."

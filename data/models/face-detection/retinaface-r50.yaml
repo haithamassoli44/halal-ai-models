@@ -1,0 +1,36 @@
+id: retinaface-r50
+name: RetinaFace ResNet-50
+category: face-detection
+subtask: face
+org: Deng et al. (InsightFace); PyTorch port by biubug6
+year: 2019
+links:
+  code: https://github.com/biubug6/Pytorch_Retinaface
+  paper: https://arxiv.org/abs/1905.00641
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on WIDER FACE with InsightFace's landmark annotations."
+input: "Any size"
+formats: [pytorch, onnx]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP
+    value: "84.43 (easy 95.48, medium 94.04)"
+    dataset: WIDER FACE val, original scale (biubug6 port)
+    source: https://github.com/biubug6/Pytorch_Retinaface
+  - metric: WIDER FACE hard AP (original MXNet weights)
+    value: "89.60 (easy 94.82, medium 93.84)"
+    dataset: WIDER FACE val
+    source: https://github.com/biubug6/Pytorch_Retinaface
+status: candidate
+test_priority: medium
+summary:
+  en: "A heavy, accurate detector for offline GPU or server runs, under an MIT repo licence. A permissive-ish alternative to SCRFD-10G when hard-set recall matters."
+  ar: "كاشف ثقيل ودقيق للمعالجة المسبقة على بطاقة رسوميات أو خادم، وترخيص مستودعه MIT. بديل أقل تقييدًا من SCRFD-10G حين يهم التقاط الوجوه الصعبة."

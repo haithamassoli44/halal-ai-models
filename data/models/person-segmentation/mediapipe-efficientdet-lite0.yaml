@@ -1,0 +1,38 @@
+id: mediapipe-efficientdet-lite0
+name: MediaPipe Object Detector (EfficientDet-Lite0 / SSD-MobileNetV2)
+category: person-segmentation
+subtask: detection
+org: Google
+year: 2020
+links:
+  docs: https://developers.google.com/edge/mediapipe/solutions/vision/object_detector
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Licence per MediaPipe model cards, not re-checked for each file."
+size:
+  note: "EfficientDet-Lite0 int8 is a few MB; Lite2 is larger"
+input: "320×320 (Lite0), 448 (Lite2), 256 (SSD-MobileNetV2)"
+formats: [tflite, mediapipe]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+speed:
+  - device: "Pixel 6, CPU, EfficientDet-Lite0 int8"
+    value: "29.3 ms"
+    source: https://developers.google.com/edge/mediapipe/solutions/vision/object_detector
+  - device: "Pixel 6, GPU, SSD-MobileNetV2"
+    value: "24 ms"
+    source: https://developers.google.com/edge/mediapipe/solutions/vision/object_detector
+status: candidate
+test_priority: medium
+summary:
+  en: "The zero-friction 'person' class in MediaPipe Tasks on Android, iOS and the web. Choose it when you are already using MediaPipe and want boxes without adding a new runtime."
+  ar: "فئة «شخص» الجاهزة في MediaPipe Tasks على Android وiOS والويب. اختره إن كنت تستخدم MediaPipe أصلًا وتريد مستطيلات دون إضافة محرك تشغيل جديد."
+caveats:
+  en: "Low input resolution: weak on small or far people, which matter most for body covering in wide shots."
+  ar: "دقة مدخلاته منخفضة، فهو ضعيف مع الأشخاص الصغار أو البعيدين، وهم الأهم عند تغطية الأجسام في اللقطات الواسعة."

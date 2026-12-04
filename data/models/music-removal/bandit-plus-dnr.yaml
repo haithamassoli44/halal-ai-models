@@ -1,0 +1,35 @@
+id: bandit-plus-dnr
+name: BandIt Plus (DnR, ZFTurbo MSST)
+category: music-removal
+subtask: dialogue-separation
+org: ZFTurbo
+year: 2024
+links:
+  code: https://github.com/ZFTurbo/Music-Source-Separation-Training
+  weights: https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/docs/pretrained_models.md
+license:
+  code: MIT
+  weights: none stated
+  class: unclear
+  note: "Checkpoint model_bandit_plus_dnr_sdr_11.47.chpt from MSST release v.1.0.3, with no weights licence. Trained on DnR v2 (LibriSpeech, FMA, FSD50K)."
+input: "44.1 kHz"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: speech / music / effects SDR
+    value: "15.64 / 9.18 / 9.69 dB"
+    dataset: DnR v2 test (MSST pretrained list; not comparable with DnR v3)
+    source: https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/docs/pretrained_models.md
+status: candidate
+test_priority: medium
+summary:
+  en: "ZFTurbo's improved BandIt for dialogue, music and effects, inside the popular MSST toolkit. An easy-to-run alternative to Bandit v2 for English content."
+  ar: "نسخة ZFTurbo المحسّنة من BandIt لفصل الحوار والموسيقى والمؤثرات، ضمن أداة MSST الشائعة. بديل سهل التشغيل عن Bandit v2 للمحتوى الإنجليزي."
+caveats:
+  en: "It is trained on English DnR v2, where music (FMA) includes songs, so singing tends to go to the music stem. That is good for removing songs but untested on nasheeds and recitation."
+  ar: "مدرّب على DnR v2 الإنجليزية، وفيها موسيقى (FMA) تتضمن أغاني، فيميل الغناء إلى مسار الموسيقى. هذا جيد لحذف الأغاني، لكنه لم يُختبر على الأناشيد والتلاوة."

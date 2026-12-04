@@ -1,0 +1,55 @@
+id: uvr-mdx-net-kim-vocal-2
+name: UVR MDX-Net Kim Vocal 2 (and Kim Vocal 1)
+category: music-removal
+subtask: vocal-separation
+org: Kimberley Jensen (UVR community)
+year: 2023
+links:
+  code: https://github.com/Anjok07/ultimatevocalremovergui
+  weights: https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models
+  paper: https://arxiv.org/abs/2111.12203
+license:
+  code: MIT (UVR GUI)
+  weights: none stated
+  class: unclear
+  note: "TRvlvr/model_repo, which hosts the checkpoints, has no licence file. The training data is not disclosed."
+size:
+  file_mb: 67
+  note: "66.8 MB fp32 ONNX for Kim Vocal 2; Kim Vocal 1 is the same size."
+input: "44.1 kHz stereo spectrogram, about 5.9 s windows (STFT outside the graph)"
+formats: [onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "9.60 dB (Kim Vocal 1 9.48 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+  - metric: SI-SDR on English / recitation mixes
+    value: "14.97 / 15.15 dB"
+    dataset: Naqi Apple reference controls (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+  - metric: instruments-only clip, output vs input level
+    value: "-19.75 dB (htdemucs -58.98 dB)"
+    dataset: Naqi Apple reference controls
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+speed:
+  - device: "Apple M3, ONNX Runtime CPU (Python)"
+    value: "RTF 0.63-0.68"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+used_in:
+  - project: Naqi (Apple)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: rejected
+test_priority: medium
+summary:
+  en: "A 67 MB MDX-Net vocal model that was a community favourite before RoFormers. Its speech quality is close to htdemucs at a third of the size, but it leaves far more instrument sound behind."
+  ar: "نموذج أصوات من عائلة MDX-Net بحجم 67 MB، كان المفضّل في مجتمع فصل الصوت قبل ظهور RoFormer. جودة الكلام فيه قريبة من htdemucs بثلث الحجم، لكنه يترك من صوت الآلات أكثر بكثير."
+caveats:
+  en: "Naqi's Apple tests rejected it: on an instruments-only clip it left about 39 dB more sound than htdemucs."
+  ar: "رفضته اختبارات نقي على أجهزة Apple: ترك على مقطع آلات فقط صوتًا أعلى بنحو 39 dB مما يتركه htdemucs."

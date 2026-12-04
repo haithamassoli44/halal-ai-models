@@ -1,0 +1,27 @@
+id: hysts-anime-face-detector
+name: anime-face-detector (hysts)
+category: face-detection
+subtask: anime-face
+org: hysts
+year: 2021
+links:
+  code: https://github.com/hysts/anime-face-detector
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "An MIT anime face detector (Faster R-CNN or YOLOv3) with a 28-point landmark model, now in plain PyTorch. The permissive choice for anime on a GPU."
+  ar: "كاشف وجوه أنمي بترخيص MIT ‏(Faster R-CNN أو YOLOv3) مع نموذج معالم من 28 نقطة، ويعمل الآن بـ PyTorch خالص. الخيار المتساهل ترخيصًا للأنمي على بطاقة رسوميات."
+caveats:
+  en: "Built for near-frontal faces. No published accuracy, and no ONNX export from the author."
+  ar: "مصمم للوجوه شبه الأمامية. لا دقة منشورة له، ولا تصدير ONNX من مؤلفه."

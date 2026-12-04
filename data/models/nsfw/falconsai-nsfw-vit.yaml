@@ -1,0 +1,51 @@
+id: falconsai-nsfw-vit
+name: Falconsai nsfw_image_detection (ViT-B/16)
+category: nsfw
+subtask: classifier
+org: Falconsai
+year: 2023
+links:
+  weights: https://huggingface.co/Falconsai/nsfw_image_detection
+  onnx: https://huggingface.co/onnx-community/nsfw_image_detection-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on about 80k images from an undisclosed proprietary set."
+size:
+  params_m: 86
+  file_mb: 87
+  note: "INT8 ONNX; fp32 is 343 MB and q4f16 about 50 MB"
+input: "224x224"
+formats: [pytorch, safetensors, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy
+    value: "59.0 %"
+    dataset: "UnsafeBench, independent; via Naqi"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/video-performance-plan-v2.md
+  - metric: recall, sexual images
+    value: "40.7 %"
+    dataset: "UnsafeBench-Sexual; via Naqi"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+  - metric: accuracy on "low" severity NSFW
+    value: "31.3 %"
+    dataset: Freepik's benchmark
+    source: https://huggingface.co/Freepik/nsfw_image_detector
+  - metric: eval accuracy (self-reported)
+    value: "98.0 %"
+    dataset: author's own set
+    source: https://huggingface.co/Falconsai/nsfw_image_detection
+status: candidate
+test_priority: medium
+summary:
+  en: "The most downloaded NSFW classifier on Hugging Face: a binary normal/nsfw ViT. Worth testing as a familiar baseline, but not a good choice for a modesty filter because it lets most mild content through."
+  ar: "أكثر مصنفات NSFW تنزيلًا على Hugging Face: نموذج ViT ثنائي (عادي/غير لائق). يستحق الاختبار خطَّ أساس مألوفًا، لكنه ليس خيارًا جيدًا لأداة تنقية تراعي الاحتشام لأنه يمرّر أغلب المحتوى الخفيف."
+caveats:
+  en: "Independent tests put it far below its self-reported 98 %. Naqi dropped it from its candidate list because of its 40.7 % recall on UnsafeBench-Sexual. Misses suggestive and swimwear content almost entirely."
+  ar: "الاختبارات المستقلة تضعه أدنى بكثير من نسبة 98٪ التي يعلنها. أسقطه Naqi من قائمة المرشحين بسبب استدعاء 40.7٪ على UnsafeBench-Sexual. يكاد يفوته المحتوى الموحي وملابس السباحة كليًا."

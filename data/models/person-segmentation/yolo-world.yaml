@@ -1,0 +1,35 @@
+id: yolo-world
+name: YOLO-World v2.1 S / M / L / X
+category: person-segmentation
+subtask: open-vocab
+org: Tencent AI Lab (AILab-CVC)
+year: 2024
+links:
+  code: https://github.com/AILab-CVC/YOLO-World
+  paper: https://arxiv.org/abs/2401.17270
+license:
+  code: GPL-3.0
+  weights: GPL-3.0
+  class: copyleft
+  note: "Commercial licence by contacting the authors. The Ultralytics YOLO-World and YOLOE ports are AGPL."
+input: "640"
+formats: [pytorch, onnx, tflite]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: LVIS zero-shot AP (S / M / L / X)
+    value: "18.5 / 24.1 / 26.8 / 28.6"
+    dataset: LVIS minival
+    source: https://github.com/AILab-CVC/YOLO-World
+status: candidate
+test_priority: medium
+summary:
+  en: "A real-time open-vocabulary detector: write 'woman, girl, man' once, bake the words into the weights, and run it like a normal YOLO. Choose it to experiment with selective covering on a GPU, or on a phone with the small reparameterised model."
+  ar: "كاشف فوري بمفردات مفتوحة: تكتب «woman, girl, man» مرة واحدة، فتُدمج الكلمات في الأوزان، ثم تشغّله مثل أي YOLO عادي. اختره لتجربة التغطية الانتقائية على بطاقة رسوميات، أو على الهاتف بالنموذج الصغير بعد دمج المفردات."
+caveats:
+  en: "GPL-3.0. Zero-shot gender words are much less reliable than its 'person' detection; treat them as a hint and keep a fail-safe that covers uncertain people."
+  ar: "ترخيص GPL-3.0. كلمات الجنس دون تدريب مسبق أقل موثوقية بكثير من كشفه لـ«شخص»؛ فاعتبرها إشارة مساعدة، واحتفظ باحتياط يغطي كل شخص غير مؤكد."

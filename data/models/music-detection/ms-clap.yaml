@@ -1,0 +1,33 @@
+id: ms-clap
+name: MS-CLAP (Microsoft CLAP)
+category: music-detection
+subtask: audio-text
+org: Elizalde et al. (Microsoft)
+year: 2023
+links:
+  code: https://github.com/microsoft/CLAP
+  weights: https://huggingface.co/microsoft/msclap
+  paper: https://arxiv.org/abs/2309.05767
+license:
+  code: MIT
+  weights: MS-PL
+  class: copyleft
+  note: "Weights under the Microsoft Public License (weak copyleft). The GitHub repo is archived."
+size:
+  file_mb: 690
+  note: "2023 weights 690 MB; 2022 weights 2.3 GB."
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "Microsoft's audio-text model, an alternative to LAION CLAP for zero-shot prompts. Choose it only to cross-check LAION CLAP offline."
+  ar: "نموذج Microsoft للصوت والنص، بديل لـLAION CLAP في الأوصاف النصية بلا تدريب. لا تختره إلا للتحقق من نتائج LAION CLAP خارج التشغيل الحي."
+caveats:
+  en: "Weights are MS-PL and the repo is archived; Naqi excluded it for the licence."
+  ar: "الأوزان بترخيص MS-PL والمستودع مؤرشف، واستبعده نقي بسبب الترخيص."

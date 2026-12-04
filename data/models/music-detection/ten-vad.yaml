@@ -1,0 +1,36 @@
+id: ten-vad
+name: TEN VAD
+category: music-detection
+subtask: vad
+org: TEN framework (Agora)
+year: 2025
+links:
+  code: https://github.com/TEN-framework/ten-vad
+license:
+  code: Apache-2.0 with Agora conditions
+  weights: Apache-2.0 with Agora conditions
+  class: custom
+  note: "Apache-2.0 plus extra terms: you may not deploy it in a way that competes with Agora's offerings. Read the LICENSE before shipping."
+size:
+  file_mb: 0.3
+  note: "WASM library 277 KB; native libraries up to about 731 KB."
+input: "16 kHz mono, 10 or 16 ms frames"
+formats: [cpp, wasm]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+speed:
+  - device: "Intel Xeon, CPU"
+    value: "RTF 0.0086 (Silero 0.0127 on the same machine)"
+    source: https://github.com/TEN-framework/ten-vad
+status: candidate
+test_priority: low
+summary:
+  en: "A very small, low-latency VAD with Android, iOS and WASM builds. Choose it only if Silero's latency is not low enough and the licence conditions suit you."
+  ar: "كاشف كلام صغير جدًا بزمن استجابة منخفض، وله نسخ لـAndroid وiOS وWASM. لا تختره إلا إن لم يكفِك زمن استجابة Silero وناسبتك شروط الترخيص."
+caveats:
+  en: "VAD only, not music detection. Naqi excluded it over the non-compete terms."
+  ar: "يكشف الكلام فقط لا الموسيقى. استبعده نقي بسبب شرط عدم المنافسة."

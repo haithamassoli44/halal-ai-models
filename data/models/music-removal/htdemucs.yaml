@@ -1,0 +1,104 @@
+id: htdemucs
+name: HT-Demucs v4
+category: music-removal
+subtask: vocal-separation
+org: Meta AI (Rouard, Massa, Défossez)
+year: 2022
+links:
+  code: https://github.com/facebookresearch/demucs
+  paper: https://arxiv.org/abs/2211.08553
+  weights: https://huggingface.co/adefossez/HTDemucs
+  onnx: https://github.com/sevagh/demucs.onnx
+  web: https://huggingface.co/monteslu/htdemucs-web-onnx
+license:
+  code: MIT
+  weights: research only (maintainer statement)
+  class: non-commercial
+  note: "The repo and README say only that Demucs is MIT. They carry no separate weights notice. In issue #327 (https://github.com/facebookresearch/demucs/issues/327) the maintainer wrote that 'the model weights are not covered by the MIT license, and are provided only for scientific purposes'. Some sibling-project notices that list the weights as MIT are wrong on this point. Training data: MUSDB18-HQ, which is licensed for non-commercial research only, plus 800 undisclosed extra songs. The upstream repo was archived on 2025-01-01."
+size:
+  params_m: 42
+  file_mb: 88
+  note: "Naqi's ONNX export (2.6 s segment, fp16 weights, fp32 maths) is 87.9 MB. Other sizes: the PyTorch checkpoint is about 80 MB, the demucs.cpp ggml f16 file is 81 MB, the fp32 ONNX is 173 MB, and the mixed-precision WebGPU build is 126 MB."
+input: "44.1 kHz stereo; trained on 7.8 s segments (Naqi ships a 2.6 s re-export to fit phone RAM)"
+formats: [pytorch, onnx, coreml, ggml, cpp]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "8.18 dB (instrumental 14.49 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+  - metric: SDR, mean of 4 stems
+    value: "9.00 dB"
+    dataset: MUSDB18-HQ test (cSDR, paper)
+    source: https://github.com/facebookresearch/demucs
+  - metric: speech SI-SDR, music 0 dB under speech
+    value: "8.87 dB mean"
+    dataset: Naqi, 96 speech-over-music mixes (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-t0.md
+  - metric: SI-SDR on English / recitation / singing mixes
+    value: "15.00 / 14.03 / 14.01 dB; clean singing kept at 38.08 dB"
+    dataset: Naqi Apple reference controls (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+  - metric: instruments-only clip, output vs input level
+    value: "-58.98 dB"
+    dataset: Naqi Apple reference controls
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+  - metric: music left in a 4.5-minute vlog
+    value: "5.85 s (87.75 s before separation)"
+    dataset: Naqi vlog, YAMNet as judge
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-t0.md
+speed:
+  - device: "Galaxy S23, ORT CPU EP 6 threads, screen on"
+    value: "673 ms per second of audio (2.6 s segment); 1.21 GB peak RSS"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - device: "Galaxy S23, whole music-only job, YAMNet gate on"
+    value: "4:29 vlog in 125.5 s (271.9 s with no gate)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/music-modes.md
+  - device: "Apple M3, ORT CPU 4 threads"
+    value: "RTF 0.17 (54 s clip in 9.4 s), about 1.6 GiB peak"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/apple-baseline-2026-10-02.md
+  - device: "Apple M3, ORT Core ML EP (CPU+GPU), cached"
+    value: "RTF 0.07, about 2.5 GiB peak; first compile 26 s"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/apple-baseline-2026-10-02.md
+  - device: "Apple M3, PyTorch MPS"
+    value: "about 5.2x real time (25 s clip in 5.7 s, warm)"
+    source: https://github.com/haithamassoli/mubah/blob/main/docs/spikes/notes.md
+  - device: "AMD RX 7600, WebGPU in the browser (126 MB build)"
+    value: "about 8x real time paced, 22x back to back"
+    source: https://huggingface.co/monteslu/htdemucs-web-onnx
+used_in:
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Windows)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (server)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Sitr (macOS)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr
+  - project: Mubah
+    role: shipped
+    link: https://github.com/haithamassoli/mubah
+  - project: Musicless
+    role: rejected
+    link: https://github.com/ieasybooks/musicless
+status: shipped
+test_priority: high
+pick: [phone, cpu, gpu]
+summary:
+  en: "Meta's hybrid transformer separator and the workhorse of our sibling projects: Naqi ships it on Android, iOS, Windows and its server, and Sitr and Mubah ship it on the Mac. Choose it when you want proven quality that runs offline on a phone and comfortably on any computer."
+  ar: "فاصل Meta الهجين المبني على المحوّلات، وهو النموذج الأساسي في مشاريعنا الشقيقة: يستخدمه نقي على أندرويد وiOS وويندوز وخادمه، ويستخدمه ستر ومُباح على الماك. اختره إن أردت جودة مجرَّبة تعمل بمعالجة مسبقة على الهاتف وبسهولة على أي حاسوب."
+caveats:
+  en: "It keeps singing, because singing is in the vocals stem. Keeping 'vocals + other' to save sound effects lets most melodic music through, so every sibling project keeps vocals only. The weights are research-only. On a Galaxy S23 it needs about 1.2 GB of RAM and 0.6-1.1 s of processing per second of audio, close to real time, so use it offline, not live. XNNPACK fp16 and INT8 conv quantisation corrupt its spectral branch. Musicless replaced its htdemucs backend with in-browser Spleeter because the backend needed a local Python/GPU helper."
+  ar: "يُبقي الغناء لأنه جزء من مسار الأصوات. وإبقاء «الأصوات + other» للحفاظ على المؤثرات الصوتية يُمرّر معظم الموسيقى اللحنية، لذا تُبقي كل المشاريع الشقيقة مسار الأصوات وحده. أوزانه للبحث العلمي فقط. يحتاج على Galaxy S23 نحو 1.2 GB من الذاكرة، ومن 0.6 إلى 1.1 ثانية من المعالجة لكل ثانية صوت، أي قريبًا من الزمن الحقيقي، فاستخدمه لمعالجة الملفات مسبقًا لا للتشغيل الحي. ويُفسد XNNPACK بدقة fp16 وتكميم الالتفافات إلى INT8 فرعَه الطيفي. واستبدل Musicless خادمَ htdemucs المحلي بـ Spleeter داخل المتصفح لأن الخادم كان يحتاج برنامجًا مساعدًا بلغة Python وبطاقة رسوميات على جهاز المستخدم."

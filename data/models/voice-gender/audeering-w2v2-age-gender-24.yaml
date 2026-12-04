@@ -1,0 +1,45 @@
+id: audeering-w2v2-age-gender-24
+name: wav2vec2-large-robust age & gender, 24 layers (audEERING)
+category: voice-gender
+subtask: classifier
+org: audEERING (Burkhardt et al.)
+year: 2023
+links:
+  code: https://github.com/audeering/w2v2-age-gender-how-to
+  weights: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender
+  onnx: https://doi.org/10.5281/zenodo.7761387
+  paper: https://arxiv.org/abs/2306.16962
+license:
+  code: MIT
+  weights: CC-BY-NC-SA-4.0
+  class: non-commercial
+  note: "Weights are non-commercial share-alike. Trained on aGender, Mozilla Common Voice, TIMIT and VoxCeleb2."
+size:
+  params_m: 317.5
+  file_mb: 1270
+  note: "fp32 safetensors; an ONNX export is on Zenodo"
+input: "16 kHz mono speech"
+formats: [pytorch, safetensors, onnx]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (female / male / child)
+    value: "≥ 91.1%"
+    dataset: aGender, Common Voice, TIMIT, VoxCeleb2 (each test set)
+    source: https://arxiv.org/abs/2306.16962
+  - metric: age MAE
+    value: "7.1–10.8 years"
+    dataset: same test sets
+    source: https://arxiv.org/abs/2306.16962
+status: candidate
+test_priority: medium
+summary:
+  en: "A three-class model (female, male, child) plus an age estimate. Choose it on a GPU when children's voices matter, since binary models tend to call them female; the licence is non-commercial."
+  ar: "نموذج بثلاث فئات (امرأة، رجل، طفل) مع تقدير للعمر. اختره على بطاقة الرسوميات حين تهمّك أصوات الأطفال، لأن النماذج الثنائية تميل إلى تصنيفها أنثى؛ وترخيصه غير تجاري."
+caveats:
+  en: "CC BY-NC-SA 4.0 weights. 1.27 GB and slow on a CPU. Not tested on Arabic or on singing."
+  ar: "الأوزان بترخيص CC BY-NC-SA 4.0. حجمه 1.27 GB وبطيء على المعالج. لم يُختبر على العربية ولا على الغناء."

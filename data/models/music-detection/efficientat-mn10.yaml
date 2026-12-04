@@ -1,0 +1,44 @@
+id: efficientat-mn10
+name: EfficientAT mn10
+category: music-detection
+subtask: audio-tagging
+org: Schmid, Koutini, Widmer (JKU Linz)
+year: 2023
+links:
+  code: https://github.com/fschmid56/EfficientAT
+  paper: https://arxiv.org/abs/2211.04772
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on AudioSet (YouTube clips)."
+size:
+  params_m: 4.88
+  note: "0.54 GMACs. Cheaper variants with a longer hop or fewer mels exist (e.g. hop 20 ms: 0.27 GMACs, mAP 45.6). Dynamic dymn10: 10.6M, 0.58 GMACs, mAP 47.7."
+input: "32 kHz mono, 128 mel bands, 10 ms hop"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "47.1"
+    dataset: AudioSet eval
+    source: https://github.com/fschmid56/EfficientAT
+speed:
+  - device: "M3 Mac, host CPU (frame-level mn10 from PretrainedSED)"
+    value: "12.4 ms per 2.6 s chunk"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+    note: "planning figure"
+status: candidate
+test_priority: high
+pick: [cpu]
+summary:
+  en: "A MobileNetV3 tagger with near-transformer accuracy (mAP 47.1) at 4.9M parameters. Choose it as the desktop gate, or on a phone where you can afford a bit more than mn04."
+  ar: "مصنِّف مبني على MobileNetV3 بدقة تقارب المحوّلات (mAP 47.1) بـ4.9 مليون معامل. اختره بوابةً على الحاسوب، أو على هاتف يحتمل أكثر قليلًا من mn04."
+caveats:
+  en: "PyTorch only; export and the mel front-end are on you. Clip-level output, so for timestamps run it on short overlapping windows or use the frame-level PretrainedSED version."
+  ar: "متاح بصيغة PyTorch فقط، والتصدير وحساب طيف mel عليك. يُخرج نتيجة لكل مقطع، فلتحديد التوقيت شغّله على نوافذ قصيرة متداخلة أو استخدم نسخة PretrainedSED ذات المخرجات لكل إطار."

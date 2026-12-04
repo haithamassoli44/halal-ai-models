@@ -1,0 +1,29 @@
+id: bumble-private-detector
+name: Bumble Private Detector
+category: nsfw
+subtask: classifier
+org: Bumble
+year: 2022
+links:
+  code: https://github.com/bumble-tech/private-detector
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on Bumble's internal dataset of lewd images."
+input: "RGB image"
+formats: [tensorflow]
+runs_on:
+  phone: ok
+  browser: "?"
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "EfficientNet-v2 classifier that Bumble built to blur unsolicited lewd photos in chat. Choose it only as an extra baseline; it was not built for film or video scenes."
+  ar: "مصنف EfficientNet-v2 بنته Bumble لحجب الصور الفاضحة غير المرغوبة في المحادثات. اختره خطَّ أساس إضافيًا فقط؛ فهو لم يُبنَ لمشاهد الأفلام والفيديو."
+caveats:
+  en: "Binary lewd/not-lewd, tuned for explicit selfies; accuracy is only in a whitepaper. TensorFlow SavedModel only, so phone and browser use need your own conversion."
+  ar: "ثنائي (فاضح/غير فاضح) ومضبوط على الصور الذاتية الصريحة؛ دقته منشورة في ورقة بيضاء فقط. متاح بصيغة TensorFlow SavedModel فقط، فاستخدامه على الهاتف والمتصفح يحتاج تحويلًا منك."

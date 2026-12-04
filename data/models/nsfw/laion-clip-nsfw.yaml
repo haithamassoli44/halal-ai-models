@@ -1,0 +1,32 @@
+id: laion-clip-nsfw
+name: LAION CLIP-based NSFW Detector
+category: nsfw
+subtask: classifier
+org: LAION (Christoph Schuhmann)
+year: 2022
+links:
+  code: https://github.com/LAION-AI/CLIP-based-NSFW-Detector
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "license.md is MIT (GitHub shows NOASSERTION). The head was trained on CLIP embeddings of LAION web images; Naqi's test-set plan deliberately excludes LAION originals."
+size:
+  file_mb: 1.1
+  note: "Autokeras head for CLIP ViT-L/14 embeddings (B/32 head 0.2 MB, H/14 head 22 MB). The CLIP image encoder itself is hundreds of MB."
+input: "CLIP image embedding (768-d for ViT-L/14, 512-d for B/32)"
+formats: [keras, pytorch]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A tiny head that turns a CLIP image embedding into an NSFW score. Choose it when your pipeline already computes CLIP embeddings, for example for zero-shot gender or scene labels, so the NSFW check is almost free."
+  ar: "طبقة صغيرة تحوّل تضمين CLIP للصورة إلى درجة NSFW. اخترها إن كانت سلسلتك تحسب تضمينات CLIP أصلًا، مثلًا لتصنيف الجنس أو المشهد بلا تدريب، فيصبح فحص NSFW شبه مجاني."
+caveats:
+  en: "No published accuracy, binary output, built for filtering web-scale datasets rather than video. Running CLIP ViT-L/14 only for this is expensive."
+  ar: "لا دقة منشورة له، ومخرجه ثنائي، وصُمّم لتصفية مجموعات بيانات الويب الضخمة لا الفيديو. تشغيل CLIP ViT-L/14 لأجله وحده مكلف."

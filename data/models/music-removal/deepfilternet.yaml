@@ -1,0 +1,31 @@
+id: deepfilternet
+name: DeepFilterNet 2 / 3
+category: music-removal
+subtask: speech-enhancement
+org: Schröter et al. (FAU Erlangen)
+year: 2023
+links:
+  code: https://github.com/Rikorose/DeepFilterNet
+  paper: https://arxiv.org/abs/2305.08227
+  onnx: https://huggingface.co/kimtos-labs/denoiser-dfn3
+license:
+  code: MIT OR Apache-2.0
+  weights: MIT OR Apache-2.0
+  class: permissive
+  note: "The README says all code and model weights in the repo are dual-licensed MIT or Apache-2.0. Trained on speech and noise datasets, not music."
+input: "48 kHz mono, streaming"
+formats: [pytorch, onnx, cpp]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A real-time, full-band (48 kHz) speech enhancer with permissive code and weights, shipped as a Rust binary, a LADSPA plug-in and Python. Try it for live noise reduction on speech; it is not a music remover."
+  ar: "محسّن كلام يعمل في الزمن الحقيقي على كامل النطاق (48 kHz)، بشيفرة وأوزان مرخّصة بتساهل، ومتاح كبرنامج Rust وإضافة LADSPA ومكتبة Python. جرّبه لإزالة الضجيج من الكلام حيًا، فهو ليس أداة لإزالة الموسيقى."
+caveats:
+  en: "It is trained to treat everything that is not speech as noise. So it also removes sound effects, its behaviour on music and singing is uncharacterised, and Naqi rejected this class of model for music removal. Community ONNX builds keep the STFT outside the graph."
+  ar: "مدرّب على اعتبار كل ما ليس كلامًا ضجيجًا، فيحذف المؤثرات الصوتية أيضًا، وسلوكه مع الموسيقى والغناء غير مدروس، وقد رفض نقي هذا النوع من النماذج لإزالة الموسيقى. ونسخ ONNX المجتمعية تُبقي تحويل STFT خارج الشبكة."

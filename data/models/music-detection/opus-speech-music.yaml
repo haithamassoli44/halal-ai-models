@@ -1,0 +1,32 @@
+id: opus-speech-music
+name: Opus encoder speech/music classifier
+category: music-detection
+subtask: speech-music
+org: Xiph.Org (Valin et al.)
+links:
+  code: https://github.com/xiph/opus
+  demo: https://people.xiph.org/~xiphmont/demo/opus/demo3.shtml
+  docs: https://github.com/jzombi/opus_sm
+license:
+  code: BSD-3-Clause
+  weights: BSD-3-Clause
+  class: permissive
+  note: "Part of libopus. The opus_sm tool that exposes the probability has no stated licence."
+size:
+  note: "A tiny neural network inside the Opus encoder."
+input: "48 kHz PCM fed to the Opus encoder; one value per frame"
+formats: [cpp]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The Opus encoder already computes a per-frame music probability to choose its coding mode. Use it as a near-free baseline to compare real gates against."
+  ar: "مشفِّر Opus يحسب أصلًا احتمال الموسيقى لكل إطار ليختار طريقة الترميز. استخدمه خط أساس شبه مجاني تقارن به البوابات الحقيقية."
+caveats:
+  en: "Built to pick a codec mode, not to find music under speech; no published accuracy. You need to patch or wrap the encoder (as opus_sm does) to read the value."
+  ar: "صُمِّم لاختيار طريقة الترميز لا لكشف الموسيقى تحت الكلام، ولا توجد له أرقام دقة منشورة. وتحتاج إلى تعديل المشفِّر أو تغليفه (كما يفعل opus_sm) لقراءة القيمة."

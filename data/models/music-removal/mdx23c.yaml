@@ -1,0 +1,39 @@
+id: mdx23c
+name: MDX23C-8KFFT-InstVoc HQ
+category: music-removal
+subtask: vocal-separation
+org: UVR team, on ZFTurbo's MDX23C (TFC-TDF-UNet v3) architecture
+year: 2023
+links:
+  code: https://github.com/ZFTurbo/Music-Source-Separation-Training
+  weights: https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models
+  paper: https://arxiv.org/abs/2306.09382
+license:
+  code: MIT
+  weights: none stated
+  class: unclear
+  note: "The weights are hosted in TRvlvr/model_repo, which has no licence file. The training data is not disclosed. ZFTurbo's own MDX23C vocal checkpoint (Multisong vocals 10.17 dB) is in the MSST pretrained list, also with no weights licence."
+size:
+  file_mb: 448
+  note: "448 MB PyTorch .ckpt (InstVoc HQ and HQ_2). No ONNX build found."
+input: "44.1 kHz stereo, 8K FFT"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "10.36 dB (instrumental 16.66 dB) for 8K FFT v2"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+status: candidate
+test_priority: medium
+summary:
+  en: "A large convolutional (TFC-TDF-UNet v3) vocal/instrumental model, between MDX-Net and the RoFormers in quality. Choose it on a GPU if you want no attention layers and better vocals than htdemucs."
+  ar: "نموذج التفافي كبير (TFC-TDF-UNet v3) لفصل الأصوات عن الموسيقى، تقع جودته بين MDX-Net وRoFormer. اختره على بطاقة رسوميات إن أردت نموذجًا بلا طبقات انتباه وأصواتًا أنقى من htdemucs."
+caveats:
+  en: "At 448 MB it is too big for phones and browsers. Naqi dropped it from its phone plan for that reason."
+  ar: "حجمه 448 MB، وهو كبير جدًا على الهواتف والمتصفحات، ولهذا أسقطه نقي من خطته للهاتف."

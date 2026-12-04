@@ -1,0 +1,36 @@
+id: mediapipe-face-detector
+name: MediaPipe Face Detector task
+category: face-detection
+subtask: platform-api
+org: Google (MediaPipe)
+year: 2023
+links:
+  docs: https://developers.google.com/edge/mediapipe/solutions/vision/face_detector
+  code: https://github.com/google-ai-edge/mediapipe
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  file_mb: 0.23
+  note: "With the default BlazeFace short-range model; full-range is 1.08 MB"
+input: "Image, video or live stream; the model sets the resolution (128 or 192 px)"
+formats: [mediapipe, tflite]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: ok
+speed:
+  - device: "Pixel 6, CPU / GPU, short-range model"
+    value: "2.94 ms / 7.41 ms"
+    source: https://developers.google.com/edge/mediapipe/solutions/vision/face_detector
+status: candidate
+test_priority: medium
+summary:
+  en: "The ready-made MediaPipe Tasks wrapper that runs BlazeFace on Android, iOS, web, Python and Flutter with one API. Choose it for a quick cross-platform prototype; load the full-range model for anything but selfies."
+  ar: "غلاف جاهز من MediaPipe Tasks يشغّل BlazeFace على أندرويد وiOS والويب وPython وFlutter بواجهة واحدة. اختره لنموذج أولي سريع متعدد المنصات، وحمّل نموذج full-range لكل ما ليس صورة سيلفي."
+caveats:
+  en: "Accuracy is that of the BlazeFace model you load (see blazeface-short and blazeface-full-range). No tracking IDs."
+  ar: "دقته هي دقة نموذج BlazeFace الذي تحمّله (انظر blazeface-short وblazeface-full-range). لا يعطي معرّفات تتبع."

@@ -1,0 +1,33 @@
+id: yolo26n-face
+name: YOLO-face family (YOLO11 / 12 / 26, akanametov)
+category: face-detection
+subtask: face
+org: akanametov (now YapaLab)
+year: 2026
+links:
+  code: https://github.com/akanametov/yolo-face
+  weights: https://github.com/akanametov/yolo-face/releases
+license:
+  code: GPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Ultralytics-trained weights are AGPL in practice; an enterprise licence is offered. Trained on WIDER FACE."
+size:
+  file_mb: 5.9
+  note: "yolo26n-face.pt. yolov11n-face is 5.5 MB (.pt) / 10.6 MB (ONNX); yolov12n-face ONNX 10.6 MB; s/m/l sizes also released."
+input: "640×640"
+formats: [pytorch, onnx]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "The most up-to-date face YOLOs, including YOLO26n-face, with matching person models in the same release. Choose it to test whether newer YOLO backbones beat YOLOv8n-face on small faces."
+  ar: "أحدث نماذج YOLO للوجوه، ومنها YOLO26n-face، مع نماذج أشخاص مقابلة في الإصدار نفسه. اختره لتختبر هل تتفوق أعمدة YOLO الأحدث على YOLOv8n-face في الوجوه الصغيرة."
+caveats:
+  en: "No numeric WIDER FACE results are published (plots only). AGPL."
+  ar: "لا توجد نتائج رقمية منشورة على WIDER FACE (رسوم بيانية فقط). الترخيص AGPL."

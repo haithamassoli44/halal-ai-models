@@ -1,0 +1,39 @@
+id: pyannote-segmentation-3
+name: pyannote segmentation-3.0
+category: music-detection
+subtask: vad
+org: pyannote (Bredin et al.)
+year: 2023
+links:
+  weights: https://huggingface.co/pyannote/segmentation-3.0
+  code: https://github.com/pyannote/pyannote-audio
+  onnx: https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-segmentation-models
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Hugging Face download is gated behind accepting the conditions."
+size:
+  params_m: 1.5
+  file_mb: 5.9
+input: "16 kHz mono, 10 s windows"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: speech F1
+    value: "89.7"
+    dataset: InaGVAD test (French TV and radio)
+    source: https://github.com/ina-foss/inaVAMOS
+status: candidate
+test_priority: low
+summary:
+  en: "A speaker-segmentation model that also gives speech activity and overlapped speech. Choose it as a second 'no speech here' check before muting a stretch, if you already use pyannote."
+  ar: "نموذج لتقسيم المتكلمين يعطي أيضًا نشاط الكلام والكلام المتداخل. اختره فحصًا ثانيًا لـ«لا كلام هنا» قبل كتم مقطع، إن كنت تستخدم pyannote أصلًا."
+caveats:
+  en: "Not a music detector. Lower precision than Silero on broadcast audio in INA's table."
+  ar: "ليس كاشفًا للموسيقى. دقته (precision) أدنى من Silero على صوت البثّ في جدول INA."

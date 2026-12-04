@@ -1,0 +1,39 @@
+id: shieldgemma-2
+name: ShieldGemma 2 (4B)
+category: nsfw
+subtask: vlm-guard
+org: Google
+year: 2025
+links:
+  weights: https://huggingface.co/google/shieldgemma-2-4b-it
+license:
+  code: Gemma Terms of Use
+  weights: Gemma Terms of Use
+  class: custom
+  note: "Custom Gemma terms with a prohibited-use policy; commercial use is allowed. Gated download."
+size:
+  params_m: 4000
+  file_mb: 8600
+  note: "bf16 safetensors (two shards)"
+input: "image + policy text"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: "no"
+  gpu: ok
+  server: good
+quality:
+  - metric: optimal F1, sexually explicit
+    value: "88.6 (Gemma 3 4B: 82.5)"
+    dataset: Google's internal benchmark
+    source: https://huggingface.co/google/shieldgemma-2-4b-it
+status: candidate
+test_priority: medium
+pick: [server]
+summary:
+  en: "Google's image safety judge built on Gemma 3 4B, answering yes/no against a written policy (sexually explicit, dangerous, violence). Choose it on a server to double-check keyframes or flagged spans, and try a custom policy that describes immodest dress."
+  ar: "حَكَم أمان للصور من Google مبني على Gemma 3 4B، يجيب بنعم أو لا وفق سياسة مكتوبة (جنسي صريح، خطير، عنف). اختره على خادم لمراجعة الإطارات المفتاحية أو المقاطع المُعلَّمة، وجرّب سياسة مخصّصة تصف اللباس غير المحتشم."
+caveats:
+  en: "Far slower per image than a classifier, even on a GPU, so use it on a few frames, not every frame. Its built-in policy is about explicit content; whether a custom modesty policy works is untested."
+  ar: "أبطأ بكثير من المصنفات لكل صورة حتى على بطاقة رسوميات، فاستخدمه على إطارات قليلة لا على كل إطار. سياسته المدمجة تخص المحتوى الصريح، ونجاح سياسة احتشام مخصّصة لم يُختبر."

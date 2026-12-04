@@ -1,0 +1,52 @@
+id: yolox-m
+name: YOLOX-M
+category: person-segmentation
+subtask: detection
+org: Megvii
+year: 2021
+links:
+  code: https://github.com/Megvii-BaseDetection/YOLOX
+  paper: https://arxiv.org/abs/2107.08430
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+size:
+  params_m: 25.3
+  file_mb: 50.8
+  note: "Core ML fp16 as converted by Sitr; the .pth is 203 MB"
+input: "640×640 upstream; Sitr tried 640×384 and 1280×768"
+formats: [pytorch, onnx, coreml, ncnn, openvino]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: person recall (IoU ≥ 0.5)
+    value: "87.1 % at 1280×768"
+    dataset: Sitr COCO person-recall set
+    note: "small 80.5 %, back 97.6 %, partial 87.7 %"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+  - metric: COCO box mAP50-95
+    value: "46.9"
+    dataset: COCO val2017
+    source: https://github.com/Megvii-BaseDetection/YOLOX
+speed:
+  - device: "M3 Mac, Core ML, Neural Engine, 1280×768 (noisy run)"
+    value: "44.2 ms p50"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr
+status: rejected
+test_priority: low
+summary:
+  en: "The larger YOLOX. Choose it only for offline jobs on a GPU where two extra points of recall over YOLOX-S are worth about 2.5× the compute."
+  ar: "النسخة الأكبر من YOLOX. لا تختره إلا للمعالجة المسبقة على بطاقة رسوميات، حين تستحق نقطتان إضافيتان من الاستدعاء فوق YOLOX-S كلفةَ حساب أكبر بنحو 2.5 مرة."
+caveats:
+  en: "Rejected by Sitr: 50.8 MB and about 2.5× the compute of YOLOX-S for +2 points of recall."
+  ar: "رفضه Sitr: حجمه 50.8 ميغابايت ويكلف نحو 2.5 ضعف حساب YOLOX-S مقابل نقطتين فقط من الاستدعاء."

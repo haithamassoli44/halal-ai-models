@@ -1,0 +1,29 @@
+id: mtcnn
+name: MTCNN
+category: face-detection
+subtask: face
+org: Zhang et al.
+year: 2016
+links:
+  code: https://github.com/timesler/facenet-pytorch
+  paper: https://arxiv.org/abs/1604.02878
+license:
+  code: MIT
+  weights: none stated
+  class: unclear
+  note: "Weights are ported from the original authors' release, which states no licence."
+formats: [pytorch, tensorflow]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A classic three-stage cascade still found in many face-recognition tutorials (facenet-pytorch, ipazc/mtcnn). Listed for completeness; modern single-shot detectors are faster and find more small faces."
+  ar: "سلسلة كلاسيكية من ثلاث مراحل ما زالت في كثير من دروس التعرف على الوجوه (facenet-pytorch وipazc/mtcnn). مذكورة للاكتمال، فالكواشف الحديثة أحادية المرور أسرع وتلتقط وجوهًا صغيرة أكثر."
+caveats:
+  en: "Its run time grows with the number of faces, which hurts on crowds. Weights have no clear licence."
+  ar: "يزداد زمن تشغيله مع عدد الوجوه، وهذا يضر في الحشود. ولا ترخيص واضحًا لأوزانه."

@@ -1,0 +1,43 @@
+id: centerface
+name: CenterFace
+category: face-detection
+subtask: face
+org: Star-Clouds
+year: 2019
+links:
+  code: https://github.com/Star-Clouds/CenterFace
+  paper: https://arxiv.org/abs/1911.03599
+  demo: https://github.com/ORB-HD/deface
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on WIDER FACE. Naqi's Android plan flagged possible InsightFace annotation contamination (landmark labels)."
+size:
+  file_mb: 7.3
+  note: "ONNX in the repo"
+input: "Any size (anchor-free)"
+formats: [onnx, ncnn, mnn]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP
+    value: "0.875 (easy 0.935, medium 0.924)"
+    dataset: WIDER FACE val
+    source: https://github.com/Star-Clouds/CenterFace
+speed:
+  - device: "RTX 2080 Ti, VGA / 1080p"
+    value: "5.5 ms / 8.7 ms"
+    source: https://github.com/Star-Clouds/CenterFace
+status: candidate
+test_priority: high
+summary:
+  en: "A 7 MB anchor-free detector with an unusually strong hard-set result for its size, under MIT; it powers the deface anonymiser CLI. The best permissive candidate for small faces on desktop and GPU."
+  ar: "كاشف بحجم 7 MB بلا مراسٍ، نتيجته على WIDER hard قوية على غير المعتاد لحجمه، وترخيصه MIT، وعليه تعتمد أداة إخفاء الوجوه deface. أفضل مرشح متساهل الترخيص للوجوه الصغيرة على الحاسوب وبطاقات الرسوميات."
+caveats:
+  en: "The repo has not been updated since 2021. Naqi listed it as a fallback only if YuNet misses hard faces. Its WIDER numbers come from the authors and have not been reproduced here."
+  ar: "لم يُحدَّث المستودع منذ 2021. أدرجه Naqi بديلًا فقط إن فاتت YuNet الوجوه الصعبة. أرقامه على WIDER من مؤلفيه ولم نُعِد قياسها."

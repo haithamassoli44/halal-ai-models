@@ -1,0 +1,31 @@
+id: fdlite
+name: FDLite
+category: face-detection
+subtask: face
+org: academic (arXiv 2406.19107)
+year: 2024
+links:
+  paper: https://arxiv.org/abs/2406.19107
+license:
+  code: not published
+  weights: not published
+  class: unclear
+size:
+  params_m: 0.26
+  note: "from the paper (secondary source)"
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: "?"
+  gpu: "?"
+  server: "?"
+quality:
+  - metric: WIDER FACE hard AP
+    value: "82.2 (easy 92.3, medium 89.8)"
+    dataset: WIDER FACE val (paper; not re-checked)
+    source: https://arxiv.org/abs/2406.19107
+status: candidate
+test_priority: low
+summary:
+  en: "A 0.26M-parameter research detector whose reported hard-set AP rivals SCRFD-10G. Watch it, but code and weights are not confirmed public."
+  ar: "كاشف بحثي بـ 0.26 مليون معامل، نتيجته المعلنة على WIDER hard تقارب SCRFD-10G. راقبه، لكن لم يثبت نشر شيفرته وأوزانه."

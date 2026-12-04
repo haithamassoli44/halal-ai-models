@@ -1,0 +1,61 @@
+id: uvr-mdx-net-3-9662
+name: UVR MDX-Net 3_9662 (and 9482, 1_9703, 2_9682)
+category: music-removal
+subtask: vocal-separation
+org: UVR team (KUIELab MDX-Net architecture)
+year: 2022
+links:
+  code: https://github.com/Anjok07/ultimatevocalremovergui
+  weights: https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models
+  paper: https://arxiv.org/abs/2111.12203
+  onnx: https://k2-fsa.github.io/sherpa/onnx/source-separation/models.html
+  coreml: https://huggingface.co/gyoom/UVR-MDX-CoreML
+license:
+  code: MIT (UVR GUI)
+  weights: none stated
+  class: unclear
+  note: "TRvlvr/model_repo has no licence file; the UVR authors ask for credit. The training data is not disclosed."
+size:
+  params_m: 7.4
+  file_mb: 30
+  note: "29.7 MB ONNX fp32. 9482 is a 30 MB twin; its Core ML fp16 port is about 15 MB."
+input: "44.1 kHz stereo spectrogram, 5.92 s windows (n_fft 6144, STFT outside the graph)"
+formats: [onnx, coreml]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: speech SI-SDR vs htdemucs
+    value: "+1.80 dB (SIR +2.46 dB)"
+    dataset: Naqi, 8 speech-over-music mixes at -5 to +10 dB (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - metric: music left in a 4.5-minute vlog
+    value: "32.2 s (htdemucs 5.85 s), mostly singing"
+    dataset: Naqi vlog, YAMNet as judge
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-t0.md
+  - metric: singing kept (projection fraction, mean)
+    value: "0.456 (htdemucs 0.347)"
+    dataset: Naqi, 48 sung mixes
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-t0.md
+speed:
+  - device: "Galaxy S23, ORT CPU EP 6 threads, screen on"
+    value: "418 ms per second of audio (htdemucs 673); 0.79 GB peak RSS"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - device: "Apple M3, ORT CPU, full 191 s song"
+    value: "37.5 s, the same as htdemucs, with about 18% less memory"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-EnBXjdgQ9X0.md
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: high
+summary:
+  en: "The smallest MDX-Net vocal models (30 MB, 7.4M params): on a Galaxy S23 it is about 1.6x faster than htdemucs and scores better on speech. Choose it as the next phone model to try after htdemucs; Naqi still owes it a listening test."
+  ar: "أصغر نماذج الأصوات في عائلة MDX-Net (30 MB و7.4 مليون معامل)، وهو أسرع من htdemucs بنحو 1.6 مرة على Galaxy S23 وأفضل منه في جودة الكلام. اختره أول نموذج تجرّبه على الهاتف بعد htdemucs، فنقي لم يُجرِ عليه اختبار استماع بعد."
+caveats:
+  en: "It narrowly failed Naqi's bar: 0.59 dB worse than htdemucs when the music is quiet (+10 dB speech), and 5.5x more residual music on a real vlog, mostly singing. Mac timings did not predict the phone: there it cost 2.6x htdemucs, while on the S23 it cost 0.4-0.6x. The sibling 9482 model was rejected."
+  ar: "أخفق بفارق ضئيل في معيار نقي: أسوأ من htdemucs بـ 0.59 dB حين تكون الموسيقى خافتة (الكلام أعلى بـ 10 dB)، وترك موسيقى متبقية أكثر بـ 5.5 ضعف في مقطع حقيقي، معظمها غناء. ولم تتنبأ قياسات الماك بأدائه على الهاتف: كلّف هناك 2.6 ضعف htdemucs، وعلى S23 كلّف بين 0.4 و0.6 ضعف فقط. ورُفض النموذج الشقيق 9482."

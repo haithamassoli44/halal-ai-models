@@ -1,0 +1,54 @@
+id: siglip2-zero-shot
+name: SigLIP2 zero-shot on body crops (base-patch16-256)
+category: gender-recognition
+subtask: zero-shot
+org: Google DeepMind
+year: 2025
+links:
+  weights: https://huggingface.co/google/siglip2-base-patch16-256
+  onnx: https://huggingface.co/onnx-community/siglip2-base-patch16-256-ONNX
+  paper: https://arxiv.org/abs/2502.14786
+  docs: https://github.com/haithamassoli/mubah/blob/main/docs/spikes/notes.md
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Pre-trained on Google's WebLI web data, which is not published."
+size:
+  params_m: 375
+  note: "image + text towers; the image tower is about 93M. Text prompts are embedded once, so only the image tower runs per crop. Larger so400m and giant variants exist."
+input: "Person (body) crop, 256 px; 12 prompts: 3 male ('a photo of a man', 'a man', 'an adult man') vs 9 non-male (woman, girl, boy, child, elderly woman, person seen from behind…)"
+formats: [pytorch, safetensors, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: women/non-male shown / men passed (fail-safe gate, p_male > 0.85)
+    value: "0 leaks / 100 % men passed"
+    dataset: "Mubah calibration set: 35 Wikimedia Commons portraits (16 male, 19 non-male); also 0 leaks on 96 px and 48 px JPEG-q30 copies"
+    source: https://github.com/haithamassoli/mubah/blob/main/docs/spikes/notes.md
+    note: "a tiny set; women-only mode threshold is uncalibrated"
+  - metric: unblurred-woman frames (release bar, Balanced preset)
+    value: "0"
+    dataset: "Mubah eval clips (3 synthetic, 2 real NASA clips judged frame by frame)"
+    source: https://github.com/haithamassoli/mubah/blob/main/eval/README.md
+speed:
+  - device: "M3 Mac, PyTorch MPS fp32, batch 8 (noisy under thermal load)"
+    value: "about 29 crops/s"
+    source: https://github.com/haithamassoli/mubah/blob/main/docs/spikes/notes.md
+used_in:
+  - project: Mubah
+    role: shipped
+    link: https://github.com/haithamassoli/mubah/blob/main/docs/decisions.md
+status: shipped
+test_priority: high
+pick: [gpu, server]
+summary:
+  en: "A general Apache-licensed image-text encoder asked 'man or not?' on whole-person crops, so it still works for back views and hidden faces. Shipped in Mubah as a fail-safe gate; our pick on Apple silicon, GPUs and servers."
+  ar: "مُرمِّز عام للصور والنصوص بترخيص Apache، يُسأل «رجل أم لا؟» على صورة الشخص كاملًا، فيعمل مع الظهر والوجوه المخفية. مستخدم في Mubah بوابةً آمنة عند الشك؛ واختيارنا على Apple silicon وبطاقات الرسوميات والخوادم."
+caveats:
+  en: "Calibrated on only 35 images, so real-world leak rates are unknown. By design it covers back-turned men too. Unreliable on cartoons. The threshold was set in fp32; re-check it before switching to fp16. Naqi's plan also lists a SigLIP2 B/32 + linear probe (estimated 21 ms int8 on a host CPU), never built."
+  ar: "ضُبطت عتبته على 35 صورة فقط، فنسبة التسريب في الواقع غير معروفة. وهو يغطي أيضًا، عن قصد، الرجال الذين يولّون ظهورهم. غير موثوق مع الرسوم المتحركة. ضُبطت العتبة بدقة fp32، فأعد فحصها قبل الانتقال إلى fp16. وتذكر خطة Naqi أيضًا رأس تصنيف خطيًا فوق SigLIP2 B/32 (يُقدَّر بـ 21 ms بدقة int8 على معالج الحاسوب)، ولم يُبنَ."

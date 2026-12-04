@@ -1,0 +1,37 @@
+id: mobilenetv4-s-nsfw
+name: MobileNetV4-Conv-S NSFW (taufiqdp)
+category: nsfw
+subtask: classifier
+org: taufiqdp
+year: 2024
+links:
+  weights: https://huggingface.co/taufiqdp/mobilenetv4_conv_small.e2400_r224_in1k_nsfw_classifier
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Empty model card: training data and classes are undocumented upstream. Naqi's plan reports the same five classes as GantMan."
+size:
+  params_m: 2.5
+  file_mb: 10
+  note: "fp32 ONNX in the repo"
+input: "224x224"
+formats: [pytorch, safetensors, onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+speed:
+  - device: "Mac host CPU, ONNX Runtime INT8"
+    value: "1.7 ms/frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+status: candidate
+test_priority: high
+summary:
+  en: "A modern MobileNetV4-Small backbone fine-tuned for NSFW, about 4x cheaper than the GantMan gate. Choose it as the first candidate to replace GantMan on phones, once its accuracy is measured."
+  ar: "عمود فقري حديث من MobileNetV4-Small مضبوط على NSFW، أرخص بنحو 4 مرات من بوابة GantMan. اختره أول مرشح لاستبدال GantMan على الهواتف، بعد قياس دقته."
+caveats:
+  en: "No accuracy has been published, and the model card is empty. Naqi notes it should be re-exported at opset 17 or higher for per-channel INT8."
+  ar: "لم تُنشر له أي دقة، وبطاقة النموذج فارغة. يذكر Naqi أنه يحتاج إعادة تصدير بـ opset 17 أو أعلى ليُكمَّم INT8 لكل قناة."

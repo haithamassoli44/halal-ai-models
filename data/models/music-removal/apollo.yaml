@@ -1,0 +1,34 @@
+id: apollo
+name: Apollo (audio restoration, not a separator)
+category: music-removal
+subtask: speech-enhancement
+org: Kai Li et al. (Tsinghua University)
+year: 2024
+links:
+  code: https://github.com/JusperLee/Apollo
+  weights: https://huggingface.co/JusperLee/Apollo
+  paper: https://arxiv.org/abs/2409.08514
+license:
+  code: CC-BY-SA-4.0
+  weights: CC-BY-SA-4.0
+  class: copyleft
+  note: "The repo LICENSE and the Hugging Face tag are both CC BY-SA 4.0 (share-alike)."
+size:
+  file_mb: 63.5
+  note: "63.5 MB pytorch_model.bin."
+input: "44.1 kHz music or vocals (chunked)"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A band-sequence model that restores audio damaged by lossy compression. It does not remove music; use it after separation to repair artefacts in the kept vocals."
+  ar: "نموذج يرمّم الصوت المتضرّر من الضغط الفاقد للبيانات. لا يزيل الموسيقى، بل يُستخدم بعد الفصل لإصلاح التشوهات في الصوت البشري المتبقي."
+caveats:
+  en: "Naqi rejected it as the wrong task. Restoring a separated stem has not been tested by anyone we know."
+  ar: "رفضه نقي لأنه لمهمة أخرى. ولم يختبر أحد نعرفه ترميم مسار صوتي بعد فصله."

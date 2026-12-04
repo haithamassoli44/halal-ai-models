@@ -1,0 +1,38 @@
+id: grounding-dino
+name: Grounding DINO T / B
+category: person-segmentation
+subtask: open-vocab
+org: IDEA Research
+year: 2023
+links:
+  code: https://github.com/IDEA-Research/GroundingDINO
+  paper: https://arxiv.org/abs/2303.05499
+  onnx: https://huggingface.co/onnx-community/grounding-dino-tiny-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  file_mb: 719
+  note: "tiny fp32 ONNX (int8 204 MB)"
+input: "image + text prompt"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: no
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO zero-shot box AP (T)
+    value: "48.4"
+    dataset: COCO val2017
+    source: https://github.com/IDEA-Research/GroundingDINO
+status: candidate
+test_priority: low
+summary:
+  en: "A strong text-prompted detector ('woman', 'man in a thobe'). Too slow for live use; choose it for offline labelling or for distilling a small detector."
+  ar: "كاشف قوي يعمل بالوصف النصي («امرأة»، «رجل بثوب»). بطيء جدًا للاستخدام المباشر؛ اختره لتوسيم البيانات مسبقًا أو لتقطير كاشف صغير."
+caveats:
+  en: "Hundreds of MB and slow per frame. Grounding DINO 1.5/1.6 are API-only."
+  ar: "حجمه مئات الميغابايت وبطيء لكل إطار. ونسختا Grounding DINO 1.5 و1.6 متاحتان عبر واجهة برمجية فقط."

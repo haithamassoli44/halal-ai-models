@@ -1,0 +1,42 @@
+id: rtmdet
+name: RTMDet tiny / s / m (detect)
+category: person-segmentation
+subtask: detection
+org: OpenMMLab
+year: 2022
+links:
+  code: https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet
+  paper: https://arxiv.org/abs/2212.07784
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+size:
+  params_m: 4.8
+  note: "tiny; s 8.89M, m 24.7M. MMPose also ships a person-only RTMDet-nano."
+input: "640×640"
+formats: [pytorch, onnx, ncnn]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (tiny / s / m)
+    value: "41.1 / 44.6 / 49.4"
+    dataset: COCO val2017
+    source: https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet
+speed:
+  - device: "T4 GPU, TensorRT fp16 (tiny / s / m)"
+    value: "2.34 / 2.96 / 6.41 ms"
+    source: https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet
+status: candidate
+test_priority: medium
+summary:
+  en: "OpenMMLab's Apache real-time detector, with mobile backends through MMDeploy; Naqi listed its person-only RTMDet-nano as a candidate. Choose it if you already use the OpenMMLab stack."
+  ar: "كاشف OpenMMLab الفوري بترخيص Apache، وله دعم للهواتف عبر MMDeploy، وأدرج Naqi نسخة RTMDet-nano الخاصة بالأشخاص مرشّحًا. اختره إن كنت تستخدم أدوات OpenMMLab أصلًا."
+caveats:
+  en: "The MMDetection repo has had little activity since 2024; exporting needs MMDeploy."
+  ar: "نشاط مستودع MMDetection قليل منذ 2024، والتصدير يحتاج إلى MMDeploy."

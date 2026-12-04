@@ -1,0 +1,36 @@
+id: boxmot
+name: BoxMOT (StrongSORT, Deep OC-SORT, BoostTrack, BoT-SORT…)
+category: tracking
+subtask: appearance
+org: Mikel Broström
+year: 2020
+links:
+  code: https://github.com/mikel-brostrom/boxmot
+license:
+  code: AGPL-3.0
+  weights: varies (Re-ID models)
+  class: copyleft
+  note: "AGPL-3.0; each Re-ID model keeps its upstream licence."
+size:
+  note: "trackers are tiny; Re-ID backbones (e.g. LightMBN, OSNet) add a CNN per box"
+input: "per-frame detections + crops for Re-ID"
+formats: [pytorch, onnx, cpp]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: MOT17 HOTA (BoT-SORT / StrongSORT / Deep OC-SORT / ByteTrack / OC-SORT)
+    value: "69.68 / 68.05 / 67.95 / 67.68 / 66.44"
+    dataset: MOT17 ablation split (BoxMOT harness)
+    source: https://github.com/mikel-brostrom/boxmot
+status: candidate
+test_priority: low
+summary:
+  en: "A benchmark harness with nine trackers and pluggable Re-ID models under one CLI. Use it to compare appearance trackers offline; ship a permissive implementation instead."
+  ar: "منصة قياس فيها تسعة متتبعات ونماذج Re-ID قابلة للتبديل عبر واجهة أوامر واحدة. استخدمها لمقارنة متتبعات المظهر خارج التطبيق، ثم اشحن تطبيقًا بترخيص متساهل بدلها."
+caveats:
+  en: "AGPL-3.0. Its MOT17 numbers use its own split, so they do not match the papers' test-set figures."
+  ar: "ترخيص AGPL-3.0. وأرقامه على MOT17 من تقسيم خاص به، فلا تطابق أرقام مجموعة الاختبار في الأوراق البحثية."

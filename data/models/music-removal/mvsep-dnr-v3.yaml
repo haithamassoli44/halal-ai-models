@@ -1,0 +1,31 @@
+id: mvsep-dnr-v3
+name: MVSEP DnR v3 models (SCNet Large, Mel-Band, ensemble)
+category: music-removal
+subtask: dialogue-separation
+org: MVSEP team
+year: 2025
+links:
+  web: https://mvsep.com/algorithms/64
+license:
+  code: proprietary service
+  weights: not released
+  class: proprietary
+  note: "A hosted service: your audio is uploaded to a third party."
+input: "uploaded audio files"
+formats: [api]
+runs_on:
+  phone: no
+  browser: no
+  cpu: no
+  gpu: no
+  server: good
+quality:
+  - metric: speech / music / effects SDR
+    value: "12.81 / 10.15 / 11.67 dB (ensemble); SCNet Large speech 12.59 dB"
+    dataset: DnR v3 test (MVSEP leaderboard)
+    source: https://mvsep.com/algorithms/64
+status: candidate
+test_priority: low
+summary:
+  en: "The best published dialogue-separation scores on DnR v3, as a hosted service. Use it as the quality reference for dialogue separation."
+  ar: "أعلى نتائج منشورة في فصل الحوار على DnR v3، كخدمة مستضافة. استخدمها مرجعًا للجودة في فصل الحوار."

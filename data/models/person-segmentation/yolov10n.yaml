@@ -1,0 +1,40 @@
+id: yolov10n
+name: YOLOv10 n / s / m
+category: person-segmentation
+subtask: detection
+org: Tsinghua University (THU-MIG)
+year: 2024
+links:
+  code: https://github.com/THU-MIG/yolov10
+  paper: https://arxiv.org/abs/2405.14458
+  onnx: https://huggingface.co/onnx-community/yolov10n
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Built on the Ultralytics codebase."
+size:
+  params_m: 2.3
+  note: "n; s 7.2M, m 15.4M"
+input: "640×640"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (n / s / m)
+    value: "38.5 / 46.3 / 51.1"
+    dataset: COCO val2017
+    source: https://github.com/THU-MIG/yolov10
+speed:
+  - device: "T4 GPU, TensorRT (n / s / m)"
+    value: "1.84 / 2.49 / 4.74 ms"
+    source: https://github.com/THU-MIG/yolov10
+status: candidate
+test_priority: low
+summary:
+  en: "The first NMS-free YOLO, with a ready transformers.js port. Superseded by YOLO26; only worth a look for an AGPL browser demo."
+  ar: "أول YOLO لا يحتاج NMS، وله نسخة جاهزة لـ transformers.js. تجاوزه YOLO26، ولا يستحق النظر إلا لعرض تجريبي في المتصفح بترخيص AGPL."

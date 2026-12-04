@@ -1,0 +1,42 @@
+id: retinaface-mnet025
+name: RetinaFace MobileNet-0.25
+category: face-detection
+subtask: face
+org: Deng et al. (InsightFace); PyTorch port by biubug6
+year: 2019
+links:
+  code: https://github.com/biubug6/Pytorch_Retinaface
+  paper: https://arxiv.org/abs/1905.00641
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on WIDER FACE with InsightFace's landmark annotations; Naqi's Android plan flagged possible InsightFace-terms contamination."
+size:
+  file_mb: 1.7
+  note: "PyTorch weights from the biubug6 repo"
+input: "Any size (paper numbers at original scale)"
+formats: [pytorch, onnx, ncnn, tflite]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP
+    value: "73.82 (easy 90.70, medium 88.16)"
+    dataset: WIDER FACE val, original scale (biubug6 port)
+    source: https://github.com/biubug6/Pytorch_Retinaface
+  - metric: WIDER FACE hard AP (original MXNet weights)
+    value: "80.99 (easy 88.67, medium 87.09)"
+    dataset: WIDER FACE val
+    source: https://github.com/biubug6/Pytorch_Retinaface
+status: candidate
+test_priority: medium
+summary:
+  en: "The classic light RetinaFace with 5 landmarks and many community ports (ncnn, TFLite). A reasonable MIT-coded fallback on phones, but SCRFD-2.5G is better at a similar cost."
+  ar: "نسخة RetinaFace الخفيفة الكلاسيكية مع 5 نقاط معالم ومنافذ مجتمعية كثيرة (ncnn وTFLite). بديل معقول على الهاتف بترخيص MIT، لكن SCRFD-2.5G أفضل منه بكلفة مماثلة."
+caveats:
+  en: "Naqi's Android plan did not pursue it because the training annotations may carry InsightFace terms. Numbers differ between the port and the original weights."
+  ar: "لم تعتمده خطة Naqi على أندرويد لأن تعليقات التدريب قد تخضع لشروط InsightFace. وتختلف الأرقام بين النسخة المنقولة والأوزان الأصلية."

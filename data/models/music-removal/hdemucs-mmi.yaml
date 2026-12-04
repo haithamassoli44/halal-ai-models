@@ -1,0 +1,42 @@
+id: hdemucs-mmi
+name: Hybrid Demucs v3 (hdemucs_mmi)
+category: music-removal
+subtask: vocal-separation
+org: Meta AI
+year: 2021
+links:
+  code: https://github.com/facebookresearch/demucs
+  paper: https://arxiv.org/abs/2111.03600
+license:
+  code: MIT
+  weights: research only (maintainer statement)
+  class: non-commercial
+  note: "The same terms as htdemucs (demucs issue #327). Retrained on MUSDB18-HQ plus 800 songs."
+size:
+  file_mb: 160
+  note: "About 160 MB as ggml f16 (demucs.cpp)."
+input: "44.1 kHz stereo"
+formats: [pytorch, ggml, cpp]
+runs_on:
+  phone: no
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: SDR vs htdemucs
+    value: "-0.45 dB"
+    dataset: published comparison, as cited by Naqi
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/perf-plan-v4.md
+used_in:
+  - project: Naqi (Android)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: rejected
+test_priority: low
+summary:
+  en: "The previous Demucs generation (v3), retrained with extra data. Superseded by htdemucs, so there is little reason to choose it today."
+  ar: "الجيل السابق من Demucs (الإصدار 3) بعد إعادة تدريبه ببيانات إضافية. حلّ htdemucs محله، فلا سبب يُذكر لاختياره اليوم."
+caveats:
+  en: "Naqi rejected it on analysis: dropping the transformer gives at most 1.5x speed for 0.45 dB less SDR, and its BiLSTM runs serially on a phone CPU."
+  ar: "رفضه نقي بناءً على التحليل: الاستغناء عن المحوّل يمنح تسريعًا أقصاه 1.5 ضعف مقابل خسارة 0.45 dB من SDR، وطبقة BiLSTM فيه تعمل تسلسليًا على معالج الهاتف."

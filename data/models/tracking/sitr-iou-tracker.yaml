@@ -1,0 +1,36 @@
+id: sitr-iou-tracker
+name: Sitr IoU tracker (Tracker.swift + JS port)
+category: tracking
+subtask: motion
+org: Sitr
+year: 2026
+links:
+  code: https://github.com/haithamassoli/Sitr
+license:
+  code: GPL-3.0
+  class: copyleft
+size:
+  note: "no model: IoU matching"
+input: "person and face boxes from YOLOX + Vision (app) or YOLOX-Nano + YuNet (extension)"
+formats: [cpp]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+used_in:
+  - project: Sitr (macOS)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr
+  - project: Sitr (browser extension)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr
+status: shipped
+test_priority: low
+summary:
+  en: "Sitr's small IoU tracker, written in Swift for the Mac app and ported to JavaScript for the Chrome extension. It shows that a few dozen lines are enough to keep live screen covers stable."
+  ar: "متتبع IoU صغير كتبه Sitr بلغة Swift لتطبيق الماك ونقله إلى JavaScript لإضافة Chrome. يبيّن أن بضع عشرات من الأسطر تكفي لإبقاء تغطية الشاشة المباشرة مستقرة."
+caveats:
+  en: "No published tracking metric. With 8 fps sampling a new person can be visible for 125–200 ms before the first cover; Sitr covers when unsure and on scene cuts (32×32 luma difference) to compensate."
+  ar: "لا يوجد مقياس تتبع منشور له. ومع أخذ 8 إطارات في الثانية قد يظهر شخص جديد 125–200 ملي ثانية قبل أول تغطية؛ ويعوّض Sitr ذلك بالتغطية عند الشك وعند قطع المشهد (فرق السطوع على شبكة 32×32)."

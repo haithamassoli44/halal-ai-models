@@ -1,0 +1,44 @@
+id: sam2.1-tiny
+name: SAM 2.1 tiny (also small / base+ / large)
+category: person-segmentation
+subtask: promptable-seg
+org: Meta AI
+year: 2024
+links:
+  code: https://github.com/facebookresearch/sam2
+  paper: https://arxiv.org/abs/2408.00714
+  weights: https://huggingface.co/facebook/sam2.1-hiera-tiny
+  onnx: https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on SA-1B and SA-V."
+size:
+  params_m: 38.9
+  note: "tiny; small 46M, base+ 80.8M, large 224.4M"
+input: "1024×1024 image encoder; prompts are boxes, points or masks"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: video J&F (tiny / small / base+ / large)
+    value: "76.5 / 76.6 / 78.2 / 79.5"
+    dataset: SA-V test
+    source: https://github.com/facebookresearch/sam2
+speed:
+  - device: "A100 GPU (tiny / small / base+ / large)"
+    value: "91 / 85 / 64 / 40 FPS"
+    source: https://github.com/facebookresearch/sam2
+status: candidate
+test_priority: high
+summary:
+  en: "Turns a detector's person box into a pixel mask, and in video carries that mask forward frame by frame through occlusions. Choose it for offline jobs where a fast detector seeds people and SAM 2.1 keeps their outlines stable; see the tracking page for the video side."
+  ar: "يحوّل مستطيل الشخص القادم من الكاشف إلى قناع بدقة البكسل، وفي الفيديو يحمل هذا القناع إطارًا بعد إطار حتى مع الحجب. اختره للمعالجة المسبقة حين يحدد كاشف سريع الأشخاص ويحافظ SAM 2.1 على ثبات حدودهم؛ وانظر صفحة التتبع لجانب الفيديو."
+caveats:
+  en: "It does not find people by itself: it needs a prompt (box or point) from a detector. The image encoder is heavy for phones; on iPhone use EdgeTAM instead. Masks can still miss loose clothing edges."
+  ar: "لا يجد الأشخاص بنفسه، بل يحتاج تلقينًا (مستطيلًا أو نقطة) من كاشف. ومشفّر الصورة ثقيل على الهواتف؛ استخدم EdgeTAM على iPhone بدلًا منه. وقد تفوت الأقنعة حوافّ الملابس الفضفاضة."

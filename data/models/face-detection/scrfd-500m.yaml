@@ -1,0 +1,44 @@
+id: scrfd-500m
+name: SCRFD-500M
+category: face-detection
+subtask: face
+org: InsightFace (Guo et al.)
+year: 2021
+links:
+  code: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+  paper: https://arxiv.org/abs/2105.04714
+license:
+  code: MIT
+  weights: InsightFace non-commercial research only
+  class: non-commercial
+  note: "Released weights are for non-commercial research; trained on WIDER FACE."
+size:
+  params_m: 0.57
+  file_mb: 2.5
+  note: "det_500m.onnx from InsightFace buffalo_s (2,524,817 bytes, with keypoints)"
+input: "640×640 (VGA) in the paper; any size works"
+formats: [onnx, pytorch, ncnn, mnn]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP
+    value: "68.51 (easy 90.57, medium 88.12)"
+    dataset: WIDER FACE val
+    source: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+    note: "model without keypoints; the keypoint version shipped as det_500m scores 69.49 hard (easy 90.97, medium 88.44)"
+speed:
+  - device: "AMD Ryzen 3950X, 1 CPU thread, PyTorch, VGA"
+    value: "28.3 ms"
+    source: https://github.com/deepinsight/insightface/tree/master/detection/scrfd
+status: candidate
+test_priority: medium
+summary:
+  en: "InsightFace's smallest SCRFD, about YuNet's size class. Choose it only for private, non-commercial work where you already use InsightFace."
+  ar: "أصغر نماذج SCRFD من InsightFace، في فئة حجم YuNet تقريبًا. لا تختره إلا لعمل خاص غير تجاري تستخدم فيه InsightFace أصلًا."
+caveats:
+  en: "Weights are non-commercial. Its hard-set AP (68.5) is below YuNet's 0.75 in the zoo table, so it gives no reason to accept the licence."
+  ar: "الأوزان لغير الاستخدام التجاري. ونتيجته على مجموعة WIDER hard ‏(68.5) أدنى من YuNet ‏(0.75 في جدول OpenCV Zoo)، فلا مبرر لقبول ترخيصه."

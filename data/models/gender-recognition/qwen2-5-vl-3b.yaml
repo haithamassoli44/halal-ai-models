@@ -1,0 +1,30 @@
+id: qwen2-5-vl-3b
+name: Qwen2.5-VL-3B
+category: gender-recognition
+subtask: vlm
+org: Alibaba Qwen
+year: 2025
+links:
+  weights: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct
+license:
+  code: Qwen Research License
+  weights: Qwen Research License
+  class: non-commercial
+size:
+  params_m: 3750
+input: "Image + question; can return boxes"
+formats: [pytorch, safetensors, ggml, mlx]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A capable small VLM with grounding, but the 3B size carries a research-only licence. Use Qwen3-VL-2B/4B (Apache) instead."
+  ar: "نموذج رؤية ولغة صغير وقادر على تحديد المواضع، لكن نسخة 3B بترخيص للبحث فقط. استعمل Qwen3-VL-2B أو 4B (ترخيص Apache) بدلًا منه."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

@@ -1,0 +1,30 @@
+id: rethinking-par
+name: Rethinking of PAR (strong baselines)
+category: gender-recognition
+subtask: body
+org: Jian Jia et al. (valencebond)
+year: 2021
+links:
+  code: https://github.com/valencebond/Rethinking_of_PAR
+  paper: https://arxiv.org/abs/2107.03576
+license:
+  code: none stated
+  weights: none stated
+  class: unclear
+  note: "No licence in the repo; weights on Google Drive; trained on PA-100K / RAP / PETA (research only)."
+input: "Pedestrian crop, about 256×192 (unverified); ResNet-50 or ViT backbones"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The standard research baseline for pedestrian attribute recognition, including a Female attribute. Useful for training a body-gender head of our own, not for shipping."
+  ar: "خط الأساس البحثي المعتاد للتعرف على سمات المشاة، ومنها سمة «أنثى». مفيد لتدريب رأس خاص بنا لجنس الجسم، لا للاستخدام المباشر في تطبيق."
+caveats:
+  en: "No licence, so the weights cannot be redistributed. Only aggregate mA is reported, not Female accuracy."
+  ar: "بلا ترخيص، فلا يجوز إعادة توزيع الأوزان. ولا يذكر إلا متوسط الدقة على كل السمات، لا دقة سمة «أنثى»."

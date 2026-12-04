@@ -1,0 +1,43 @@
+id: yolov5-face
+name: YOLOv5-Face (n-0.5 to l)
+category: face-detection
+subtask: face
+org: deepcam-cn (Qi et al.)
+year: 2021
+links:
+  code: https://github.com/deepcam-cn/yolov5-face
+  paper: https://arxiv.org/abs/2105.12931
+  weights: https://huggingface.co/qualcomm/YoloV5-Face
+license:
+  code: GPL-3.0
+  weights: GPL-3.0
+  class: copyleft
+  note: "Trained on WIDER FACE."
+size:
+  params_m: 1.73
+  note: "YOLOv5n-face. Family: n-0.5 0.45M, n 1.73M, s 7.08M, m 21.1M, l 46.6M params."
+input: "640×640"
+formats: [pytorch, onnx, ncnn, mnn, tflite]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP (YOLOv5n-face)
+    value: "80.32 (easy 93.74, medium 91.54)"
+    dataset: WIDER FACE val
+    source: https://github.com/deepcam-cn/yolov5-face
+  - metric: WIDER FACE hard AP (n-0.5 / s / m / l)
+    value: "73.82 / 83.03 / 85.28 / 86.13"
+    dataset: WIDER FACE val
+    source: https://github.com/deepcam-cn/yolov5-face
+status: candidate
+test_priority: medium
+summary:
+  en: "Face-tuned YOLOv5 with landmarks, five sizes, many mobile ports, and the best hard-set AP among tiny models (n: 80.3). Choose the n size for phones if GPL is acceptable."
+  ar: "YOLOv5 معدّل للوجوه مع نقاط المعالم، بخمسة أحجام ومنافذ كثيرة للهواتف، وأعلى دقة على WIDER hard بين النماذج الصغيرة جدًا (80.3 لحجم n). اختر حجم n للهاتف إن كان ترخيص GPL مقبولًا."
+caveats:
+  en: "GPL-3.0: any app that ships it must publish its source under GPL. Listed in Naqi's plan (FACE-3) but never tested."
+  ar: "ترخيص GPL-3.0 يلزم أي تطبيق يضمّنه بنشر مصدره بالترخيص نفسه. مدرج في خطة Naqi ‏(FACE-3) ولم يُختبر."

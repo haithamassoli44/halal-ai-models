@@ -1,0 +1,35 @@
+id: bandit
+name: BandIt (DnR v2)
+category: music-removal
+subtask: dialogue-separation
+org: Watcharasupat, Wu, Kumar, Orife, Lerch (Georgia Tech / Netflix)
+year: 2023
+links:
+  code: https://github.com/kwatcharasupat/bandit
+  weights: https://zenodo.org/records/10160698
+  paper: https://arxiv.org/abs/2309.02539
+license:
+  code: Apache-2.0
+  weights: CC-BY-NC-4.0
+  class: non-commercial
+  note: "The Zenodo weights are CC BY-NC 4.0. Trained on DnR v2: English LibriSpeech speech, FMA music and FSD50K effects."
+size:
+  params_m: 25.7
+  file_mb: 310
+  note: "25.7M-82.6M params depending on the band layout; checkpoints are 310-776 MB."
+input: "44.1 kHz"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The first BandIt dialogue/music/effects separator, English-only. Bandit v2 supersedes it with multilingual training and a less restrictive licence."
+  ar: "أول نسخة من فاصل BandIt للحوار والموسيقى والمؤثرات، ومدرّبة على الإنجليزية فقط. حلّ محلها Bandit v2 بتدريب متعدد اللغات وترخيص أقل تقييدًا."
+caveats:
+  en: "Naqi rejected the family on analysis: about 364 GFLOPs against 85 for Hybrid Demucs, about 3.7x slower on a CPU. It reportedly struggles with non-English dialogue. Non-commercial weights."
+  ar: "رفض نقي هذه العائلة بناءً على التحليل: نحو 364 GFLOPs مقابل 85 لـ Hybrid Demucs، أي أبطأ بنحو 3.7 ضعف على المعالج. ويُذكر أنه يتعثر مع الحوار بغير الإنجليزية. وأوزانه غير تجارية."

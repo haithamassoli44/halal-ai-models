@@ -1,0 +1,37 @@
+id: deepghs-anime-face
+name: deepghs anime_face_detection (YOLOv8 n / s)
+category: face-detection
+subtask: anime-face
+org: deepghs (dghs-imgutils)
+year: 2023
+links:
+  weights: https://huggingface.co/deepghs/anime_face_detection
+  code: https://github.com/deepghs/imgutils
+license:
+  code: MIT
+  weights: MIT on the card; AGPL-3.0 in practice
+  class: copyleft
+  note: "The card says MIT, but the models are YOLOv8 trained with Ultralytics. Training set: deepghs/anime_face_detection."
+size:
+  params_m: 3.01
+  note: "n variants; s variants are 11.1M params"
+formats: [onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: F1 (v1.4_n)
+    value: "0.94"
+    dataset: deepghs anime face validation set
+    source: https://huggingface.co/deepghs/anime_face_detection
+status: candidate
+test_priority: medium
+summary:
+  en: "Small ONNX anime face detectors used through the imgutils Python package; a nano model is 3M params. The first thing to try for covering cartoon and anime faces on any device."
+  ar: "كواشف صغيرة لوجوه الأنمي بصيغة ONNX تُستخدم عبر حزمة imgutils في Python، والنسخة النانو 3 ملايين معامل. أول ما يُجرَّب لتغطية وجوه الرسوم المتحركة والأنمي على أي جهاز."
+caveats:
+  en: "Trained on anime illustration; Western cartoons and 3D animation are untested. The same group also publishes anime_person_detection, which suits whole-body covering."
+  ar: "مدرّب على رسوم الأنمي، ولم يُختبر على الرسوم الغربية أو التحريك ثلاثي الأبعاد. وللمجموعة نفسها نموذج anime_person_detection الأنسب لتغطية الجسم كاملًا."

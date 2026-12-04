@@ -1,0 +1,54 @@
+id: dttnet
+name: DTTNet (vocals)
+category: music-removal
+subtask: vocal-separation
+org: Chen, Vekkot, Shukla (Imperial College London)
+year: 2024
+links:
+  code: https://github.com/junyuchen-cjy/DTTNet-Pytorch
+  paper: https://arxiv.org/abs/2309.08684
+license:
+  code: Apache-2.0
+  weights: none stated
+  class: unclear
+  note: "The repo is Apache-2.0, with no separate weights licence. Trained on MUSDB18-HQ only, which is licensed for non-commercial research."
+size:
+  params_m: 5.0
+  file_mb: 20
+  note: "4.96M params; 20 MB as Naqi's ONNX (dttnet_vocals_spec.onnx)."
+input: "44.1 kHz stereo spectrogram"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: vocals cSDR
+    value: "10.12 dB"
+    dataset: MUSDB18-HQ test (cSDR, paper)
+    source: https://arxiv.org/abs/2309.08684
+  - metric: speech SI-SDR vs htdemucs
+    value: "+3.05 dB (SIR +6.25 dB)"
+    dataset: Naqi, 8 speech-over-music mixes at -5 to +10 dB (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+speed:
+  - device: "Galaxy S23, ORT CPU EP 6 threads, screen on"
+    value: "3,056 ms per second of audio with overlap 4 (1,019 ms at 0.25 overlap); 1.55 GB peak"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - device: "Mac arm64, ORT CPU"
+    value: "31.8 s per 10 s mix with overlap 4"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: medium
+summary:
+  en: "A tiny (5M-parameter, 20 MB) vocals-only model with RoFormer-like music rejection in Naqi's mixes. Choose it to test a small, high-quality vocal model, but only after cutting its window overlap, since that is what makes it slow."
+  ar: "نموذج صغير جدًا للأصوات فقط (5 ملايين معامل و20 MB)، يكاد يضاهي RoFormer في حجب الموسيقى ضمن خلائط نقي. اختره لتجربة نموذج أصوات صغير عالي الجودة، لكن بعد تقليل تداخل النوافذ، فهو سبب بطئه."
+caveats:
+  en: "On the S23 it cost 4.5x htdemucs at the default overlap. Naqi never tested the 0.25 overlap for quality. Its weights are MUSDB-only and have no licence."
+  ar: "كلّف على S23 بالتداخل الافتراضي 4.5 ضعف htdemucs، ولم يختبر نقي جودته بتداخل 0.25. وأوزانه مدرّبة على MUSDB وحدها وبلا ترخيص."

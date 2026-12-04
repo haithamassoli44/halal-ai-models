@@ -1,0 +1,37 @@
+id: ntqai-pedestrian-gender
+name: NTQAI pedestrian_gender_recognition (BEiT-base)
+category: gender-recognition
+subtask: body
+org: NTQ AI
+links:
+  weights: https://huggingface.co/NTQAI/pedestrian_gender_recognition
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on PETA, a research-only pedestrian dataset. A companion age model exists (NTQAI/pedestrian_age_recognition)."
+size:
+  params_m: 86.2
+  file_mb: 365.3
+  note: "model.onnx fp32 (safetensors 346.8 MB); int8 quantization should bring it near 90 MB (not done)"
+input: "224×224 pedestrian crop"
+formats: [safetensors, onnx]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy
+    value: "91.07 %"
+    dataset: PETA eval
+    source: https://huggingface.co/NTQAI/pedestrian_gender_recognition
+status: candidate
+test_priority: medium
+summary:
+  en: "A permissive whole-body gender classifier with a ready ONNX file, trained on far-away pedestrians. A good offline body vote for desktops."
+  ar: "مصنف لجنس الجسم كاملًا بترخيص متساهل وملف ONNX جاهز، مدرَّب على مشاة بعيدين عن الكاميرا. تصويت جيد من الجسم للمعالجة المسبقة على الحاسوب."
+caveats:
+  en: "PETA is surveillance footage; no veiled people or social-media video. 365 MB is heavy for a browser until quantized."
+  ar: "بيانات PETA لقطات مراقبة، بلا محجبات ولا فيديو من وسائل التواصل. وحجم 365 MB ثقيل على المتصفح ما لم يُضغط."

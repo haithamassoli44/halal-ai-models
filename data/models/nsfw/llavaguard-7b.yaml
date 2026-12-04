@@ -1,0 +1,34 @@
+id: llavaguard-7b
+name: LlavaGuard v1.2 7B-OV
+category: nsfw
+subtask: vlm-guard
+org: TU Darmstadt AIML
+year: 2024
+links:
+  weights: https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-7B-OV-hf
+  paper: https://arxiv.org/abs/2406.05113
+license:
+  code: unclear
+  weights: unclear
+  class: unclear
+  note: "No explicit licence on the card; it says the model is mainly meant for research. 13B and 34B v1.1 versions also exist."
+size:
+  params_m: 7000
+  file_mb: 16000
+  note: "bf16 safetensors (four shards)"
+input: "image + safety policy prompt"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: "no"
+  gpu: ok
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The 7B LlavaGuard judge with the same editable policy and explanations as the 0.5B model, and better instruction following. Choose it on a server as an offline labeller or teacher for a modesty dataset."
+  ar: "حَكَم LlavaGuard بحجم 7B بالسياسة القابلة للتعديل والشرح نفسيهما في نموذج 0.5B، مع التزام أفضل بالتعليمات. اختره على خادم لتوسيم البيانات مسبقًا أو معلّمًا لمجموعة بيانات احتشام."
+caveats:
+  en: "No published numbers and an unclear licence. Needs a large GPU."
+  ar: "لا أرقام منشورة والترخيص غير واضح. يحتاج بطاقة رسوميات كبيرة."

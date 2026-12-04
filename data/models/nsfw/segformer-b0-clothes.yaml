@@ -1,0 +1,33 @@
+id: segformer-b0-clothes
+name: SegFormer-B0 clothes (mattmdjaga)
+category: nsfw
+subtask: clothing-parsing
+org: mattmdjaga
+year: 2023
+links:
+  weights: https://huggingface.co/mattmdjaga/segformer_b0_clothes
+  onnx: https://huggingface.co/Xenova/segformer_b0_clothes
+license:
+  code: Apache-2.0
+  weights: MIT (card)
+  class: unclear
+  note: "The card says MIT, but it starts from NVIDIA's SegFormer (MiT-b0) weights, which carry a non-commercial licence; the B2 sibling is tagged accordingly. Fine-tuned on ATR."
+size:
+  file_mb: 4.4
+  note: "Xenova quantized ONNX (fp16 7.9 MB, fp32 15.2 MB)"
+input: "RGB image"
+formats: [pytorch, safetensors, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "The small sibling of SegFormer-B2 clothes, with the same clothing and body-part labels and a 4.4 MB quantized ONNX for the browser. Choose it to try exposed-skin estimation on phones or in an extension."
+  ar: "الشقيق الصغير لنموذج SegFormer-B2 للملابس، بتسميات الملابس وأجزاء الجسم نفسها ونسخة ONNX مكمّاة بحجم 4.4 ميغابايت للمتصفح. اختره لتجربة تقدير الجلد المكشوف على الهاتف أو في إضافة متصفح."
+caveats:
+  en: "No published accuracy; expect coarser masks than B2. Licence is ambiguous because of the NVIDIA base weights."
+  ar: "لا دقة منشورة له، وتوقّع أقنعة أخشن من B2. ترخيصه ملتبس بسبب أوزان NVIDIA الأساسية."

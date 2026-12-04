@@ -1,0 +1,30 @@
+id: fastvlm-0-5b
+name: FastVLM 0.5B / 1.5B (Apple)
+category: gender-recognition
+subtask: vlm
+org: Apple
+year: 2025
+links:
+  weights: https://huggingface.co/apple/FastVLM-0.5B
+license:
+  code: Apple AMLR
+  weights: Apple AMLR (research use)
+  class: non-commercial
+size:
+  params_m: 760
+input: "Image + question"
+formats: [pytorch, mlx, tflite]
+runs_on:
+  phone: ok
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "Apple's VLM tuned for fast image encoding on iPhone and Mac, with MLX support. Research-only licence."
+  ar: "نموذج رؤية ولغة من Apple مضبوط لترميز الصور بسرعة على iPhone وMac، ويدعم MLX. ترخيصه للبحث فقط."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

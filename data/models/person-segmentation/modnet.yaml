@@ -1,0 +1,32 @@
+id: modnet
+name: MODNet (portrait matting)
+category: person-segmentation
+subtask: portrait-seg
+org: ZHKKKe
+year: 2020
+links:
+  code: https://github.com/ZHKKKe/MODNet
+  onnx: https://huggingface.co/Xenova/modnet
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  file_mb: 6.6
+  note: "uint8 ONNX; fp32 25.9 MB"
+input: "portrait image, any size (resized internally)"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A trimap-free portrait matting model that gives soft, hair-accurate edges for one foreground person. Choose it for a talking-head video where a clean silhouette matters."
+  ar: "نموذج لفصل الشخص عن الخلفية دون الحاجة إلى trimap، يعطي حوافّ ناعمة دقيقة حتى عند الشعر لشخص واحد في المقدمة. اختره لفيديو شخص يتحدث أمام الكاميرا حين يهمك حدّ نظيف."
+caveats:
+  en: "Portrait-only, single person; no temporal smoothing, so it can flicker in video."
+  ar: "للصور الشخصية ولشخص واحد فقط، ولا يملك تنعيمًا زمنيًا، فقد يرتجف في الفيديو."

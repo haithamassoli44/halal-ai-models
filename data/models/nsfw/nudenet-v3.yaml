@@ -1,0 +1,60 @@
+id: nudenet-v3
+name: NudeNet v3 detector (320n)
+category: nsfw
+subtask: detector
+org: notAI-tech
+year: 2024
+links:
+  code: https://github.com/notAI-tech/NudeNet
+  weights: https://github.com/notAI-tech/NudeNet/releases/tag/v3.4-weights
+  onnx: https://huggingface.co/deepghs/nudenet_onnx
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Ultralytics YOLOv8n fine-tune, so the weights are AGPL whatever a mirror says (deepghs/nudenet_onnx is tagged Apache-2.0). Naqi's benchmark plan records that C3P reported on 2025-10-22 that the NudeNet image dataset contained about 680 known or suspected child sexual abuse images, and treats NudeNet's training data as tainted."
+size:
+  file_mb: 12.2
+  note: "ONNX; the .pt is 6.2 MB"
+input: "320x320, letterboxed"
+formats: [onnx, pytorch, coreml]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy
+    value: "68.0 %"
+    dataset: "UnsafeBench, independent; via Naqi"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/video-performance-plan-v2.md
+  - metric: BELLY_EXPOSED detections
+    value: "0 (640m: 9)"
+    dataset: "Naqi 53 s test Short with an exposed-abdomen shot, threshold 0.2"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+speed:
+  - device: "M3 Mac, Core ML FP16 (all compute units)"
+    value: "0.71 ms/frame median"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+  - device: "M3 Mac, ONNX Runtime CPU 1 thread"
+    value: "26.3 ms/frame median"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+  - device: "Galaxy S23, ONNX Runtime XNNPACK (first smoke run)"
+    value: "76 ms"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/m0-spikes.md
+used_in:
+  - project: Naqi (Android)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: medium
+summary:
+  en: "Small YOLOv8 detector that boxes 18 body regions, each as EXPOSED or COVERED (breast, buttocks, belly, armpits, feet, genitals) plus female and male faces. It is the closest open model to awrah-style region checks; choose it for research and comparison, keeping its licence and data history in mind."
+  ar: "كاشف YOLOv8 صغير يحدد 18 منطقة من الجسم، كلٌّ منها مكشوفة (EXPOSED) أو مغطاة (COVERED): الصدر والأرداف والبطن والإبطان والقدمان والعورة المغلظة، إضافة إلى وجوه النساء والرجال. هو أقرب نموذج مفتوح لفحص مناطق العورة؛ اختره للبحث والمقارنة مع مراعاة ترخيصه وتاريخ بياناته."
+caveats:
+  en: "Naqi removed it from its Android app. Naqi's NOTICE says its AGPL obligation blocked shipping and that its only job there, a per-face gender vote, was dropped (FACE_FEMALE fired at 0.65 or more on portraits of men as well, m0-spikes.md). Its benchmark plan separately cites the C3P finding about the NudeNet dataset (see licence note). In Naqi's Apple test the 320 model missed an exposed-abdomen shot and reported an exposed breast on a camera and hand."
+  ar: "أزاله Naqi من تطبيق أندرويد. يذكر ملف NOTICE في Naqi أن التزامات ترخيص AGPL منعت شحنه، وأن مهمته الوحيدة هناك، وهي التصويت على جنس كل وجه، أُلغيت (إذ أعطى FACE_FEMALE درجة 0.65 فأكثر لصور رجال أيضًا، حسب m0-spikes.md). وتذكر خطة القياس في Naqi بشكل منفصل ما أعلنه C3P عن مجموعة بيانات NudeNet (انظر ملاحظة الترخيص). في اختبار Naqi على Apple فات نموذج 320 لقطة بطن مكشوف، وأبلغ عن صدر مكشوف على كاميرا ويد."

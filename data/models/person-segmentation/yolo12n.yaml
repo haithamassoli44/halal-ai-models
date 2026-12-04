@@ -1,0 +1,41 @@
+id: yolo12n
+name: YOLO12 n / s
+category: person-segmentation
+subtask: detection
+org: Tian, Ye, Doermann (hosted by Ultralytics)
+year: 2025
+links:
+  code: https://github.com/sunsmarterjie/yolov12
+  docs: https://docs.ultralytics.com/models/yolo12/
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+size:
+  params_m: 2.6
+  note: "n; s 9.3M"
+input: "640×640"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (n / s)
+    value: "40.6 / 48.0"
+    dataset: COCO val2017
+    source: https://docs.ultralytics.com/models/yolo12/
+speed:
+  - device: "T4 GPU, TensorRT (n / s)"
+    value: "1.64 / 2.61 ms"
+    source: https://docs.ultralytics.com/models/yolo12/
+status: candidate
+test_priority: low
+summary:
+  en: "An attention-based YOLO. Ultralytics itself recommends YOLO11 or YOLO26 for production, so skip it unless you are comparing architectures."
+  ar: "نسخة من YOLO تعتمد على الانتباه (attention). تنصح Ultralytics نفسها باستخدام YOLO11 أو YOLO26 في الإنتاج، فتجاوزه إلا إن كنت تقارن المعماريات."
+caveats:
+  en: "AGPL. Attention layers make it slower on CPU and phones than its GPU numbers suggest; Ultralytics notes training instability and memory use."
+  ar: "ترخيص AGPL. طبقات الانتباه تجعله أبطأ على المعالج والهاتف مما توحي به أرقامه على بطاقة الرسوميات، وتذكر Ultralytics عدم استقرار في التدريب واستهلاكًا أكبر للذاكرة."

@@ -1,0 +1,39 @@
+id: schp
+name: SCHP (Self-Correction Human Parsing)
+category: nsfw
+subtask: clothing-parsing
+org: Peike Li et al. (GoGoDuck912)
+year: 2020
+links:
+  code: https://github.com/GoGoDuck912/Self-Correction-Human-Parsing
+  paper: https://arxiv.org/abs/1910.09777
+license:
+  code: MIT
+  weights: unclear
+  class: unclear
+  note: "Weights are trained on LIP, ATR and Pascal-Person-Part, whose terms are research-oriented (not verified here)."
+input: "RGB image (473x473 for LIP)"
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: mIoU
+    value: "59.36"
+    dataset: LIP val
+    source: https://github.com/GoGoDuck912/Self-Correction-Human-Parsing
+  - metric: mIoU
+    value: "82.29"
+    dataset: ATR
+    source: https://github.com/GoGoDuck912/Self-Correction-Human-Parsing
+status: candidate
+test_priority: low
+summary:
+  en: "A strong academic human parser (ResNet-101) with three label sets, including LIP's 20 classes with arms, legs, face and clothing items. Choose it offline to label data or check a smaller parser."
+  ar: "محلل أكاديمي قوي لأجزاء الإنسان (ResNet-101) بثلاث مجموعات تسميات، منها فئات LIP العشرون التي تشمل الذراعين والساقين والوجه وقطع الملابس. اختره لتوسيم البيانات مسبقًا أو لمراجعة محلل أصغر."
+caveats:
+  en: "Heavy and PyTorch-only, with unclear weight terms. Old (2019–2020) and tuned to academic benchmarks."
+  ar: "ثقيل ويعمل بـ PyTorch فقط، وشروط أوزانه غير واضحة. قديم (2019–2020) ومضبوط على المقاييس الأكاديمية."

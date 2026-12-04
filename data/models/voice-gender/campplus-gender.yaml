@@ -1,0 +1,39 @@
+id: campplus-gender
+name: CAM++ gender classifier with confidence gate (AswanthCManoj)
+category: voice-gender
+subtask: classifier
+org: AswanthCManoj (on WeSpeaker CAM++)
+year: 2026
+links:
+  weights: https://huggingface.co/AswanthCManoj/campplus-gender-classifier
+  code: https://github.com/wenet-e2e/wespeaker
+license:
+  code: none stated
+  weights: none stated
+  class: unclear
+  note: "The model card declares no licence; the base WeSpeaker CAM++ is Apache-2.0. Training sets (LibriTTS-R, VCTK, EdAcc, Kathbath) each carry their own licence. Ask the author before shipping it."
+size:
+  params_m: 7.26
+  file_mb: 29.7
+  note: "ONNX; PyTorch safetensors 29.2 MB for fine-tuning"
+input: "16 kHz speech, one or more turns; also trained on an 8 kHz phone path"
+formats: [onnx, safetensors, pytorch]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: error rate at confidence ≥ 0.9
+    value: "1.97% (answers 86.1% of clips)"
+    dataset: simulated calls, held-out speakers
+    source: https://huggingface.co/AswanthCManoj/campplus-gender-classifier
+status: candidate
+test_priority: high
+summary:
+  en: "A 7M-parameter CAM++ model trained with noise, babble and an opposite-sex interfering voice, with a calibrated confidence so you can abstain when unsure. Technically the best fit for a small on-device gate, but its licence is unstated."
+  ar: "نموذج CAM++ بسبعة ملايين معامل، دُرّب مع ضجيج وثرثرة وصوت متداخل من الجنس الآخر، ويعطي ثقة معايَرة تسمح بالامتناع عن الحكم عند الشك. هو تقنيًّا الأنسب لبوابة صغيرة على الجهاز، لكن ترخيصه غير مذكور."
+caveats:
+  en: "No licence on the card. Built for telephone-style speech and reports how a voice sounds, not who the person is. Arabic, children and singing are not covered by its training data."
+  ar: "لا ترخيص في البطاقة. صُمّم لكلام شبيه بالمكالمات الهاتفية، ويحكم على ما يبدو عليه الصوت لا على هوية صاحبه. وبيانات تدريبه لا تشمل العربية ولا الأطفال ولا الغناء."

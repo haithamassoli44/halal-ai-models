@@ -1,0 +1,41 @@
+id: deimv2
+name: DEIMv2 Atto / Femto / Pico / N / S
+category: person-segmentation
+subtask: detection
+org: Intellindust AI Lab
+year: 2025
+links:
+  code: https://github.com/Intellindust-AI-Lab/DEIMv2
+license:
+  code: DEIMv2 License
+  weights: DEIMv2 License (non-commercial)
+  class: non-commercial
+  note: "Custom licence that allows non-commercial use only. Uses a DINOv3-based backbone."
+size:
+  params_m: 0.5
+  note: "Atto; Femto 1.0M, Pico 1.5M, N 3.6M, S 9.7M"
+input: "320 (Atto–Pico), 640 (N, S)"
+formats: [pytorch, onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (Atto / Femto / Pico / N / S)
+    value: "23.8 / 31.0 / 38.5 / 43.0 / 50.9"
+    dataset: COCO val2017
+    source: https://github.com/Intellindust-AI-Lab/DEIMv2
+speed:
+  - device: "T4 GPU, TensorRT (Atto / Femto / Pico / N / S)"
+    value: "1.10 / 1.45 / 2.13 / 2.32 / 5.78 ms"
+    source: https://github.com/Intellindust-AI-Lab/DEIMv2
+status: candidate
+test_priority: medium
+summary:
+  en: "Tiny DINOv3-backed detectors: Pico reaches 38.5 AP with 1.5M parameters. Choose them for a free, non-commercial phone app; PINTO also publishes DEIMv2-Wholebody34 models that add male/female attributes."
+  ar: "كواشف صغيرة جدًا مبنية على DINOv3: يصل Pico إلى دقة 38.5 بـ 1.5 مليون معامل فقط. اخترها لتطبيق هاتف مجاني غير تجاري؛ وينشر PINTO أيضًا نماذج DEIMv2-Wholebody34 التي تضيف صفتي ذكر وأنثى."
+caveats:
+  en: "Non-commercial licence: a free app is fine, but anyone who later sells or monetises the app cannot use these weights."
+  ar: "ترخيص غير تجاري: يصلح لتطبيق مجاني، لكن من يبيع التطبيق لاحقًا أو يربح منه لا يمكنه استخدام هذه الأوزان."

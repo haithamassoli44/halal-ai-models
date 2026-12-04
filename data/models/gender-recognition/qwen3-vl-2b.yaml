@@ -1,0 +1,31 @@
+id: qwen3-vl-2b
+name: Qwen3-VL-2B / 4B
+category: gender-recognition
+subtask: vlm
+org: Alibaba Qwen
+year: 2025
+links:
+  weights: https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 2130
+  note: "2B; the 4B is 4.44B"
+input: "Image or video + question; can return boxes"
+formats: [pytorch, safetensors, ggml, mlx]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "An Apache VLM with strong grounding that can be asked 'is the person in the box a man, a woman, or unclear?'. A good GPU verifier for uncertain tracks in offline jobs."
+  ar: "نموذج رؤية ولغة بترخيص Apache وقدرة قوية على تحديد المواضع، يمكن سؤاله: «هل الشخص في المستطيل رجل أم امرأة أم غير واضح؟». مدقق جيد على بطاقة الرسوميات للمسارات المترددة في المعالجة المسبقة."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

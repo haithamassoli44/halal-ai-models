@@ -1,0 +1,52 @@
+id: apple-vision-face
+name: Apple Vision face detection
+category: face-detection
+subtask: platform-api
+org: Apple
+year: 2017
+links:
+  docs: https://developer.apple.com/documentation/vision/vndetectfacerectanglesrequest
+license:
+  code: Apple OS API
+  weights: Apple OS API
+  class: proprietary
+  note: "Part of iOS, iPadOS and macOS; nothing to download or redistribute."
+size:
+  file_mb: 0
+  note: "Built into the OS"
+input: "Any CVPixelBuffer or CGImage; no minimum-size setting"
+formats: [api]
+runs_on:
+  phone: good
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: "no"
+quality:
+  - metric: smallest faces found
+    value: "17–23 px long side (5.7% of a 360 px frame)"
+    dataset: Naqi QA clip test-video.mp4, 360×640 detector buffer
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/apple-port/vision-tuning.md
+speed:
+  - device: "M3 Mac, 1280 px frame, quiet"
+    value: "4.1 ms p50 / 4.6 ms p95"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+  - device: "M3 Mac, 360×640 frames, revision 3 / revision 4"
+    value: "6.90 ms / 8.49 ms median"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+used_in:
+  - project: Naqi (Apple)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+  - project: Sitr (macOS)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+status: shipped
+test_priority: high
+pick: [phone, gpu]
+summary:
+  en: "The face detector built into every iPhone, iPad and Mac: zero download, a few milliseconds per frame, and it finds smaller faces than ML Kit's default. Shipped in Naqi Apple and Sitr; the default on Apple devices."
+  ar: "كاشف الوجوه المدمج في كل iPhone وiPad وMac: بلا تنزيل، وبضعة ملي ثوانٍ للإطار، ويلتقط وجوهًا أصغر مما يلتقطه ML Kit بإعداده الافتراضي. مستخدم في Naqi لأجهزة Apple وفي Sitr، وهو الخيار الافتراضي على أجهزة Apple."
+caveats:
+  en: "Misses strong profiles and occluded faces (Sitr: 6 of 48 profile images had no face; 3 of 4 clear faces in a crowded composite). Revision 4 (iOS 27 default) is slower than revision 3 and found slightly fewer faces in Naqi's comparison. No tracking in this request: pair it with VNTrackObjectRequest or your own tracker."
+  ar: "تفوته الوجوه الجانبية بشدة والمحجوبة (في Sitr: 6 من 48 صورة جانبية بلا وجه، و3 من 4 وجوه واضحة في صورة مركّبة مزدحمة). المراجعة 4 (الافتراضية في iOS 27) أبطأ من المراجعة 3 ووجدت وجوهًا أقل قليلًا في مقارنة Naqi. لا تتبع في هذا الطلب: اقرنه بـ VNTrackObjectRequest أو بمتتبع خاص."

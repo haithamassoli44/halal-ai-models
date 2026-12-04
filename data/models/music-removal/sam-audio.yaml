@@ -1,0 +1,39 @@
+id: sam-audio
+name: SAM Audio (small / base / large)
+category: music-removal
+subtask: query-separation
+org: Meta AI
+year: 2025
+links:
+  code: https://github.com/facebookresearch/sam-audio
+  weights: https://huggingface.co/facebook/sam-audio-large
+  paper: https://arxiv.org/abs/2512.18099
+license:
+  code: SAM License
+  weights: SAM License (gated)
+  class: custom
+  note: "A custom Meta licence (not OSI): royalty-free, and it allows use, redistribution and derivatives, including commercial use. It adds trade-control and military-use restrictions, and downloads are gated behind manual approval."
+size:
+  file_mb: 4860
+  note: "Checkpoints: small 4.86 GB, base 7.37 GB, large 14.17 GB (plus -tv variants and a sam-audio-judge model)."
+input: "audio plus a prompt: text ('man speaking'), a visual click, or a time span"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: no
+  gpu: ok
+  server: good
+quality:
+  - metric: subjective score, speech / music (large)
+    value: "4.03 / 4.22"
+    dataset: SAM Audio paper, subjective evaluation
+    source: https://arxiv.org/abs/2512.18099
+status: candidate
+test_priority: medium
+summary:
+  en: "Meta's promptable separator: describe the sound to keep or remove in text, so in principle it could isolate 'speech' or even 'singing'. It is a server-tier experiment for cases that stem separators cannot express."
+  ar: "فاصل Meta القابل للتلقين: تصف بالنص الصوت الذي تريد إبقاءه أو حذفه، فيمكنه نظريًا عزل «الكلام» أو حتى «الغناء» بحسب الوصف. تجربة على مستوى الخادم للحالات التي لا تعبّر عنها فواصل المسارات."
+caveats:
+  en: "The checkpoints are 4.9-14 GB and need a large GPU, Python 3.11+ and CUDA. Nobody we know has tested it on recitation, nasheeds or Arabic speech. Downloads are gated."
+  ar: "أحجام النماذج بين 4.9 و14 GB، وتحتاج بطاقة رسوميات كبيرة وPython 3.11 أو أحدث وCUDA. لم يختبره أحد نعرفه على التلاوة أو الأناشيد أو الكلام العربي. والتنزيل يحتاج موافقة مسبقة."

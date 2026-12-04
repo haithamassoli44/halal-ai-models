@@ -1,0 +1,87 @@
+id: spleeter-2stems
+name: Spleeter 2-stem (also 4- and 5-stem)
+category: music-removal
+subtask: vocal-separation
+org: Deezer (Hennequin et al.)
+year: 2019
+links:
+  code: https://github.com/deezer/spleeter
+  paper: https://doi.org/10.21105/joss.02154
+  onnx: https://k2-fsa.github.io/sherpa/onnx/source-separation/models.html
+  web: https://github.com/ieasybooks/musicless
+license:
+  code: MIT
+  weights: MIT (released with the MIT repo)
+  class: permissive
+  note: "The pretrained models are release assets of the MIT-licensed deezer/spleeter repo, with no separate weights notice. Musicless and Naqi ship them under that MIT licence. The ONNX export comes from sherpa-onnx (Apache-2.0). Trained on Deezer's internal catalogue."
+size:
+  params_m: 19.6
+  file_mb: 39
+  note: "Two 9.8M-param U-Nets (vocals and accompaniment). Musicless merges them into one mask graph with fp16 storage: 39.4 MB. sherpa-onnx also ships fp32, fp16 (2 x 19 MB) and int8 builds. The 4- and 5-stem models add drums, bass and piano and give nothing extra for music removal."
+input: "44.1 kHz stereo magnitude spectrogram, 11.9 s windows (n_fft 4096); only bins up to about 11 kHz"
+formats: [tensorflow, onnx, tflite, coreml]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: speech SI-SDR vs htdemucs
+    value: "-4.85 dB (SIR -4.06 dB)"
+    dataset: Naqi, 8 speech-over-music mixes at -5 to +10 dB (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - metric: vocal SDR, median
+    value: "6.1 dB; voice wiped in 4% of clips"
+    dataset: MUSDB18, 144 seven-second clips with voice (Musicless)
+    source: https://github.com/ieasybooks/musicless/pull/73
+  - metric: vocals SDR (4-stem model, with Wiener filter)
+    value: "6.86 dB"
+    dataset: MUSDB18 test (Spleeter paper)
+    source: https://github.com/deezer/spleeter/wiki/Separation-Performances
+  - metric: speech SDR / music left under speech, music 20 dB below
+    value: "21.67 dB / -7.08 dB (medians)"
+    dataset: Musicless, FLEURS speech over 10 held-out tracks
+    source: https://github.com/ieasybooks/musicless/pull/79
+  - metric: loud / quiet music bed left under speech
+    value: "-18.3 / -13.8 dB (htdemucs -22.3 / -13.4 dB)"
+    dataset: Naqi 140 s fixture
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/music-modes.md
+speed:
+  - device: "Galaxy S23, ORT CPU EP 6 threads, screen on"
+    value: "23 ms per second of audio (about 29x cheaper than htdemucs); 0.38 GB peak"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - device: "Galaxy S23, whole music-only job"
+    value: "4:29 vlog in 24.4-25.1 s (htdemucs 125.5-271.9 s)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/music-modes.md
+  - device: "Apple M3, Chrome, ONNX Runtime Web WASM, 1 thread"
+    value: "about 0.7 s of model time per 11.9 s window; about 12-15x real time per chunk"
+    source: https://github.com/ieasybooks/musicless/pull/68
+  - device: "Intel i5-8500 (busy), Chrome WASM"
+    value: "1.3 s per 11.9 s window"
+    source: https://github.com/ieasybooks/musicless/pull/52
+  - device: "Rockchip RK3588 (4x Cortex-A76), sherpa-onnx fp16"
+    value: "RTF 0.127 at 4 threads, 0.258 at 1 thread"
+    source: https://k2-fsa.github.io/sherpa/onnx/source-separation/models.html
+used_in:
+  - project: Musicless
+    role: shipped
+    link: https://github.com/ieasybooks/musicless
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (web)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: shipped
+test_priority: medium
+pick: [phone, browser]
+summary:
+  en: "Deezer's U-Net separator, the lightest proven option: Musicless ships it in the browser (including Android browsers and iPhone Safari), and Naqi ships it as its 'Fast' mode and in its web app. Choose it for live playback, browsers and low-end phones, where htdemucs is too slow."
+  ar: "فاصل Deezer المبني على شبكات U-Net، وهو أخف خيار مجرَّب: يستخدمه Musicless داخل المتصفح، بما فيه متصفحات أندرويد وSafari على iPhone، ويستخدمه نقي في وضعه «السريع» وفي تطبيق الويب. اختره للتشغيل الحي وللمتصفحات وللهواتف الضعيفة، حيث يكون htdemucs بطيئًا."
+caveats:
+  en: "It loses about 5 dB of speech quality against htdemucs and removes less music (about 4 dB less on a loud bed in Naqi's test); a bed under speech leaks most, because the voice opens the mask. Voices sound a little duller, and everything above about 11 kHz is dropped. It keeps singing. Musicless rejected INT8 QDQ (slower in WASM and much worse quality), mono, other mask weights, a 256-frame window and the WebGPU EP (4.98x faster, but seek bugs). It kept int8 weight-only storage as an open option. A distilled single-U-Net student about 2x faster is research only, with no public weights."
+  ar: "يخسر نحو 5 dB من جودة الكلام مقارنة بـ htdemucs، ويحذف موسيقى أقل (أقل بنحو 4 dB على خلفية عالية في اختبار نقي)، وأكثر ما يتسرّب الموسيقى تحت الكلام لأن الصوت يفتح القناع. تبدو الأصوات أقل صفاءً قليلًا، ويُحذف كل ما فوق 11 kHz تقريبًا. ويُبقي الغناء. رفض Musicless نسخة INT8 QDQ (أبطأ في WASM وأسوأ جودة بكثير)، والنسخة الأحادية، وأوزان القناع الأخرى، ونافذة 256 إطارًا، وتشغيله عبر WebGPU (أسرع بـ 4.98 ضعف لكن مع أخطاء عند التنقل في الفيديو)، وأبقى تخزين الأوزان بدقة int8 خيارًا مفتوحًا. وهناك نموذج «طالب» مقطَّر بشبكة U-Net واحدة أسرع بنحو الضعف، لكنه بحثي ولم تُنشر أوزانه."

@@ -1,0 +1,33 @@
+id: mivolo-v1
+name: MiVOLO v1 (mivolo_d1, 224)
+category: gender-recognition
+subtask: face-body
+org: Layer Team, SaluteDevices (Kuprashevich, Tolstykh)
+year: 2023
+links:
+  code: https://github.com/WildChlamydia/MiVOLO
+  paper: https://arxiv.org/abs/2307.04616
+license:
+  code: Apache-2.0
+  weights: none stated (Google Drive release)
+  class: unclear
+  note: "Treat the weights as non-commercial like v2. Trained on LAGENDA (CC BY 2.0) and IMDB-clean (academic)."
+input: "224×224 face and body crops"
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: gender accuracy, body only
+    value: "96.48 %"
+    dataset: IMDB-clean
+    source: https://github.com/WildChlamydia/MiVOLO
+    note: "face + body 99.46 %; LAGENDA 97.36 %; FairFace 95.73 %"
+status: candidate
+test_priority: medium
+summary:
+  en: "The first MiVOLO, at 224 px, lighter than v2 and published with body-only results. Try it where v2 is too slow; MiVOLO-Next has no released weights yet."
+  ar: "النسخة الأولى من MiVOLO بدقة 224 بكسل، أخف من الثانية ومنشورة مع نتائج للجسم وحده. جرّبها حيث تكون الثانية بطيئة؛ أما MiVOLO-Next فلم تُنشر أوزانه بعد."

@@ -1,0 +1,31 @@
+id: moondream2
+name: Moondream 2
+category: gender-recognition
+subtask: vlm
+org: Vikhyat Korrapati (M87 Labs)
+year: 2024
+links:
+  weights: https://huggingface.co/vikhyatk/moondream2
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Moondream 3 preview (9.27B MoE) uses a custom licence."
+size:
+  params_m: 1930
+input: "Image + question; also has point and detect skills"
+formats: [pytorch, safetensors, ggml]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A 1.9B Apache VLM that answers questions and can point at or detect objects. A cheap desktop verifier for tracks the fast models are unsure about."
+  ar: "نموذج رؤية ولغة بحجم 1.9 مليار معامل وترخيص Apache، يجيب عن الأسئلة ويستطيع الإشارة إلى الأشياء وكشفها. مدقق رخيص على الحاسوب للمسارات التي تتردد فيها النماذج السريعة."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

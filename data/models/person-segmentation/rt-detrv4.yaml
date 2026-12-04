@@ -1,0 +1,38 @@
+id: rt-detrv4
+name: RT-DETRv4 S / M / L / X
+category: person-segmentation
+subtask: detection
+org: RT-DETRs team
+year: 2025
+links:
+  code: https://github.com/RT-DETRs/RT-DETRv4
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+input: "640×640"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (S / M / L / X)
+    value: "49.8 / 53.7 / 55.4 / 57.0"
+    dataset: COCO val2017
+    source: https://github.com/RT-DETRs/RT-DETRv4
+speed:
+  - device: "T4 GPU, TensorRT (S / M / L / X)"
+    value: "3.66 / 5.91 / 8.07 / 12.90 ms"
+    source: https://github.com/RT-DETRs/RT-DETRv4
+status: candidate
+test_priority: medium
+summary:
+  en: "The newest Apache RT-DETR (November 2025): S matches D-FINE-S speed with about one more point of AP. A candidate for offline GPU jobs."
+  ar: "أحدث نسخة من RT-DETR بترخيص Apache (نوفمبر 2025): حجم S بسرعة D-FINE-S تقريبًا مع نحو نقطة زيادة في الدقة. مرشّح للمعالجة المسبقة على بطاقة رسوميات."
+caveats:
+  en: "New; no transformers.js or mobile export was found. Parameter counts are not listed in the README."
+  ar: "حديث، ولم نجد له تصديرًا لـ transformers.js أو للهواتف. ولا يذكر المستودع عدد المعاملات."

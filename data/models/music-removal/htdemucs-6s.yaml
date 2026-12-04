@@ -1,0 +1,36 @@
+id: htdemucs-6s
+name: HT-Demucs v4 six-stem (htdemucs_6s)
+category: music-removal
+subtask: vocal-separation
+org: Meta AI
+year: 2022
+links:
+  code: https://github.com/facebookresearch/demucs
+  paper: https://arxiv.org/abs/2211.08553
+  web: https://huggingface.co/kramp/htdemucs-6s-webgpu-onnx
+license:
+  code: MIT
+  weights: research only (maintainer statement)
+  class: non-commercial
+  note: "The same terms as htdemucs (demucs issue #327). Trained on MUSDB18-HQ plus extra songs."
+size:
+  file_mb: 53
+  note: "53 MB as ggml f16 (demucs.cpp); 258 MB as fp32 ONNX."
+input: "44.1 kHz stereo, 7.8 s segments"
+formats: [pytorch, onnx, ggml, cpp]
+runs_on:
+  phone: "?"
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "8.17 dB (instrumental 14.48 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+status: candidate
+test_priority: low
+summary:
+  en: "htdemucs with two extra stems, guitar and piano; upstream says the piano stem does not work well. For removing music it gives nothing over htdemucs, so choose it only if you already need six stems."
+  ar: "نسخة من htdemucs فيها مساران إضافيان للغيتار والبيانو، ويقول مطوّروه إن مسار البيانو لا يعمل جيدًا. لا يضيف شيئًا على htdemucs في إزالة الموسيقى، فلا تختره إلا إن كنت تحتاج المسارات الستة أصلًا."

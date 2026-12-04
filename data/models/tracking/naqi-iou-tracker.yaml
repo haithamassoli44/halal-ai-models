@@ -1,0 +1,51 @@
+id: naqi-iou-tracker
+name: Naqi IoU tracker with hold and track-level gender vote
+category: tracking
+subtask: motion
+org: Naqi project
+year: 2026
+links:
+  code: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  docs: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/body-10fps-2026-10.md
+license:
+  code: GPL-3.0 (core, Android); Naqi Personal Non-Commercial (Apple app)
+  class: non-commercial
+  note: "The shared core and Android code are GPL-3.0; the Apple app is under the Naqi Personal Non-Commercial License."
+size:
+  note: "no model: reciprocal / greedy IoU matching, no Re-ID"
+input: "person boxes at 10 fps (Android) or face/person boxes (Apple)"
+formats: [cpp]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: frames covered by the body blur (vs ByteTrack)
+    value: "1233 vs 1121 of 1598"
+    dataset: Naqi Apple body comparison, one 53 s Short
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+  - metric: body-interior probes covered (women / everyone)
+    value: "28/28"
+    dataset: Naqi Apple integration review, 3 hard cases
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-integration-review.md
+speed:
+  - device: "M3 Mac, whole 53 s Short (283 detection samples)"
+    value: "0.004 s in total"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+used_in:
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: shipped
+test_priority: medium
+summary:
+  en: "Naqi's own tracker: reciprocal IoU matching, a hold that keeps a missed box covered (900 ms on Android, 300 ms on Apple), ID reset on scene cuts, and a gender decision made per track from up to 5 face votes, never per frame. Read it as a worked recipe for covering, not as a library."
+  ar: "متتبع Naqi الخاص: مطابقة IoU متبادلة، وإمساك يُبقي المستطيل المفقود مغطى (900 ملي ثانية على Android و300 على Apple)، وإعادة تعيين الهويات عند قطع المشهد، وقرار الجنس يُتخذ لكل مسار من 5 أصوات للوجه كحد أقصى، لا لكل إطار. اقرأه وصفةً عملية للتغطية لا مكتبةً جاهزة."
+caveats:
+  en: "No appearance model: IDs churn at cuts and in crowds (one crowd shot produced 256 of 433 tracks; median track length 101 ms), so a gender vote can restart. Naqi requires 2 agreeing votes before sparing anyone, and a tie or abstention means covered."
+  ar: "لا نموذج مظهر فيه: تتبدل الهويات عند القطع وفي الحشود (أنتجت لقطة حشد واحدة 256 مسارًا من 433، ووسيط مدة المسار 101 ملي ثانية)، فقد يبدأ تصويت الجنس من جديد. لذلك يشترط Naqi صوتين متفقين قبل استثناء أي شخص، والتعادل أو الامتناع يعني التغطية."

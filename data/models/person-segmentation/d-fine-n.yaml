@@ -1,0 +1,44 @@
+id: d-fine-n
+name: D-FINE-N
+category: person-segmentation
+subtask: detection
+org: USTC (Peterande)
+year: 2024
+links:
+  code: https://github.com/Peterande/D-FINE
+  paper: https://arxiv.org/abs/2410.13842
+  onnx: https://huggingface.co/onnx-community/dfine_n_coco-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-only weights."
+size:
+  params_m: 4
+  file_mb: 4.5
+  note: "int8 ONNX; fp32 ONNX 15.3 MB"
+input: "640×640"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95
+    value: "42.8"
+    dataset: COCO val2017
+    source: https://github.com/Peterande/D-FINE
+speed:
+  - device: "T4 GPU, TensorRT"
+    value: "2.12 ms"
+    source: https://github.com/Peterande/D-FINE
+status: candidate
+test_priority: high
+summary:
+  en: "A 4 MB (int8) Apache detector that beats YOLO11n on COCO and already runs in transformers.js. The strongest permissive candidate for phones and browsers; untested by us."
+  ar: "كاشف بترخيص Apache بحجم 4 ميغابايت (int8) يتفوق على YOLO11n في COCO ويعمل فعلًا في transformers.js. أقوى مرشّح بترخيص متساهل للهواتف والمتصفحات، ولم نختبره بعد."
+caveats:
+  en: "No phone or browser timing exists yet. Transformer decoders can be slower on mobile CPUs than their FLOPs suggest."
+  ar: "لا توجد أزمنة مقيسة على هاتف أو متصفح بعد. ومفككات المحوّلات (transformer decoders) قد تكون أبطأ على معالجات الهواتف مما توحي به عدد عملياتها."

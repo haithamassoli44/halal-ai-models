@@ -1,0 +1,31 @@
+id: windows-face-analysis
+name: Windows.Media.FaceAnalysis FaceDetector
+category: face-detection
+subtask: platform-api
+org: Microsoft
+year: 2015
+links:
+  docs: https://learn.microsoft.com/en-us/uwp/api/windows.media.faceanalysis.facedetector
+license:
+  code: Windows OS API
+  weights: Windows OS API
+  class: proprietary
+size:
+  file_mb: 0
+  note: "Built into Windows 10 and 11"
+input: "SoftwareBitmap; settable min and max face size in pixels"
+formats: [api]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: good
+  gpu: good
+  server: "no"
+status: candidate
+test_priority: low
+summary:
+  en: "The face detector built into Windows 10/11 (WinRT), with a FaceTracker companion for video. A zero-download option for a Windows app, but untested and with no published accuracy."
+  ar: "كاشف الوجوه المدمج في ويندوز 10 و11 ‏(WinRT)، ومعه FaceTracker للفيديو. خيار بلا تنزيل لتطبيق ويندوز، لكنه غير مختبر ولا دقة منشورة له."
+caveats:
+  en: "An old API (documented since 2015) of unknown quality on small faces; Naqi's Windows app uses YuNet instead."
+  ar: "واجهة قديمة (موثقة منذ 2015) وجودتها مع الوجوه الصغيرة مجهولة، ويستخدم تطبيق Naqi على ويندوز YuNet بدلًا منها."

@@ -1,0 +1,34 @@
+id: aws-rekognition-gender
+name: AWS Rekognition DetectFaces (Gender)
+category: gender-recognition
+subtask: face
+org: Amazon Web Services
+links:
+  docs: https://docs.aws.amazon.com/rekognition/latest/APIReference/API_Gender.html
+license:
+  code: proprietary
+  weights: proprietary
+  class: proprietary
+  note: "Paid cloud API: every image leaves the device."
+input: "Any image; returns Male/Female with a 0–100 confidence per detected face"
+formats: [api]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: ok
+quality:
+  - metric: average accuracy (third-party study)
+    value: "79.49 %"
+    dataset: arXiv 2305.03881 (worse on non-frontal faces)
+    source: https://arxiv.org/pdf/2305.03881
+    note: unverified
+status: candidate
+test_priority: low
+summary:
+  en: "The last big cloud API that still returns a gender label (Azure retired its own in 2023). A proprietary reference only; uploading private media defeats the point of an on-device filter."
+  ar: "آخر واجهة سحابية كبيرة ما زالت تعيد تصنيفًا للجنس (أوقفت Azure خدمتها عام 2023). مرجع مغلق فقط؛ فرفع الوسائط الخاصة يناقض فكرة المرشِّح العامل على الجهاز."
+caveats:
+  en: "AWS says the label reflects appearance only and recommends a 99 % threshold for sensitive uses; its own docs show a long-haired man predicted female. Face only."
+  ar: "تقول AWS إن التصنيف يعكس المظهر فقط، وتوصي بعتبة 99 % في الاستخدامات الحساسة، وتعرض وثائقها رجلًا طويل الشعر صُنِّف أنثى. يعتمد على الوجه فقط."

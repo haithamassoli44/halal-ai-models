@@ -1,0 +1,48 @@
+id: ina-speech-segmenter-gender
+name: inaSpeechSegmenter (speech / music / noise + female / male)
+category: voice-gender
+subtask: segmenter
+org: INA (Doukhan et al.)
+year: 2018
+links:
+  code: https://github.com/ina-foss/inaSpeechSegmenter
+  weights: https://github.com/ina-foss/inaSpeechSegmenter/releases/tag/models
+  paper: https://aclanthology.org/2024.lrec-main.785/
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Gender CNN trained on French speakers. The inaGVAD evaluation corpus is free for research only."
+size:
+  file_mb: 9.3
+  note: "keras_male_female_cnn.hdf5 6.0 MB + speech/music/noise CNN 3.2 MB"
+input: "any file ffmpeg can decode; outputs time-stamped segments"
+formats: [tensorflow, keras]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: female recall / IER
+    value: "94.1% / 14.6%"
+    dataset: inaGVAD test, French TV and radio
+    source: https://aclanthology.org/2024.lrec-main.785.pdf
+  - metric: women's speaking-time error (Werr)
+    value: "-0.1 points"
+    dataset: inaGVAD test
+    source: https://aclanthology.org/2024.lrec-main.785.pdf
+  - metric: male recall
+    value: "94.7%"
+    dataset: inaGVAD test
+    source: https://aclanthology.org/2024.lrec-main.785.pdf
+status: candidate
+test_priority: high
+pick: [cpu]
+summary:
+  en: "A turnkey segmenter that splits a whole file into speech, music and noise and labels each speech stretch female or male, built for counting women's speaking time on TV and radio. The easiest way to get a mute timeline for a downloaded video on a desktop."
+  ar: "أداة جاهزة تقسّم الملف كله إلى كلام وموسيقى وضجيج وتوسم كل مقطع كلام بأنه لامرأة أو لرجل، وقد بُنيت لقياس وقت كلام النساء في التلفاز والإذاعة. هي أسهل طريق للحصول على جدول زمني للكتم لفيديو محمَّل على الحاسوب."
+caveats:
+  en: "The gender model was trained on French speech. Singing is labelled music, so a woman's nasheed gets no gender label; speech over music is labelled speech. Python/TensorFlow only (no Python 3.14); phone or browser use needs your own conversion of both the CNNs and the feature extraction. Generalist TV (cartoons, films) was its hardest material: IER 25.5%."
+  ar: "نموذج الجنس فيه مدرَّب على كلام فرنسي. الغناء يُوسم موسيقى، فإنشاد المرأة لا يأخذ وسمًا بالجنس، أما الكلام فوق الموسيقى فيوسم كلامًا. يعمل بـ Python وTensorFlow فقط (لا يدعم Python 3.14)، واستعماله على الهاتف أو المتصفح يتطلب تحويل الشبكات واستخراج الخصائص بنفسك. أصعب مادة عليه كانت القنوات العامة (رسوم متحركة وأفلام): IER بلغ 25.5%."

@@ -1,0 +1,6 @@
+# Local only: datasets, downloaded models, external tool outputs.
+data/
+work/
+__pycache__/
+*.pyc
+.venv/

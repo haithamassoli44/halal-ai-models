@@ -1,0 +1,26 @@
+id: dlib-face
+name: dlib face detectors (HOG and MMOD CNN)
+category: face-detection
+subtask: face
+org: Davis King (dlib)
+year: 2016
+links:
+  code: https://github.com/davisking/dlib
+  weights: https://github.com/davisking/dlib-models
+license:
+  code: BSL-1.0
+  weights: Public domain
+  class: permissive
+  note: "The MMOD training set mixes images from ImageNet, AFLW, Pascal VOC, VGG, WIDER and FaceScrub."
+formats: [cpp]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The detectors behind the popular face_recognition Python package. Listed for completeness; HOG misses small and turned faces, and the CNN version is slow without CUDA."
+  ar: "الكواشف التي تعتمد عليها حزمة face_recognition الشهيرة في Python. مذكورة للاكتمال، فنسخة HOG تفوتها الوجوه الصغيرة والمائلة، ونسخة CNN بطيئة دون CUDA."

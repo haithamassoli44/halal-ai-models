@@ -1,0 +1,34 @@
+id: llavaguard-0-5b
+name: LlavaGuard v1.2 0.5B-OV
+category: nsfw
+subtask: vlm-guard
+org: TU Darmstadt AIML
+year: 2024
+links:
+  weights: https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-0.5B-OV
+  paper: https://arxiv.org/abs/2406.05113
+license:
+  code: unclear
+  weights: unclear
+  class: unclear
+  note: "No explicit licence on the card; it says the model is mainly meant for research. Base is LLaVA-OneVision (Qwen2)."
+size:
+  params_m: 500
+  file_mb: 1787
+  note: "safetensors"
+input: "image + safety policy prompt"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A small vision-language safety judge that rates an image against an editable policy with categories such as O3 Sexual Content and O4 Nudity Content, and explains its rating. Choose it to experiment with a written modesty policy on a desktop GPU."
+  ar: "حَكَم أمان صغير بالرؤية واللغة يقيّم الصورة وفق سياسة قابلة للتعديل فيها فئات مثل O3 المحتوى الجنسي وO4 العري، ويشرح تقييمه. اختره لتجربة سياسة احتشام مكتوبة على بطاقة رسوميات منزلية."
+caveats:
+  en: "No numbers on the card, unclear licence, and a 0.5B model can follow a long custom policy poorly. Far too slow for every frame."
+  ar: "لا أرقام في البطاقة، والترخيص غير واضح، وقد لا يلتزم نموذج بحجم 0.5B جيدًا بسياسة مخصّصة طويلة. أبطأ بكثير من أن يعمل على كل إطار."

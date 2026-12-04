@@ -1,0 +1,26 @@
+id: niqab-face-detector
+name: Niqab-Face detector and dataset
+category: face-detection
+subtask: face
+org: Alashbi, Sunar et al.
+year: 2022
+links:
+  paper: https://jitm.ut.ac.ir/article_84888.html
+license:
+  code: not published
+  weights: not published
+  class: unclear
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: "?"
+  gpu: "?"
+  server: "?"
+status: candidate
+test_priority: low
+summary:
+  en: "The only detector we found trained specifically for faces covered by niqab, with its own Niqab-Face dataset. Mainly interesting as an evaluation set for how badly general detectors miss covered faces."
+  ar: "الكاشف الوحيد الذي وجدناه مدرّبًا خصيصًا على الوجوه المغطاة بالنقاب، ومعه مجموعة بيانات Niqab-Face. أهميته الأساسية مجموعة تقييم تكشف مقدار ما تفوّته الكواشف العامة من الوجوه المغطاة."
+caveats:
+  en: "Weights are not confirmed public, and the reported gains come from a secondary source we did not re-check."
+  ar: "لم يثبت نشر الأوزان، والتحسن المعلن مأخوذ من مصدر ثانوي لم نتحقق منه."

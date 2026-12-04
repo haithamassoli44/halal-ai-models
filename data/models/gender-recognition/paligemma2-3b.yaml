@@ -1,0 +1,31 @@
+id: paligemma2-3b
+name: PaliGemma 2 3B
+category: gender-recognition
+subtask: vlm
+org: Google
+year: 2024
+links:
+  weights: https://huggingface.co/google/paligemma2-3b-pt-224
+license:
+  code: Gemma Terms of Use
+  weights: Gemma Terms of Use
+  class: custom
+  note: "Custom Gemma terms with a prohibited-use policy; read them before redistribution."
+size:
+  params_m: 3030
+input: "224 px image + text prompt"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A 3B vision-language base model meant for fine-tuning. Its FaceScan gender fine-tune shows what it can do; use it as a base for a body-gender fine-tune, not as-is."
+  ar: "نموذج أساسي للرؤية واللغة بحجم 3 مليارات معامل مُعدّ للضبط الدقيق. يُظهر ضبطه الدقيق FaceScan قدرته في الجنس؛ استعمله أساسًا لضبط دقيق على صور الجسم، لا كما هو."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

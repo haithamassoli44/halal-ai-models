@@ -1,0 +1,34 @@
+id: facebook-denoiser
+name: Facebook Denoiser (dns48 / dns64 / master64)
+category: music-removal
+subtask: speech-enhancement
+org: Meta AI (Défossez et al.)
+year: 2020
+links:
+  code: https://github.com/facebookresearch/denoiser
+  paper: https://arxiv.org/abs/2006.12847
+license:
+  code: CC-BY-NC-4.0
+  weights: CC-BY-NC-4.0
+  class: non-commercial
+  note: "The whole repo is CC BY-NC 4.0 and was archived in 2023."
+input: "16 kHz mono, causal"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+speed:
+  - device: "quad-core Intel i5 CPU"
+    value: "RTF 0.6-1.2"
+    source: https://github.com/facebookresearch/denoiser
+status: candidate
+test_priority: low
+summary:
+  en: "A causal waveform speech enhancer from Meta. It is a research baseline for live denoising, but newer permissive models (DeepFilterNet, GTCRN) are lighter."
+  ar: "محسّن كلام سببي يعمل على الموجة الصوتية من Meta. هو نقطة مقارنة بحثية لإزالة الضجيج حيًا، لكن النماذج الأحدث ذات التراخيص المتساهلة (DeepFilterNet وGTCRN) أخف منه."
+caveats:
+  en: "Non-commercial, 16 kHz only, and not trained on music."
+  ar: "ترخيصه غير تجاري، ويعمل بتردد 16 kHz فقط، ولم يُدرَّب على الموسيقى."

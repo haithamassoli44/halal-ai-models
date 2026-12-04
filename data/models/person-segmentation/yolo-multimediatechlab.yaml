@@ -1,0 +1,31 @@
+id: yolo-multimediatechlab
+name: YOLO (MultimediaTechLab, MIT YOLOv9/v7)
+category: person-segmentation
+subtask: detection
+org: MultimediaTechLab (Kin-Yiu Wong et al.)
+year: 2024
+links:
+  code: https://github.com/MultimediaTechLab/YOLO
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "COCO-trained. The original WongKinYiu/yolov9 repo is GPL-3.0; this clean reimplementation is MIT."
+size:
+  note: "v9-t / s / m / c variants"
+input: "640×640"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "An MIT-licensed reimplementation of YOLOv9 by its original author, and the base of PINTO's YOLO-Wholebody models. Choose it if you want YOLO-style training without AGPL or GPL."
+  ar: "إعادة كتابة لـ YOLOv9 بترخيص MIT من مؤلفه الأصلي، وعليها بُنيت نماذج YOLO-Wholebody من PINTO. اختره إن أردت تدريبًا على طريقة YOLO دون AGPL أو GPL."
+caveats:
+  en: "No published accuracy table was checked for this repo; expect roughly YOLOv9 numbers. Export tooling is less polished than Ultralytics."
+  ar: "لم نتحقق من جدول دقة منشور لهذا المستودع، ويُتوقع أن تقارب أرقامه YOLOv9. وأدوات التصدير فيه أقل نضجًا من Ultralytics."

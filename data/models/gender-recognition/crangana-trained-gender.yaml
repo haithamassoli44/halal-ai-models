@@ -1,0 +1,51 @@
+id: crangana-trained-gender
+name: crangana/trained-gender (ResNet-50, FairFace)
+category: gender-recognition
+subtask: face
+org: crangana (Hugging Face)
+year: 2023
+links:
+  weights: https://huggingface.co/crangana/trained-gender
+  onnx: https://huggingface.co/onnx-community/trained-gender-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on FairFace (padding 0.25), CC BY 4.0; base microsoft/resnet-50."
+size:
+  file_mb: 23.7
+  note: "onnx-community int8/uint8 ONNX; fp16 47 MB; original 94.4 MB"
+input: "224×224 face crop"
+formats: [pytorch, onnx, transformers-js, coreml]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy / Unknown (P < 0.80)
+    value: "89.5 % / 15.3 %"
+    dataset: "Sitr Commons set, 334 single-face images"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+    note: "profile 78.4 %, child 84.1 %; Unknown 27.5 % on children and 34.6 % in low light"
+  - metric: accuracy (model card)
+    value: "89.86 %"
+    dataset: FairFace val
+    source: https://huggingface.co/crangana/trained-gender
+speed:
+  - device: "M3 Mac, Core ML fp16, all compute units (preliminary, noisy)"
+    value: "2.6–4.1 ms per crop"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: low
+summary:
+  en: "The smallest permissive face-gender model ready for transformers.js (23.7 MB int8). Easy to drop into a web page, but clearly less accurate than the FairFace ViT."
+  ar: "أصغر نموذج لجنس الوجه بترخيص متساهل جاهز لمكتبة transformers.js (‏23.7 MB بدقة int8). سهل الإضافة إلى صفحة ويب، لكنه أقل دقة بوضوح من نموذج ViT المدرَّب على FairFace."
+caveats:
+  en: "Sitr rejected it on quality: 89.5 % accuracy and many Unknown answers, worst on children, low light and profiles."
+  ar: "رفضه Sitr بسبب الجودة: دقة 89.5 % وكثير من إجابات «غير معروف»، وأسوأ أداء مع الأطفال والإضاءة الضعيفة والوجوه الجانبية."

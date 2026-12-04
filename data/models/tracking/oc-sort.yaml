@@ -1,0 +1,40 @@
+id: oc-sort
+name: OC-SORT (and Deep OC-SORT)
+category: tracking
+subtask: motion
+org: Carnegie Mellon University (Cao et al.)
+year: 2022
+links:
+  code: https://github.com/noahcao/OC_SORT
+  paper: https://arxiv.org/abs/2203.14360
+license:
+  code: MIT
+  class: permissive
+  note: "Deep OC-SORT adds an appearance (Re-ID) model; its weights carry their own terms."
+size:
+  note: "no model for OC-SORT; Deep OC-SORT adds a Re-ID CNN"
+input: "per-frame boxes from any detector"
+formats: [pytorch]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: MOT17 test HOTA / MOTA / IDF1
+    value: "63.2 / 78.0 / 77.5"
+    dataset: MOT17 test (private detector)
+    source: https://github.com/noahcao/OC_SORT
+  - metric: DanceTrack test HOTA
+    value: "55.1"
+    dataset: DanceTrack test
+    source: https://github.com/noahcao/OC_SORT
+status: candidate
+test_priority: medium
+summary:
+  en: "A motion tracker that corrects its Kalman filter after occlusions, so it holds people through non-linear motion such as dancing or sport. Choose it over ByteTrack for footage with lots of fast, erratic movement."
+  ar: "متتبع حركة يصحح مرشّح Kalman بعد الحجب، فيحافظ على الأشخاص في الحركة غير الخطية مثل الرقص والرياضة. اختره بدل ByteTrack للّقطات الكثيرة الحركة السريعة المتقلبة."
+caveats:
+  en: "Still motion-only: IDs can switch after cuts. Not measured in our sibling projects."
+  ar: "يعتمد على الحركة فقط، فقد تتبدل الهويات بعد قطع المشهد. ولم يُقَس في مشاريعنا الشقيقة."

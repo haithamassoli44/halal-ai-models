@@ -1,0 +1,31 @@
+id: efficientsam
+name: EfficientSAM Ti / S
+category: person-segmentation
+subtask: promptable-seg
+org: Meta AI (Xiong et al.)
+year: 2023
+links:
+  code: https://github.com/yformer/EfficientSAM
+  paper: https://arxiv.org/abs/2312.00863
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  note: "Ti about 10M and S about 26M parameters (unverified)"
+input: "1024×1024; box / point prompts"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "Another light SAM for box-to-mask refinement on images. Similar role to MobileSAM; pick whichever exports more cleanly to your runtime."
+  ar: "نسخة خفيفة أخرى من SAM لتحويل المستطيل إلى قناع في الصور. دورها مثل MobileSAM؛ اختر أيهما أسهل تصديرًا لمحرك التشغيل لديك."
+caveats:
+  en: "Image-only, no video memory."
+  ar: "للصور فقط، بلا ذاكرة للفيديو."

@@ -1,0 +1,54 @@
+id: rt-detrv2-r18
+name: RT-DETRv2 R18 (also RT-DETR R18/R34)
+category: person-segmentation
+subtask: detection
+org: Baidu (lyuwenyu)
+year: 2024
+links:
+  code: https://github.com/lyuwenyu/RT-DETR
+  paper: https://arxiv.org/abs/2407.17140
+  weights: https://huggingface.co/PekingU/rtdetr_v2_r18vd
+  onnx: https://huggingface.co/onnx-community/rtdetr_v2_r18vd-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+size:
+  params_m: 20
+input: "640×640"
+formats: [pytorch, paddle, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (v2-S, R18)
+    value: "48.1"
+    dataset: COCO val2017
+    source: https://github.com/lyuwenyu/RT-DETR
+  - metric: raw person boxes on a crowd photo (no ground truth)
+    value: "33 at 640, 35 at 960, 19 at 1280"
+    dataset: Mubah detector spike
+    source: https://github.com/haithamassoli/mubah/tree/main/scratch/spike_det
+speed:
+  - device: "M3 Mac, PyTorch MPS fp32"
+    value: "57.9 ms at 640, 113.0 ms at 960"
+    source: https://github.com/haithamassoli/mubah/tree/main/scratch/spike_det
+  - device: "T4 GPU, TensorRT fp16 (RT-DETR R18)"
+    value: "217 FPS"
+    source: https://github.com/lyuwenyu/RT-DETR
+used_in:
+  - project: Mubah
+    role: measured
+    link: https://github.com/haithamassoli/mubah
+status: measured
+test_priority: medium
+summary:
+  en: "The original real-time DETR, Apache-licensed and available in transformers and transformers.js. Choose it if your stack already uses RT-DETR; otherwise D-FINE-S is as fast and slightly more accurate in Mubah's test."
+  ar: "أول DETR فوري، بترخيص Apache ومتوفر في transformers وtransformers.js. اختره إن كانت أدواتك تستخدم RT-DETR أصلًا، وإلا فإن D-FINE-S بالسرعة نفسها وأدق قليلًا في اختبار Mubah."
+caveats:
+  en: "Like other 640-trained DETRs it loses people when run above about 960 px. Not chosen by Mubah."
+  ar: "مثل غيره من نماذج DETR المدرّبة على 640، يفقد أشخاصًا عند تشغيله بدقة أعلى من نحو 960 بكسل. لم يختره Mubah."

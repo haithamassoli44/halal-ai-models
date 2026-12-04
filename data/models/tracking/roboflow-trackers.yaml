@@ -1,0 +1,41 @@
+id: roboflow-trackers
+name: roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)
+category: tracking
+subtask: motion
+org: Roboflow
+year: 2025
+links:
+  code: https://github.com/roboflow/trackers
+license:
+  code: Apache-2.0
+  weights: varies (optional Re-ID / SAM / Cutie for McByte)
+  class: permissive
+  note: "Clean-room reimplementations under Apache-2.0, so no GPL from the original SORT code."
+size:
+  note: "pip install trackers; Re-ID and McByte extras pull in torch and larger models"
+input: "per-frame detections (supervision format)"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: MOT17 HOTA, default parameters (SORT / ByteTrack / OC-SORT / C-BIoU / BoT-SORT / BoT-SORT+ReID / McByte)
+    value: "58.4 / 60.1 / 61.9 / 63.0 / 63.7 / 63.9 / 64.1"
+    dataset: MOT17, YOLOX detections
+    source: https://github.com/roboflow/trackers
+  - metric: DanceTrack HOTA (ByteTrack / BoT-SORT / McByte)
+    value: "53.3 / 57.8 / 67.2"
+    dataset: DanceTrack
+    source: https://github.com/roboflow/trackers
+status: candidate
+test_priority: high
+pick: [cpu, gpu, server]
+summary:
+  en: "One permissive Python package with the main motion trackers behind a single API, plus a tuning tool. Choose it for desktop or server pipelines so you can swap ByteTrack, OC-SORT and BoT-SORT and measure which keeps covers on longest."
+  ar: "حزمة Python واحدة بترخيص متساهل تجمع متتبعات الحركة الرئيسية خلف واجهة واحدة، مع أداة لضبط المعاملات. اخترها لسلاسل المعالجة على الحاسوب أو الخادم، لتبدّل بين ByteTrack وOC-SORT وBoT-SORT وتقيس أيها يبقي التغطية أطول."
+caveats:
+  en: "Python only; for phones and browsers port the algorithm (it is short). Its benchmark scores identity accuracy, not how many frames stay covered, which is what matters here."
+  ar: "بلغة Python فقط؛ للهواتف والمتصفحات انقل الخوارزمية نفسها (وهي قصيرة). ومقياسها يقيس دقة الهويات، لا عدد الإطارات التي تبقى مغطاة، وهذا هو المهم هنا."

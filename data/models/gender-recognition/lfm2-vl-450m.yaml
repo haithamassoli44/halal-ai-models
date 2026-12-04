@@ -1,0 +1,32 @@
+id: lfm2-vl-450m
+name: LFM2-VL 450M / 1.6B
+category: gender-recognition
+subtask: vlm
+org: Liquid AI
+year: 2025
+links:
+  weights: https://huggingface.co/LiquidAI/LFM2-VL-450M
+license:
+  code: LFM Open License v1.0
+  weights: LFM Open License v1.0
+  class: custom
+  note: "Free use below a company revenue threshold (unverified wording); read the terms."
+size:
+  params_m: 450
+  note: "450M; 1.6B (1.58B) also exists"
+input: "Image + question"
+formats: [safetensors, ggml]
+runs_on:
+  phone: ok
+  browser: "?"
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A small VLM built for phones and laptops. Another on-device verifier to try, under a custom licence."
+  ar: "نموذج رؤية ولغة صغير مصمم للهواتف والحواسيب المحمولة. مدقق آخر على الجهاز يستحق التجربة، بترخيص خاص."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

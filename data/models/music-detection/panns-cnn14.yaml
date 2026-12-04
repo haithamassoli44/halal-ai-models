@@ -1,0 +1,53 @@
+id: panns-cnn14
+name: PANNs CNN14
+category: music-detection
+subtask: audio-tagging
+org: Kong et al. (University of Surrey, ByteDance)
+year: 2020
+links:
+  code: https://github.com/qiuqiangkong/audioset_tagging_cnn
+  weights: https://zenodo.org/records/3987831
+  paper: https://arxiv.org/abs/1912.10211
+license:
+  code: MIT
+  weights: CC-BY-4.0
+  class: permissive
+  note: "Weights on Zenodo under CC BY 4.0; trained on AudioSet (YouTube clips)."
+size:
+  params_m: 80.8
+  file_mb: 327
+  note: "Cnn14 fp32 checkpoint. Variants: Cnn14_16k (mAP 43.8, 16 kHz input), Cnn14_DecisionLevelMax (frame-level output every 10 ms, mAP 38.5), Wavegram-Logmel-Cnn14 (43.9), ResNet38 (43.4)."
+input: "32 kHz mono (16 kHz variant available), clip-level or 10 ms frames"
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: music F1 (frame-level)
+    value: "91.3"
+    dataset: MIREX2015 + OpenBMAT + Seyerlehner (mean)
+    source: https://github.com/ina-foss/inaVAMOS
+    note: "Music class with a tuned threshold; table published by the inaVAMOS authors"
+  - metric: AudioSet mAP
+    value: "43.1"
+    dataset: AudioSet eval
+    source: https://github.com/qiuqiangkong/audioset_tagging_cnn
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gate-t0.md
+  - project: Musicless
+    role: measured
+    link: https://github.com/ieasybooks/musicless/pull/64
+status: measured
+test_priority: high
+pick: [cpu]
+summary:
+  en: "A large, accurate CNN tagger that both Naqi and Musicless use offline as the reference 'is this music?' judge. Choose it on a desktop to label data or check another gate; the DecisionLevelMax variant gives frame timestamps."
+  ar: "مصنِّف CNN كبير ودقيق يستخدمه نقي وMusicless خارج التشغيل الحي حَكَمًا مرجعيًا لسؤال «هل هذه موسيقى؟». اختره على الحاسوب لتوسيم البيانات أو لفحص بوابة أخرى، ونسخة DecisionLevelMax تعطي توقيتًا لكل إطار."
+caveats:
+  en: "Too big for a phone or browser gate (327 MB). Musicless keeps it as an offline judge, not as the gate, because a clip-level tagger is not trusted on quiet beds and short cues under speech. Like every AudioSet tagger, expect recitation and a cappella nasheed to score as Chant or Singing."
+  ar: "أكبر من أن يكون بوابة على الهاتف أو المتصفح (327 MB). ويُبقيه Musicless حَكَمًا خارج التشغيل الحي لا بوابة، لأن المصنِّف على مستوى المقطع لا يُعتمد عليه في الخلفيات الهادئة والمقاطع القصيرة تحت الكلام. وككل مصنِّفات AudioSet، توقَّع أن تُصنَّف التلاوة والأناشيد بلا معازف في فئة Chant أو Singing."

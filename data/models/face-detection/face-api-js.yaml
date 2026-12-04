@@ -1,0 +1,32 @@
+id: face-api-js
+name: face-api.js (TinyFaceDetector / SSD MobileNetV1)
+category: face-detection
+subtask: face
+org: justadudewhohacks; fork by vladmandic
+year: 2018
+links:
+  code: https://github.com/justadudewhohacks/face-api.js
+  web: https://github.com/vladmandic/face-api
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+size:
+  file_mb: 0.19
+  note: "TinyFaceDetector, quantized; SSD MobileNetV1 is about 5.4 MB"
+input: "TinyFaceDetector 128–608 px, configurable"
+formats: [tfjs]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: ok
+  gpu: ok
+  server: ok
+status: candidate
+test_priority: low
+summary:
+  en: "The best-known TensorFlow.js face library, still in many tutorials. Legacy: prefer YuNet or MediaPipe in new browser projects."
+  ar: "أشهر مكتبة وجوه بـ TensorFlow.js، وما زالت في دروس كثيرة. لكنها قديمة: فضّل YuNet أو MediaPipe في مشاريع المتصفح الجديدة."
+caveats:
+  en: "The original is unmaintained and the maintained fork was archived in 2025. No WIDER FACE numbers."
+  ar: "توقف تطوير الأصل، والنسخة المتفرعة التي كانت تُطوَّر بدلًا منه أُرشفت عام 2025. لا أرقام له على WIDER FACE."

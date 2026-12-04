@@ -1,0 +1,50 @@
+id: rt-detrv2-r50
+name: RT-DETRv2 R50
+category: person-segmentation
+subtask: detection
+org: Baidu (lyuwenyu)
+year: 2024
+links:
+  code: https://github.com/lyuwenyu/RT-DETR
+  paper: https://arxiv.org/abs/2407.17140
+  weights: https://huggingface.co/PekingU/rtdetr_v2_r50vd
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+size:
+  params_m: 42
+input: "640×640"
+formats: [pytorch, paddle, onnx]
+runs_on:
+  phone: no
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (v2-M R50)
+    value: "51.9"
+    dataset: COCO val2017
+    source: https://github.com/lyuwenyu/RT-DETR
+  - metric: raw person boxes on a crowd photo (no ground truth)
+    value: "39 at 640, 47 at 960, 49 at 1280"
+    dataset: Mubah detector spike
+    source: https://github.com/haithamassoli/mubah/tree/main/scratch/spike_det
+speed:
+  - device: "M3 Mac, PyTorch MPS fp32"
+    value: "177.0 ms at 640, 275.6 ms at 960"
+    source: https://github.com/haithamassoli/mubah/tree/main/scratch/spike_det
+  - device: "T4 GPU, TensorRT fp16 (RT-DETR R50)"
+    value: "108 FPS"
+    source: https://github.com/lyuwenyu/RT-DETR
+used_in:
+  - project: Mubah
+    role: measured
+    link: https://github.com/haithamassoli/mubah
+status: measured
+test_priority: low
+summary:
+  en: "The larger RT-DETRv2. It found more people in Mubah's crowd photo than the small DETRs but was 3× slower than D-FINE-S; Faster R-CNN v2 won the thorough slot instead."
+  ar: "النسخة الأكبر من RT-DETRv2. وجد أشخاصًا أكثر في صورة الحشد عند Mubah من نماذج DETR الصغيرة، لكنه أبطأ بثلاث مرات من D-FINE-S، ففاز Faster R-CNN v2 بالإعداد الدقيق بدلًا منه."

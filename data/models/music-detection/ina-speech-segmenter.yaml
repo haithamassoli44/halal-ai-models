@@ -1,0 +1,52 @@
+id: ina-speech-segmenter
+name: inaSpeechSegmenter
+category: music-detection
+subtask: speech-music
+org: Doukhan et al. (INA, France)
+year: 2018
+links:
+  code: https://github.com/ina-foss/inaSpeechSegmenter
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Models ship inside the MIT package; trained on French TV and radio."
+size:
+  file_mb: 3.2
+  note: "'smn' engine (speech / music / noise). Gender models are a separate download."
+input: "16 kHz mono via ffmpeg; any media file"
+formats: [tensorflow, keras]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: music F1 (frame-level)
+    value: "67.8"
+    dataset: MIREX2015 + OpenBMAT + Seyerlehner (mean)
+    source: https://github.com/ina-foss/inaVAMOS
+    note: "OpenBMAT 45.4: speech over music is labelled speech"
+  - metric: speech F1
+    value: "94.3"
+    dataset: InaGVAD test (French TV and radio)
+    source: https://github.com/ina-foss/inaVAMOS
+  - metric: MIREX 2018 speech detection
+    value: "1st place"
+    source: https://github.com/ina-foss/inaSpeechSegmenter
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/video-performance-plan-v2.md
+  - project: Musicless
+    role: rejected
+    link: https://github.com/ieasybooks/musicless/pull/61
+status: measured
+test_priority: high
+summary:
+  en: "The most turnkey open speech/music/noise segmenter, with a command-line tool for whole files. Choose it offline to find long music-only stretches you can simply mute, not to find music under speech."
+  ar: "أسهل مقسِّم مفتوح للكلام والموسيقى والضجيج، ومعه أداة سطر أوامر للملفات كاملة. اختره خارج التشغيل الحي لإيجاد المقاطع الطويلة التي فيها موسيقى فقط فتكتمها، لا لكشف الموسيقى تحت الكلام."
+caveats:
+  en: "By design, speech over music is labelled speech and singing is labelled music. Musicless rejected it for that reason, and Naqi used it only to measure how much of a video is music. TensorFlow only, no mobile build."
+  ar: "بحسب تصميمه، يُوسَم الكلام فوق الموسيقى كلامًا ويُوسَم الغناء موسيقى. لهذا رفضه Musicless، واستخدمه نقي فقط لقياس نسبة الموسيقى في الفيديو. يعمل على TensorFlow فقط بلا نسخة للهاتف."

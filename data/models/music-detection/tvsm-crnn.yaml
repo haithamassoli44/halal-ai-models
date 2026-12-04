@@ -1,0 +1,39 @@
+id: tvsm-crnn
+name: TVSM CRNN (speech and music activity)
+category: music-detection
+subtask: speech-music
+org: Hung et al. (Georgia Tech, Netflix)
+year: 2022
+links:
+  code: https://github.com/biboamy/TVSM-dataset
+  paper: https://asmp-eurasipjournals.springeropen.com/articles/10.1186/s13636-022-00253-8
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Checkpoints are in the Apache-2.0 repo (git-lfs); trained on the TVSM dataset (1,600 h of TV audio, Apache-2.0)."
+size:
+  params_m: 0.83
+  file_mb: 3.3
+  note: "Inference .pt 3.3 MB; Lightning checkpoints 10.6 MB (cue-sheet and pseudo-label variants)."
+input: "mel spectrogram; speech and music activity every ~0.19 s"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: good
+  gpu: good
+  server: good
+speed:
+  - device: "M3 Mac, CPU"
+    value: "about 100 ms per 2.6 s chunk"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+    note: "planning figure"
+status: candidate
+test_priority: high
+summary:
+  en: "A small CRNN trained on real TV mixes that outputs speech and music activity separately, so music under dialogue is a first-class label. Choose it as an independent offline judge, or to find music-only stretches to mute."
+  ar: "شبكة CRNN صغيرة دُرِّبت على مزج تلفزيوني حقيقي، تُخرج نشاط الكلام ونشاط الموسيقى كلًّا على حدة، فالموسيقى تحت الحوار وسم أساسي فيها. اختره حَكَمًا مستقلًا خارج التشغيل الحي، أو لإيجاد المقاطع التي فيها موسيقى فقط لكتمها."
+caveats:
+  en: "PyTorch Lightning code from a research repo; no mobile export. Trained on English-language TV; recitation and nasheed untested."
+  ar: "شيفرة PyTorch Lightning من مستودع بحثي، بلا تصدير للهاتف. دُرِّب على تلفزيون ناطق بالإنجليزية، ولم تُختبر عليه التلاوة والأناشيد."

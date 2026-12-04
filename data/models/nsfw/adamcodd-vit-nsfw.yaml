@@ -1,0 +1,45 @@
+id: adamcodd-vit-nsfw
+name: AdamCodd vit-base-nsfw-detector
+category: nsfw
+subtask: classifier
+org: AdamCodd
+year: 2024
+links:
+  weights: https://huggingface.co/AdamCodd/vit-base-nsfw-detector
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 86
+  file_mb: 88.5
+  note: "INT8 ONNX in the repo; fp32 344 MB, fp16 172 MB, q4f16 50 MB"
+input: "384x384"
+formats: [pytorch, safetensors, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy
+    value: "69.0 %"
+    dataset: "UnsafeBench, independent; via Naqi"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/video-performance-plan-v2.md
+  - metric: accuracy on "low" severity NSFW
+    value: "89.7 %"
+    dataset: Freepik's benchmark
+    source: https://huggingface.co/Freepik/nsfw_image_detector
+  - metric: accuracy (self-reported)
+    value: "96.5 % (AI-generated images 86 %)"
+    dataset: author's eval set
+    source: https://huggingface.co/AdamCodd/vit-base-nsfw-detector
+status: candidate
+test_priority: high
+summary:
+  en: "A binary ViT that its author describes as restrictive by design: cleavage or a lot of exposed skin counts as NSFW. That bias is close to what a modesty filter wants, so choose it for offline scans or as a second opinion on frames a small gate is unsure about."
+  ar: "نموذج ViT ثنائي يصفه مؤلفه بأنه متشدد عمدًا: إظهار أعلى الصدر أو كثير من الجلد يُعدّ غير لائق. هذا الميل قريب مما تحتاجه أداة تنقية تراعي الاحتشام، فاختره للفحص المسبق أو رأيًا ثانيًا للإطارات التي تتردد فيها بوابة صغيرة."
+caveats:
+  en: "ViT-Base at 384 px is heavy for live video on phones and CPUs. One output only, so you cannot separate explicit from mildly immodest scenes; expect more false covers on sport and beach footage."
+  ar: "ViT-Base بدقة 384 بكسل ثقيل على الفيديو المباشر في الهواتف ومعالجات الحاسوب. له مخرج واحد فقط، فلا يمكنك فصل الصريح عن غير المحتشم الخفيف؛ توقّع تغطية خاطئة أكثر في لقطات الرياضة والشواطئ."

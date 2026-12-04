@@ -1,0 +1,2 @@
+# Needed by scripts/build.py (tables and site data). The benchmark has its own: bench/requirements.txt
+pyyaml>=6

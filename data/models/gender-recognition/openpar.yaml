@@ -1,0 +1,26 @@
+id: openpar
+name: OpenPAR toolkit (PromptPAR, SequencePAR, LLM-PAR…)
+category: gender-recognition
+subtask: body
+org: Event-AHU (Xiao Wang et al.)
+year: 2024
+links:
+  code: https://github.com/Event-AHU/OpenPAR
+license:
+  code: MIT
+  weights: not stated
+  class: unclear
+  note: "Checkpoints are partly on BaiduDrive/Dropbox without a stated licence; trained on research-only PAR datasets."
+input: "Pedestrian crop, 224 px; mostly CLIP ViT-L/14 backbones"
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: "no"
+  gpu: ok
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A research toolkit with the newest pedestrian-attribute methods, many built on CLIP. Worth a look for ideas, too heavy and too loosely licensed to ship."
+  ar: "مجموعة أدوات بحثية فيها أحدث طرق التعرف على سمات المشاة، وكثير منها مبني على CLIP. تستحق النظر للأفكار، وهي أثقل وأقل وضوحًا في الترخيص من أن تُستخدم في تطبيق."

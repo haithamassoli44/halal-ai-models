@@ -1,0 +1,32 @@
+id: apple-vision-track-object
+name: Apple Vision object tracking (VNTrackObjectRequest)
+category: tracking
+subtask: appearance
+org: Apple
+year: 2017
+links:
+  docs: https://developer.apple.com/documentation/vision/vntrackobjectrequest
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Built into iOS/macOS; free to use under Apple's SDK terms."
+size:
+  file_mb: 0
+  note: "in the OS"
+input: "a seed box, then video frames"
+formats: [api]
+runs_on:
+  phone: good
+  browser: no
+  cpu: ok
+  gpu: good
+  server: no
+status: candidate
+test_priority: low
+summary:
+  en: "Apple's built-in visual tracker: give it one box and it follows that region by appearance. Useful on iOS to carry a cover between detector runs; Naqi's Apple plan lists it but never tested it."
+  ar: "متتبع Apple المدمج: تعطيه مستطيلًا واحدًا فيتبع تلك المنطقة حسب مظهرها. مفيد على iOS لنقل التغطية بين مرات تشغيل الكاشف؛ أدرجته خطة Naqi لـ Apple ولم تختبره."
+caveats:
+  en: "One request per object, so cost grows with the number of people; it drifts when the person turns or is occluded. Apple-only."
+  ar: "طلب واحد لكل عنصر، فتزيد الكلفة مع عدد الأشخاص، وينحرف حين يستدير الشخص أو يُحجب. لأجهزة Apple فقط."

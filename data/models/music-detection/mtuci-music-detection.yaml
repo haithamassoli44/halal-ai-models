@@ -1,0 +1,39 @@
+id: mtuci-music-detection
+name: MTUCI MusicDetection (WavLM)
+category: music-detection
+subtask: speech-music
+org: lab260 / MTUCI (Borodin et al.)
+year: 2025
+links:
+  weights: https://huggingface.co/lab260/MusicDetection
+  code: https://github.com/lab260ru/balalaika
+  paper: https://arxiv.org/abs/2507.13563
+license:
+  code: CC-BY-NC-4.0
+  weights: CC-BY-NC-4.0
+  class: non-commercial
+  note: "Fine-tuned from microsoft/wavlm-base-plus on Russian speech-dataset material."
+size:
+  file_mb: 380
+  note: "safetensors and ONNX, both about 380 MB; WavLM Base+ backbone."
+input: "16 kHz mono clip; one 'contains music' probability per file"
+formats: [pytorch, safetensors, onnx]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: EER
+    value: "2.5–3%"
+    dataset: authors' test set
+    source: https://huggingface.co/lab260/MusicDetection
+status: candidate
+test_priority: medium
+summary:
+  en: "A binary 'does this clip contain music?' classifier built to clean speech datasets, which is close to the question a music gate asks. Choose it offline on a GPU for whole-clip screening."
+  ar: "مصنِّف ثنائي يجيب «هل في هذا المقطع موسيقى؟»، بُني لتنقية بيانات الكلام، وهو قريب من سؤال بوابة الموسيقى. اختره خارج التشغيل الحي على بطاقة رسوميات لفرز المقاطع كاملة."
+caveats:
+  en: "Clip-level only, no timestamps. Non-commercial. Large for what it does. Trained on Russian material; recitation untested."
+  ar: "يعمل على مستوى المقطع فقط بلا توقيت. ترخيصه غير تجاري. كبير قياسًا بمهمته. دُرِّب على مواد روسية، ولم تُختبر عليه التلاوة."

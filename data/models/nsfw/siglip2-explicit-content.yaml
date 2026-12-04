@@ -1,0 +1,38 @@
+id: siglip2-explicit-content
+name: siglip2-x256-explicit-content
+category: nsfw
+subtask: classifier
+org: prithivMLmods
+year: 2025
+links:
+  weights: https://huggingface.co/prithivMLmods/siglip2-x256-explicit-content
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Training data is not documented on the card."
+size:
+  params_m: 93
+  file_mb: 372
+  note: "fp32 safetensors (SigLIP2 B/16-256)"
+input: "256x256"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: F1, "Enticing or Sensual" class
+    value: "0.928 (accuracy 91.4 % over 5 classes)"
+    dataset: author's 26k-image test split
+    source: https://huggingface.co/prithivMLmods/siglip2-x256-explicit-content
+status: candidate
+test_priority: medium
+summary:
+  en: "SigLIP2 fine-tuned into five classes, one of them \"Enticing or Sensual\", which is the closest label to immodest-but-not-explicit content. Choose it for offline GPU scans or as a labelling teacher."
+  ar: "نموذج SigLIP2 مضبوط على خمس فئات، إحداها «Enticing or Sensual» (مغرٍ أو حسّي)، وهي أقرب تسمية للمحتوى غير المحتشم غير الصريح. اختره للفحص المسبق على بطاقة رسوميات أو معلّمًا للتوسيم."
+caveats:
+  en: "372 MB fp32 with no ONNX export on the card. Scores are the author's own; the label boundaries are not defined in detail."
+  ar: "حجمه 372 ميغابايت بدقة fp32 ولا توجد نسخة ONNX في البطاقة. النتائج من المؤلف نفسه، وحدود الفئات غير معرّفة بالتفصيل."

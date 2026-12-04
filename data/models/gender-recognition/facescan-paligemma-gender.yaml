@@ -1,0 +1,38 @@
+id: facescan-paligemma-gender
+name: FaceScanPaliGemma_Gender (NYU Abu Dhabi)
+category: gender-recognition
+subtask: vlm
+org: NYUAD ComNets
+year: 2024
+links:
+  weights: https://huggingface.co/NYUAD-ComNets/FaceScanPaliGemma_Gender
+license:
+  code: Gemma Terms of Use
+  weights: Gemma Terms of Use
+  class: custom
+  note: "Gemma terms; the card says research purposes."
+size:
+  params_m: 2920
+  file_mb: 5850
+  note: "bf16 safetensors"
+input: "224 px face image + prompt"
+formats: [safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: "no"
+  gpu: ok
+  server: good
+quality:
+  - metric: accuracy / F1
+    value: "95.8 % / 96 %"
+    dataset: FairFace
+    source: https://huggingface.co/NYUAD-ComNets/FaceScanPaliGemma_Gender
+status: candidate
+test_priority: low
+summary:
+  en: "PaliGemma fine-tuned to answer face gender, from a university in the Gulf. Accurate on FairFace but a 3B model for a job a 17 MB CNN does nearly as well."
+  ar: "نموذج PaliGemma مضبوط للإجابة عن جنس الوجه، من جامعة في الخليج. دقيق على FairFace، لكنه نموذج بثلاثة مليارات معامل لمهمة يؤديها نموذج CNN بحجم 17 MB بدقة قريبة."
+caveats:
+  en: "Face only, so it shares the face-model blind spots. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "يعتمد على الوجه فقط، فيشارك نماذج الوجه نقاط عماها. لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

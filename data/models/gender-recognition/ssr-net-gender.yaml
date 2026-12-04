@@ -1,0 +1,36 @@
+id: ssr-net-gender
+name: SSR-Net gender
+category: gender-recognition
+subtask: face
+org: Tsun-Yi Yang et al.
+year: 2018
+links:
+  code: https://github.com/shamangary/SSR-Net
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on IMDB / WIKI / Morph2, which are academic-only or need an application."
+size:
+  file_mb: 0.16
+  note: "158 KB TF.js port inside vladmandic/human"
+input: "64×64 face crop"
+formats: [keras, tfjs]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: low
+summary:
+  en: "A tiny 64 px age and gender network. Useful only as the smallest possible baseline."
+  ar: "شبكة صغيرة جدًا للعمر والجنس بدقة 64 بكسل. لا تفيد إلا خطَّ أساسٍ في أصغر حجم ممكن."
+caveats:
+  en: "The author warns that the gender model is overfitted and 'not practical', and that the pretrained models are not meant for real-world images. Sitr rejected it on training-data licence."
+  ar: "ينبّه المؤلف إلى أن نموذج الجنس مفرط التخصيص (overfitted) «وغير عملي»، وأن النماذج المدرَّبة مسبقًا ليست مخصصة لصور العالم الحقيقي. ورفضه Sitr بسبب ترخيص بيانات التدريب."

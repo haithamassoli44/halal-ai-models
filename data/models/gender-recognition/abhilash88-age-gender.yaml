@@ -1,0 +1,42 @@
+id: abhilash88-age-gender
+name: abhilash88/age-gender-prediction (ViT, UTKFace)
+category: gender-recognition
+subtask: face
+org: abhilash88 (Hugging Face)
+year: 2025
+links:
+  weights: https://huggingface.co/abhilash88/age-gender-prediction
+  onnx: https://huggingface.co/onnx-community/age-gender-prediction-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on UTKFace, which is licensed for non-commercial research only, so the Apache-2.0 label on the weights is doubtful."
+size:
+  file_mb: 345
+  note: "fp32 ONNX (347 MB safetensors)"
+input: "224×224 face crop"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: gender accuracy (model card)
+    value: "94.3 % (age MAE 4.5)"
+    dataset: UTKFace
+    source: https://huggingface.co/abhilash88/age-gender-prediction
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: low
+summary:
+  en: "A ViT that predicts age and gender, with a transformers.js port. UTKFace covers children and old people, but the data licence makes the weights hard to rely on."
+  ar: "نموذج ViT يتنبأ بالعمر والجنس، وله نسخة لمكتبة transformers.js. تغطي UTKFace الأطفال وكبار السن، لكن ترخيص البيانات يجعل الاعتماد على الأوزان صعبًا."
+caveats:
+  en: "Sitr rejected it because UTKFace is non-commercial. Large for a face model (345 MB)."
+  ar: "رفضه Sitr لأن UTKFace غير تجارية. كبير بالنسبة إلى نموذج وجه (345 MB)."

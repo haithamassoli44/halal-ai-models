@@ -1,0 +1,31 @@
+id: smolvlm-256m
+name: SmolVLM 256M / 500M
+category: gender-recognition
+subtask: vlm
+org: Hugging Face
+year: 2025
+links:
+  weights: https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 256
+  note: "256M; 500M (0.51B) and SmolVLM2-2.2B also exist. ONNX files are in the repo."
+input: "Image + question"
+formats: [safetensors, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The cheapest VLM there is, small enough for a browser. Likely too weak for a fine call like gender on a small crop, but cheap to rule in or out."
+  ar: "أرخص نموذج رؤية ولغة متاح، صغير بما يكفي للمتصفح. الأرجح أنه أضعف من أن يحكم حكمًا دقيقًا كالجنس على صورة صغيرة، لكن اختباره لحسم ذلك رخيص."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

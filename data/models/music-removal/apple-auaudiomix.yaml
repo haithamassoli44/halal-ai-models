@@ -1,0 +1,32 @@
+id: apple-auaudiomix
+name: Apple AUAudioMix (system audio unit)
+category: music-removal
+subtask: dialogue-separation
+org: Apple
+year: 2025
+links:
+  docs: https://developer.apple.com/documentation/audiotoolbox
+license:
+  code: proprietary OS API
+  weights: proprietary, built into the OS
+  class: proprietary
+  note: "Ships in iOS 26 and macOS 26 as kAudioUnitSubType_AUAudioMix. There is nothing to download or redistribute."
+size:
+  file_mb: 0
+  note: "Built into the OS."
+input: "system audio unit; may need spatial-capture metadata"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: no
+  cpu: ok
+  gpu: ok
+  server: no
+status: candidate
+test_priority: medium
+summary:
+  en: "Apple's on-device 'Audio Mix' separator (the Cinematic, Studio and In-Frame styles in the Photos app), exposed as an audio unit with foreground and background stem outputs and a remix amount. A zero-download option to test on iPhone and Mac."
+  ar: "فاصل «Audio Mix» من Apple الذي يعمل على الجهاز (أنماط Cinematic وStudio وIn-Frame في تطبيق الصور)، ومتاح كوحدة صوتية تُخرج مسار الواجهة ومسار الخلفية مع مقدار لإعادة المزج. خيار لا يحتاج أي تنزيل، يستحق الاختبار على iPhone والماك."
+caveats:
+  en: "It takes a SpatialAudioMixMetadata property and may only work on iPhone recordings that carry spatial-capture metadata. Nobody we know has tested it on ordinary videos. It is Apple-only and undocumented in quality."
+  ar: "يأخذ خاصية SpatialAudioMixMetadata، وقد لا يعمل إلا على تسجيلات iPhone التي تحمل بيانات التقاط مكاني. لم يختبره أحد نعرفه على مقاطع فيديو عادية. وهو خاص بأجهزة Apple، ولا توثيق لجودته."

@@ -1,0 +1,42 @@
+id: yolov8n-face
+name: YOLOv8n-face
+category: face-detection
+subtask: face
+org: derronqi; also akanametov (separate training)
+year: 2023
+links:
+  code: https://github.com/derronqi/yolov8-face
+  weights: https://github.com/akanametov/yolo-face/releases
+license:
+  code: GPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Both repos say GPL-3.0, but weights trained with Ultralytics are AGPL derivatives in practice. Trained on WIDER FACE."
+size:
+  file_mb: 6.4
+  note: "akanametov yolov8n-face.pt (ONNX 12.7 MB). derronqi's build is a separate checkpoint with 5 landmarks; size not listed."
+input: "640×640"
+formats: [pytorch, onnx]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP (derronqi n)
+    value: "79.6 (easy 94.6, medium 92.3)"
+    dataset: WIDER FACE val
+    source: https://github.com/derronqi/yolov8-face
+  - metric: WIDER FACE hard AP (derronqi lite-t / lite-s / s / m)
+    value: "73.3 / 78.6 / 83.1 / 84.7"
+    dataset: WIDER FACE val
+    source: https://github.com/derronqi/yolov8-face
+status: candidate
+test_priority: medium
+summary:
+  en: "The most common YOLO face model, with easy ONNX export and a hard-set AP slightly above SCRFD-2.5G. Choose it if you already run an Ultralytics pipeline and accept AGPL."
+  ar: "أشهر نماذج YOLO للوجوه، سهل التصدير إلى ONNX، ودقته على WIDER hard أعلى قليلًا من SCRFD-2.5G. اختره إن كنت تشغّل أصلًا خط معالجة Ultralytics وتقبل ترخيص AGPL."
+caveats:
+  en: "Two different checkpoints share this name; the numbers here are derronqi's. AGPL covers network use too, so a hosted service must publish its source. Naqi's Android plan did not pursue YOLO-face repos for licence reasons."
+  ar: "يحمل هذا الاسم نموذجان مختلفان، والأرقام هنا لنموذج derronqi. ويشمل ترخيص AGPL الاستخدام عبر الشبكة، فالخدمة المستضافة ملزمة بنشر مصدرها. لم تعتمد خطة Naqi على أندرويد مستودعات YOLO-face لأسباب الترخيص."

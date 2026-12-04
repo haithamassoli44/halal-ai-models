@@ -1,0 +1,35 @@
+id: hs-tasnet
+name: HS-TasNet (real-time, low latency)
+category: music-removal
+subtask: vocal-separation
+org: L-Acoustics (Venkatesh et al.)
+year: 2024
+links:
+  paper: https://arxiv.org/abs/2402.17701
+  code: https://github.com/lucidrains/hs-tasnet
+license:
+  code: MIT (community implementation)
+  weights: none released
+  class: unclear
+  note: "The paper released no weights. The lucidrains implementation is MIT but you have to train it yourself."
+input: "44.1 kHz stereo, streaming"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: "?"
+  gpu: "?"
+  server: "?"
+quality:
+  - metric: SDR, mean of 4 stems
+    value: "4.65 dB (5.55 dB with extra data) at 23 ms latency"
+    dataset: MUSDB18-HQ test (paper)
+    source: https://arxiv.org/abs/2402.17701
+status: candidate
+test_priority: low
+summary:
+  en: "A causal hybrid separator built for live use with about 23 ms of latency. Choose its recipe (or the similar RT-STT, 2025) if you must remove music truly live, such as in a call."
+  ar: "فاصل هجين سببي (لا ينظر إلى المستقبل) صُمّم للاستخدام الحي بتأخير يقارب 23 ms. اعتمد طريقته (أو تصميم RT-STT المشابه، 2025) إن كنت تحتاج إزالة الموسيقى حيًا فعلًا، كما في مكالمة."
+caveats:
+  en: "There are no pretrained weights, and quality is far below offline models (about half the SDR of htdemucs). Naqi dropped it for having no weights."
+  ar: "لا توجد أوزان مدرّبة جاهزة، وجودته أدنى بكثير من النماذج غير الحية (نحو نصف SDR الخاص بـ htdemucs). وأسقطه نقي لعدم وجود أوزان."

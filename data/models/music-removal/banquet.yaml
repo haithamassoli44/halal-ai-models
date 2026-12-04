@@ -1,0 +1,34 @@
+id: banquet
+name: Banquet (query-bandit)
+category: music-removal
+subtask: query-separation
+org: Watcharasupat & Lerch (Georgia Tech)
+year: 2024
+links:
+  code: https://github.com/kwatcharasupat/query-bandit
+  weights: https://zenodo.org/records/13694558
+  paper: https://arxiv.org/abs/2406.18747
+license:
+  code: MIT
+  weights: CC-BY-NC-SA-4.0
+  class: non-commercial
+  note: "The Zenodo weights are CC BY-NC-SA 4.0."
+size:
+  file_mb: 552
+  note: "552-645 MB per checkpoint."
+input: "44.1 kHz stereo plus a query clip of the wanted stem"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A stem-agnostic single-decoder separator queried with an example of the stem you want, reported to approach htdemucs_6s on the standard stems. It is a research option, not a practical pick."
+  ar: "فاصل بمفكّك واحد لا يرتبط بمسارات محددة، يُوجَّه بمثال صوتي للمسار المطلوب، ويُذكر أنه يقترب من htdemucs_6s في المسارات المعيارية. خيار بحثي لا اختيار عملي."
+caveats:
+  en: "Naqi rejected the BandIt/Banquet family on cost and licence. Non-commercial weights."
+  ar: "رفض نقي عائلة BandIt/Banquet بسبب الكلفة والترخيص، وأوزانه غير تجارية."

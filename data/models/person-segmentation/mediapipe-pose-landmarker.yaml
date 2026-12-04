@@ -1,0 +1,43 @@
+id: mediapipe-pose-landmarker
+name: MediaPipe Pose Landmarker (lite / full) as a body detector
+category: person-segmentation
+subtask: detection
+org: Google
+year: 2023
+links:
+  docs: https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Licence per MediaPipe model cards."
+input: "256×256 crop after a person detector"
+formats: [tflite, mediapipe]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: frames covered by the body blur (lite / full)
+    value: "1332 / 1241 of 1598"
+    dataset: Naqi Apple body comparison, one 53 s Short
+    note: "blurred hands and camera but left the abdomen visible on the 28.5 s close-up"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+speed:
+  - device: "M3 Mac, MediaPipe CPU, video mode (lite / full)"
+    value: "16.49 / 21.50 ms per frame (p50)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+used_in:
+  - project: Naqi (Apple)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: rejected
+test_priority: low
+summary:
+  en: "Turns 33 body keypoints into a cover hull. It is useful when you also need pose, but a plain box detector covers the body more reliably."
+  ar: "يحوّل 33 نقطة من نقاط الجسم إلى غلاف للتغطية. مفيد إن كنت تحتاج الوضعية أيضًا، لكن كاشف المستطيلات العادي يغطي الجسم بموثوقية أكبر."
+caveats:
+  en: "Naqi's comparison left the abdomen visible on a close-up and the setup favoured YOLO11n boxes. Tracks only a few people; designed for one main subject."
+  ar: "في مقارنة Naqi ترك البطن ظاهرًا في لقطة قريبة، وفُضّلت مستطيلات YOLO11n. يتتبع عددًا قليلًا من الأشخاص، وصُمم لشخص رئيسي واحد."

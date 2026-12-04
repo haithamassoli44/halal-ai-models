@@ -1,0 +1,38 @@
+id: mel-roformer-gabox
+name: Gabox Mel-Band RoFormer models (Vocals FV1-FV7, Inst v1-v10, small_inst)
+category: music-removal
+subtask: vocal-separation
+org: GaboxR67 (community)
+year: 2025
+links:
+  weights: https://huggingface.co/GaboxR67/MelBandRoformers
+  code: https://github.com/ZFTurbo/Music-Source-Separation-Training
+license:
+  code: MIT (ZFTurbo MSST)
+  weights: none stated
+  class: unclear
+  note: "The GaboxR67 Hugging Face repo carries no licence tag. The training data is not disclosed."
+size:
+  file_mb: 203
+  note: "The small_inst and BS-RoFormer variants are 193-195 MiB, the smallest RoFormers seen. The usual Mel-Band checkpoints are about 913 MB."
+input: "44.1 kHz stereo"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: "?"
+  gpu: good
+  server: good
+quality:
+  - metric: instrumental SDR
+    value: "16.63 dB, vocals 10.32 dB (Inst v7)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+status: candidate
+test_priority: low
+summary:
+  en: "A large family of community Mel-Band RoFormer vocal and instrumental fine-tunes. Its roughly 200 MB variants are the only RoFormers small enough to be worth a desktop-CPU test."
+  ar: "مجموعة كبيرة من نماذج Mel-Band RoFormer المضبوطة للأصوات وللموسيقى، من إعداد أحد أفراد المجتمع. نسخها التي يقارب حجمها 200 MB هي الوحيدة من عائلة RoFormer الصغيرة بما يكفي لتستحق تجربة على معالج حاسوب."
+caveats:
+  en: "Many near-duplicate versions with little documentation. There is no weights licence."
+  ar: "نسخ كثيرة متقاربة وتوثيقها قليل، ولا يوجد ترخيص معلن للأوزان."

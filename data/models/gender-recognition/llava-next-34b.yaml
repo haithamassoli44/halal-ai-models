@@ -1,0 +1,38 @@
+id: llava-next-34b
+name: LLaVA-NeXT-34B (reference VLM)
+category: gender-recognition
+subtask: vlm
+org: LLaVA team
+year: 2024
+links:
+  weights: https://huggingface.co/liuhaotian/llava-v1.6-34b
+  paper: https://arxiv.org/abs/2403.02302
+license:
+  code: Apache-2.0
+  weights: depends on the Yi-34B base model licence
+  class: unclear
+  note: "unverified; check the base model terms"
+size:
+  params_m: 34000
+input: "Image + question"
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: good
+quality:
+  - metric: gender accuracy with the face hidden
+    value: "97.82 %"
+    dataset: NanoLAGENDA (faces hidden)
+    source: https://arxiv.org/abs/2403.02302
+    note: "same study: fine-tuned ShareGPT4V-13B 98.10 %, GPT-4o 96.92 %, MiVOLO v2 95.61 %; ChatGPT refused over 21 % of images and Gemini refused images of people"
+status: candidate
+test_priority: low
+summary:
+  en: "A large open VLM that, in a 2024 study, judged gender better than any specialised model when faces were hidden. Proof that whole-body context works; a server-only verifier or labeller."
+  ar: "نموذج رؤية ولغة مفتوح وكبير، حكم على الجنس في دراسة عام 2024 أفضل من أي نموذج متخصص حين أُخفيت الوجوه. دليل على أن سياق الجسم كله يكفي؛ يصلح مدققًا أو أداة توسيم على الخادم فقط."
+caveats:
+  en: "Errors in that study clustered on long-haired men. Server GPU only. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "تركزت الأخطاء في تلك الدراسة على الرجال طوال الشعر. يعمل على خادم فقط. لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

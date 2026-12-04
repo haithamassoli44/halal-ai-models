@@ -1,0 +1,29 @@
+id: opennsfw2
+name: OpenNSFW2
+category: nsfw
+subtask: classifier
+org: bhky
+year: 2021
+links:
+  code: https://github.com/bhky/opennsfw2
+license:
+  code: MIT
+  weights: BSD-2-Clause
+  class: permissive
+  note: "Weights are a port of Yahoo open_nsfw (BSD-2-Clause)."
+input: "224x224"
+formats: [keras, tensorflow, pytorch, jax]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A maintained Keras 3 port of Yahoo open_nsfw with a helper that scores video frames. Choose it as an easy Python baseline for offline video scans, not as the main modesty filter."
+  ar: "نقل محدَّث لنموذج Yahoo open_nsfw إلى Keras 3 مع أداة جاهزة لتقييم إطارات الفيديو. اختره خطَّ أساس سهلًا في Python لفحص ملفات الفيديو مسبقًا، لا أداةً رئيسية لتنقية المشاهد غير المحتشمة."
+caveats:
+  en: "Inherits open_nsfw's binary, porn-only taxonomy, so it misses most immodest but non-explicit content."
+  ar: "يرث تصنيف open_nsfw الثنائي المخصّص للإباحية فقط، فيفوته أغلب المحتوى غير المحتشم غير الصريح."

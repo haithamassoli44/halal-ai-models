@@ -1,0 +1,29 @@
+id: nanodet-plus
+name: NanoDet-Plus
+category: person-segmentation
+subtask: detection
+org: RangiLyu
+year: 2021
+links:
+  code: https://github.com/RangiLyu/nanodet
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+input: "320 / 416"
+formats: [pytorch, onnx, ncnn, mnn, openvino]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A very light Apache detector with mature ncnn/MNN Android demos. Sitr listed it but stopped once YOLOX cleared its recall floor; consider it only if YOLOX-Nano and PicoDet do not fit."
+  ar: "كاشف خفيف جدًا بترخيص Apache، وله أمثلة ناضجة على Android عبر ncnn وMNN. أدرجه Sitr ثم توقف حين تجاوز YOLOX الحد الأدنى للاستدعاء؛ لا تلجأ إليه إلا إن لم يناسبك YOLOX-Nano أو PicoDet."
+caveats:
+  en: "Older (2021) and less accurate than D-FINE-N at similar cost; little recent maintenance."
+  ar: "أقدم (2021) وأقل دقة من D-FINE-N بكلفة مشابهة، وصيانته الحديثة قليلة."

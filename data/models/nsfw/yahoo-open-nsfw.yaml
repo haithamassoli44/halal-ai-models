@@ -1,0 +1,31 @@
+id: yahoo-open-nsfw
+name: Yahoo open_nsfw
+category: nsfw
+subtask: classifier
+org: Yahoo
+year: 2016
+links:
+  code: https://github.com/yahoo/open_nsfw
+license:
+  code: BSD-2-Clause
+  weights: BSD-2-Clause
+  class: permissive
+size:
+  file_mb: 23.8
+  note: "Caffe model (ResNet-50 thin)"
+input: "224x224"
+formats: [caffe]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The 2016 reference NSFW scorer: one probability for pornographic content. Useful as a historical baseline; prefer OpenNSFW2 if you want this model in a modern runtime."
+  ar: "مقياس NSFW المرجعي من 2016: احتمال واحد للمحتوى الإباحي. مفيد خطَّ أساس تاريخيًا؛ فضّل OpenNSFW2 إن أردت هذا النموذج في بيئة تشغيل حديثة."
+caveats:
+  en: "Binary and calibrated for pornography only: swimwear, lingerie and other immodest but non-explicit scenes score low. The repository is archived and the model ships only as Caffe."
+  ar: "ثنائي ومعايَر للإباحية فقط: ملابس السباحة والملابس الداخلية وغيرها من المشاهد غير المحتشمة غير الصريحة تنال درجة منخفضة. المستودع مؤرشف والنموذج متاح بصيغة Caffe فقط."

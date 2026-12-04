@@ -1,0 +1,33 @@
+id: band-scnet
+name: Band-SCNet (streaming)
+category: music-removal
+subtask: vocal-separation
+org: Yang et al.
+year: 2025
+links:
+  paper: https://www.isca-archive.org/interspeech_2025/yang25d_interspeech.html
+license:
+  code: none found
+  weights: none found
+  class: unclear
+input: "44.1 kHz, streaming"
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: "?"
+  gpu: "?"
+  server: "?"
+quality:
+  - metric: SDR, mean of 4 stems
+    value: "7.79 dB at 92 ms latency"
+    dataset: MUSDB18-HQ test (paper)
+    source: https://www.isca-archive.org/interspeech_2025/yang25d_interspeech.html
+    note: "from a secondary summary, not re-checked in the paper"
+status: candidate
+test_priority: low
+summary:
+  en: "A small streaming SCNet variant (Interspeech 2025) that narrows the gap between live and offline separation. Watch it: it would suit live muting if weights appear."
+  ar: "نسخة صغيرة من SCNet تعمل بالبث (Interspeech 2025)، تقلّص الفجوة بين الفصل الحي والفصل المسبق. يستحق المتابعة، فسيناسب الكتم الحي إن نُشرت أوزانه."
+caveats:
+  en: "We found no public code or weights."
+  ar: "لم نجد له شيفرة أو أوزانًا منشورة."

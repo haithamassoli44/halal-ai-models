@@ -1,0 +1,53 @@
+id: yolov8n
+name: YOLOv8n detect / seg (Ultralytics)
+category: person-segmentation
+subtask: detection
+org: Ultralytics
+year: 2023
+links:
+  code: https://github.com/ultralytics/ultralytics
+  docs: https://docs.ultralytics.com/models/yolov8/
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "AGPL-3.0 or Ultralytics Enterprise. COCO-trained."
+size:
+  params_m: 3.2
+  note: "det n; seg n 3.4M; s/m variants 11–27M"
+input: "640×640 (Naqi's Apple test exported det at 320)"
+formats: [pytorch, onnx, coreml, tflite, tfjs, openvino, ncnn]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (det n); seg n mask (box)
+    value: "37.3; 30.5 (36.7)"
+    dataset: COCO val2017
+    source: https://docs.ultralytics.com/models/yolov8/
+  - metric: frames covered by the body blur (boxes / masks)
+    value: "1191 / 1381 of 1598"
+    dataset: Naqi Apple body comparison, one 53 s Short
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+speed:
+  - device: "M3 Mac, Core ML fp16, all compute units"
+    value: "2.22 ms det (320 input), 7.34 ms seg (p50)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+  - device: "M3 Mac, LiteRT CPU XNNPACK, 1 thread"
+    value: "28 ms det (p50)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+used_in:
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: low
+summary:
+  en: "The older Ultralytics baseline that many fine-tunes (faces, NudeNet) build on. Superseded by YOLO11 and YOLO26; keep it only as a reference point."
+  ar: "خط الأساس الأقدم من Ultralytics الذي بُنيت عليه نماذج كثيرة معدّلة (للوجوه وNudeNet). تجاوزه YOLO11 وYOLO26، فاحتفظ به مرجعًا للمقارنة فقط."
+caveats:
+  en: "AGPL. Slower and less accurate than YOLO11n on the same Mac test."
+  ar: "ترخيص AGPL. أبطأ وأقل دقة من YOLO11n في اختبار الماك نفسه."

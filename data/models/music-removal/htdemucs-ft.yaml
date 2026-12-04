@@ -1,0 +1,52 @@
+id: htdemucs-ft
+name: HT-Demucs v4 fine-tuned (htdemucs_ft)
+category: music-removal
+subtask: vocal-separation
+org: Meta AI
+year: 2022
+links:
+  code: https://github.com/facebookresearch/demucs
+  paper: https://arxiv.org/abs/2211.08553
+  weights: https://huggingface.co/adefossez/HTDemucs-ft
+  onnx: https://huggingface.co/StemSplitio/htdemucs-ft-vocals-onnx
+license:
+  code: MIT
+  weights: research only (maintainer statement)
+  class: non-commercial
+  note: "The same terms as htdemucs: in demucs issue #327 the maintainer says the weights are 'provided only for scientific purposes'. Trained on MUSDB18-HQ (non-commercial research licence) plus 800 extra songs."
+size:
+  params_m: 168
+  file_mb: 324
+  note: "A bag of 4 fine-tuned specialists of about 42M params each, one per stem, at 81 MB each as ggml f16. Keeping vocals only needs just the vocals specialist (about 81 MB), at the cost of one htdemucs. The fp32 ONNX bag is 1.26 GB."
+input: "44.1 kHz stereo, 7.8 s segments"
+formats: [pytorch, onnx, ggml, cpp]
+runs_on:
+  phone: no
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "8.33 dB (instrumental 14.63 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+speed:
+  - device: "Apple M4 Pro, ONNX Runtime CPU, full bag"
+    value: "RTF 0.49 (single htdemucs 0.20)"
+    source: https://pypi.org/project/demucs-onnx/
+  - device: "Apple M4 Pro, PyTorch MPS, full bag"
+    value: "RTF 0.07"
+    source: https://pypi.org/project/demucs-onnx/
+used_in:
+  - project: Mubah
+    role: rejected
+    link: https://github.com/haithamassoli/mubah
+status: rejected
+test_priority: medium
+summary:
+  en: "Four fine-tuned htdemucs models, one per stem, which upstream calls slightly better and about 4x slower. For music removal, try only its vocals specialist: it costs the same as one htdemucs."
+  ar: "أربعة نماذج htdemucs مضبوطة بدقة، نموذج لكل مسار، يصفها مطوّروها بأنها أفضل قليلًا وأبطأ بنحو أربع مرات. لإزالة الموسيقى جرّب نموذج الأصوات وحده منه، فكلفته مثل htdemucs واحد."
+caveats:
+  en: "Mubah turned it down on paper, with no A/B listening run: about 4x slower and a 1.2 GB extra download for no decision-relevant gain. Naqi listed its vocals specialist as a candidate but never tested it. On MVSEP Multisong it beats htdemucs by only 0.15 dB on vocals."
+  ar: "رفضه مُباح بناءً على التحليل دون تجربة استماع مقارنة: أبطأ بنحو أربع مرات ويحتاج تنزيلًا إضافيًا بحجم 1.2 GB دون فائدة تؤثر في القرار. وأدرج نقي نموذج الأصوات منه مرشّحًا لكنه لم يختبره. وفي مقياس MVSEP Multisong لا يتفوق على htdemucs إلا بـ 0.15 dB في الأصوات."

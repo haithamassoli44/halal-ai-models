@@ -1,0 +1,31 @@
+id: face-gender-lcnet-050
+name: face-gender-lcnet-050 (kunkunlin1221)
+category: gender-recognition
+subtask: face
+org: kunkunlin1221 (Hugging Face)
+links:
+  weights: https://huggingface.co/kunkunlin1221/face-gender-lcnet-050
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Empty model card: training data unknown."
+size:
+  file_mb: 2.4
+  note: ONNX
+input: "Face crop (size not documented)"
+formats: [onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A 2.4 MB permissive PP-LCNet face-gender ONNX. One of the few phone-sized models with a clean licence; it needs our own benchmark because the card reports nothing."
+  ar: "نموذج ONNX لجنس الوجه مبني على PP-LCNet بحجم 2.4 MB وترخيص متساهل. من النماذج القليلة بحجم يناسب الهاتف وترخيص نظيف؛ يحتاج إلى قياس منا لأن بطاقته لا تذكر شيئًا."
+caveats:
+  en: "No accuracy, no data description, no input size on the card. Listed in Naqi's benchmark plan but never run."
+  ar: "لا دقة ولا وصف للبيانات ولا حجم للمدخلات في بطاقته. مدرج في خطة قياس Naqi لكنه لم يُشغَّل."

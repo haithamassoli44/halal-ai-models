@@ -1,0 +1,41 @@
+id: edgetam
+name: EdgeTAM
+category: tracking
+subtask: mask-propagation
+org: Meta AI
+year: 2025
+links:
+  code: https://github.com/facebookresearch/EdgeTAM
+  paper: https://arxiv.org/abs/2501.07256
+  onnx: https://huggingface.co/onnx-community/EdgeTAM-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  note: "official Core ML parts: image encoder 9.6 MB, prompt encoder 2 MB, mask decoder 8 MB"
+input: "video + a box or points per person"
+formats: [pytorch, coreml, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: video J&F
+    value: "72.3 (SA-V val); 87.7 (DAVIS 2017)"
+    dataset: SA-V val / DAVIS 2017
+    source: https://github.com/facebookresearch/EdgeTAM
+speed:
+  - device: "iPhone 15 Pro Max, Core ML, no quantization"
+    value: "16 FPS"
+    source: https://github.com/facebookresearch/EdgeTAM
+status: candidate
+test_priority: high
+summary:
+  en: "SAM 2-style mask tracking built for phones: 16 FPS on an iPhone 15 Pro Max with an official Core ML export. The best candidate for stable silhouettes on iOS; seed it with a person detector."
+  ar: "تتبع أقنعة بأسلوب SAM 2 صُمم للهواتف: 16 إطارًا في الثانية على iPhone 15 Pro Max مع تصدير رسمي إلى Core ML. أفضل مرشّح لحدود أشخاص ثابتة على iOS؛ زوّده بكاشف أشخاص."
+caveats:
+  en: "16 FPS is for one object on a flagship; several people or a mid-range phone will be slower, so it suits offline phone jobs better than live ones. Untested by us."
+  ar: "رقم 16 إطارًا لعنصر واحد على هاتف رائد؛ وسيكون أبطأ مع عدة أشخاص أو على هاتف متوسط، فهو أنسب للمعالجة المسبقة على الهاتف منه للبث المباشر. لم نختبره بعد."

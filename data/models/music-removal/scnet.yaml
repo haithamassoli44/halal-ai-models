@@ -1,0 +1,69 @@
+id: scnet
+name: SCNet (small / base)
+category: music-removal
+subtask: vocal-separation
+org: Tong et al.
+year: 2024
+links:
+  code: https://github.com/starrytong/SCNet
+  paper: https://arxiv.org/abs/2401.13276
+  onnx: https://huggingface.co/t4t2k1m/yt-precount-scnet-tran-onnx
+license:
+  code: MIT
+  weights: none stated
+  class: unclear
+  note: "The official checkpoint is a Google Drive link in the MIT repo, with no separate weights licence. The README says it was trained on MUSDB only, which is licensed for non-commercial research. Naqi's Android test used a community 'SCNet-tran' checkpoint (model_scnet_tran_sdr_8.9272)."
+size:
+  params_m: 10.1
+  file_mb: 42
+  note: "The official small checkpoint is 42.4 MB (.th); the community SCNet-tran ONNX is about 42 MB."
+input: "44.1 kHz stereo, 11 s segments (Naqi's ONNX uses 2.75 s)"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: "?"
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "10.25 dB (instrumental 16.56 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+  - metric: vocals SDR / mean of 4 stems
+    value: "9.89 / 9.00 dB"
+    dataset: MUSDB18-HQ test (cSDR, paper, no extra data)
+    source: https://arxiv.org/abs/2401.13276
+  - metric: speech SI-SDR vs htdemucs
+    value: "+3.35 dB (SIR +1.55 dB)"
+    dataset: Naqi, 8 speech-over-music mixes at -5 to +10 dB (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - metric: SI-SDR on English / recitation mixes; instruments-only clip level
+    value: "15.54 / 15.17 dB; -47.85 dB"
+    dataset: Naqi Apple reference controls
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+speed:
+  - device: "Intel Xeon Platinum 8372HC, 1 thread (paper)"
+    value: "RTF 0.669 vs 1.38 for HT Demucs (48%)"
+    source: https://arxiv.org/abs/2401.13276
+  - device: "Galaxy S23, ORT CPU EP 6 threads, screen on"
+    value: "1,261 ms per second of audio with overlap 2 (630 ms with no overlap); 1.32 GB peak"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - device: "Apple M3, PyTorch MPS"
+    value: "RTF 0.096 (separator only)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: high
+summary:
+  en: "A 10M-parameter band-split model that matches htdemucs's 9.0 dB MUSDB score without htdemucs's 800 extra training songs, at about half its CPU cost in the paper. It is the best quality-per-compute open model, and Naqi's Apple tests called it the strongest next candidate."
+  ar: "نموذج يقسّم الطيف إلى نطاقات، بعشرة ملايين معامل، يبلغ 9.0 dB على MUSDB مثل htdemucs دون الأغاني الإضافية الثمانمئة التي دُرّب عليها htdemucs، وبنحو نصف كلفته على المعالج بحسب الورقة. هو أفضل نموذج مفتوح من حيث الجودة مقابل الحساب، ووصفته اختبارات نقي على Apple بأنه أقوى مرشّح تالٍ."
+caveats:
+  en: "Core ML export failed (view_as_complex is not supported), so there is no iOS build yet. With overlap, its S23 cost was 1.9x htdemucs. It keeps singing. Its weights are MUSDB-only and have no licence."
+  ar: "فشل تصديره إلى Core ML لعدم دعم view_as_complex، فلا توجد له نسخة iOS بعد. وكلّف على S23 مع التداخل 1.9 ضعف htdemucs. ويُبقي الغناء. وأوزانه مدرّبة على MUSDB وحدها وبلا ترخيص."

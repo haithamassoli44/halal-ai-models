@@ -1,0 +1,28 @@
+id: apple-sensitive-content-analysis
+name: Apple SensitiveContentAnalysis
+category: nsfw
+subtask: classifier
+org: Apple
+year: 2023
+links:
+  docs: https://developer.apple.com/documentation/sensitivecontentanalysis
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Built into iOS and macOS; no model file to ship."
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: ok
+  gpu: ok
+  server: "no"
+status: candidate
+test_priority: low
+summary:
+  en: "Apple's on-device nudity check, free to call from an iOS or macOS app. Choose it only as an optional extra signal on Apple devices."
+  ar: "فحص العري المدمج في أجهزة Apple، يمكن استدعاؤه مجانًا من تطبيق iOS أو macOS. اختره إشارة إضافية اختيارية على أجهزة Apple فقط."
+caveats:
+  en: "Returns a verdict only when the user has turned on Sensitive Content Warning or Communication Safety. Yes/no for nudity only, so it says nothing about immodest but clothed scenes. Apple platforms only."
+  ar: "لا يعيد حكمًا إلا إذا فعّل المستخدم ميزة Sensitive Content Warning أو Communication Safety. إجابته نعم/لا للعري فقط، فلا يقول شيئًا عن المشاهد غير المحتشمة مع وجود لباس. يعمل على منصات Apple فقط."

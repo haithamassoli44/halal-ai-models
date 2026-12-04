@@ -1,0 +1,54 @@
+id: bs-roformer-viperx-1297
+name: BS-RoFormer viperx 1297 (and 1296)
+category: music-removal
+subtask: vocal-separation
+org: viperx (community), on ByteDance's BS-RoFormer architecture
+year: 2024
+links:
+  code: https://github.com/ZFTurbo/Music-Source-Separation-Training
+  weights: https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models
+  paper: https://arxiv.org/abs/2309.02612
+license:
+  code: MIT (lucidrains BS-RoFormer, ZFTurbo MSST)
+  weights: none stated
+  class: unclear
+  note: "The checkpoints model_bs_roformer_ep_317_sdr_12.9755 (1297) and ep_368_sdr_12.9628 (1296) are hosted in TRvlvr/model_repo with no licence. The training data is not disclosed. The '12.97' in the file name is the author's own validation score, not a public benchmark."
+size:
+  file_mb: 639
+  note: "About 610 MiB .ckpt (Naqi measured 645 MB loaded). Community ONNX exports keep the STFT outside the graph."
+input: "44.1 kHz stereo, about 8 s chunks"
+formats: [pytorch, onnx]
+runs_on:
+  phone: no
+  browser: no
+  cpu: no
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "10.87 dB (instrumental 17.17 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+  - metric: speech SI-SDR vs htdemucs
+    value: "+6.93 dB (SIR +12.07 dB), the best of all models Naqi ran"
+    dataset: Naqi, 8 speech-over-music mixes at -5 to +10 dB (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+speed:
+  - device: "Mac arm64, ONNX Runtime CPU"
+    value: "201.7 s per 10 s mix (about 94x htdemucs)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - device: "Galaxy S23"
+    value: "not measured: the phone crashed while loading the 645 MB model"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: high
+summary:
+  en: "viperx's BS-RoFormer vocal model, the checkpoint that made RoFormers the community standard, and the cleanest on speech in Naqi's speech-over-music test. Choose it on a GPU when quality matters most and the weights' unclear licence is acceptable."
+  ar: "نموذج الأصوات BS-RoFormer الذي درّبه viperx، وهو الذي جعل عائلة RoFormer معيار المجتمع، وأنقى النماذج كلامًا في اختبار نقي للكلام فوق الموسيقى. اختره على بطاقة رسوميات حين تكون الجودة أهم شيء وتقبل أن ترخيص أوزانه غير واضح."
+caveats:
+  en: "Too heavy for phones, browsers and CPUs. Naqi called RoFormers a quality ceiling and a distillation teacher: 'on the phone they would process a film in days'. It keeps singing like every vocal separator."
+  ar: "ثقيل جدًا على الهواتف والمتصفحات والمعالجات المركزية. وصف نقي نماذج RoFormer بأنها سقف الجودة ومعلّم صالح لتقطير نماذج أصغر، فهي «على الهاتف ستعالج فيلمًا في أيام». ويُبقي الغناء ككل فواصل الأصوات."

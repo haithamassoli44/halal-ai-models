@@ -1,0 +1,54 @@
+id: mivolo-v2
+name: MiVOLO v2 (face + body)
+category: gender-recognition
+subtask: face-body
+org: Layer Team, SaluteDevices (Kuprashevich, Tolstykh)
+year: 2024
+links:
+  code: https://github.com/WildChlamydia/MiVOLO
+  weights: https://huggingface.co/iitolstykh/mivolo_v2
+  paper: https://arxiv.org/abs/2403.02302
+license:
+  code: Apache-2.0
+  weights: CC BY-NC 4.0
+  class: non-commercial
+  note: "The matching person + face detector (yolov8x_person_face, 136.7 MB) is AGPL-3.0. A community ONNX (Sam-Apostel/mivolo-v2-age-onnx) exports the age head only and its Apache-2.0 tag conflicts with upstream."
+size:
+  params_m: 28.76
+  file_mb: 115
+  note: "fp32 safetensors; fp16 supported"
+input: "384×384 face crop and body crop stacked as 6 channels; either may be missing (body only works)"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: ok
+  server: good
+quality:
+  - metric: gender accuracy with no face visible
+    value: "95.61 %"
+    dataset: NanoLAGENDA (faces hidden)
+    source: https://arxiv.org/abs/2403.02302
+  - metric: gender accuracy, face + body
+    value: "97.99 % (LAGENDA), 97.5 % (FairFace), 97.39 % (Adience)"
+    dataset: LAGENDA / FairFace / Adience
+    source: https://github.com/WildChlamydia/MiVOLO
+    note: "LAGENDA and Adience (face) from the GitHub README; FairFace from the 2024 paper (arXiv 2403.02302). The Hugging Face card lists only Adience, 97.3 %."
+speed:
+  - device: "M3 Mac, PyTorch fp32 on MPS (col2im falls back to CPU), warm median"
+    value: "80.42 ms per crop; a whole Short took 37.44 s vs 0.29 s for InsightFace genderage"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+used_in:
+  - project: Naqi (Apple)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/decision-ios.md
+status: rejected
+test_priority: high
+pick: [server]
+summary:
+  en: "The strongest open model that decides from the body when no face is visible (95.6 % with faces hidden). Our pick for server GPUs, if non-commercial weights are acceptable."
+  ar: "أقوى نموذج مفتوح يحكم من الجسم حين لا يظهر الوجه (95.6 % مع إخفاء الوجوه). اختيارنا لخوادم بطاقات الرسوميات، إن قبلت أوزانًا غير تجارية."
+caveats:
+  en: "Naqi rejected it for iPhone: Core ML export fails (col2im), and on an M3 it was about 130 times slower than genderage per video. Upstream says ONNX works poorly with batches and TensorRT/OpenVINO export is impossible. Known weak spots: hair-length cues, children, small crops. Not yet measured on hijab or niqab."
+  ar: "رفضه Naqi لأجهزة iPhone: يفشل تحويله إلى Core ML (بسبب col2im)، وكان على M3 أبطأ من genderage بنحو 130 مرة للفيديو الواحد. ويقول مطوّروه إن ONNX ضعيف مع الدفعات وإن التحويل إلى TensorRT أو OpenVINO غير ممكن. نقاط ضعفه المعروفة: الاعتماد على طول الشعر، والأطفال، والصور الصغيرة. ولم يُقس بعد على المحجبات أو المنتقبات."

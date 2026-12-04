@@ -1,0 +1,79 @@
+id: yamnet
+name: YAMNet
+category: music-detection
+subtask: audio-tagging
+org: Google (Plakal, Ellis)
+year: 2019
+links:
+  code: https://github.com/tensorflow/models/tree/master/research/audioset/yamnet
+  tflite: https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet
+  onnx: https://huggingface.co/audiojs/yamnet
+  docs: https://developers.google.com/edge/mediapipe/solutions/audio/audio_classifier
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on AudioSet (YouTube clips). MediaPipe wrapper is Apache-2.0 too."
+size:
+  params_m: 3.7
+  file_mb: 4.1
+  note: "MediaPipe TFLite 4.1 MB; Naqi's trimmed fp32 ONNX (scores only) is 16.1 MB; community fp16 ONNX 7.5 MB. Qualcomm AI Hub and STMicro publish device-optimised builds."
+input: "16 kHz mono, 0.96 s windows (0.48 s hop); 521 AudioSet classes"
+formats: [tensorflow, tflite, mediapipe, onnx, tfjs]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: music F1 (frame-level)
+    value: "90.3"
+    dataset: MIREX2015 + OpenBMAT + Seyerlehner (mean)
+    source: https://github.com/ina-foss/inaVAMOS
+    note: "Music class with a tuned threshold; table published by the inaVAMOS authors"
+  - metric: Qur'an recitation + adhan chunks passed (not called music)
+    value: "0 of 97 (0%)"
+    dataset: EveryAyah Al-Fatiha (3 reciters) + 1 adhan, Naqi gate settings
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gate-t0.md
+    note: "Top class Chant on 19 of 22 files; without Chant/Mantra 36 of 97 (37.1%) pass"
+  - metric: music recall
+    value: "0.978"
+    dataset: 4.5 min English vlog, PANNs judge (Naqi)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gate-t0.md
+  - metric: AudioSet mAP
+    value: "30.6"
+    dataset: AudioSet eval
+    source: https://github.com/tensorflow/models/tree/master/research/audioset/yamnet
+speed:
+  - device: "Galaxy S23, ONNX Runtime XNNPACK 4 threads"
+    value: "3.6 ms per 0.975 s window (sustained p50)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/baseline-2026-10.md
+  - device: "M3 Mac, ONNX Runtime XNNPACK 4 threads"
+    value: "1.5 ms per window (Core ML 1.1 ms, but 0.7–1.0 s compile)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/apple-port/spec-inference-apple.md
+  - device: "Pixel 6, CPU (MediaPipe)"
+    value: "12.3 ms per window"
+    source: https://developers.google.com/edge/mediapipe/solutions/audio/audio_classifier
+used_in:
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/core/src/main/kotlin/com/haithamassoli/naqi/audio/MusicGate.kt
+  - project: Naqi (Apple)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/naqi/Audio/MusicGate.swift
+  - project: Naqi (Windows)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/windows/scripts/stage-models.sh
+  - project: Musicless
+    role: rejected
+    link: https://github.com/ieasybooks/musicless/pull/61
+status: shipped
+test_priority: high
+pick: [phone, browser]
+summary:
+  en: "A small AudioSet tagger with the widest runtime support: Naqi ships it as the music gate in front of separation on Android, Apple and Windows. Choose it for a phone or browser gate, but change its class list first so it stops treating recitation as music."
+  ar: "مصنِّف AudioSet صغير وأوسعها دعمًا في بيئات التشغيل، ويستخدمه نقي بوابةً للموسيقى قبل الفصل على أندرويد وأجهزة Apple وويندوز. اختره بوابةً على الهاتف أو المتصفح، لكن عدِّل قائمة الفئات أولًا كي لا يعدّ التلاوة موسيقى."
+caveats:
+  en: "Scores Qur'an recitation and the adhan as music: with Naqi's class list (Music block plus Singing/Choir/Chant/Mantra) no recitation chunk passed. Dropping Chant and Mantra lets 37% through but not the adhan (Music 0.45). Misses quiet beds under speech: in Naqi a bed 20 dB under speech scored 0.000–0.018, and two chunks with music (0.11–0.13) slipped under the old 0.15 threshold, so it was lowered to 0.10. Musicless rejected it for missing quiet beds and short cues. Lowest mAP of the modern taggers."
+  ar: "يصنّف تلاوة القرآن والأذان موسيقى: بقائمة فئات نقي (كتلة الموسيقى مع الغناء والجوقة وChant وMantra) لم يمرّ أي مقطع تلاوة. حذف Chant وMantra يُمرّر 37% لكنه لا يُمرّر الأذان (Music 0.45). وتفوته الخلفية الموسيقية الهادئة تحت الكلام: في نقي سجّلت خلفية أخفض من الكلام بـ 20 dB بين 0.000 و0.018، ومرّ مقطعان فيهما موسيقى (0.11–0.13) تحت العتبة القديمة 0.15، فخُفّضت إلى 0.10. ورفضه Musicless لأنه يفوّت الخلفيات الهادئة والمقاطع القصيرة. أدنى mAP بين المصنِّفات الحديثة."

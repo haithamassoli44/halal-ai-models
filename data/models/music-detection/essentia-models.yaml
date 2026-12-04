@@ -1,0 +1,31 @@
+id: essentia-models
+name: Essentia models (voice/instrumental and others)
+category: music-detection
+subtask: speech-music
+org: Music Technology Group, Universitat Pompeu Fabra
+links:
+  docs: https://essentia.upf.edu/models.html
+  code: https://github.com/MTG/essentia
+license:
+  code: AGPL-3.0
+  weights: CC-BY-NC-SA-4.0
+  class: non-commercial
+  note: "MTG model weights are CC BY-NC-SA 4.0; Essentia and essentia.js are AGPL-3.0."
+size:
+  note: "Many small TensorFlow graphs: classifier heads (voice_instrumental, voice gender, danceability…) on top of embeddings such as Discogs-EffNet, MusiCNN, VGGish, YAMNet, MAEST."
+input: "16 kHz mono (most heads)"
+formats: [tensorflow, tfjs, onnx]
+runs_on:
+  phone: "?"
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A large zoo of music classifiers from MTG; the voice_instrumental head answers 'are there vocals?' rather than 'is there music?'. Choose it for research, not for a released app, because of the licence."
+  ar: "مجموعة كبيرة من مصنِّفات الموسيقى من MTG؛ رأس voice_instrumental يجيب عن «هل فيه صوت بشري؟» لا «هل فيه موسيقى؟». اختره للبحث لا لتطبيق منشور، بسبب الترخيص."
+caveats:
+  en: "Trained mostly on music collections, so its behaviour on speech, lectures and recitation is unknown. Non-commercial and share-alike."
+  ar: "دُرِّب غالبًا على مجموعات موسيقية، فسلوكه على الكلام والدروس والتلاوة غير معروف. ترخيصه غير تجاري ويشترط المشاركة بالمثل."

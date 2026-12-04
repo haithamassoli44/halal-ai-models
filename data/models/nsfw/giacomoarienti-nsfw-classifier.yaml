@@ -1,0 +1,39 @@
+id: giacomoarienti-nsfw-classifier
+name: giacomoarienti nsfw-classifier (ViT-B/16)
+category: nsfw
+subtask: classifier
+org: giacomoarienti
+year: 2024
+links:
+  weights: https://huggingface.co/giacomoarienti/nsfw-classifier
+  onnx: https://huggingface.co/onnx-community/nsfw-classifier-ONNX
+license:
+  code: CC-BY-NC-ND-4.0
+  weights: CC-BY-NC-ND-4.0
+  class: non-commercial
+  note: "Trained on deepghs/nsfw_detect."
+size:
+  params_m: 86
+  file_mb: 343
+  note: "fp32 safetensors"
+input: "224x224"
+formats: [pytorch, safetensors, onnx, transformers-js]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (self-reported)
+    value: "92.0 %"
+    dataset: author's eval split
+    source: https://huggingface.co/giacomoarienti/nsfw-classifier
+status: candidate
+test_priority: low
+summary:
+  en: "A popular ViT-B/16 classifier covering porn, hentai and sexy images. Listed because it is widely downloaded; pick a permissive model instead."
+  ar: "مصنف ViT-B/16 شائع يغطي الصور الإباحية والرسوم الإباحية والمثيرة. مدرج لكثرة تنزيله؛ اختر بدلًا منه نموذجًا بترخيص متساهل."
+caveats:
+  en: "CC BY-NC-ND: no commercial use and no modified versions, so you cannot fine-tune and share it. Naqi lists it as licence-blocked."
+  ar: "ترخيص CC BY-NC-ND: لا استخدام تجاري ولا نسخ معدّلة، فلا يمكنك ضبطه ومشاركته. يصنفه Naqi محجوبًا بسبب الترخيص."

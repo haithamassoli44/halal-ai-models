@@ -1,0 +1,35 @@
+id: mvsep-hosted
+name: MVSEP hosted separation (ensembles, BS-RoFormer 124-band, SubRoformer…)
+category: music-removal
+subtask: vocal-separation
+org: ZFTurbo and the MVSEP team
+year: 2026
+links:
+  web: https://mvsep.com
+  docs: https://mvsep.com/en/algorithms
+license:
+  code: proprietary service
+  weights: mostly not released
+  class: proprietary
+  note: "A web service with an API. Your audio is uploaded to a third party. Some of the team's architectures and checkpoints are published separately through ZFTurbo's MIT-licensed Music-Source-Separation-Training."
+input: "uploaded audio files"
+formats: [api]
+runs_on:
+  phone: no
+  browser: no
+  cpu: no
+  gpu: no
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "12.48 dB (instrumental 18.79 dB), MVSep Ensemble 2026.11.20; single BS-RoFormer 124-band model 12.33 dB"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/quality_checker/multisong_leaderboard?sort=vocals
+status: candidate
+test_priority: low
+summary:
+  en: "The current quality ceiling for vocal separation, as a hosted service. Use it as a reference to judge local models, or for one-off files you are willing to upload."
+  ar: "سقف الجودة الحالي في فصل الأصوات، كخدمة مستضافة على الإنترنت. استخدمها مرجعًا للحكم على النماذج المحلية، أو لملفات منفردة لا تمانع رفعها."
+caveats:
+  en: "It is not self-hostable and sends your audio off the device. The Multisong set is private, so its scores cannot be reproduced independently."
+  ar: "لا يمكن تشغيلها على جهازك، وتُرسل صوتك خارجه. ومجموعة Multisong خاصة، فلا يمكن التحقق من نتائجها بشكل مستقل."

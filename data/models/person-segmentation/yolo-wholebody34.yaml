@@ -1,0 +1,41 @@
+id: yolo-wholebody34
+name: YOLO-Wholebody34 N / T / S / C / E (PINTO)
+category: person-segmentation
+subtask: detection
+org: Katsuya Hyodo (PINTO0309)
+year: 2025
+links:
+  code: https://github.com/PINTO0309/PINTO_model_zoo/tree/main/471_YOLO-Wholebody34
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on COCO-derived images (incl. CD-COCO) that the author re-annotated by hand; the training set is not published. Built on the MIT MultimediaTechLab YOLO."
+size:
+  file_mb: 2.4
+  note: "N; larger T/S/C/E sizes are in the same folder"
+input: "any (resize is inside the ONNX graph)"
+formats: [onnx, tflite]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: body AP50-95 (N / T / S / C / E)
+    value: "0.606 / 0.743 / 0.850 / 0.877 / 0.894"
+    dataset: author's own validation set (not comparable with COCO)
+    source: https://github.com/PINTO0309/PINTO_model_zoo/tree/main/471_YOLO-Wholebody34
+  - metric: male / female AP50-95 (N; T)
+    value: "0.59 / 0.43; 0.77 / 0.72"
+    dataset: same author set
+    source: https://github.com/PINTO0309/PINTO_model_zoo/tree/main/471_YOLO-Wholebody34
+status: candidate
+test_priority: high
+summary:
+  en: "One small MIT detector that outputs body, head, face, hands, front/back orientation and male/female attributes in a single pass, listed by Naqi as a candidate. Worth testing because it could find people and pre-sort them by gender without a second model."
+  ar: "كاشف صغير بترخيص MIT يخرج في مرور واحد الجسم والرأس والوجه واليدين واتجاه الشخص (أمام أو خلف) وصفتي ذكر وأنثى، وقد أدرجه Naqi مرشّحًا. يستحق الاختبار لأنه قد يجد الأشخاص ويفرزهم حسب الجنس دون نموذج ثانٍ."
+caveats:
+  en: "All accuracy numbers come from the author's private set. The female attribute is weak on the N size (0.43 AP), so do not trust it to decide who stays visible without a fail-safe; covering everyone it calls 'body' is the safe use."
+  ar: "كل أرقام الدقة من مجموعة بيانات خاصة بالمؤلف. وصفة الأنثى ضعيفة في الحجم N (دقة 0.43)، فلا تعتمد عليها وحدها لتقرير من يبقى ظاهرًا دون احتياط؛ الاستخدام الآمن أن تغطي كل ما يصنّفه «جسمًا»."

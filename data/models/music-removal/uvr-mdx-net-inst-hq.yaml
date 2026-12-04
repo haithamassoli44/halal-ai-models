@@ -1,0 +1,39 @@
+id: uvr-mdx-net-inst-hq
+name: UVR MDX-Net Inst HQ 1-5 (and Inst Main)
+category: music-removal
+subtask: vocal-separation
+org: UVR team
+year: 2023
+links:
+  code: https://github.com/Anjok07/ultimatevocalremovergui
+  weights: https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models
+  coreml: https://huggingface.co/gyoom/UVR-MDX-CoreML
+license:
+  code: MIT (UVR GUI)
+  weights: none stated
+  class: unclear
+  note: "TRvlvr/model_repo has no licence file. The training data is not disclosed."
+size:
+  file_mb: 33
+  note: "Inst_HQ_3 as Core ML fp16 is about 33 MB. As ONNX, HQ 1-3 are 66.8 MB, HQ 4-5 are 59 MB and Inst_Main is 53 MB."
+input: "44.1 kHz stereo spectrogram (STFT outside the graph)"
+formats: [onnx, coreml]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR (as the residual)
+    value: "9.71 dB for Inst HQ 4 (instrumental 16.01 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+status: candidate
+test_priority: low
+summary:
+  en: "MDX-Net models trained to predict the instrumental, so the vocals are the mix minus that prediction; they are as small and fast as Voc_FT. Try one only if vocal-target MDX models leave too much music."
+  ar: "نماذج MDX-Net مدرّبة على استخراج الموسيقى نفسها، ويُحسب الصوت البشري بطرحها من المزيج، وهي صغيرة وسريعة مثل Voc_FT. جرّب أحدها فقط إن تركت نماذج MDX الموجّهة للأصوات موسيقى أكثر من اللازم."
+caveats:
+  en: "With a residual, anything the model misses, such as reverb tails, noise and sound effects, stays with the voice."
+  ar: "عند الاعتماد على الطرح يبقى مع الصوت كل ما يفوت النموذج، كذيول الصدى والضجيج والمؤثرات."

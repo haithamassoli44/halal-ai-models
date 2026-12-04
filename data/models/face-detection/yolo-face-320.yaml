@@ -1,0 +1,42 @@
+id: yolo-face-320
+name: YOLO face detection 320 (wesjos)
+category: face-detection
+subtask: face
+org: wesjos (Hugging Face)
+year: 2026
+links:
+  weights: https://huggingface.co/wesjos/YOLO-face-detection320
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Training labels came from an automatic detector and were not hand-checked; the dataset is not named."
+size:
+  params_m: 2.53
+  file_mb: 5.5
+  note: "yolo26n-face320.pt; YOLOv8n, YOLO11n and YOLOv5nu builds are 5.5–6.5 MB"
+input: "320×320 fixed (accuracy drops at 640)"
+formats: [pytorch]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: mAP50-95
+    value: "0.914"
+    dataset: author's own auto-labelled validation set (5,797 images), not WIDER FACE
+    source: https://huggingface.co/wesjos/YOLO-face-detection320
+speed:
+  - device: "RTX 4090, FP16, batch 1 (yolo26n-face320)"
+    value: "6.41 ms"
+    source: https://huggingface.co/wesjos/YOLO-face-detection320
+status: candidate
+test_priority: low
+summary:
+  en: "Recent nano face YOLOs trained at 320 px for mobile speed. Worth a quick test only if 640 px models are too slow on your phone."
+  ar: "نماذج YOLO نانو حديثة للوجوه دُرّبت على 320 بكسل لسرعة الهاتف. تستحق تجربة سريعة فقط إن كانت نماذج 640 بكسل بطيئة على هاتفك."
+caveats:
+  en: "Low input resolution loses small faces; the 0.914 mAP is on auto-labelled data and is not comparable with WIDER FACE. AGPL."
+  ar: "الدقة المنخفضة للمدخل تُضيع الوجوه الصغيرة، ونتيجة 0.914 على بيانات معلَّمة آليًا لا تُقارن بـ WIDER FACE. الترخيص AGPL."

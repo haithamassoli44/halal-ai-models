@@ -1,0 +1,43 @@
+id: viddexa-nsfw-detection-2
+name: viddexa nsfw-detection-2 (nano / mini)
+category: nsfw
+subtask: classifier
+org: viddexa (Bozgan, Kırman, Akyön)
+year: 2025
+links:
+  weights: https://huggingface.co/viddexa/nsfw-detection-2-nano
+  code: https://github.com/viddexa/moderators
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Evaluated on LSPD, a research dataset; Naqi rates the training data as needing review."
+size:
+  params_m: 4
+  file_mb: 16.3
+  note: "nano (EfficientNet-B0) safetensors; mini is 17M params / 70.8 MB"
+input: "224x224"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: F1 macro, 5 classes (nano)
+    value: "93.0 % (sexy class 85.2 %)"
+    dataset: LSPD test
+    source: https://huggingface.co/viddexa/nsfw-detection-2-nano
+  - metric: F1 macro (mini)
+    value: "96.1 % (sexy class 90.9 %)"
+    dataset: LSPD test
+    source: https://huggingface.co/viddexa/nsfw-detection-2-nano
+status: candidate
+test_priority: high
+summary:
+  en: "EfficientNet classifiers with the same five classes as GantMan (normal, drawing, hentai, porn, sexy) and a published per-class score for \"sexy\". Choose nano as a phone-sized GantMan replacement candidate, mini where you can afford 70 MB."
+  ar: "مصنفات EfficientNet بالفئات الخمس نفسها في GantMan (عادي، رسم، رسوم إباحية، إباحي، مثير) مع نتيجة منشورة لفئة «sexy» وحدها. اختر nano مرشحًا بحجم الهاتف لاستبدال GantMan، وmini حيث يحتمل الجهاز 70 ميغابايت."
+caveats:
+  en: "Scores are self-reported on LSPD. No ONNX or TFLite export is published, so you must convert it yourself. The card is inconsistent: one section says suggestive content is labelled safe, while the \"sexy\" class covers it."
+  ar: "النتائج معلنة من المؤلفين على LSPD. لا توجد نسخة ONNX أو TFLite منشورة، فعليك تحويله بنفسك. البطاقة متناقضة: قسم منها يقول إن المحتوى الموحي يُصنّف آمنًا، بينما فئة «sexy» تغطيه."

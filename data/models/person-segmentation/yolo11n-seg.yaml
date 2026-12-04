@@ -1,0 +1,75 @@
+id: yolo11n-seg
+name: YOLO11n-seg (Ultralytics)
+category: person-segmentation
+subtask: instance-seg
+org: Ultralytics
+year: 2024
+links:
+  code: https://github.com/ultralytics/ultralytics
+  docs: https://docs.ultralytics.com/models/yolo11/
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "AGPL-3.0 or a paid Ultralytics Enterprise licence. Anything you train with Ultralytics is treated as AGPL too, and AGPL covers network use, so a hosted demo must publish its source. COCO-trained."
+size:
+  params_m: 2.9
+  file_mb: 5.8
+  note: "Core ML MLProgram fp16 as shipped by Naqi (Apple); the ONNX fp32 export is 11.7 MB"
+input: "640×640 letterbox"
+formats: [pytorch, onnx, coreml, tflite, tfjs, openvino, ncnn]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO mask mAP50-95 (box)
+    value: "32.0 (38.9)"
+    dataset: COCO val2017
+    source: https://docs.ultralytics.com/models/yolo11/
+  - metric: principal people found / body points covered (union of masks)
+    value: "10/11 people, 26/28 points"
+    dataset: Naqi Apple review, 107 frames from two YouTube Shorts (diagnostic, not recall)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+  - metric: face→body unique association
+    value: "8/8 (YOLO26n-seg 6/8)"
+    dataset: same Naqi review
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+  - metric: mean covered area vs old face-only output
+    value: "box 0.723, mask 0.620 (before 0.585)"
+    dataset: Naqi Android, 53 s Short
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/body-10fps-2026-10.md
+speed:
+  - device: "Galaxy S23, CPU (ONNX Runtime XNNPACK, 4 threads), 10 fps sampling"
+    value: "74.8 s analysis for a 53.3 s Short (≈1.3–1.4× the source length)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/body-10fps-2026-10.md
+  - device: "M3 Mac, Core ML, all compute units"
+    value: "7.02 ms per frame (CPU+GPU 11.93 ms, CPU only 17.73 ms)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+  - device: "M3 Mac, ONNX Runtime CPU, 4 threads"
+    value: "43.0 ms boxes, 44.1 ms with masks (p50)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/body-10fps-2026-10.md
+used_in:
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (web)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (server)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: shipped
+test_priority: high
+pick: [phone]
+summary:
+  en: "Naqi's shipped body detector on Android, iOS, web and server: one 6–12 MB model gives both person boxes and silhouettes, measured on a real phone. Choose it for open-source apps that can accept AGPL; otherwise use YOLOX or RF-DETR-Seg."
+  ar: "كاشف الجسم الذي يستخدمه Naqi على Android وiOS والويب والخادم: نموذج واحد بحجم 6–12 ميغابايت يعطي مستطيلات الأشخاص وحدودهم معًا، وقد قيس على هاتف حقيقي. اختره للتطبيقات مفتوحة المصدر التي تقبل ترخيص AGPL، وإلا فاستخدم YOLOX أو RF-DETR-Seg."
+caveats:
+  en: "AGPL: any app that bundles it must publish its source under AGPL (or buy a licence). Pedestrians about 20 px tall in a 640 analysis frame stay visible. Masks alone left a strip of abdomen and clothing holes visible in Naqi's tests, so Naqi covers a 12 % expanded box for normal body mode."
+  ar: "ترخيص AGPL: أي تطبيق يضمّنه يجب أن ينشر مصدره بالترخيص نفسه (أو يشتري ترخيصًا). يبقى المارة الذين طولهم نحو 20 بكسل في إطار تحليل بدقة 640 ظاهرين. وتركت الأقنعة وحدها شريطًا من البطن وثقوبًا في الملابس ظاهرة في اختبارات Naqi، لذلك يغطي Naqi مستطيلًا موسّعًا بنسبة 12٪ في وضع الجسم العادي."

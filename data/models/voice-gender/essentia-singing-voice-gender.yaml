@@ -1,0 +1,43 @@
+id: essentia-singing-voice-gender
+name: Essentia singing-voice gender (Discogs-EffNet / MusiCNN / YAMNet heads)
+category: voice-gender
+subtask: classifier
+org: MTG, Universitat Pompeu Fabra
+year: 2022
+links:
+  code: https://github.com/MTG/essentia
+  weights: https://essentia.upf.edu/models/classification-heads/gender/
+  docs: https://essentia.upf.edu/models.html
+license:
+  code: AGPL-3.0
+  weights: CC-BY-NC-SA-4.0
+  class: non-commercial
+  note: "MTG models are CC BY-NC-SA 4.0 (proprietary licence on request); the Essentia library is AGPL-3.0. Trained on an in-house MTG collection of 3,311 full tracks."
+size:
+  file_mb: 18.9
+  note: "Discogs-EffNet embedding model 18.4 MB + 0.5 MB gender head; the MusiCNN pair is about 3.3 MB"
+input: "music audio (16 kHz in Essentia), whole tracks or excerpts"
+formats: [tensorflow]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: normalised accuracy, 5-fold cross-validation
+    value: "85.6% (Discogs-EffNet head)"
+    dataset: in-house MTG collection, 3,311 tracks with vocals
+    source: https://essentia.upf.edu/models/classification-heads/gender/gender-discogs-effnet-1.json
+  - metric: normalised accuracy, 5-fold cross-validation
+    value: "85% (MusiCNN head); 80.4% (YAMNet head)"
+    dataset: same
+    source: https://essentia.upf.edu/models.html
+status: candidate
+test_priority: medium
+summary:
+  en: "The only open model here trained on singing in music rather than speech: it says whether a song's lead voice is female or male. Try it for flagging nasheeds or songs sung by women, which speech classifiers and inaSpeechSegmenter handle poorly."
+  ar: "النموذج المفتوح الوحيد هنا المدرَّب على الغناء داخل الموسيقى لا على الكلام: يحدد هل الصوت الرئيس في الأغنية لامرأة أم لرجل. جرّبه للتنبيه على الأناشيد أو الأغاني التي تؤديها نساء، وهي حالة تتعامل معها مصنِّفات الكلام وinaSpeechSegmenter بضعف."
+caveats:
+  en: "Track-level labels, so it cannot say where in a song a woman sings, and duets are not modelled. 85.6% is cross-validation on the authors' own (mostly Western) collection; untested on Arabic nasheeds. Non-commercial weights inside an AGPL library."
+  ar: "يعطي وسمًا للمقطوعة كلها، فلا يحدد أين تغني المرأة داخل الأغنية، ولا يتعامل مع الثنائيات. رقم 85.6% تحقق متقاطع على مجموعة المؤلفين الخاصة (وأغلبها غربية)، ولم يُختبر على الأناشيد العربية. الأوزان غير تجارية داخل مكتبة بترخيص AGPL."

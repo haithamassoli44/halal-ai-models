@@ -1,0 +1,35 @@
+id: audeering-w2v2-age-gender-6
+name: wav2vec2-large-robust age & gender, 6 layers (audEERING)
+category: voice-gender
+subtask: classifier
+org: audEERING (Burkhardt et al.)
+year: 2023
+links:
+  code: https://github.com/audeering/w2v2-age-gender-how-to
+  weights: https://huggingface.co/audeering/wav2vec2-large-robust-6-ft-age-gender
+  paper: https://arxiv.org/abs/2306.16962
+license:
+  code: MIT
+  weights: CC-BY-NC-SA-4.0
+  class: non-commercial
+  note: "Same training data as the 24-layer model, with only 6 transformer layers kept."
+size:
+  params_m: 90.8
+  file_mb: 363
+  note: "fp32 safetensors; no official int8 build"
+input: "16 kHz mono speech"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "The cut-down 6-layer version of audEERING's female / male / child model, about a quarter of the size. Try it when you want the child class on a CPU or offline on a phone after your own int8 conversion."
+  ar: "نسخة مختصرة بست طبقات من نموذج audEERING ذي الفئات الثلاث (امرأة، رجل، طفل)، بنحو ربع الحجم. جرّبه إن أردت فئة الطفل على المعالج، أو على الهاتف بمعالجة مسبقة بعد تحويله بنفسك إلى int8."
+caveats:
+  en: "Non-commercial weights. The card gives no separate accuracy for this smaller version; expect it to be somewhat below the 24-layer model."
+  ar: "الأوزان غير تجارية. لا تذكر البطاقة دقة مستقلة لهذه النسخة الأصغر، ويُتوقع أن تكون دون نسخة الطبقات الأربع والعشرين بقليل."

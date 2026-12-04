@@ -1,0 +1,42 @@
+id: mediapipe-selfie-multiclass
+name: MediaPipe Selfie Multiclass 256
+category: person-segmentation
+subtask: portrait-seg
+org: Google
+year: 2023
+links:
+  docs: https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter
+  weights: https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  file_mb: 16.4
+  note: "fp32 TFLite"
+input: "256×256"
+formats: [tflite, mediapipe]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: mean IoU over 6 classes
+    value: "77.2 %"
+    dataset: Google's 918-image evaluation set (model card)
+    note: "female 77.3 %, male 77.1 %; darkest skin tones 68.3 %"
+    source: https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass
+speed:
+  - device: "Pixel 6, CPU / GPU"
+    value: "218 ms / 71 ms"
+    source: https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter
+status: candidate
+test_priority: high
+summary:
+  en: "Splits a person into hair, face skin, body skin, clothes and accessories. Choose it when you want to cover only uncovered hair or exposed skin rather than the whole person, in close-up footage."
+  ar: "يقسّم الشخص إلى شعر وبشرة الوجه وبشرة الجسم وملابس وإكسسوارات. اختره إن أردت تغطية الشعر المكشوف أو الجلد الظاهر فقط بدل الشخص كله، في اللقطات القريبة."
+caveats:
+  en: "Selfie framing only, and slow on a phone CPU (218 ms). Accuracy is lower on the darkest skin tones (68 % IoU). Skin masks miss pixels at edges, so a partial cover can leave skin showing."
+  ar: "يصلح لإطار السيلفي فقط، وبطيء على معالج الهاتف (218 ملي ثانية). ودقته أقل مع أدكن ألوان البشرة (68٪). وأقنعة الجلد تفوتها بكسلات عند الحواف، فقد تترك التغطية الجزئية جلدًا ظاهرًا."

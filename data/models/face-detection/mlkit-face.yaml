@@ -1,0 +1,49 @@
+id: mlkit-face
+name: Google ML Kit Face Detection
+category: face-detection
+subtask: platform-api
+org: Google
+year: 2018
+links:
+  docs: https://developers.google.com/ml-kit/vision/face-detection
+license:
+  code: Proprietary (Google APIs ToS)
+  weights: Proprietary (Google APIs ToS)
+  class: proprietary
+  note: "Free to use, closed source; blocks F-Droid distribution."
+size:
+  file_mb: 6.9
+  note: "App-size increase for the bundled model; about 0.8 MB with the unbundled Play-services model"
+input: "Any; Google asks for faces of at least 100×100 px (200×200 for contours). minFaceSize defaults to 0.1 of image width."
+formats: [api]
+runs_on:
+  phone: good
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+quality:
+  - metric: returned boxes that were not faces
+    value: "~23%"
+    dataset: Naqi QA clips (two vlogs), FAST mode
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/plan-censor-who.md
+speed:
+  - device: "Galaxy S23, FAST mode with tracking, NV21 input (benchmark build)"
+    value: "1.46 ms per frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/perf-plan-v5.md
+  - device: "Galaxy S23, same, debuggable build"
+    value: "1.59 ms per frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/perf-plan-v3.md
+used_in:
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+status: shipped
+test_priority: high
+pick: [phone]
+summary:
+  en: "Google's on-device face detector for Android and iOS, with built-in tracking IDs, landmarks and contours, at about 1.5 ms per frame on a Galaxy S23. Shipped in Naqi Android; the practical default on Android."
+  ar: "كاشف الوجوه من Google على الجهاز لأندرويد وiOS، مع معرّفات تتبع مدمجة ونقاط معالم وحدود، بنحو 1.5 ملي ثانية للإطار على Galaxy S23. مستخدم في Naqi على أندرويد، وهو الخيار العملي الافتراضي على أندرويد."
+caveats:
+  en: "Closed and non-deterministic (4,786 vs 4,550 faces on identical runs). The default minFaceSize (0.1) drops small faces; back-turned, distant and occluded faces are never found. About 23% of crops it returned in Naqi's test were not faces (a dog, earrings, a wheel). Tracking is motion-only, so IDs churn at cuts."
+  ar: "مغلق وغير حتمي (4,786 وجهًا مقابل 4,550 في تشغيلين متطابقين). الحد الافتراضي لحجم الوجه (0.1) يُسقط الوجوه الصغيرة، ولا يجد أبدًا من يولّي ظهره ولا الوجوه البعيدة أو المحجوبة. ونحو 23% مما أعاده في اختبار Naqi لم يكن وجوهًا (كلب وأقراط وعجلة). والتتبع يعتمد على الحركة فقط، فتتبدل المعرّفات عند تبدّل المشهد."

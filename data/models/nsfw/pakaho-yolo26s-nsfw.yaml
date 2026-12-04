@@ -1,0 +1,38 @@
+id: pakaho-yolo26s-nsfw
+name: YOLO26s NSFW body-region detector (Pakaho-q1)
+category: nsfw
+subtask: detector
+org: Pakaho-q1
+year: 2026
+links:
+  weights: https://huggingface.co/Pakaho-q1/yolo26-nsfw-labels
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Ultralytics YOLO26 fine-tune. Pre-trained on 84k auto-labelled images, then fine-tuned on 3.3k human-checked images; image sources are not documented. Uses NudeNet's label scheme as a reference."
+size:
+  params_m: 9.47
+  file_mb: 38.2
+  note: "v2 ONNX (the v2 .pt is 20.3 MB)"
+input: "640x640 (768/960 for small regions)"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: mAP@50 (19 classes)
+    value: "0.899 (BELLY_EXPOSED AP50 0.99, ARMPITS_EXPOSED 0.95)"
+    dataset: author's 411-image held-out test set
+    source: https://huggingface.co/Pakaho-q1/yolo26-nsfw-labels
+status: candidate
+test_priority: medium
+summary:
+  en: "A 2026 YOLO26s detector with NudeNet's 18 exposed/covered body-region labels plus HAND. Choose it as the region-detector candidate to compare against NudeNet."
+  ar: "كاشف YOLO26s من 2026 بتسميات NudeNet الثماني عشرة للمناطق المكشوفة والمغطاة إضافة إلى اليد (HAND). اختره مرشحًا لكاشف المناطق يقارَن بـ NudeNet."
+caveats:
+  en: "AGPL, and the card does not say how its 84k pre-training images were labelled. Scores come from a small test set of the author's; male-region classes are weak in v2. Naqi lists it among owner-gated region detectors that were never tested."
+  ar: "ترخيصه AGPL، والبطاقة لا توضح كيف وُسمت صور ما قبل التدريب البالغة 84 ألفًا. نتائجه من مجموعة اختبار صغيرة للمؤلف، وفئات مناطق الرجال ضعيفة في الإصدار الثاني. يدرجه Naqi ضمن كواشف المناطق المعلّقة على قرار المالك ولم يُختبر."

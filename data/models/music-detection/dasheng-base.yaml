@@ -1,0 +1,35 @@
+id: dasheng-base
+name: Dasheng (base)
+category: music-detection
+subtask: audio-tagging
+org: Dinkel et al. (Xiaomi)
+year: 2024
+links:
+  code: https://github.com/RicherMans/Dasheng
+  weights: https://huggingface.co/mispeech/dasheng-base
+  paper: https://arxiv.org/abs/2406.06992
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Self-supervised on 272k hours of mixed audio."
+size:
+  params_m: 86
+  file_mb: 342
+  note: "base safetensors (params from the ViT-Base design, unverified). Larger sizes go up to 1.2B."
+input: "16 kHz mono"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A large self-supervised encoder that covers speech, music and environmental sound in one representation. Choose it as a backbone for a custom speech/music/recitation classifier on a GPU or server."
+  ar: "مُرمِّز كبير مدرَّب ذاتيًا يجمع الكلام والموسيقى وأصوات البيئة في تمثيل واحد. اختره أساسًا لمصنِّف خاص بالكلام والموسيقى والتلاوة على بطاقة رسوميات أو خادم."
+caveats:
+  en: "Released as an encoder; you need to train or find a classification head."
+  ar: "نُشر مُرمِّزًا فقط، فتحتاج إلى تدريب طبقة تصنيف فوقه أو إيجاد واحدة."

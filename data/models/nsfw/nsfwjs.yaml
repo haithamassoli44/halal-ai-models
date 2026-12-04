@@ -1,0 +1,39 @@
+id: nsfwjs
+name: NSFWJS
+category: nsfw
+subtask: classifier
+org: Infinite Red
+year: 2019
+links:
+  code: https://github.com/infinitered/nsfwjs
+  demo: https://nsfwjs.com
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Ships GantMan's models converted to TensorFlow.js."
+size:
+  file_mb: 3.5
+  note: "bundled MobileNetV2 (about 2.6 MB if self-hosted); MobileNetV2Mid and InceptionV3 are larger"
+input: "224x224 (MobileNetV2) or 299x299 (InceptionV3)"
+formats: [tfjs]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: good
+  gpu: good
+  server: ok
+quality:
+  - metric: accuracy (author's data)
+    value: "~90 % (small), ~93 % (mid)"
+    dataset: Infinite Red / GantMan test data
+    source: https://github.com/infinitered/nsfwjs
+status: candidate
+test_priority: medium
+pick: [browser]
+summary:
+  en: "A maintained JavaScript library that runs GantMan's five-class models (including \"sexy\") in the browser with WebGPU, WebGL or WASM. Choose it for a web page or extension when you want a ready API instead of wiring up ONNX Runtime yourself."
+  ar: "مكتبة JavaScript محدّثة تشغّل نماذج GantMan ذات الفئات الخمس (ومنها «sexy») في المتصفح عبر WebGPU أو WebGL أو WASM. اخترها لصفحة ويب أو إضافة متصفح إن أردت واجهة جاهزة بدل ربط ONNX Runtime بنفسك."
+caveats:
+  en: "Same model family and the same blind spots as gantman-mobilenetv2; React Native use needs tfjs-react-native."
+  ar: "من عائلة gantman-mobilenetv2 نفسها وفيه نقاط ضعفها نفسها؛ استخدامه في React Native يحتاج tfjs-react-native."

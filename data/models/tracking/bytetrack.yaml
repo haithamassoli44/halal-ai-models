@@ -1,0 +1,53 @@
+id: bytetrack
+name: ByteTrack
+category: tracking
+subtask: motion
+org: ByteDance / HUST (Zhang et al.)
+year: 2021
+links:
+  code: https://github.com/ifzhang/ByteTrack
+  paper: https://arxiv.org/abs/2110.06864
+license:
+  code: MIT
+  class: permissive
+  note: "The tracker has no weights. Clean ports: supervision (MIT, used by Mubah) and roboflow/trackers (Apache-2.0)."
+size:
+  note: "no model: Kalman filter + IoU matching"
+input: "per-frame boxes with scores from any detector"
+formats: [cpp, pytorch]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: MOT17 test MOTA / IDF1 / HOTA
+    value: "80.3 / 77.3 / 63.1"
+    dataset: MOT17 test (private detector)
+    source: https://github.com/ifzhang/ByteTrack
+  - metric: frames covered by the body blur (vs Naqi's IoU tracker with hold)
+    value: "1121 vs 1233 of 1598"
+    dataset: Naqi Apple body comparison, one 53 s Short, YOLO11n boxes at 5 fps
+    note: "default ByteTrack settings dropped covers that the simpler hold-based tracker kept"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+speed:
+  - device: "M3 Mac, Python, whole 53 s Short (283 detection samples)"
+    value: "0.031 s in total (IoU tracker: 0.004 s)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+used_in:
+  - project: Mubah
+    role: shipped
+    link: https://github.com/haithamassoli/mubah
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: shipped
+test_priority: high
+pick: [phone, browser, cpu]
+summary:
+  en: "The default motion tracker: Kalman prediction plus IoU matching, with a second pass that uses low-confidence boxes to keep existing tracks alive; Mubah ships it, and it costs almost nothing on any device. Choose it as your first tracker, with a hold time and box padding added on top."
+  ar: "المتتبع الافتراضي المعتمد على الحركة: تنبؤ Kalman مع مطابقة IoU، ومرور ثانٍ يستخدم المستطيلات منخفضة الثقة لإبقاء المسارات القائمة حيّة، ويستخدمه Mubah، وكلفته شبه معدومة على أي جهاز. اختره متتبعًا أول، وأضف فوقه مدة إمساك وتوسيعًا للمستطيل."
+caveats:
+  en: "No appearance model, so IDs switch when people cross or after a cut. With default settings it ends tracks sooner than a simple hold-based tracker (Naqi: 1121 vs 1233 covered frames), so for covering raise the track buffer or keep covers for a while after a miss. Mubah lets 0.1-confidence boxes extend tracks (never start them) and pads covers by 0.5 s after a woman's track died during a close-up."
+  ar: "لا يملك نموذج مظهر، فتتبدل الهويات عند تقاطع الأشخاص أو بعد قطع المشهد. وبإعداداته الافتراضية ينهي المسارات أسرع من متتبع بسيط يعتمد على الإمساك (في Naqi: 1121 إطارًا مغطى مقابل 1233)، فارفع مدة الاحتفاظ بالمسار أو أبقِ التغطية مدة بعد الإخفاق. ويسمح Mubah للمستطيلات بثقة 0.1 بتمديد المسارات (لا ببدئها) ويضيف 0.5 ثانية قبل التغطية وبعدها، بعد أن انقطع مسار امرأة في لقطة قريبة."

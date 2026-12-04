@@ -1,0 +1,16 @@
+# Install only what the adapters you run need. Pin exact versions in your notes when you publish a result:
+# the result file records torch / onnxruntime versions, but not the others.
+
+onnxruntime>=1.17            # onnx_image_classifier, onnx_detector (use onnxruntime-gpu or -silicon builds as needed)
+torch>=2.1                   # demucs_torch, hf_pipeline
+torchaudio>=2.1              # demucs_torch resampling; hf_pipeline audio resampling
+demucs==4.0.1                # demucs_torch (htdemucs, htdemucs_ft)
+transformers>=4.49           # hf_pipeline; 4.49 is the first release with SigLIP 2
+opencv-python-headless>=4.9  # for wrapper scripts (YuNet via cv2.FaceDetectorYN, video frame export)
+
+# Tools used through the `command` adapter are installed on their own, ideally each in its own venv because
+# their dependencies conflict (spleeter pins TensorFlow):
+#   audio-separator[cpu]   (or [gpu])    Roformer / MDX / UVR models
+#   spleeter
+#   openunmix
+#   inaSpeechSegmenter

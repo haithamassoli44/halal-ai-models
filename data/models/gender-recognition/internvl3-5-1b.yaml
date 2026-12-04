@@ -1,0 +1,30 @@
+id: internvl3-5-1b
+name: InternVL3.5-1B
+category: gender-recognition
+subtask: vlm
+org: Shanghai AI Lab (OpenGVLab)
+year: 2025
+links:
+  weights: https://huggingface.co/OpenGVLab/InternVL3_5-1B
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 1060
+input: "Image + question"
+formats: [pytorch, safetensors]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A 1B Apache VLM. An alternative desktop verifier to Moondream and Qwen3-VL."
+  ar: "نموذج رؤية ولغة بمليار معامل وترخيص Apache. بديل لـ Moondream وQwen3-VL في التدقيق على الحاسوب."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

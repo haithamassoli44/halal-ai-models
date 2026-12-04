@@ -1,0 +1,38 @@
+id: efficientat-mn04
+name: EfficientAT mn04 / mn05
+category: music-detection
+subtask: audio-tagging
+org: Schmid, Koutini, Widmer (JKU Linz)
+year: 2023
+links:
+  code: https://github.com/fschmid56/EfficientAT
+  paper: https://arxiv.org/abs/2211.04772
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Weights are release assets of the MIT repo; trained on AudioSet (YouTube clips) with knowledge distillation from transformer ensembles."
+size:
+  params_m: 0.98
+  note: "mn04: 0.98M params, 0.11 GMACs. mn05: 1.43M, 0.16 GMACs, mAP 44.3. Dynamic dymn04: 1.97M, 0.12 GMACs, mAP 45.0."
+input: "32 kHz mono, 128 mel bands, 10 ms hop"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "43.2"
+    dataset: AudioSet eval
+    source: https://github.com/fschmid56/EfficientAT
+status: candidate
+test_priority: high
+summary:
+  en: "The smallest useful AudioSet taggers (about 1M parameters) with far higher mAP than YAMNet at a sixth of its compute. Choose one as a phone or browser gate if you can export it yourself."
+  ar: "أصغر مصنِّفات AudioSet المفيدة (نحو مليون معامل)، وبدقة mAP أعلى بكثير من YAMNet بسُدس حسابه. اختر أحدها بوابةً على الهاتف أو المتصفح إن استطعت تصديره بنفسك."
+caveats:
+  en: "No official ONNX or TFLite; the 32 kHz mel front-end has to be reimplemented on device. Same AudioSet label problem as YAMNet for recitation and nasheed (untested)."
+  ar: "لا توجد نسخة ONNX أو TFLite رسمية، ويجب إعادة كتابة حساب طيف mel بتردد 32 kHz على الجهاز. ويرث مشكلة فئات AudioSet نفسها مع التلاوة والأناشيد كما في YAMNet (لم تُختبر)."

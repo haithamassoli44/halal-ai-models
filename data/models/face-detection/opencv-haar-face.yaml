@@ -1,0 +1,30 @@
+id: opencv-haar-face
+name: OpenCV Haar cascade (frontal face)
+category: face-detection
+subtask: face
+org: Viola & Jones / Intel / OpenCV
+year: 2001
+links:
+  code: https://github.com/opencv/opencv/tree/4.x/data/haarcascades
+  docs: https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html
+license:
+  code: Apache-2.0
+  weights: Intel BSD-style licence
+  class: permissive
+size:
+  note: "XML cascade files of under 1 MB"
+formats: [cpp]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "The pre-deep-learning baseline that ships with every OpenCV build, including OpenCV.js. Only useful as a zero-download fallback; any CNN detector here is far better."
+  ar: "خط الأساس السابق للتعلم العميق، موجود في كل نسخة من OpenCV ومنها OpenCV.js. لا يفيد إلا احتياطًا لا يحتاج تنزيلًا، وأي كاشف عصبي هنا أفضل منه بكثير."
+caveats:
+  en: "Frontal faces only, many false positives, and very poor on small, tilted or partly covered faces."
+  ar: "للوجوه الأمامية فقط، وإنذاراته الكاذبة كثيرة، وضعيف جدًا مع الوجوه الصغيرة أو المائلة أو المغطاة جزئيًا."

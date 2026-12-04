@@ -1,0 +1,47 @@
+id: wav2vec2-gender-alefiury
+name: wav2vec2 XLSR-53 gender recognition (alefiury)
+category: voice-gender
+subtask: classifier
+org: Alef Iury
+year: 2023
+links:
+  weights: https://huggingface.co/alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeech
+  onnx: https://huggingface.co/Xenova/wav2vec2-large-xlsr-53-gender-recognition-librispeech
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on LibriSpeech clean-100 (English audiobooks, CC BY 4.0)."
+size:
+  params_m: 315.7
+  file_mb: 197
+  note: "q4f16 ONNX (Xenova); int8 318 MB, fp16 632 MB, fp32 safetensors 1.26 GB"
+input: "16 kHz mono; the card's example uses 5 s clips"
+formats: [safetensors, pytorch, onnx, transformers-js]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: balanced accuracy (third party)
+    value: "0.876"
+    dataset: FLEURS test, 12 languages (measured by EmpirioLabs)
+    source: https://huggingface.co/empiriolabsai/speaker-gender
+  - metric: balanced accuracy (third party)
+    value: "0.957"
+    dataset: read speech, 40 languages (measured by EmpirioLabs)
+    source: https://huggingface.co/empiriolabsai/speaker-gender
+  - metric: F1
+    value: "0.9993"
+    dataset: LibriSpeech clean-100, 20% held-out split (in-domain)
+    source: https://huggingface.co/alefiury/wav2vec2-large-xlsr-53-gender-recognition-librispeech
+status: candidate
+test_priority: medium
+summary:
+  en: "The most downloaded open voice-gender model: wav2vec2 XLSR-53 fine-tuned on English audiobooks, with ready transformers.js ONNX builds. Use it as a well-known baseline; for Arabic prefer the EmpirioLabs model."
+  ar: "أكثر نماذج جنس الصوت المفتوحة تنزيلًا: wav2vec2 XLSR-53 مدرَّب على كتب صوتية إنجليزية، وله نسخ ONNX جاهزة لـ transformers.js. استخدمه مرجعًا معروفًا للمقارنة، وللعربية فضّل نموذج EmpirioLabs."
+caveats:
+  en: "Its 0.9993 F1 is on the same audiobook corpus it was trained on. An independent multilingual test puts it at 0.876 on FLEURS, the lowest of the three models compared there."
+  ar: "رقم F1 البالغ 0.9993 مقيس على مجموعة الكتب الصوتية نفسها التي دُرّب عليها. واختبار مستقل متعدد اللغات يضعه عند 0.876 على FLEURS، وهو الأدنى بين النماذج الثلاثة المقارنة هناك."

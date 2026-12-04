@@ -1,0 +1,42 @@
+id: sam2-video-predictor
+name: SAM 2.1 video propagation
+category: tracking
+subtask: mask-propagation
+org: Meta AI
+year: 2024
+links:
+  code: https://github.com/facebookresearch/sam2
+  paper: https://arxiv.org/abs/2408.00714
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  params_m: 38.9
+  note: "tiny; up to 224.4M for large. Same weights as the image model (see sam2.1-tiny)."
+input: "video + a box or points per person on one frame"
+formats: [pytorch, onnx]
+runs_on:
+  phone: no
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: video J&F (tiny / large)
+    value: "76.5 / 79.5"
+    dataset: SA-V test
+    source: https://github.com/facebookresearch/sam2
+speed:
+  - device: "A100 GPU (tiny / large)"
+    value: "91 / 40 FPS"
+    source: https://github.com/facebookresearch/sam2
+status: candidate
+test_priority: high
+pick: [gpu, server]
+summary:
+  en: "Seed each person once with a detector box, and SAM 2.1's memory carries a pixel mask through the video, including occlusions and re-appearances. Choose it for offline jobs on a GPU when covers must not flicker or slip."
+  ar: "تحدد كل شخص مرة واحدة بمستطيل من الكاشف، فتحمل ذاكرة SAM 2.1 قناعه بدقة البكسل عبر الفيديو، حتى مع الحجب والعودة إلى المشهد. اختره للمعالجة المسبقة على بطاقة رسوميات حين يجب ألا ترتجف التغطية أو تنزلق."
+caveats:
+  en: "Cost grows with the number of people tracked; it does not discover new people, so rerun the detector every few frames and seed newcomers. Masks can drift onto background after long occlusions; dilate them."
+  ar: "تزيد الكلفة مع عدد الأشخاص المتتبَّعين، ولا يكتشف أشخاصًا جددًا، فأعد تشغيل الكاشف كل بضعة إطارات وأضف القادمين الجدد. وقد ينحرف القناع إلى الخلفية بعد حجب طويل، فوسّعه."

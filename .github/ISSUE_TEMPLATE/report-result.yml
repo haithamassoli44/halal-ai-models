@@ -1,0 +1,23 @@
+name: Report a measurement / أبلغ عن قياس
+description: You ran a model and measured speed or accuracy. / شغّلت نموذجًا وقست سرعته أو دقته.
+labels: [measurement]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model id (file name in data/models) / معرّف النموذج
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, OS and runtime / الجهاز والنظام وبيئة التشغيل
+      placeholder: "Pixel 8, Android 15, LiteRT GPU delegate"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you measured, how, and on what data / ماذا قست وكيف وعلى أي بيانات
+    validations:
+      required: true

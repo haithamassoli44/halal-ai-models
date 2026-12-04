@@ -1,0 +1,30 @@
+id: efficientsam3
+name: EfficientSAM3 / SAM3-LiteText
+category: person-segmentation
+subtask: promptable-seg
+org: Zeng et al. (SMU)
+year: 2025
+links:
+  weights: https://huggingface.co/Simon7108528/EfficientSAM3
+  paper: https://arxiv.org/abs/2511.15833
+license:
+  code: Apache-2.0
+  weights: Apache-2.0 (tag)
+  class: unclear
+  note: "Tagged Apache-2.0, but distilled from SAM 3; how the SAM License applies to a distilled student is unclear."
+input: "images; text prompts"
+formats: [pytorch]
+runs_on:
+  phone: "?"
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "Early research distilling SAM 3 into smaller models (MobileCLIP text encoder). Watch it: a phone-sized 'segment every woman' model would change this category."
+  ar: "بحث مبكر يقطّر SAM 3 في نماذج أصغر (بمشفّر نصوص MobileCLIP). تابعه: نموذج بحجم يناسب الهاتف يقطّع «كل امرأة» سيغيّر هذه الفئة."
+caveats:
+  en: "Accuracy claims are the authors' own; no edge timings or exports were found."
+  ar: "ادعاءات الدقة من المؤلفين أنفسهم، ولم نجد أزمنة على أجهزة طرفية ولا تصديرًا جاهزًا."

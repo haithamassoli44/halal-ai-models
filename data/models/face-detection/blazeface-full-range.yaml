@@ -1,0 +1,41 @@
+id: blazeface-full-range
+name: BlazeFace full-range (and sparse)
+category: face-detection
+subtask: face
+org: Google (MediaPipe)
+year: 2021
+links:
+  weights: https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range
+  docs: https://developers.google.com/edge/mediapipe/solutions/vision/face_detector
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+size:
+  file_mb: 1.08
+  note: "blaze_face_full_range.tflite fp16 (1,083,786 bytes). The sparse variant is 0.68 MB with similar recall."
+input: "192×192 RGB"
+formats: [tflite, mediapipe]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: average recall / precision (perceived gender groups)
+    value: "98.9% / 99.8%"
+    dataset: Google fairness set of consented images (model card); not WIDER FACE
+    source: https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range
+speed:
+  - device: "Pixel 4, CPU (XNNPACK) / GPU"
+    value: "~145 FPS / ~165 FPS"
+    source: https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Full-Range
+status: candidate
+test_priority: high
+summary:
+  en: "BlazeFace for back-camera scenes: faces up to about 5 m away, 1 MB, Apache-2.0, runs everywhere MediaPipe runs. The cleanest-licensed small detector and a strong candidate for phones and browsers."
+  ar: "نسخة BlazeFace لمشاهد الكاميرا الخلفية: وجوه حتى نحو 5 أمتار، بحجم 1 MB وترخيص Apache-2.0، وتعمل حيث تعمل MediaPipe. أنظف الكواشف الصغيرة ترخيصًا ومرشح قوي للهاتف والمتصفح."
+caveats:
+  en: "Rated for faces whose box is at least 5% of the image side: the whole frame is shrunk to 192 px, so small faces in a 1080p crowd are lost unless you tile. No WIDER FACE numbers are published."
+  ar: "مصمم للوجوه التي لا يقل مستطيلها عن 5% من ضلع الصورة، لأن الإطار كله يُصغَّر إلى 192 بكسل، فتضيع الوجوه الصغيرة في حشد بدقة 1080p ما لم تقسّم الإطار إلى أجزاء. لا توجد له أرقام منشورة على WIDER FACE."

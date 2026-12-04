@@ -1,0 +1,29 @@
+id: face-parsing-bisenet
+name: face-parsing.PyTorch (BiSeNet, CelebAMask-HQ)
+category: nsfw
+subtask: clothing-parsing
+org: zllrunning
+year: 2019
+links:
+  code: https://github.com/zllrunning/face-parsing.PyTorch
+license:
+  code: MIT
+  weights: unclear
+  class: unclear
+  note: "Trained on CelebAMask-HQ, whose terms are non-commercial research (unverified)."
+input: "512x512 face crop"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "Face parser with 19 labels including hair, neck, hat and cloth. Choose it to test a hijab-style check on face crops: is hair or neck visible around the face?"
+  ar: "محلل للوجه بتسع عشرة تسمية منها الشعر والرقبة والقبعة واللباس. اختره لاختبار فحص يشبه فحص الحجاب على صور الوجوه المقصوصة: هل يظهر الشعر أو الرقبة حول الوجه؟"
+caveats:
+  en: "Trained on celebrity faces, with few or no head coverings, so a hijab may be mislabelled as hair or hat. Weight terms are unclear. Face crops only."
+  ar: "دُرّب على وجوه مشاهير قلّما تظهر فيها أغطية رأس، فقد يُسمّى الحجاب شعرًا أو قبعة. شروط الأوزان غير واضحة. يعمل على صور الوجوه المقصوصة فقط."

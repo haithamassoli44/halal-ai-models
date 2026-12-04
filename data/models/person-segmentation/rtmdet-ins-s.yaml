@@ -1,0 +1,42 @@
+id: rtmdet-ins-s
+name: RTMDet-Ins tiny / s / m
+category: person-segmentation
+subtask: instance-seg
+org: OpenMMLab
+year: 2022
+links:
+  code: https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet
+  paper: https://arxiv.org/abs/2212.07784
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+size:
+  params_m: 10.2
+  note: "s; tiny 5.6M, m 27.6M"
+input: "640×640"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO mask mAP50-95 (box), tiny / s / m
+    value: "35.4 (40.5) / 38.7 (44.0) / 42.1 (48.8)"
+    dataset: COCO val2017
+    source: https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet
+speed:
+  - device: "RTX 3090, TensorRT (tiny / s / m)"
+    value: "1.70 / 1.93 / 2.69 ms"
+    source: https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet
+status: candidate
+test_priority: high
+summary:
+  en: "An Apache alternative to YOLO-seg at similar size: RTMDet-Ins-s has better mask AP than YOLO11s-seg. Choose it when you need silhouettes without AGPL and can export through MMDeploy."
+  ar: "بديل بترخيص Apache لـ YOLO-seg بحجم مشابه: دقة أقنعة RTMDet-Ins-s أعلى من YOLO11s-seg. اختره إن احتجت حدود الأشخاص دون AGPL واستطعت التصدير عبر MMDeploy."
+caveats:
+  en: "Mubah listed it in its plan and then dropped masks in favour of dilated boxes, so it was never tested. MMDeploy export to mobile is fiddly."
+  ar: "أدرجه Mubah في خطته ثم تخلى عن الأقنعة لصالح مستطيلات موسّعة، فلم يُختبر قط. والتصدير للهواتف عبر MMDeploy مرهق."

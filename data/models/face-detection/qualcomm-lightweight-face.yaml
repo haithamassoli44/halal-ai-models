@@ -1,0 +1,39 @@
+id: qualcomm-lightweight-face
+name: Lightweight-Face-Detection (Qualcomm AI Hub)
+category: face-detection
+subtask: face
+org: Qualcomm
+links:
+  weights: https://huggingface.co/qualcomm/Lightweight-Face-Detection
+license:
+  code: BSD-3-Clause
+  weights: BSD-3-Clause
+  class: permissive
+  note: "Per the model card; trained on a proprietary dataset."
+size:
+  params_m: 0.878
+  file_mb: 0.97
+  note: "w8a8 build; w8a16 1.09 MB, fp32 3.37 MB"
+input: "480×640"
+formats: [onnx, tflite]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+speed:
+  - device: "Snapdragon 8 Elite, NPU, w8a8"
+    value: "0.19–0.25 ms"
+    source: https://huggingface.co/qualcomm/Lightweight-Face-Detection
+  - device: "Snapdragon 8 Elite, fp32"
+    value: "~1.0 ms"
+    source: https://huggingface.co/qualcomm/Lightweight-Face-Detection
+status: candidate
+test_priority: medium
+summary:
+  en: "A sub-1 MB detector tuned for Qualcomm NPUs, where it runs in a fraction of a millisecond. Worth testing on Snapdragon phones, but its accuracy is unpublished."
+  ar: "كاشف أصغر من 1 MB مضبوط لوحدات المعالجة العصبية في Qualcomm، يعمل عليها في جزء من الملي ثانية. يستحق الاختبار على هواتف Snapdragon، لكن دقته غير منشورة."
+caveats:
+  en: "No accuracy numbers and an undisclosed training set. Running on the NPU needs Qualcomm's QNN runtime, whose licence Naqi found restrictive."
+  ar: "لا أرقام دقة له وبيانات تدريبه غير معلنة. يحتاج تشغيله على وحدة NPU إلى بيئة QNN من Qualcomm، ووجد Naqi ترخيصها مقيِّدًا."

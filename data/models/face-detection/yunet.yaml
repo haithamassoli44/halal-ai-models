@@ -1,0 +1,54 @@
+id: yunet
+name: YuNet 2023mar (OpenCV Zoo)
+category: face-detection
+subtask: face
+org: Shiqi Yu et al. / OpenCV
+year: 2023
+links:
+  code: https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+  weights: https://huggingface.co/opencv/face_detection_yunet
+  docs: https://docs.opencv.org/4.x/df/d20/classcv_1_1FaceDetectorYN.html
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on WIDER FACE (via libfacedetection.train); WIDER's own terms are for research use."
+size:
+  file_mb: 0.23
+  note: "face_detection_yunet_2023mar.onnx, fp32 (233 kB). int8 and block-quantized int8 files exist with almost the same AP."
+input: "Fixed shape per export (Naqi and Sitr feed 640 px); detects faces of roughly 10–300 px; 5 landmarks"
+formats: [onnx, cpp]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: WIDER FACE hard AP
+    value: "0.750 (easy 0.884, medium 0.866)"
+    dataset: WIDER FACE val (OpenCV Zoo table; the zoo intro gives 0.834 / 0.824 / 0.708)
+    source: https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+speed:
+  - device: "M3 Mac, Chrome 152, ONNX Runtime Web WASM, 1 thread / 4 threads, 640 px (noisy)"
+    value: "26–31 ms / 12–16 ms per frame"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+used_in:
+  - project: Naqi (Windows)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/windows/README.md
+  - project: Naqi (web)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/web/src/vision/yunet.ts
+  - project: Sitr (browser extension)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+status: shipped
+test_priority: high
+pick: [browser, cpu]
+summary:
+  en: "A 0.23 MB MIT face detector with landmarks, built into OpenCV and shipped in Naqi (Windows, web) and the Sitr extension. The default choice for browsers and plain CPUs."
+  ar: "كاشف وجوه بحجم 0.23 MB وترخيص MIT مع نقاط معالم الوجه، مدمج في OpenCV ومستخدم في Naqi (ويندوز والويب) وفي إضافة Sitr. الخيار الافتراضي للمتصفح ولمعالج الحاسوب."
+caveats:
+  en: "Recall drops on profiles, small faces and heavy occlusion. Naqi's Windows/web thresholds (score 0.6, NMS 0.3) were picked by hand and never compared with ML Kit on the same clips."
+  ar: "تنخفض قدرته على الالتقاط مع الوجوه الجانبية والصغيرة والمحجوبة جزئيًا. عتبات Naqi في ويندوز والويب (0.6 للثقة و0.3 لـ NMS) اختيرت يدويًا ولم تُقارن بـ ML Kit على المقاطع نفسها."

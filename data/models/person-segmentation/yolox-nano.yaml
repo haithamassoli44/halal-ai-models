@@ -1,0 +1,56 @@
+id: yolox-nano
+name: YOLOX-Nano
+category: person-segmentation
+subtask: detection
+org: Megvii
+year: 2021
+links:
+  code: https://github.com/Megvii-BaseDetection/YOLOX
+  paper: https://arxiv.org/abs/2107.08430
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on COCO train2017 (annotations CC BY 4.0, images under their Flickr licences)."
+size:
+  params_m: 0.91
+  file_mb: 3.7
+  note: "official yolox_nano.onnx, fp32"
+input: "416×416"
+formats: [pytorch, onnx, ncnn, openvino]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: women shown (whole Sitr pipeline, hide-women strict)
+    value: "1 of 299 (0.3 %)"
+    dataset: 366 Wikimedia Commons photos
+    note: "YOLOX-Nano + YuNet + MobileNetV3 gender model; a half-size second pass rescues small people"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+  - metric: COCO box mAP50-95
+    value: "25.8"
+    dataset: COCO val2017
+    source: https://github.com/Megvii-BaseDetection/YOLOX
+speed:
+  - device: "M3 Mac, Chrome, ONNX Runtime Web WASM, 4 threads"
+    value: "24–27 ms per frame (p50)"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+  - device: "M3 Mac, Chrome, ONNX Runtime Web WASM, 1 thread"
+    value: "36–50 ms per frame (p50)"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+used_in:
+  - project: Sitr (browser extension)
+    role: shipped
+    link: https://github.com/haithamassoli/Sitr
+status: shipped
+test_priority: high
+pick: [phone, browser]
+summary:
+  en: "A 3.7 MB Apache-licensed person detector that already runs live in Sitr's Chrome extension at about 25 ms per frame on CPU. Choose it when you need a box detector that is small, permissive and proven in the browser or on a phone."
+  ar: "كاشف أشخاص بحجم 3.7 ميغابايت وترخيص Apache، يعمل فعلًا في إضافة Sitr لمتصفح Chrome بنحو 25 ملي ثانية للإطار على المعالج. اختره إن احتجت كاشف مستطيلات صغيرًا وبترخيص متساهل ومجرَّبًا في المتصفح أو على الهاتف."
+caveats:
+  en: "Low COCO accuracy (25.8 AP). Misses small or far people and heavy occlusion; Sitr adds a half-size second pass and covers whole frames when unsure. A new person can stay visible for 125–200 ms before the cover appears at 8 fps sampling."
+  ar: "دقته على COCO منخفضة (25.8). يفوته الأشخاص الصغار أو البعيدون ومن يحجبهم شيء آخر؛ لذلك يضيف Sitr مرورًا ثانيًا بنصف الحجم ويغطي الإطار كله عند الشك. قد يظهر شخص جديد 125–200 ملي ثانية قبل أن تظهر التغطية عند أخذ 8 إطارات في الثانية."

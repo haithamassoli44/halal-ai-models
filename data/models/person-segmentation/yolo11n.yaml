@@ -1,0 +1,56 @@
+id: yolo11n
+name: YOLO11n / s / m detect (Ultralytics)
+category: person-segmentation
+subtask: detection
+org: Ultralytics
+year: 2024
+links:
+  code: https://github.com/ultralytics/ultralytics
+  docs: https://docs.ultralytics.com/models/yolo11/
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "AGPL-3.0 or Ultralytics Enterprise. COCO-trained."
+size:
+  params_m: 2.6
+  note: "n; s 9.4M, m 20.1M"
+input: "640×640 (Naqi's Apple test exported n at 320)"
+formats: [pytorch, onnx, coreml, tflite, tfjs, openvino, ncnn]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (n / s / m)
+    value: "39.5 / 47.0 / 51.5"
+    dataset: COCO val2017
+    source: https://docs.ultralytics.com/models/yolo11/
+  - metric: frames covered by the body blur
+    value: "1233 of 1598 (IoU tracker) vs 849 for face-only"
+    dataset: Naqi Apple body comparison, one 53 s Short
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+speed:
+  - device: "M3 Mac, Core ML fp16, all compute units, 320 input"
+    value: "2.21 ms per frame (p50)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+  - device: "M3 Mac, LiteRT CPU XNNPACK, 1 thread"
+    value: "22.1 ms per frame (p50)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/body-comparison-2026-10-05.ar.md
+  - device: "T4 GPU, TensorRT (n / s / m)"
+    value: "1.5 / 2.5 / 4.7 ms"
+    source: https://docs.ultralytics.com/models/yolo11/
+used_in:
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: medium
+summary:
+  en: "The box-only YOLO11; Naqi's 2026-10-05 body comparison chose 'YOLO11n box + IoU tracker' as its starting point. Choose it when you only need boxes and AGPL is acceptable."
+  ar: "نسخة YOLO11 للمستطيلات فقط، وقد اختارت مقارنة Naqi للجسم (2026-10-05) «مستطيل YOLO11n مع متتبع IoU» نقطةَ بداية. اختره إن كنت تحتاج المستطيلات فقط وتقبل ترخيص AGPL."
+caveats:
+  en: "AGPL. The box also blurs background around the person; that is the price of not leaving skin visible at the edges."
+  ar: "ترخيص AGPL. والمستطيل يحجب جزءًا من الخلفية حول الشخص، وهذا ثمن عدم ترك أي جلد ظاهر عند الأطراف."

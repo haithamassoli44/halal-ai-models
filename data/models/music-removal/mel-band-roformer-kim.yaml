@@ -1,0 +1,68 @@
+id: mel-band-roformer-kim
+name: Mel-Band RoFormer (Kim vocals)
+category: music-removal
+subtask: vocal-separation
+org: Kimberley Jensen, on ByteDance's Mel-Band RoFormer architecture
+year: 2024
+links:
+  code: https://github.com/KimberleyJensen/Mel-Band-Roformer-Vocal-Model
+  weights: https://huggingface.co/KimberleyJSN/melbandroformer
+  paper: https://arxiv.org/abs/2310.01809
+  onnx: https://huggingface.co/audiojs/mel-roformer
+  coreml: https://huggingface.co/mlboydaisuke/MelBandRoformer-Vocal-CoreAI
+license:
+  code: MIT (lucidrains / ZFTurbo implementations)
+  weights: MIT (Hugging Face model card)
+  class: permissive
+  note: "The Hugging Face card is tagged MIT. The GitHub inference repo has no licence file. One unverified search snippet claimed CC BY-NC-SA metadata; the primary card says MIT. The training data is not disclosed."
+size:
+  file_mb: 913
+  note: "913 MB PyTorch .ckpt. A community ONNX (fp16 weights, fp32 compute) is about 464 MB, and an Apple bundle with fixed 8 s chunks is about 470 MB."
+input: "44.1 kHz stereo, 8 s chunks"
+formats: [pytorch, onnx, coreml]
+runs_on:
+  phone: no
+  browser: no
+  cpu: no
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "11.01 dB (instrumental 17.32 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+  - metric: speech SI-SDR vs htdemucs
+    value: "+6.12 dB (SIR +11.33 dB)"
+    dataset: Naqi, 8 speech-over-music mixes at -5 to +10 dB (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+  - metric: SI-SDR on English / recitation / singing mixes
+    value: "17.02 / 16.01 / 14.98 dB (best of all models tested)"
+    dataset: Naqi Apple reference controls (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+  - metric: instruments-only clip, output vs input level
+    value: "-43.36 dB (htdemucs -58.98 dB)"
+    dataset: Naqi Apple reference controls
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+speed:
+  - device: "Apple M3, PyTorch MPS"
+    value: "RTF 1.33-1.40 (slower than real time)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+  - device: "Mac arm64, ONNX Runtime CPU"
+    value: "81.8 s per 10 s mix (about 38x htdemucs)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/sep-more.md
+used_in:
+  - project: Naqi (Android)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: measured
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: measured
+test_priority: high
+pick: [gpu, server]
+summary:
+  en: "The most widely used open vocal model, the base of most community fine-tunes, and the only top-tier checkpoint with an MIT-tagged card. It gave the best speech on Naqi's English, recitation and singing mixes, and is our pick on an NVIDIA GPU or a server."
+  ar: "أكثر نماذج الأصوات المفتوحة انتشارًا، وأساس معظم النسخ المضبوطة في المجتمع، والنموذج الوحيد من الفئة العليا الذي تحمل بطاقته ترخيص MIT. أعطى أفضل جودة كلام في خلائط نقي بالإنجليزية والتلاوة والغناء، وهو اختيارنا على بطاقة رسوميات NVIDIA أو على خادم."
+caveats:
+  en: "Slow on Apple silicon (slower than real time on M3 MPS) and impractical on a CPU. It leaves more instrument sound than htdemucs on an instruments-only clip (-43 vs -59 dB), so test it on quiet beds. It keeps singing."
+  ar: "بطيء على Apple silicon (أبطأ من الزمن الحقيقي على M3 عبر MPS)، وغير عملي على المعالج المركزي. يترك من صوت الآلات أكثر مما يتركه htdemucs على مقطع آلات فقط (‎-43 مقابل ‎-59 dB)، فاختبره على الموسيقى الخافتة تحت الكلام. ويُبقي الغناء."

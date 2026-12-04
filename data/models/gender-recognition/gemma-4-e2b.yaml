@@ -1,0 +1,33 @@
+id: gemma-4-e2b
+name: Gemma 4 E2B / E4B
+category: gender-recognition
+subtask: vlm
+org: Google
+year: 2026
+links:
+  weights: https://huggingface.co/google/gemma-4-E2B-it
+  onnx: https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Its predecessor Gemma 3n E2B used the Gemma licence."
+size:
+  params_m: 5120
+  note: "E2B, including embeddings (about 2B effective)"
+input: "Image + question"
+formats: [safetensors, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "Google's on-device multimodal model, now Apache-licensed, with a transformers.js port. A candidate verifier for phones and browsers in offline jobs."
+  ar: "نموذج Google متعدد الوسائط المصمم للأجهزة، صار بترخيص Apache، وله نسخة لمكتبة transformers.js. مدقق مرشّح للهواتف والمتصفحات في المعالجة المسبقة."
+caveats:
+  en: "No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

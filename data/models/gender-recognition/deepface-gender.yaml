@@ -1,0 +1,42 @@
+id: deepface-gender
+name: DeepFace gender (VGG-Face)
+category: gender-recognition
+subtask: face
+org: Sefik Ilkin Serengil
+year: 2020
+links:
+  code: https://github.com/serengil/deepface
+  weights: https://github.com/serengil/deepface_models/releases
+license:
+  code: MIT
+  weights: inherited from training data (IMDB-WIKI, academic only)
+  class: non-commercial
+  note: "The README says model licences are inherited from their sources; IMDB-WIKI is for academic research only."
+size:
+  file_mb: 537
+  note: "gender_model_weights.h5; .onnx and .pth copies exist"
+input: "224×224 face crop; DeepFace can call many detectors (RetinaFace, MediaPipe, YuNet, YOLO…)"
+formats: [keras, onnx, pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy / precision / recall (author's tutorial)
+    value: "97.44 % / 96.29 % / 95.05 %"
+    dataset: author's test split
+    source: https://github.com/serengil/deepface
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: low
+summary:
+  en: "A convenient Python wrapper that bundles detection, alignment and a VGG-Face gender head. Handy for quick offline experiments on a desktop, too heavy for anything else."
+  ar: "غلاف Python مريح يجمع كشف الوجه ومحاذاته ورأس تصنيف للجنس مبنيًا على VGG-Face. مفيد للتجارب السريعة على الحاسوب، وثقيل جدًا لغير ذلك."
+caveats:
+  en: "Old (VGG-16, 537 MB) and trained on academic-only data. Sitr rejected VGG-Face derivatives on licence."
+  ar: "قديم (VGG-16 بحجم 537 MB) ومدرَّب على بيانات للبحث الأكاديمي فقط. رفض Sitr مشتقات VGG-Face بسبب الترخيص."

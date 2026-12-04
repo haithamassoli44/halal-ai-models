@@ -1,0 +1,45 @@
+id: mlkit-face-tracking
+name: ML Kit face tracking IDs (enableTracking)
+category: tracking
+subtask: motion
+org: Google
+year: 2018
+links:
+  docs: https://developers.google.com/ml-kit/vision/face-detection
+license:
+  code: ML Kit terms
+  weights: ML Kit terms
+  class: proprietary
+  note: "Closed SDK under Google's terms; blocks fully open (F-Droid) builds."
+size:
+  note: "part of the ML Kit face detector"
+input: "camera frames or decoded video frames"
+formats: [api]
+runs_on:
+  phone: good
+  browser: no
+  cpu: no
+  gpu: no
+  server: no
+quality:
+  - metric: tracks over 4 identical runs of the same video
+    value: "11 / 11 / 11 / 13"
+    dataset: Naqi Android test clip
+    note: "non-deterministic; 4,786 vs 4,550 faces on identical input"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/tree/main/apps/android/docs
+speed:
+  - device: "Galaxy S23, ML Kit FAST mode with tracking (detection included)"
+    value: "1.46 ms per frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/tree/main/apps/android/docs
+used_in:
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: shipped
+test_priority: medium
+summary:
+  en: "Free face IDs from ML Kit's face detector on Android, which Naqi uses to group faces into tracks for its gender vote. Choose it only for face tracking in an Android app that already uses ML Kit."
+  ar: "هويات وجوه مجانية من كاشف الوجوه في ML Kit على Android، يستخدمها Naqi لتجميع الوجوه في مسارات من أجل تصويت الجنس. لا تختره إلا لتتبع الوجوه في تطبيق Android يستخدم ML Kit أصلًا."
+caveats:
+  en: "Faces only, motion-based, no Re-ID: IDs churn at cuts and pans, and results differ between identical runs. Tracking depends on wall-clock timing for bitmaps, so offline jobs can track differently from live ones."
+  ar: "للوجوه فقط، ويعتمد على الحركة بلا Re-ID: تتبدل الهويات عند القطع وحركة الكاميرا، وتختلف النتائج بين تشغيلين متطابقين. ويعتمد التتبع على توقيت الساعة الفعلي للصور، فقد يختلف التتبع في المعالجة المسبقة عنه في البث المباشر."

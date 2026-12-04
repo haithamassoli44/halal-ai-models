@@ -1,0 +1,33 @@
+id: yolov8-animeface
+name: yolov8_animeface (YOLOv8x6)
+category: face-detection
+subtask: anime-face
+org: Fuyucchi (Hugging Face)
+year: 2023
+links:
+  weights: https://huggingface.co/Fuyucchi/yolov8_animeface
+license:
+  code: AGPL-3.0
+  weights: AGPL-3.0
+  class: copyleft
+  note: "Trained on about 10k Safebooru images."
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: mAP50 / mAP50-95
+    value: "0.953 / 0.532"
+    dataset: author's own Safebooru validation split (self-reported)
+    source: https://huggingface.co/Fuyucchi/yolov8_animeface
+status: candidate
+test_priority: low
+summary:
+  en: "A large, accurate anime face detector. Choose it for offline GPU cleaning of anime where the small deepghs models miss faces."
+  ar: "كاشف كبير ودقيق لوجوه الأنمي. اختره لتنقية الأنمي مسبقًا على بطاقة رسوميات حين تفوت نماذج deepghs الصغيرة بعض الوجوه."
+caveats:
+  en: "Heavy (x6 size) and AGPL."
+  ar: "ثقيل (حجم x6) وترخيصه AGPL."

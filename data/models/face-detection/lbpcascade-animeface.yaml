@@ -1,0 +1,27 @@
+id: lbpcascade-animeface
+name: lbpcascade_animeface
+category: face-detection
+subtask: anime-face
+org: nagadomi
+year: 2011
+links:
+  code: https://github.com/nagadomi/lbpcascade_animeface
+license:
+  code: no licence file
+  weights: no licence file
+  class: unclear
+formats: [cpp]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A tiny OpenCV LBP cascade for frontal anime faces. Only a zero-cost fallback where no neural network can run."
+  ar: "سلسلة LBP صغيرة جدًا في OpenCV لوجوه الأنمي الأمامية. لا تصلح إلا احتياطًا بلا كلفة حيث لا تعمل أي شبكة عصبية."
+caveats:
+  en: "Low recall, frontal faces only, and no licence."
+  ar: "التقاطه ضعيف، وللوجوه الأمامية فقط، وبلا ترخيص."

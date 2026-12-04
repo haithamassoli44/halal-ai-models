@@ -1,0 +1,35 @@
+id: dima806-man-woman-face
+name: dima806/man_woman_face_image_detection (ViT-B/16)
+category: gender-recognition
+subtask: face
+org: dima806 (Hugging Face)
+year: 2024
+links:
+  weights: https://huggingface.co/dima806/man_woman_face_image_detection
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Training data provenance is not stated."
+size:
+  params_m: 85.8
+  file_mb: 343
+  note: "fp32 safetensors; no official ONNX"
+input: "224×224 face crop"
+formats: [safetensors]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (model card)
+    value: "98.71 %"
+    dataset: "author's own split, 102,124 images"
+    source: https://huggingface.co/dima806/man_woman_face_image_detection
+status: candidate
+test_priority: low
+summary:
+  en: "A sibling of the FairFace ViT trained on an undocumented dataset. Only worth benchmarking against it; its high self-reported score is on its own split."
+  ar: "شقيق لنموذج FairFace ViT مدرَّب على بيانات غير موثَّقة. لا يستحق إلا المقارنة به؛ فرقمه المرتفع مقيس على بياناته هو."

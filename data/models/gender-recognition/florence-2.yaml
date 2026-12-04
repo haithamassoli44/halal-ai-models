@@ -1,0 +1,32 @@
+id: florence-2
+name: Florence-2 (base / large)
+category: gender-recognition
+subtask: vlm
+org: Microsoft
+year: 2024
+links:
+  weights: https://huggingface.co/microsoft/Florence-2-base
+  onnx: https://huggingface.co/onnx-community/Florence-2-base-ft
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+size:
+  params_m: 230
+  note: "base 0.23B; large 0.78B"
+input: "Image + task token (caption, detailed caption, phrase grounding); no free-form questions"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A small MIT vision model that captions images and grounds phrases to boxes. It cannot answer questions, but a caption like 'a woman wearing a hijab' plus grounding can serve as an offline second opinion."
+  ar: "نموذج رؤية صغير بترخيص MIT يصف الصور ويربط العبارات بمستطيلات فيها. لا يجيب عن الأسئلة، لكن وصفًا مثل «امرأة ترتدي حجابًا» مع تحديد موضعها يصلح رأيًا ثانيًا في المعالجة المسبقة."
+caveats:
+  en: "Gender must be parsed from captions, which is fragile. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy."
+  ar: "يجب استخراج الجنس من نص الوصف، وهذا هشّ. لا أرقام منشورة عن الجنس على المحجبات أو صور الظهر أو الفيديو. وقد ترفض النماذج المضبوطة للأمان سؤال «ما جنس هذا الشخص؟» أو تتهرب منه، فقِس نسبة الرفض مع الدقة."

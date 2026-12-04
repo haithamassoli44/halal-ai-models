@@ -1,0 +1,76 @@
+id: insightface-genderage
+name: InsightFace genderage (buffalo_l)
+category: gender-recognition
+subtask: face
+org: InsightFace (deepinsight)
+year: 2021
+links:
+  code: https://github.com/deepinsight/insightface/tree/master/python-package
+  weights: https://github.com/deepinsight/insightface/tree/master/model_zoo
+license:
+  code: MIT
+  weights: Non-commercial research only
+  class: non-commercial
+  note: "InsightFace states that all its models are for non-commercial research only. Trained on CelebA, which is itself non-commercial research data. Naqi records an owner 'waiver' in its NOTICE but its own plan says that waiver has no legal effect."
+size:
+  params_m: 0.33
+  file_mb: 1.3
+  note: "genderage.onnx (1,322,532 B), shipped as-is without quantization. Comes inside buffalo_l / buffalo_m / buffalo_s / antelopev2 packs (not buffalo_sc)."
+input: "96×96 face crop, RGB 0–255 unscaled; output fc1 = [female logit, male logit, age/100]. Naqi crops a 1.5× square around the detector box, no landmarks."
+formats: [onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: female-track accuracy / women exposed (Women mode)
+    value: "94.8 % (55/58) / 4.5 % (3/67)"
+    dataset: "Naqi vlog bench: 82 YuNet face tracks, mostly one woman, only 2 male tracks"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gen-t0.md
+    note: "confidence floor 0.60, faces ≥ 80 px; did not clear Naqi's own bar (needs more male data)"
+  - metric: balanced accuracy / women exposed at the shipped floor 0.60
+    value: "92.0 % / 4.8 % (2.5 % abstain)"
+    dataset: "479 hand-labelled on-device ML Kit crops (357 female, only 10 male)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/plan-censor-who.md
+    note: "at floor 0.80: 1.7 % women exposed, 12 % abstain"
+  - metric: accuracy on 40–80 px faces vs 80–160 px
+    value: "76.9 % vs 95.9 %"
+    dataset: same Naqi crops, by face size
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/plan-censor-who.md
+speed:
+  - device: "Galaxy S23, CPU (ONNX Runtime XNNPACK, 4 threads), model only, p50"
+    value: "0.43 ms per crop (4.87–5.01 ms in the app including crop fill)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/baseline-2026-10.md
+  - device: "M3 Mac, ONNX Runtime XNNPACK 4 threads / Core ML ANE"
+    value: "0.26 ms / 0.29 ms per crop"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/apple-port/spec-inference-apple.md
+used_in:
+  - project: Naqi (Android)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/decision-ios.md
+  - project: Naqi (Windows)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/windows/README.md
+  - project: Naqi (web)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/web/src/vision/genderage.ts
+  - project: Naqi (server)
+    role: shipped
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/server/naqi_analyze.py
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: shipped
+test_priority: high
+pick: [phone]
+summary:
+  en: "A 1.3 MB face-gender model that runs in under a millisecond on a phone and is shipped in every Naqi app. Choose it for live face voting on weak devices if a non-commercial licence is acceptable."
+  ar: "نموذج لجنس الوجه بحجم 1.3 MB يعمل في أقل من جزء من الألف من الثانية على الهاتف، ومستخدم في كل تطبيقات Naqi. اختره للتصويت على الوجوه مباشرةً في الأجهزة الضعيفة إذا قبلت ترخيصًا غير تجاري."
+caveats:
+  en: "Face only: it has nothing to say about back views, niqab, far people or anyone without a clear face, and it gets worse below 80 px. Weak on children and partial faces. It votes on non-faces too (a dog scored p(male) = 1.00), so a detector false positive can spare a crop. No published accuracy from the authors. Sitr and Mubah rejected it for its non-commercial weights."
+  ar: "يعتمد على الوجه وحده: لا يفيد مع الظهر أو النقاب أو الأشخاص البعيدين أو من لا يظهر وجهه بوضوح، ويضعف تحت 80 بكسل. ضعيف مع الأطفال والوجوه المحجوبة جزئيًا. ويصوّت حتى على ما ليس وجهًا (أعطى كلبًا احتمال ذكر 1.00)، فقد يُستثنى من التغطية خطأ من أخطاء الكاشف. لا يوجد قياس دقة منشور من مطوّريه. رفضه Sitr وMubah لأن أوزانه غير تجارية."

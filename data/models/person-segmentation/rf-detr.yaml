@@ -1,0 +1,47 @@
+id: rf-detr
+name: RF-DETR Nano / Small / Medium / Large
+category: person-segmentation
+subtask: detection
+org: Roboflow
+year: 2025
+links:
+  code: https://github.com/roboflow/rf-detr
+  onnx: https://huggingface.co/onnx-community/rfdetr_nano-ONNX
+  web: https://huggingface.co/qualcomm/RF-DETR
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Only N/S/M/L detection and all Seg sizes are Apache; the smaller Atto/Femto/Pico and the XL sizes are under PML 1.0 (see rf-detr-atto-pico)."
+size:
+  params_m: 30.5
+  file_mb: 28.8
+  note: "Nano int8 ONNX (fp32 108 MB, q4f16 19 MB); S 32.1M, M 33.7M, L 33.9M params"
+input: "384 (N) / 512 (S) / 576 (M) / 704 (L)"
+formats: [pytorch, onnx, transformers-js, tflite]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (N / S / M / L)
+    value: "48.4 / 53.0 / 54.7 / 56.5"
+    dataset: COCO val2017
+    source: https://github.com/roboflow/rf-detr
+speed:
+  - device: "T4 GPU, TensorRT fp16 (N / S / M / L)"
+    value: "2.3 / 3.5 / 4.4 / 6.8 ms"
+    source: https://github.com/roboflow/rf-detr
+  - device: "Snapdragon 8 Elite, NPU (Qualcomm AI Hub, Small)"
+    value: "15–18 ms (29 ms on 8 Gen 3)"
+    source: https://huggingface.co/qualcomm/RF-DETR
+status: candidate
+test_priority: high
+summary:
+  en: "The most accurate Apache real-time detector (Nano 48.4 AP, the level of YOLO11s) with a DINOv2 backbone that should help on unusual poses. Sitr listed it but never needed to test it; a strong candidate for GPU and flagship phones."
+  ar: "أدق كاشف فوري بترخيص Apache (Nano بدقة 48.4، بمستوى YOLO11s)، وعموده الفقري DINOv2 يُتوقع أن يساعد مع الوضعيات غير المعتادة. أدرجه Sitr ولم يحتج إلى اختباره، وهو مرشّح قوي لبطاقات الرسوميات والهواتف الرائدة."
+caveats:
+  en: "About 30M parameters even for Nano, so it is heavy for mid-range phones and plain WASM; use int8 or WebGPU."
+  ar: "نحو 30 مليون معامل حتى في Nano، فهو ثقيل على الهواتف المتوسطة وعلى WASM العادي؛ استخدم int8 أو WebGPU."

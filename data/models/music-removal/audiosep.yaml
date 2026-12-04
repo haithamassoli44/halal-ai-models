@@ -1,0 +1,36 @@
+id: audiosep
+name: AudioSep (Separate Anything You Describe)
+category: music-removal
+subtask: query-separation
+org: Liu et al. (University of Surrey / ByteDance)
+year: 2023
+links:
+  code: https://github.com/Audio-AGI/AudioSep
+  weights: https://huggingface.co/Audio-AGI/AudioSep
+  paper: https://arxiv.org/abs/2308.05037
+license:
+  code: MIT
+  weights: none stated
+  class: unclear
+  note: "The repo is MIT; the Hugging Face weights carry no licence tag."
+input: "32 kHz mono audio plus a text query"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: no
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: SDRi
+    value: "10.51 dB (MUSIC); 7.74 dB (AudioSet)"
+    dataset: AudioSep paper benchmarks
+    source: https://github.com/Audio-AGI/AudioSep
+status: candidate
+test_priority: low
+summary:
+  en: "A text-queried universal separator. It is a lighter, open alternative to SAM Audio for experiments with prompts like 'speech' or 'music'."
+  ar: "فاصل عام يُوجَّه بوصف نصي، وهو بديل مفتوح وأخف من SAM Audio لتجارب بأوصاف مثل «كلام» أو «موسيقى»."
+caveats:
+  en: "It runs at 32 kHz mono, and its quality on speech-over-music is untested by us. Naqi dropped it from its plan."
+  ar: "يعمل بتردد 32 kHz وقناة واحدة، ولم نختبر جودته على الكلام فوق الموسيقى. وأسقطه نقي من خطته."

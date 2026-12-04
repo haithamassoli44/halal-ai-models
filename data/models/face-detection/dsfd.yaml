@@ -1,0 +1,29 @@
+id: dsfd
+name: DSFD (Dual Shot Face Detector)
+category: face-detection
+subtask: face
+org: Tencent Youtu
+year: 2019
+links:
+  code: https://github.com/Tencent/FaceDetection-DSFD
+  paper: https://arxiv.org/abs/1810.10220
+license:
+  code: Tencent academic-research-only licence
+  weights: Tencent academic-research-only licence
+  class: non-commercial
+  note: "License.txt allows use only for academic research."
+formats: [pytorch]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: "no"
+  gpu: ok
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "A large, older high-accuracy detector from 2019. Useful only as an accuracy reference on a server."
+  ar: "كاشف كبير وقديم عالي الدقة من عام 2019. لا يفيد إلا مرجعًا للدقة على خادم."
+caveats:
+  en: "Academic-research-only licence and an old PyTorch stack. Newer detectors (SCRFD-34G, RetinaFace-R50) reach similar quality far faster."
+  ar: "ترخيصه للبحث الأكاديمي فقط ويعتمد على إصدار قديم من PyTorch. الكواشف الأحدث (SCRFD-34G وRetinaFace-R50) تبلغ جودة قريبة بسرعة أكبر بكثير."

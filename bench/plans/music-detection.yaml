@@ -1,0 +1,55 @@
+# Starting point only: a handful of models to prove the harness end to end.
+# The full queue of models to test is docs/test-queue.md.
+category: music-detection
+task: audio_segmentation
+dataset:
+  # OpenBMAT + AVA-Speech + DnR mixtures, 16 kHz mono, with music/speech intervals. See bench/datasets.md.
+  manifest: data/music-detection/music-speech-eval.jsonl
+metrics: [precision, recall, f1]
+timing: {warmup: 1, repeats: 1}
+options:
+  sample_rate: 16000
+  labels: [music, speech]   # music recall matters most when this gates a separator
+  hop_s: 0.01
+models:
+  # AudioSet taggers have no generic runner yet. Each needs a small wrapper that slides the model over the file and
+  # writes <output_dir>/segments.csv with columns label,start,end (raw AudioSet names). Until then `run` skips them.
+  - id: yamnet
+    adapter: command
+    config:
+      command: null
+      todo: "Write a wrapper: YAMNet (TF Hub or LiteRT), 0.96 s windows, 0.48 s hop, rows for Music and Speech."
+      outputs: {type: segments_csv, file: "*.csv"}
+      label_map: {Music: music, Speech: speech}
+
+  - id: panns-cnn14
+    adapter: command
+    config:
+      command: null
+      todo: "Write a wrapper: panns_inference SoundEventDetection (Cnn14_DecisionLevelMax), 32 kHz, frame-wise."
+      outputs: {type: segments_csv, file: "*.csv"}
+      label_map: {Music: music, Speech: speech}
+
+  - id: efficientat-mn10
+    adapter: command
+    config:
+      command: null
+      todo: "Write a wrapper around fschmid56/EfficientAT (mn10_as), 32 kHz, sliding windows."
+      outputs: {type: segments_csv, file: "*.csv"}
+      label_map: {Music: music, Speech: speech}
+
+  - id: beats
+    adapter: command
+    config:
+      command: null
+      todo: "Write a wrapper around microsoft/unilm BEATs (AS2M fine-tuned checkpoint), 16 kHz, sliding windows."
+      outputs: {type: segments_csv, file: "*.csv"}
+      label_map: {Music: music, Speech: speech}
+
+  - id: ina-speech-segmenter
+    adapter: command
+    config:
+      # Writes <output_dir>/<name>.csv, tab-separated, columns labels/start/stop.
+      command: [ina_speech_segmenter.py, -i, "{input}", -o, "{output_dir}", -d, smn, -g, "false"]
+      outputs: {type: segments_csv, file: "*.csv", delimiter: "\t", columns: {label: labels, start: start, end: stop}}
+      label_map: {music: music, speech: speech}

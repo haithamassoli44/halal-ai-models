@@ -1,0 +1,45 @@
+id: pp-picodet
+name: PP-PicoDet XS / S / M / L
+category: person-segmentation
+subtask: detection
+org: Baidu PaddlePaddle
+year: 2021
+links:
+  code: https://github.com/PaddlePaddle/PaddleDetection/tree/release/2.8/configs/picodet
+  paper: https://arxiv.org/abs/2111.00902
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "COCO-trained."
+size:
+  params_m: 1.18
+  note: "S; XS 0.70M, M 3.46M, L 5.80M"
+input: "320 / 416 / 640"
+formats: [paddle, onnx, openvino, ncnn, mnn]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: COCO box mAP50-95 (XS-320 / S-416 / M-416 / L-640)
+    value: "23.5 / 32.5 / 37.5 / 42.6"
+    dataset: COCO val2017
+    source: https://github.com/PaddlePaddle/PaddleDetection/tree/release/2.8/configs/picodet
+speed:
+  - device: "Snapdragon 865, ARM CPU (Paddle Lite)"
+    value: "XS-320 7.8 ms, S-416 15.2 ms"
+    source: https://github.com/PaddlePaddle/PaddleDetection/tree/release/2.8/configs/picodet
+  - device: "Core i7-10750H, OpenVINO, S-320"
+    value: "4.8 ms"
+    source: https://github.com/PaddlePaddle/PaddleDetection/tree/release/2.8/configs/picodet
+status: candidate
+test_priority: high
+summary:
+  en: "The smallest Apache detectors with published phone-CPU timings (S-416 in 15 ms on a Snapdragon 865). Choose it as a permissive alternative to YOLOX-Nano for older phones."
+  ar: "أصغر كواشف بترخيص Apache لها أزمنة منشورة على معالج هاتف (S-416 في 15 ملي ثانية على Snapdragon 865). اختره بديلًا بترخيص متساهل لـ YOLOX-Nano على الهواتف الأقدم."
+caveats:
+  en: "Paddle-first tooling; the ONNX export may need the post-processing stripped. Small models miss small people. Naqi listed it as a candidate (9.6 ms on SD865) but never tested it."
+  ar: "أدواته مبنية حول Paddle أولًا، وقد يحتاج التصدير إلى ONNX فصلَ المعالجة اللاحقة. والنماذج الصغيرة يفوتها الأشخاص الصغار. أدرجه Naqi مرشّحًا (9.6 ملي ثانية على SD865) ولم يختبره."

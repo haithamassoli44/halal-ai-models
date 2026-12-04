@@ -1,0 +1,53 @@
+id: pretrainedsed-mn06
+name: PretrainedSED frame_mn06 / frame_mn10
+category: music-detection
+subtask: audio-tagging
+org: Schmid et al. (JKU Linz)
+year: 2024
+links:
+  code: https://github.com/fschmid56/PretrainedSED
+  paper: https://arxiv.org/abs/2409.09546
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Checkpoints are release assets of the MIT repo, no separate weights licence. Trained on AudioSet Strong (YouTube clips)."
+size:
+  params_m: 1.62
+  file_mb: 5.5
+  note: "frame_mn06: 1.6M params; Naqi's ONNX export (CNN and head on a mel input) is 5.5 MB. frame_mn10: 3.8M. The same repo has frame-level BEATs, ATST-F and fPaSST checkpoints for offline use."
+input: "16 kHz mono mel spectrogram; 447 AudioSet-Strong classes every 40 ms"
+formats: [pytorch, onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: Qur'an recitation + adhan chunks passed (not called music)
+    value: "71 of 97 (73.2%)"
+    dataset: EveryAyah Al-Fatiha (3 reciters) + 1 adhan, Naqi gate settings
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gate-t0.md
+    note: "YAMNet passes 0 of 97 on the same set"
+  - metric: music recall
+    value: "0.978"
+    dataset: 4.5 min English vlog, PANNs judge (Naqi)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gate-t0.md
+    note: "but 66 of 116 chunks sent to separation vs 60 for YAMNet"
+speed:
+  - device: "Mac host, ONNX Runtime CPU (idle)"
+    value: "8.8 ms per 2.6 s chunk (YAMNet 15.3 ms on the same host)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/fast-lane-results.md
+used_in:
+  - project: Naqi (Android)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gate-t0.md
+status: rejected
+test_priority: high
+summary:
+  en: "A tiny frame-level sound-event model trained on strong AudioSet labels, so it reports music under dialogue every 40 ms. In Naqi's test it let 73% of recitation through where YAMNet let none; choose it if recitation must not be touched."
+  ar: "نموذج صغير جدًا لكشف الأحداث الصوتية لكل إطار، دُرِّب على وسوم AudioSet الدقيقة زمنيًا، فيكشف الموسيقى تحت الحوار كل 40 ms. في اختبار نقي مرّر 73% من التلاوة بينما لم يمرّر YAMNet شيئًا؛ اختره إن كان يجب ألا تُمَسّ التلاوة."
+caveats:
+  en: "Naqi did not adopt it: at matched recall it sent 10% more audio to separation on an English vlog (its threshold was fitted on that same clip). The waveform-input ONNX export fails on STFT, so the mel front-end must run outside the model. Still lets 27% of recitation be treated as music."
+  ar: "لم يعتمده نقي: عند الاستدعاء نفسه أرسل إلى الفصل صوتًا أكثر بـ10% في مدوّنة فيديو إنجليزية (وعتبته ضُبطت على المقطع نفسه). تصديره إلى ONNX بمدخل الموجة يفشل بسبب STFT، فيجب حساب طيف mel خارج النموذج. وما زال يعامل 27% من التلاوة معاملة الموسيقى."

@@ -1,0 +1,34 @@
+id: gantman-inceptionv3
+name: GantMan nsfw_model InceptionV3
+category: nsfw
+subtask: classifier
+org: GantMan (Gant Laborde)
+year: 2019
+links:
+  code: https://github.com/GantMan/nsfw_model
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Same LICENSE.md as the MobileNetV2 model (MIT with a third-party preamble; GitHub shows NOASSERTION)."
+input: "299x299 RGB"
+formats: [keras, tensorflow, tfjs]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (author's own data)
+    value: "93 %"
+    dataset: GantMan test data
+    source: https://github.com/GantMan/nsfw_model
+status: candidate
+test_priority: low
+summary:
+  en: "The larger sibling of the GantMan MobileNetV2 model, with the same five classes including \"sexy\". Choose it only for offline use where a few points of accuracy matter more than speed."
+  ar: "الشقيق الأكبر لنموذج GantMan MobileNetV2، بالفئات الخمس نفسها ومنها «sexy». اختره للمعالجة المسبقة فقط حين تهمّك نقاط قليلة من الدقة أكثر من السرعة."
+caveats:
+  en: "Several times the compute of the MobileNetV2 version for a small reported gain, measured only on the author's data."
+  ar: "يحتاج حسابًا أكبر بعدة أضعاف من نسخة MobileNetV2 مقابل تحسّن صغير، مقاس على بيانات المؤلف فقط."

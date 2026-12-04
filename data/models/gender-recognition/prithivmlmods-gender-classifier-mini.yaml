@@ -1,0 +1,43 @@
+id: prithivmlmods-gender-classifier-mini
+name: prithivMLmods Gender-Classifier-Mini (SigLIP2 fine-tune)
+category: gender-recognition
+subtask: face
+org: prithivMLmods (Hugging Face)
+year: 2025
+links:
+  weights: https://huggingface.co/prithivMLmods/Gender-Classifier-Mini
+  docs: https://huggingface.co/prithivMLmods/Realistic-Gender-Classification
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Training data (myvision/gender-classification; 'realistic portraits' for the sibling model) could not be verified by Sitr."
+size:
+  params_m: 92.9
+  file_mb: 371.6
+  note: "fp32 safetensors (SigLIP2-base vision tower + head). The sibling Realistic-Gender-Classification is the same size (97.06 % on 3,200 portraits)."
+input: "224×224 image"
+formats: [safetensors]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (model card)
+    value: "97.20 %"
+    dataset: "5,000 images of myvision/gender-classification"
+    source: https://huggingface.co/prithivMLmods/Gender-Classifier-Mini
+used_in:
+  - project: Sitr (macOS)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md
+status: rejected
+test_priority: low
+summary:
+  en: "A fine-tuned SigLIP2-base image tower with a gender head. Shows that SigLIP2 features carry gender well; a home-made probe on body crops is the more useful version."
+  ar: "برج الصور من SigLIP2-base مع رأس تصنيف للجنس بعد ضبط دقيق. يدل على أن ميزات SigLIP2 تحمل الجنس جيدًا؛ والأنفع أن ندرّب رأسًا خاصًا بنا على صور الجسم."
+caveats:
+  en: "Sitr rejected both prithivMLmods models: 372 MB is six times its 60 MB limit, and the training data is unverifiable. Trained on portraits, so full-body and video frames are untested."
+  ar: "رفض Sitr نموذجَي prithivMLmods كليهما: حجم 372 MB ستة أضعاف حدّه البالغ 60 MB، وبيانات التدريب لا يمكن التحقق منها. دُرِّبا على صور شخصية، فلم يُختبرا على صور الجسم الكامل وإطارات الفيديو."

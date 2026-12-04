@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+bench/data/
+bench/work/
+*.onnx
+*.tflite
+*.mlpackage/
+*.pt
+*.pth
+*.ckpt
+*.safetensors

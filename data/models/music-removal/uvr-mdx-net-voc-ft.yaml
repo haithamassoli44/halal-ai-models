@@ -1,0 +1,62 @@
+id: uvr-mdx-net-voc-ft
+name: UVR MDX-Net Voc_FT
+category: music-removal
+subtask: vocal-separation
+org: UVR team (Anjok07, aufr33)
+year: 2023
+links:
+  code: https://github.com/Anjok07/ultimatevocalremovergui
+  weights: https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models
+  coreml: https://huggingface.co/gyoom/UVR-MDX-CoreML
+  tflite: https://huggingface.co/skytrix/kirexa-mdx-tflite
+license:
+  code: MIT (UVR GUI)
+  weights: none stated
+  class: unclear
+  note: "TRvlvr/model_repo has no licence file. The Core ML and TFLite ports are tagged MIT by their porters, but that does not license the original weights. The training data is not disclosed."
+size:
+  file_mb: 33
+  note: "Core ML fp16 mlpackage 33 MB; ONNX fp32 66.8 MB; TFLite fp32 66.8 MB."
+input: "44.1 kHz stereo spectrogram, about 5.9 s windows (n_fft 7680, STFT outside the graph)"
+formats: [onnx, coreml, tflite]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "9.64 dB (instrumental 15.95 dB)"
+    dataset: MVSEP Multisong (uSDR, private 100-song set)
+    source: https://mvsep.com/en/algorithms
+  - metric: SI-SDR on English / recitation / singing mixes
+    value: "14.95 / 15.13 / 13.75 dB"
+    dataset: Naqi Apple reference controls (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+  - metric: instruments-only clip, output vs input level
+    value: "-19.44 dB (htdemucs -58.98 dB)"
+    dataset: Naqi Apple reference controls
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+speed:
+  - device: "Apple M3, native Core ML fp16 on the Neural Engine (ALL)"
+    value: "separator RTF 0.035, about 80 ms per window, 237 MiB peak"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/apple-baseline-mdx-stage-2026-10-02.md
+  - device: "Mac arm64, ORT CPU EP 6 threads"
+    value: "375 ms per second of audio, 2.46x slower than htdemucs on the same host"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/perf-plan-v4.md
+used_in:
+  - project: Naqi (Android)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+  - project: Naqi (Apple)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: rejected
+test_priority: high
+summary:
+  en: "The UVR team's fine-tuned MDX-Net vocal model, with the best-documented phone path of any strong separator (Core ML and TFLite ports) and about 30x real time on Apple's Neural Engine. Naqi turned it down for the music it leaves, so consider it only where Neural Engine speed matters more than clean removal."
+  ar: "نموذج الأصوات المضبوط بدقة من فريق UVR على معمارية MDX-Net، وله أوضح طريق للتشغيل على الهاتف بين الفواصل القوية (نسختان جاهزتان لـ Core ML وTFLite)، ويعمل على المحرك العصبي في أجهزة Apple أسرع من الزمن الحقيقي بنحو 30 مرة. رفضه نقي لما يتركه من موسيقى، فلا تفكّر فيه إلا حين تهمّك سرعة المحرك العصبي أكثر من نقاء الإزالة."
+caveats:
+  en: "Naqi rejected it twice. On Android it ran 2.46x slower than htdemucs on the CPU. On Apple it left about 40 dB more instrument sound on an instruments-only clip, and it outputs a faint signal (-73.5 dBFS) from pure silence."
+  ar: "رفضه نقي مرتين: على أندرويد كان أبطأ من htdemucs بـ 2.46 ضعف على المعالج، وعلى أجهزة Apple ترك من صوت الآلات أعلى بنحو 40 dB على مقطع آلات فقط، ويُخرج إشارة خافتة (‎-73.5 dBFS) من صمت تام."

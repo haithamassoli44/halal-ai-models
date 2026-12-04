@@ -1,0 +1,55 @@
+id: musicless-website-model
+name: Musicless website model (band-split GRU)
+category: music-removal
+subtask: vocal-separation
+org: ieasybooks (Musicless)
+year: 2026
+links:
+  code: https://github.com/ieasybooks/musicless/tree/main/landing
+  web: https://musicless.ieasybooks.com
+  docs: https://github.com/ieasybooks/musicless/blob/main/landing/README.md
+license:
+  code: MIT (website)
+  weights: not stated
+  class: unclear
+  note: "The website code is MIT. The weights are downloaded from files.ieasybooks.com with a pinned hash, but the repo does not document their origin, training data or licence."
+size:
+  params_m: 12.0
+  file_mb: 49.6
+  note: "47.3 MiB fp32 ONNX: 12 GRU layers over band-split full-band complex spectra."
+input: "44.1 kHz stereo complex STFT (all 2049 bins), 11.9 s windows"
+formats: [onnx]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: music removed alone / under loud / under quiet speech
+    value: "57 / 16.5 / 11.2 dB (Spleeter 40 / 12.7 / 6.2 dB)"
+    dataset: Musicless, English and Arabic voice-over and a recitation over 4 music tracks
+    source: https://github.com/ieasybooks/musicless/pull/52
+  - metric: vocal SDR, median
+    value: "0.0 dB; the voice was wiped in 65% of clips (Spleeter 4%)"
+    dataset: MUSDB18, 144 seven-second clips with voice (Musicless)
+    source: https://github.com/ieasybooks/musicless/pull/73
+speed:
+  - device: "Intel i5-8500 (busy), Chrome WASM, 1 thread"
+    value: "4.2 s per 11.9 s window (Spleeter 1.3 s)"
+    source: https://github.com/ieasybooks/musicless/pull/52
+  - device: "mid-range desktop, ORT Web WASM, 1 thread"
+    value: "about 4 s per 11.9 s window, about 3x Spleeter's CPU time; a 10-minute file takes a few minutes"
+    source: https://github.com/ieasybooks/musicless/blob/main/landing/README.md
+used_in:
+  - project: Musicless
+    role: shipped
+    link: https://github.com/ieasybooks/musicless
+status: shipped
+test_priority: medium
+summary:
+  en: "The model behind the Musicless website's audio-file tool: it keeps speech, recitation and a-cappella singing with very little music left and the full frequency band. Choose it for speech-heavy files in the browser, not for songs."
+  ar: "النموذج الذي تعمل به أداة الملفات الصوتية في موقع Musicless، ويحفظ الكلام والتلاوة والإنشاد بلا آلات مع بقايا موسيقى قليلة جدًا ونطاق ترددات كامل. اختره لملفات يغلب عليها الكلام داخل المتصفح، لا للأغاني."
+caveats:
+  en: "When a full arrangement plays under a voice, it often wipes the whole window, voice included (65% of MUSDB clips). It sometimes removes plain speech. It is about 3x slower than Spleeter. Its origin and licence are undocumented. Musicless proposes a Spleeter fallback in an open PR (#78)."
+  ar: "حين يعزف توزيع موسيقي كامل تحت الصوت يمحو غالبًا النافذة كلها بما فيها الصوت (65% من مقاطع MUSDB)، وقد يحذف أحيانًا كلامًا عاديًا. وهو أبطأ من Spleeter بنحو ثلاث مرات. ومصدره وترخيصه غير موثّقين. ويقترح Musicless في طلب دمج مفتوح (#78) الرجوع إلى Spleeter عند حدوث ذلك."

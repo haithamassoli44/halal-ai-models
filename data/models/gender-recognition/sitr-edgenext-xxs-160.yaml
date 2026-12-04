@@ -1,0 +1,49 @@
+id: sitr-edgenext-xxs-160
+name: Sitr EdgeNeXt-XXS 160 (distilled face gender)
+category: gender-recognition
+subtask: face
+org: Sitr project
+year: 2026
+links:
+  docs: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+license:
+  code: GPL-3.0
+  weights: GPL-3.0
+  class: copyleft
+  note: "Trained like sitr-mnv3l-128 on FairFace (CC BY 4.0) with the dima806 ViT as teacher. Weights were not shipped."
+size:
+  file_mb: 4.8
+  note: "fp32 ONNX"
+input: "160×160 face crop"
+formats: [onnx]
+runs_on:
+  phone: good
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: women shown as men / men covered
+    value: "2.4 % / 15.4 % (Commons); 1.9 % / 8.4 % (FairFace val)"
+    dataset: "232 Commons portraits; 10,919 FairFace val faces"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+  - metric: accuracy
+    value: "93.5 % (Commons), 95.1 % (FairFace val)"
+    dataset: same sets
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+speed:
+  - device: "M3 Mac, Chrome, ONNX Runtime Web WASM, 1 thread"
+    value: "20 ms per face"
+    source: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+used_in:
+  - project: Sitr (browser extension)
+    role: rejected
+    link: https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md
+status: rejected
+test_priority: low
+summary:
+  en: "The smallest of Sitr's distilled face models and the best on FairFace, but on real web photos it showed twice as many women as men as the shipped model did. A lesson that a benchmark win can hide the error that matters."
+  ar: "أصغر نماذج الوجه المقطَّرة في Sitr وأفضلها على FairFace، لكنه في صور الويب الحقيقية أظهر من النساء على أنهن رجال ضعفَ ما أظهره النموذج المعتمد. درس في أن التفوق في مقياس عام قد يخفي الخطأ الذي يهمنا."
+caveats:
+  en: "Rejected: on the Commons photos it showed 2.4 % of women as men, double the shipped MobileNetV3-Large, even though its FairFace numbers were slightly better."
+  ar: "مرفوض: أظهر 2.4 % من النساء على أنهن رجال في صور Commons، أي ضعف نموذج MobileNetV3-Large المعتمد، مع أن أرقامه على FairFace كانت أفضل قليلًا."

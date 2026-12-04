@@ -1,0 +1,34 @@
+id: awiros-person-attribute
+name: Awiros person-attribute-recognition (ConvNeXt V2 Tiny)
+category: gender-recognition
+subtask: body
+org: Awiros
+links:
+  weights: https://huggingface.co/Awiros/person-attribute-recognition
+license:
+  code: other
+  weights: other (custom terms)
+  class: unclear
+  note: "The model card licence is 'other'; read the terms before use. The 35,831-crop benchmark is gated."
+size:
+  file_mb: 112
+  note: ONNX
+input: "Person crop from CCTV; 17 attributes including gender"
+formats: [onnx]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: gender accuracy
+    value: "91.57 %"
+    dataset: "Awiros real-world CCTV benchmark, 35,831 person crops, indoor and night"
+    source: https://huggingface.co/Awiros/person-attribute-recognition
+    note: "same benchmark: a frozen PE-Core-G14 linear probe reached 96.00 %"
+status: candidate
+test_priority: medium
+summary:
+  en: "A body-attribute model measured on hard real CCTV crops, including night scenes. Useful mostly for its benchmark, which shows a general encoder plus a probe beating it."
+  ar: "نموذج لسمات الجسم قيس على صور حقيقية صعبة من كاميرات المراقبة، منها مشاهد ليلية. فائدته الكبرى في مجموعة قياسه، التي تُظهر أن مُرمِّزًا عامًا مع رأس تصنيف بسيط يتفوق عليه."

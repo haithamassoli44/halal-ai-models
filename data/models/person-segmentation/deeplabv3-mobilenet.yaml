@@ -1,0 +1,37 @@
+id: deeplabv3-mobilenet
+name: DeepLabV3 MobileNet (MediaPipe / torchvision)
+category: person-segmentation
+subtask: portrait-seg
+org: Google / torchvision
+year: 2018
+links:
+  docs: https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter
+  code: https://github.com/pytorch/vision
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "MediaPipe model Apache-2.0; torchvision deeplabv3_mobilenet_v3_large and lraspp_mobilenet_v3_large are BSD-3."
+size:
+  file_mb: 2.78
+  note: "MediaPipe TFLite"
+input: "257×257"
+formats: [tflite, mediapipe, pytorch]
+runs_on:
+  phone: ok
+  browser: good
+  cpu: good
+  gpu: good
+  server: good
+speed:
+  - device: "Pixel 6, CPU / GPU"
+    value: "124 ms / 103 ms"
+    source: https://developers.google.com/edge/mediapipe/solutions/vision/image_segmenter
+status: candidate
+test_priority: low
+summary:
+  en: "A generic semantic segmenter with a 'person' class among the PASCAL VOC labels. Beaten by the Selfie Segmenter for close-ups and by YOLO-seg for scenes; keep it as a baseline."
+  ar: "نموذج تقطيع دلالي عام فيه فئة «شخص» ضمن فئات PASCAL VOC. يتفوق عليه Selfie Segmenter في اللقطات القريبة وYOLO-seg في المشاهد؛ احتفظ به خطَّ أساس."
+caveats:
+  en: "One mask for all people and slow for its size."
+  ar: "قناع واحد لكل الأشخاص، وبطيء نسبةً إلى حجمه."

@@ -1,0 +1,28 @@
+id: libfacedetection
+name: libfacedetection (CNN, C++)
+category: face-detection
+subtask: face
+org: Shiqi Yu
+year: 2023
+links:
+  code: https://github.com/ShiqiYu/libfacedetection
+license:
+  code: BSD-3-Clause
+  weights: BSD-3-Clause
+  class: permissive
+  note: "Weights are embedded in the C++ source; same YuNet lineage and WIDER FACE training."
+formats: [cpp]
+runs_on:
+  phone: good
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+status: candidate
+test_priority: low
+summary:
+  en: "YuNet compiled into plain C/C++ with SIMD and no runtime dependency. Choose it for native desktop or embedded builds where you cannot add ONNX Runtime or OpenCV."
+  ar: "YuNet مترجمًا إلى C/C++ خالص مع SIMD ودون أي اعتماديات تشغيل. اختره لتطبيقات الحاسوب الأصلية أو الأنظمة المدمجة التي لا يمكنك فيها إضافة ONNX Runtime أو OpenCV."
+caveats:
+  en: "Same accuracy limits as YuNet. Browser use needs your own WASM build."
+  ar: "حدود دقته هي حدود YuNet نفسها. يحتاج تشغيله في المتصفح إلى بناء WASM بنفسك."

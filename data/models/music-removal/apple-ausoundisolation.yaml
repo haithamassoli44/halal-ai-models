@@ -1,0 +1,49 @@
+id: apple-ausoundisolation
+name: Apple AUSoundIsolation (Voice Isolation)
+category: music-removal
+subtask: speech-enhancement
+org: Apple
+year: 2022
+links:
+  docs: https://developer.apple.com/documentation/audiotoolbox/kaudiounitsubtype_ausoundisolation
+license:
+  code: proprietary OS API
+  weights: proprietary, built into the OS
+  class: proprietary
+  note: "Built into iOS 16+ and macOS 13+; the HighQualityVoice mode needs iOS 18 or macOS 15."
+size:
+  file_mb: 0
+  note: "Built into the OS."
+input: "system audio unit, real time"
+formats: [api]
+runs_on:
+  phone: good
+  browser: no
+  cpu: good
+  gpu: good
+  server: no
+quality:
+  - metric: SI-SDR on English / recitation / singing mixes
+    value: "8.28 / 5.60 / 6.51 dB (htdemucs 15.00 / 14.03 / 14.01 dB)"
+    dataset: Naqi Apple reference controls (speech SI-SDR)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+  - metric: level change on recitation / singing
+    value: "about -2.7 / -2.3 dB"
+    dataset: Naqi Apple reference controls
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+speed:
+  - device: "Apple M3, offline render, HighQualityVoice"
+    value: "RTF 0.027, about 100 MB peak memory"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/audio-ios-comparison.md
+used_in:
+  - project: Naqi (Apple)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: rejected
+test_priority: low
+summary:
+  en: "Apple's built-in Voice Isolation (the engine behind Voice Isolation in calls and in Final Cut Pro), with Voice and HighQualityVoice modes and a wet/dry mix. It is fast and needs no download, but it is a speech enhancer, not a music separator."
+  ar: "عزل الصوت المدمج في أنظمة Apple (المحرك نفسه وراء ميزة عزل الصوت في المكالمات وفي Final Cut Pro)، بوضعَي Voice وHighQualityVoice ونسبة مزج قابلة للضبط. سريع ولا يحتاج تنزيلًا، لكنه محسّن كلام وليس فاصلًا للموسيقى."
+caveats:
+  en: "Naqi rejected it: it damaged singing and Qur'an recitation (about 2.7 dB cut on recitation) and scored about half the SI-SDR of htdemucs."
+  ar: "رفضه نقي لأنه أضرّ بالغناء وبتلاوة القرآن (خفض التلاوة بنحو 2.7 dB)، وسجّل نحو نصف SI-SDR الخاص بـ htdemucs."

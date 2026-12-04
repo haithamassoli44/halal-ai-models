@@ -1,0 +1,29 @@
+id: efficienttam
+name: EfficientTAM
+category: tracking
+subtask: mask-propagation
+org: Meta AI (Xiong et al.)
+year: 2024
+links:
+  code: https://github.com/yformer/EfficientTAM
+  paper: https://arxiv.org/abs/2411.18933
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+input: "video + a box or points per person"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+status: candidate
+test_priority: medium
+summary:
+  en: "A lighter SAM 2 with plain ViT encoders, aimed at on-device video tracking. An alternative to EdgeTAM if you work in PyTorch rather than Core ML."
+  ar: "نسخة أخف من SAM 2 بمشفّرات ViT بسيطة، موجهة لتتبع الفيديو على الجهاز. بديل لـ EdgeTAM إن كنت تعمل بـ PyTorch لا Core ML."
+caveats:
+  en: "No official mobile export; on-device speed figures were not verified for this catalogue."
+  ar: "لا يوجد تصدير رسمي للهواتف، ولم نتحقق من أرقام سرعته على الأجهزة لهذا الدليل."

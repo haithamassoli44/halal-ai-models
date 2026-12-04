@@ -1,0 +1,45 @@
+id: apple-vision-person-instance-mask
+name: Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)
+category: person-segmentation
+subtask: platform-api
+org: Apple
+year: 2023
+links:
+  docs: https://developer.apple.com/documentation/vision/generatepersoninstancemaskrequest
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Built into iOS 17+ / macOS 14+."
+size:
+  file_mb: 0
+  note: "in the OS"
+input: "any image"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: no
+  cpu: ok
+  gpu: ok
+  server: no
+quality:
+  - metric: principal people found / body points covered
+    value: "10/11, 22/28"
+    dataset: Naqi Apple review, 107 frames
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+speed:
+  - device: "M3 Mac, Vision"
+    value: "112.86 ms per frame (132 ms with mask creation)"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/vision-ios-comparison.md
+used_in:
+  - project: Naqi (Apple)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter
+status: rejected
+test_priority: low
+summary:
+  en: "Apple's per-person masks, which would allow covering some people and not others. Too slow and too limited (4 people) for video; Sitr keeps it on its v2 wish list for stills."
+  ar: "أقنعة Apple لكل شخص على حدة، وهي تسمح نظريًا بتغطية بعض الأشخاص دون غيرهم. لكنها بطيئة ومحدودة (4 أشخاص) للفيديو؛ ويبقيها Sitr في خطته للإصدار الثاني للصور الثابتة."
+caveats:
+  en: "At most 4 people per frame; in Naqi's review it split one body into several IDs and was 13× slower than the semantic 'fast' mask."
+  ar: "4 أشخاص كحد أقصى في الإطار؛ وفي مراجعة Naqi قسّم جسمًا واحدًا إلى عدة هويات، وكان أبطأ 13 مرة من القناع الدلالي «fast»."

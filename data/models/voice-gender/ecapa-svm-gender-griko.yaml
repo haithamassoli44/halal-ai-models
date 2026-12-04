@@ -1,0 +1,47 @@
+id: ecapa-svm-gender-griko
+name: SpeechBrain ECAPA embeddings + SVM gender (griko)
+category: voice-gender
+subtask: classifier
+org: griko (on SpeechBrain spkrec-ecapa-voxceleb)
+year: 2024
+links:
+  weights: https://huggingface.co/griko/gender_cls_svm_ecapa_voxceleb
+  code: https://github.com/speechbrain/speechbrain
+  docs: https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "SpeechBrain has no official gender model; this pairs its Apache-2.0 ECAPA speaker encoder with an SVM trained on VoxCeleb2 (1,691 speakers, balanced)."
+size:
+  file_mb: 100
+  note: "ECAPA embedding checkpoint 83.3 MB + SVM 16.7 MB (joblib)"
+input: "16 kHz mono speech"
+formats: [pytorch]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy
+    value: "92.3%"
+    dataset: Mozilla Common Voice v10.0 English validated test
+    source: https://huggingface.co/griko/gender_cls_svm_ecapa_voxceleb
+  - metric: accuracy
+    value: "98.9%"
+    dataset: VoxCeleb2 test
+    source: https://huggingface.co/griko/gender_cls_svm_ecapa_voxceleb
+  - metric: accuracy
+    value: "99.6%"
+    dataset: TIMIT test
+    source: https://huggingface.co/griko/gender_cls_svm_ecapa_voxceleb
+status: candidate
+test_priority: medium
+summary:
+  en: "The SpeechBrain route: the standard ECAPA speaker encoder plus a small SVM. Useful if you already run SpeechBrain for diarization or speaker ID and want gender from the same embeddings."
+  ar: "طريق SpeechBrain: مُرمِّز المتكلم ECAPA المعروف مع مصنِّف SVM صغير. مفيد إن كنت تشغّل SpeechBrain أصلًا لتقسيم المتكلمين أو التعرف عليهم وتريد جنس الصوت من التمثيلات نفسها."
+caveats:
+  en: "Drops to 92.3% on crowd-sourced read speech, against 98.9% on its own VoxCeleb domain. The SVM is a scikit-learn file, so phone or browser use means re-implementing it."
+  ar: "تنخفض دقته إلى 92.3% على الكلام المقروء الجماعي مقابل 98.9% في مجال VoxCeleb الذي دُرّب عليه. ومصنِّف SVM ملف scikit-learn، فاستخدامه على الهاتف أو المتصفح يتطلب إعادة كتابته."

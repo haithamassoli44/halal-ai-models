@@ -1,0 +1,43 @@
+id: marqo-nsfw-384
+name: Marqo nsfw-image-detection-384 (ViT-Tiny)
+category: nsfw
+subtask: classifier
+org: Marqo
+year: 2024
+links:
+  weights: https://huggingface.co/Marqo/nsfw-image-detection-384
+  onnx: https://huggingface.co/KanariKanaru/nsfw-image-detection-384-onnx
+license:
+  code: Apache-2.0
+  weights: Apache-2.0
+  class: permissive
+  note: "Trained on a proprietary set of 220k images."
+size:
+  params_m: 5.6
+  file_mb: 22.4
+  note: "fp32 safetensors; Naqi's Apple plan cites an fp16 Core ML port of about 11 MB"
+input: "384x384"
+formats: [pytorch, safetensors, onnx, coreml]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: good
+  gpu: good
+  server: good
+quality:
+  - metric: accuracy (self-reported)
+    value: "98.56 %"
+    dataset: Marqo's own 20k test set
+    source: https://huggingface.co/Marqo/nsfw-image-detection-384
+speed:
+  - device: "Mac host CPU, ONNX Runtime INT8"
+    value: "84 ms/frame"
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md
+status: candidate
+test_priority: high
+summary:
+  en: "A binary NSFW classifier on a tiny ViT, about 20x smaller than the ViT-Base models with a similar self-reported score. Choose it as a light second-stage check on frames a faster gate flags."
+  ar: "مصنف NSFW ثنائي على ViT صغير جدًا، أصغر بنحو 20 مرة من نماذج ViT-Base مع نتيجة معلنة مشابهة. اختره فحصًا ثانيًا خفيفًا للإطارات التي تشير إليها بوابة أسرع."
+caveats:
+  en: "At 384 px it needs about 3.2 GMACs, 5.5x the shipped GantMan gate, so Naqi kept it as a second stage only. Binary output; accuracy is on Marqo's own data."
+  ar: "بدقة 384 بكسل يحتاج نحو 3.2 GMACs، أي 5.5 أضعاف بوابة GantMan المستخدمة، لذلك أبقاه Naqi مرحلة ثانية فقط. مخرجه ثنائي، ودقته مقيسة على بيانات Marqo نفسها."

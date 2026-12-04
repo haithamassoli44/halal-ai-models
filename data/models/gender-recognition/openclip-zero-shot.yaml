@@ -1,0 +1,45 @@
+id: openclip-zero-shot
+name: CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)
+category: gender-recognition
+subtask: zero-shot
+org: OpenAI; LAION / OpenCLIP
+year: 2021
+links:
+  code: https://github.com/mlfoundations/open_clip
+  weights: https://huggingface.co/laion/CLIP-ViT-B-32-laion2B-s34B-b79K
+  onnx: https://huggingface.co/Xenova/clip-vit-base-patch32
+  paper: https://arxiv.org/abs/2103.00020
+license:
+  code: MIT
+  weights: MIT
+  class: permissive
+  note: "Trained on web-scraped image-text pairs (OpenAI WIT, LAION-2B), with documented gender disparities."
+size:
+  params_m: 151
+  note: "ViT-B/32, image + text; ViT-L/14 is larger"
+input: "Image or person crop with text prompts such as 'a photo of a woman' / 'a photo of a man'"
+formats: [pytorch, onnx, transformers-js]
+runs_on:
+  phone: ok
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: zero-shot gender accuracy, full face / eyes only
+    value: "95.54 % / up to 85.29 % after threshold re-alignment"
+    dataset: Adience frontal faces (full and periocular crops)
+    source: https://arxiv.org/abs/2610.06102
+    note: "eyes-only predictions are strongly biased toward 'male', i.e. niqab-wearing women risk being labelled men"
+  - metric: linear-probe gender accuracy
+    value: "above 95 % for every race group"
+    dataset: FairFace
+    source: https://arxiv.org/abs/2103.00020
+status: candidate
+test_priority: high
+summary:
+  en: "The original image-text encoder, usable as a training-free 'woman or man' classifier with a ready transformers.js port. A baseline for the zero-shot family; prefer SigLIP2 or PE-Core for new work."
+  ar: "المُرمِّز الأصلي للصور والنصوص، يصلح مصنِّفًا «امرأة أم رجل» بلا تدريب، وله نسخة جاهزة لمكتبة transformers.js. خط أساس لعائلة التصنيف بلا تدريب؛ والأفضل SigLIP2 أو PE-Core في العمل الجديد."
+caveats:
+  en: "On eyes-only crops it leans strongly toward 'male', the worst failure for veiled women. Scaling OpenCLIP data did not make gender predictions fairer. Calibrate the threshold per domain and use a prompt ensemble. Naqi set CLIP-style zero-shot aside on Android for ARM speed and bias, without measuring it."
+  ar: "يميل بقوة إلى «ذكر» حين لا تظهر إلا العينان، وهذا أسوأ خطأ مع المنتقبات. ولم تجعل زيادة بيانات OpenCLIP تنبؤات الجنس أعدل. اضبط العتبة لكل نوع من المحتوى واستعمل مجموعة من العبارات. وقد استبعد Naqi هذا النوع على Android بسبب السرعة على معالجات ARM والتحيّز، دون أن يقيسه."

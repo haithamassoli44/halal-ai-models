@@ -1,0 +1,41 @@
+id: ast
+name: AST (Audio Spectrogram Transformer)
+category: music-detection
+subtask: audio-tagging
+org: Gong, Chung, Glass (MIT)
+year: 2021
+links:
+  code: https://github.com/YuanGongND/ast
+  weights: https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593
+  onnx: https://huggingface.co/Xenova/ast-finetuned-audioset-10-10-0.4593
+  paper: https://arxiv.org/abs/2104.01778
+license:
+  code: BSD-3-Clause
+  weights: BSD-3-Clause
+  class: permissive
+  note: "Trained on AudioSet (YouTube clips); initialised from ImageNet ViT weights."
+size:
+  params_m: 87
+  file_mb: 51.4
+  note: "transformers.js ONNX: q4f16 51.4 MB, uint8 90 MB, fp16 174 MB, fp32 347 MB. Params from the ViT-Base design (unverified)."
+input: "16 kHz mono, 10.24 s clips, 128 mel bands"
+formats: [pytorch, safetensors, onnx, transformers-js]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: AudioSet mAP
+    value: "45.9 (weight-averaged checkpoint)"
+    dataset: AudioSet eval
+    source: https://github.com/YuanGongND/ast
+status: candidate
+test_priority: medium
+summary:
+  en: "The best-known transformer tagger, with a one-line transformers.js pipeline. Choose it for an accurate browser check on WebGPU or as an offline judge; it is too slow for a live gate."
+  ar: "أشهر مصنِّف محوِّل، ويعمل بسطر واحد عبر transformers.js. اختره لفحص دقيق في المتصفح مع WebGPU أو حَكَمًا خارج التشغيل الحي؛ وهو أبطأ من أن يكون بوابة مباشرة."
+caveats:
+  en: "Fixed 10 s input with 1,212 patches, so it is several times heavier than CED at similar accuracy."
+  ar: "مدخله ثابت بطول 10 ثوانٍ مع 1212 رقعة، فهو أثقل بأضعاف من CED بدقة مماثلة."

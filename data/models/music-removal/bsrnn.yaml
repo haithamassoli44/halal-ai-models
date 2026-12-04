@@ -1,0 +1,33 @@
+id: bsrnn
+name: Band-Split RNN (BSRNN)
+category: music-removal
+subtask: vocal-separation
+org: Luo & Yu (Tencent); replication by Magron et al.
+year: 2022
+links:
+  paper: https://arxiv.org/abs/2209.15174
+  code: https://github.com/magronp/bsrnn
+license:
+  code: AGPL-3.0 (replication)
+  weights: AGPL-3.0 (replication repo)
+  class: copyleft
+  note: "The original paper released no weights. The pretrained models come from the AGPL-3.0 replication; amanteur/BandSplitRNN-PyTorch has no licence. Trained on MUSDB18-HQ (non-commercial research)."
+input: "44.1 kHz stereo"
+formats: [pytorch]
+runs_on:
+  phone: no
+  browser: "?"
+  cpu: ok
+  gpu: good
+  server: good
+quality:
+  - metric: vocals SDR
+    value: "10.01 dB"
+    dataset: MUSDB18-HQ test (paper)
+    source: https://arxiv.org/abs/2209.15174
+    note: "from a secondary listing, not re-checked in the paper"
+status: candidate
+test_priority: low
+summary:
+  en: "The band-split recurrent model that BS-RoFormer and BandIt grew out of. Choose it only for research: RoFormers have superseded it, and the usable weights are AGPL."
+  ar: "النموذج التكراري ذو النطاقات المقسّمة الذي انبثق منه BS-RoFormer وBandIt. لا تختره إلا للبحث، فقد تجاوزته نماذج RoFormer، والأوزان القابلة للاستخدام بترخيص AGPL."
