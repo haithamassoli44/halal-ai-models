@@ -62,7 +62,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [ByteTrack](#bytetrack), [ML Kit face tracking IDs (enableTracking)](#mlkit-face-tracking), [Naqi IoU tracker with hold and track-level gender vote](#naqi-iou-tracker), [Sitr IoU tracker (Tracker.swift + JS port)](#sitr-iou-tracker), [Apple Vision object tracking (VNTrackObjectRequest)](#apple-vision-track-object), [OC-SORT (and Deep OC-SORT)](#oc-sort), [SORT](#sort)
+- 📱 **Phone**: [ByteTrack](#bytetrack), [ML Kit face tracking IDs (enableTracking)](#mlkit-face-tracking) 🤖🍎, [Naqi IoU tracker with hold and track-level gender vote](#naqi-iou-tracker), [Sitr IoU tracker (Tracker.swift + JS port)](#sitr-iou-tracker), [Apple Vision object tracking (VNTrackObjectRequest)](#apple-vision-track-object) 🍎, [ML Kit Object Detection & Tracking (STREAM_MODE IDs)](#mlkit-object-tracking) 🤖🍎, [OC-SORT (and Deep OC-SORT)](#oc-sort), [SORT](#sort)
 - 💻 **Desktop CPU**: [BoT-SORT (optional Re-ID)](#bot-sort), [Norfair](#norfair), [roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)](#roboflow-trackers)
 - 🎮 **GPU / Apple silicon**: [BoxMOT (StrongSORT, Deep OC-SORT, BoostTrack, BoT-SORT…)](#boxmot), [DeepSORT](#deepsort), [EdgeTAM](#edgetam), [EfficientTAM](#efficienttam), [SAM 2.1 video propagation](#sam2-video-predictor)
 <!-- END GENERATED: by-tier -->
@@ -73,10 +73,11 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | Model | Type | 📱 | 🌐 | 💻 | 🎮 | ☁️ | Size | Headline result | Licence | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [ByteTrack](#bytetrack) | Motion-only trackers | ✅ | ✅ | ✅ | ✅ | ✅ | — | MOT17 test MOTA / IDF1 / HOTA 80.3 / 77.3 / 63.1 (MOT17 test (private detector)) | MIT | 🟢 Shipped |
-| [ML Kit face tracking IDs (enableTracking)](#mlkit-face-tracking) | Motion-only trackers | ✅ | ❌ | ❌ | ❌ | ❌ | — | tracks over 4 identical runs of the same video 11 / 11 / 11 / 13 (Naqi Android test clip) | ML Kit terms 🔒 | 🟢 Shipped |
+| [ML Kit face tracking IDs (enableTracking)](#mlkit-face-tracking) 🤖🍎 | Motion-only trackers | ✅ | ❌ | ❌ | ❌ | ❌ | — | tracks over 4 identical runs of the same video 11 / 11 / 11 / 13 (Naqi Android test clip) | ML Kit terms 🔒 | 🟢 Shipped |
 | [Naqi IoU tracker with hold and track-level gender vote](#naqi-iou-tracker) | Motion-only trackers | ✅ | ✅ | ✅ | ✅ | ✅ | — | frames covered by the body blur (vs ByteTrack) 1233 vs 1121 of 1598 (Naqi Apple body comparison, one 53 s Short) | GPL-3.0 (core, Android); Naqi Personal Non-Commercial (Apple app) ⛔ | 🟢 Shipped |
 | [Sitr IoU tracker (Tracker.swift + JS port)](#sitr-iou-tracker) | Motion-only trackers | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | GPL-3.0 ⚠️ | 🟢 Shipped |
-| [Apple Vision object tracking (VNTrackObjectRequest)](#apple-vision-track-object) | Trackers with appearance (Re-ID) | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ Candidate |
+| [Apple Vision object tracking (VNTrackObjectRequest)](#apple-vision-track-object) 🍎 | Trackers with appearance (Re-ID) | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ Candidate |
+| [ML Kit Object Detection & Tracking (STREAM_MODE IDs)](#mlkit-object-tracking) 🤖🍎 | Motion-only trackers | 🟡 | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ Candidate |
 | [OC-SORT (and Deep OC-SORT)](#oc-sort) | Motion-only trackers | ✅ | ✅ | ✅ | ✅ | ✅ | — | MOT17 test HOTA / MOTA / IDF1 63.2 / 78.0 / 77.5 (MOT17 test (private detector)) | MIT | ⚪ Candidate |
 | [SORT](#sort) | Motion-only trackers | ✅ | ✅ | ✅ | ✅ | ✅ | — | MOT15 MOTA 34.0 (2D MOT 2015 train sequences) | GPL-3.0 ⚠️ | ⚪ Candidate |
 | [BoT-SORT (optional Re-ID)](#bot-sort) | Trackers with appearance (Re-ID) | 🟡 | 🟡 | ✅ | ✅ | ✅ | — | MOT17 test MOTA / IDF1 / HOTA (with Re-ID) 80.5 / 80.2 / 65.0 (MOT17 test (private detector)) | MIT / varies (Re-ID model) | ⚪ Candidate |
@@ -88,7 +89,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [EfficientTAM](#efficienttam) | Mask propagation | 🟡 | ❔ | 🟡 | ✅ | ✅ | — | — | Apache-2.0 | ⚪ Candidate |
 | [SAM 2.1 video propagation](#sam2-video-predictor) | Mask propagation | ❌ | 🟡 | 🟡 | ✅ | ✅ | 38.9M | video J&F (tiny / large) 76.5 / 79.5 (SA-V test) | Apache-2.0 | ⚪ Candidate |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -189,6 +190,7 @@ Free face IDs from ML Kit's face detector on Android, which Naqi uses to group f
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
 | Size | — (part of the ML Kit face detector) |
+| Built in | 🤖 Android · 🍎 Apple (iOS, iPadOS, macOS) — Bundled by the vendor SDK; Android 5+ or iOS |
 | Input | camera frames or decoded video frames |
 | Formats | api |
 | Licence | ML Kit terms 🔒 — Closed SDK under Google's terms; blocks fully open (F-Droid) builds. |
@@ -269,12 +271,33 @@ Apple's built-in visual tracker: give it one box and it follows that region by a
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | Size | 0 MB (in the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 11+, macOS 10.13+ |
 | Input | a seed box, then video frames |
 | Formats | api |
 | Licence | Apple SDK 🔒 — Built into iOS/macOS; free to use under Apple's SDK terms. |
 | Links | [docs](https://developer.apple.com/documentation/vision/vntrackobjectrequest) |
 
 > ⚠️ **Caveats**: One request per object, so cost grows with the number of people; it drifts when the person turns or is occluded. Apple-only.
+
+<a id="mlkit-object-tracking"></a>
+
+### ML Kit Object Detection & Tracking (STREAM_MODE IDs)
+
+Motion-only trackers · Google · 2019 · ⚪ Candidate
+
+ML Kit's generic object detector, which gives each object a tracking ID across frames in STREAM_MODE. It does not know what a person is, so it is only useful as a way to keep IDs on boxes you already care about in an Android or iOS app.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Size | — (Bundled in the app; Google does not publish the size increase) |
+| Built in | 🤖 Android · 🍎 Apple (iOS, iPadOS, macOS) — Bundled by the vendor SDK; Android 6+ (API 23); iOS through the ML Kit pod |
+| Input | Camera frames (YUV_420_888 / NV21) or bitmaps |
+| Formats | api |
+| Licence | ML Kit terms 🔒 — Closed SDK. Bundled only (statically linked into the app), per Google's installation-paths table. |
+| Links | [docs](https://developers.google.com/ml-kit/vision/object-detection) |
+
+> ⚠️ **Caveats**: No person class: the built-in coarse classifier knows only fashion goods, food, home goods, places and plants, so people come back unlabelled or not at all. Tracks only the most prominent object by default, at most five with enableMultipleObjects, and Google advises against multiple objects in live streams. May need about 30 frames before the first detection, and gives no IDs in SINGLE_IMAGE_MODE. A custom TFLite classifier can be plugged in, but then you ship your own model.
 
 <a id="oc-sort"></a>
 

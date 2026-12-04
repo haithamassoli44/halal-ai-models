@@ -2,6 +2,10 @@ id: mlkit-face
 name: Google ML Kit Face Detection
 category: face-detection
 subtask: platform-api
+builtin:
+  platforms: [android, apple]
+  delivery: sdk
+  requires: "Android 5+ or iOS; optional unbundled model via Google Play services"
 org: Google
 year: 2018
 links:

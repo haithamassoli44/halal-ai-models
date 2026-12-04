@@ -1,0 +1,39 @@
+id: windows-image-foreground-extractor
+name: Windows AI Image Foreground Extractor (ImageForegroundExtractor)
+category: person-segmentation
+subtask: platform-api
+builtin:
+  platforms: [windows]
+  delivery: os
+  requires: "Windows 11 Copilot+ PC (NPU); Windows App SDK 2.0 experimental only; packaged app with the systemAIModels capability"
+org: Microsoft
+year: 2025
+links:
+  docs: https://learn.microsoft.com/en-us/windows/ai/apis/image-foreground-extractor
+  web: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging.imageforegroundextractor
+license:
+  code: Windows App SDK
+  weights: Windows OS component
+  class: proprietary
+  note: "Marked Experimental in the Windows App SDK."
+size:
+  file_mb: 0
+  note: "Built into the OS on Copilot+ PCs"
+input: "SoftwareBitmap or ImageBuffer; returns a Gray8 soft mask (0 background to 255 foreground)"
+formats: [api]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: "no"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "Background removal built into Copilot+ PCs: one call returns a soft mask of the image's foreground, with no hints needed. A zero-download way to cut out the main subject of a still in a Windows app, when that subject is a person."
+  ar: "إزالة الخلفية المدمجة في أجهزة Copilot+ PC: استدعاء واحد يعيد قناعًا متدرجًا لمقدمة الصورة دون حاجة إلى تلميحات. طريقة بلا تنزيل لقصّ العنصر الرئيسي في صورة ثابتة داخل تطبيق ويندوز إذا كان شخصًا."
+caveats:
+  en: "Only in the experimental Windows App SDK channel, so not yet usable in a Store release built on the stable SDK. Copilot+ PCs with an NPU only. Not a person detector: it separates whatever the model sees as foreground and may drop background people or keep objects. No published speed or accuracy."
+  ar: "متاح في القناة التجريبية من Windows App SDK فقط، فلا يصلح بعد لإصدار في المتجر مبني على النسخة المستقرة. يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط. وليس كاشف أشخاص: يفصل ما يراه النموذج مقدمةً للصورة، وقد يُسقط الأشخاص في الخلفية أو يُبقي أشياء أخرى. لا سرعة ولا دقة منشورتين."

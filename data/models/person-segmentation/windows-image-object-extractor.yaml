@@ -1,0 +1,39 @@
+id: windows-image-object-extractor
+name: Windows AI Image Object Extractor (ImageObjectExtractor)
+category: person-segmentation
+subtask: platform-api
+builtin:
+  platforms: [windows]
+  delivery: os
+  requires: "Windows 11 Copilot+ PC (NPU); Windows App SDK 1.7+; packaged app with the systemAIModels capability"
+org: Microsoft
+year: 2025
+links:
+  docs: https://learn.microsoft.com/en-us/windows/ai/apis/image-object-extractor
+  web: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging.imageobjectextractor
+license:
+  code: Windows App SDK
+  weights: Windows OS component
+  class: proprietary
+  note: "The model is a Windows component on Copilot+ PCs; the app ships only the Windows App SDK."
+size:
+  file_mb: 0
+  note: "Built into the OS on Copilot+ PCs"
+input: "SoftwareBitmap or ImageBuffer plus hints: include points, exclude points and/or a rectangle (at most 32 coordinates); returns a Gray8 mask"
+formats: [api]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: "no"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "A promptable segmenter that ships with Copilot+ PCs: give it a box or a few points and it returns the mask of that one object. Pair it with any person detector to turn person boxes into body outlines in a Windows app, with nothing to download."
+  ar: "أداة تقطيع بالتلقين مدمجة في أجهزة Copilot+ PC: تعطيها مستطيلًا أو بضع نقاط فتعيد قناع ذلك العنصر وحده. اقرنها بأي كاشف أشخاص لتحويل مستطيلات الأشخاص إلى حدود أجسامهم في تطبيق ويندوز، دون أي تنزيل."
+caveats:
+  en: "Copilot+ PCs with an NPU only (ordinary Windows PCs get NotSupportedOnCurrentSystem), and the app must be MSIX-packaged with the systemAIModels capability. It needs a hint, so it does not find people by itself; one object per call, and Microsoft warns that several rectangles in one hint give a poor mask. No published speed or accuracy; Naqi's Windows app has not tried it."
+  ar: "يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط (أما أجهزة ويندوز العادية فتعيد NotSupportedOnCurrentSystem)، ويجب أن يُحزَم التطبيق بصيغة MSIX مع صلاحية systemAIModels. يحتاج إلى تلميح، فلا يجد الأشخاص بنفسه؛ وعنصر واحد في كل استدعاء، وتحذّر Microsoft من أن وضع عدة مستطيلات في تلميح واحد يعطي قناعًا رديئًا. لا سرعة ولا دقة منشورتين، ولم يجرّبه تطبيق Naqi على ويندوز."

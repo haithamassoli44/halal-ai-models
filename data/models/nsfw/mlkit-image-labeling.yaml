@@ -1,0 +1,39 @@
+id: mlkit-image-labeling
+name: ML Kit Image Labeling (base model)
+category: nsfw
+subtask: classifier
+builtin:
+  platforms: [android, apple]
+  delivery: play-services
+  requires: "Android 6+ (API 23) with Google Play services; iOS bundles the model"
+org: Google
+year: 2018
+links:
+  docs: https://developers.google.com/ml-kit/vision/image-labeling
+  web: https://developers.google.com/ml-kit/vision/image-labeling/label-map
+license:
+  code: ML Kit terms
+  weights: ML Kit terms
+  class: proprietary
+  note: "Closed SDK under Google's terms."
+size:
+  file_mb: 0.2
+  note: "Unbundled Play-services variant (play-services-mlkit-image-labeling): about 200 KB in the app. The bundled variant (com.google.mlkit:image-labeling) adds about 5.7 MB."
+input: "Any image or video frame"
+formats: [api]
+runs_on:
+  phone: good
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "A free general image tagger with 400+ labels. Its label list includes Swimwear, Skin, Shorts, Leggings, Bathing, Swimming, Pool, Beach and Muscle, so it can act as a cheap first gate that sends frames on to a real NSFW model."
+  ar: "مصنف صور عام ومجاني بأكثر من 400 تسمية. تضم قائمته Swimwear (لباس سباحة) وSkin (بشرة) وShorts وLeggings وBathing وSwimming وPool وBeach وMuscle، فيصلح بوابة أولى رخيصة ترسل الإطارات المشبوهة إلى نموذج حقيقي لكشف المحتوى غير المحتشم."
+caveats:
+  en: "Not an NSFW model: there is no Bikini, Underwear, Brassiere, Lingerie or Nudity label, and no Woman or Man label either (only Person, Baby, Bride, Selfie). Swimwear and Skin will fire on beach and sports scenes, so use it to raise suspicion, never to clear a frame. No published accuracy. On Android the unbundled model is fetched by Play services on first use; the bundled variant (5.7 MB) avoids that wait."
+  ar: "ليس نموذجًا لكشف المحتوى غير المحتشم: لا توجد تسمية Bikini ولا Underwear ولا Brassiere ولا Lingerie ولا Nudity، ولا تسمية Woman أو Man كذلك (فقط Person وBaby وBride وSelfie). وستظهر Swimwear وSkin في مشاهد الشاطئ والرياضة، فاستخدمه لرفع الشك لا لتبرئة إطار. لا دقة منشورة. على أندرويد تنزّل خدمات Play النموذج غير المضمّن عند أول استخدام، والنسخة المضمّنة (5.7 ميغابايت) تتجنب هذا الانتظار."

@@ -64,7 +64,7 @@
 ## حسب أخف جهاز يعمل عليه النموذج جيدًا
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **الهاتف**: [CAM++ gender classifier with confidence gate (AswanthCManoj)](#campplus-gender), [ECAPA-TDNN voice gender classifier (JaesungHuh)](#ecapa-voice-gender), [Pitch (F0) threshold heuristic (pYIN / CREPE / autocorrelation)](#pitch-f0-heuristic)
+- 📱 **الهاتف**: [Apple Speech voice analytics (SFVoiceAnalytics pitch)](#apple-speech-voice-analytics) 🍎, [CAM++ gender classifier with confidence gate (AswanthCManoj)](#campplus-gender), [ECAPA-TDNN voice gender classifier (JaesungHuh)](#ecapa-voice-gender), [Pitch (F0) threshold heuristic (pYIN / CREPE / autocorrelation)](#pitch-f0-heuristic)
 - 💻 **معالج الحاسوب**: [Common-Voice-Gender-Detection (prithivMLmods, wav2vec2-base)](#prithivmlmods-common-voice-gender), [Essentia singing-voice gender (Discogs-EffNet / MusiCNN / YAMNet heads)](#essentia-singing-voice-gender), [inaSpeechSegmenter (speech / music / noise + female / male)](#ina-speech-segmenter-gender), [Speaker Gender (EmpirioLabs, XLS-R 300M)](#empiriolabs-speaker-gender), [SpeechBrain ECAPA embeddings + SVM gender (griko)](#ecapa-svm-gender-griko), [wav2vec2 XLSR-53 gender recognition (alefiury)](#wav2vec2-gender-alefiury), [wav2vec2-base gender classification (7wolf)](#wav2vec2-base-gender-7wolf), [wav2vec2-large-robust age & gender, 6 layers (audEERING)](#audeering-w2v2-age-gender-6)
 - 🎮 **بطاقة رسوميات / Apple silicon**: [Vox-Profile WavLM-Large age & sex](#vox-profile-wavlm-age-sex), [wav2vec2-large-robust age & gender, 24 layers (audEERING)](#audeering-w2v2-age-gender-24)
 <!-- END GENERATED: by-tier -->
@@ -74,6 +74,7 @@
 <!-- BEGIN GENERATED: table -->
 | النموذج | النوع | 📱 | 🌐 | 💻 | 🎮 | ☁️ | الحجم | أبرز نتيجة | الترخيص | الحالة |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [Apple Speech voice analytics (SFVoiceAnalytics pitch)](#apple-speech-voice-analytics) 🍎 | قواعد إشارية (طبقة الصوت) | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ مرشّح |
 | [CAM++ gender classifier with confidence gate (AswanthCManoj)](#campplus-gender) | مصنفات للمقطع الصوتي | ✅ | ✅ | ✅ | ✅ | ✅ | 7.26M · 29.7 MB | error rate at confidence ≥ 0.9 1.97% (answers 86.1% of clips) (simulated calls, held-out speakers) | none stated ❓ | ⚪ مرشّح |
 | [ECAPA-TDNN voice gender classifier (JaesungHuh)](#ecapa-voice-gender) | مصنفات للمقطع الصوتي | ✅ | ✅ | ✅ | ✅ | ✅ | 15.5M · 16.1 MB | accuracy 98.7% (VoxCeleb1 identification test split) | MIT | ⚪ مرشّح |
 | [Pitch (F0) threshold heuristic (pYIN / CREPE / autocorrelation)](#pitch-f0-heuristic) | قواعد إشارية (طبقة الصوت) | ✅ | ✅ | ✅ | ✅ | ✅ | — | typical speaking F0 adult men 90–155 Hz, adult women 165–255 Hz (phonetics reference, not a classifier test) | ISC (librosa), MIT (torchcrepe) / MIT (CREPE); none for pYIN | ⚪ مرشّح |
@@ -88,7 +89,7 @@
 | [Vox-Profile WavLM-Large age & sex](#vox-profile-wavlm-age-sex) | مصنفات للمقطع الصوتي | ❌ | ❌ | 🟡 | ✅ | ✅ | 317.8M · 1271 MB | — | unstated / OpenRAIL (no commercial use) ⛔ | ⚪ مرشّح |
 | [wav2vec2-large-robust age & gender, 24 layers (audEERING)](#audeering-w2v2-age-gender-24) | مصنفات للمقطع الصوتي | ❌ | ❌ | 🟡 | ✅ | ✅ | 317.5M · 1270 MB | accuracy (female / male / child) ≥ 91.1% (aGender, Common Voice, TIMIT, VoxCeleb2 (each test set)) | MIT / CC-BY-NC-SA-4.0 ⛔ | ⚪ مرشّح |
 
-<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
+<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
 <!-- END GENERATED: table -->
 
 الأرقام مأخوذة من الورقة البحثية لكل نموذج أو بطاقته أو من مشاريعنا الشقيقة، على مجموعات بيانات وأجهزة مختلفة،
@@ -143,6 +144,26 @@
 ## تفاصيل النماذج
 
 <!-- BEGIN GENERATED: details -->
+<a id="apple-speech-voice-analytics"></a>
+
+### Apple Speech voice analytics (SFVoiceAnalytics pitch)
+
+قواعد إشارية (طبقة الصوت) · Apple · 2019 · ⚪ مرشّح
+
+يعيد مُعرِّف الكلام الأقدم من Apple طبقة الصوت ودرجة الجهر لكل إطار في كل مقطع مفرَّغ نصيًا. هذا يكفي لتخمين جنس الصوت بعتبة الطبقة دون شيفرة إضافية على iPhone وMac، لكن حساب التردد الأساسي (F0) بنفسك أبسط في الغالب وأوثق.
+
+| | |
+|---|---|
+| يعمل على | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
+| الحجم | 0 MB (Built into the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 14.5+, macOS 11.3+ (SFSpeechRecognitionMetadata); speech-recognition permission |
+| المدخلات | audio file or buffer through SFSpeechRecognizer; per-frame pitch, voicing, jitter and shimmer for each final transcription segment |
+| الصيغ | api |
+| الترخيص | Apple SDK 🔒 — Part of the Speech framework; nothing to download or redistribute. |
+| روابط | [docs](https://developer.apple.com/documentation/speech/sfvoiceanalytics) · [web](https://developer.apple.com/documentation/speech/sfvoiceanalytics/pitch) |
+
+> ⚠️ **تنبيهات**: لا يأتي إلا ناتجًا جانبيًا للتعرف على الكلام: يجب أن يمنح المستخدم إذن التعرف على الكلام، ولا تصل القيم إلا مع النتائج النهائية ولا تغطي إلا المقاطع التي فرّغها المُعرِّف نصيًا، فقد لا تعيد التلاوة أو الغناء أو لغة غير مدعومة شيئًا. والطبقة لوغاريتم طبيعي لتقدير مُطبَّع لا قيمة بالهرتز، ولا توثّق Apple طريقة التطبيع، فلا تصلح عتبة 160 Hz المعتادة مباشرة. فعّل requiresOnDeviceRecognition وإلا فقد يُرسَل الصوت إلى خوادم Apple. وواجهة SpeechAnalyzer الأحدث (iOS 26) لا تعطي الطبقة. وحدود دقته هي حدود أي قاعدة تعتمد على الطبقة.
+
 <a id="campplus-gender"></a>
 
 ### CAM++ gender classifier with confidence gate (AswanthCManoj)

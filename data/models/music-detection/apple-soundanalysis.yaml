@@ -2,6 +2,10 @@ id: apple-soundanalysis
 name: Apple SoundAnalysis built-in classifier
 category: music-detection
 subtask: audio-tagging
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 15+, macOS 12+"
 org: Apple
 year: 2021
 links:

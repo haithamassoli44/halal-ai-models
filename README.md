@@ -34,7 +34,7 @@ category page are educated guesses that we have not benchmarked yet.
 | 🎵 Music removal | [HT-Demucs v4](categories/01-music-removal/README.md#htdemucs), [Spleeter 2-stem (also 4- and 5-stem)](categories/01-music-removal/README.md#spleeter-2stems) | [Spleeter 2-stem (also 4- and 5-stem)](categories/01-music-removal/README.md#spleeter-2stems) | [HT-Demucs v4](categories/01-music-removal/README.md#htdemucs) | [HT-Demucs v4](categories/01-music-removal/README.md#htdemucs), [Mel-Band RoFormer (Kim vocals)](categories/01-music-removal/README.md#mel-band-roformer-kim) | [Bandit v2 (DnR v3, multilingual)](categories/01-music-removal/README.md#bandit-v2), [Mel-Band RoFormer (Kim vocals)](categories/01-music-removal/README.md#mel-band-roformer-kim) |
 | 🔎 Music detection | [CED-Tiny](categories/02-music-detection/README.md#ced-tiny), [YAMNet](categories/02-music-detection/README.md#yamnet) | [CED-Tiny](categories/02-music-detection/README.md#ced-tiny), [YAMNet](categories/02-music-detection/README.md#yamnet) | [EfficientAT mn10](categories/02-music-detection/README.md#efficientat-mn10), [PANNs CNN14](categories/02-music-detection/README.md#panns-cnn14) | [CED-Base](categories/02-music-detection/README.md#ced-base) | [CED-Base](categories/02-music-detection/README.md#ced-base), [Whisper-AT](categories/02-music-detection/README.md#whisper-at) |
 | 🚻 Gender recognition (image) | [InsightFace genderage (buffalo_l)](categories/03-gender-recognition/README.md#insightface-genderage), [PaddleClas PULC person_attribute (PP-LCNet)](categories/03-gender-recognition/README.md#pulc-person-attribute) | [Sitr MobileNetV3-Large 128 (distilled face gender)](categories/03-gender-recognition/README.md#sitr-mnv3l-128) | [PaddleClas PULC person_attribute (PP-LCNet)](categories/03-gender-recognition/README.md#pulc-person-attribute), [Sitr MobileNetV3-Large 128 (distilled face gender)](categories/03-gender-recognition/README.md#sitr-mnv3l-128) | [FairFace gender ViT-B/16 (dima806)](categories/03-gender-recognition/README.md#fairface-vit-dima806), [SigLIP2 zero-shot on body crops (base-patch16-256)](categories/03-gender-recognition/README.md#siglip2-zero-shot) | [MiVOLO v2 (face + body)](categories/03-gender-recognition/README.md#mivolo-v2), [SigLIP2 zero-shot on body crops (base-patch16-256)](categories/03-gender-recognition/README.md#siglip2-zero-shot) |
-| 🙂 Face detection (for face blurring) | [Apple Vision face detection](categories/04-face-detection/README.md#apple-vision-face), [Google ML Kit Face Detection](categories/04-face-detection/README.md#mlkit-face) | [YuNet 2023mar (OpenCV Zoo)](categories/04-face-detection/README.md#yunet) | [YuNet 2023mar (OpenCV Zoo)](categories/04-face-detection/README.md#yunet) | [Apple Vision face detection](categories/04-face-detection/README.md#apple-vision-face), [SCRFD-10G (InsightFace det_10g)](categories/04-face-detection/README.md#scrfd-10g) | [SCRFD-10G (InsightFace det_10g)](categories/04-face-detection/README.md#scrfd-10g) |
+| 🙂 Face detection (for face blurring) | [Apple Vision face detection](categories/04-face-detection/README.md#apple-vision-face) 🍎, [Google ML Kit Face Detection](categories/04-face-detection/README.md#mlkit-face) 🤖🍎 | [YuNet 2023mar (OpenCV Zoo)](categories/04-face-detection/README.md#yunet) | [YuNet 2023mar (OpenCV Zoo)](categories/04-face-detection/README.md#yunet) | [Apple Vision face detection](categories/04-face-detection/README.md#apple-vision-face) 🍎, [SCRFD-10G (InsightFace det_10g)](categories/04-face-detection/README.md#scrfd-10g) | [SCRFD-10G (InsightFace det_10g)](categories/04-face-detection/README.md#scrfd-10g) |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLO11n-seg (Ultralytics)](categories/05-person-segmentation/README.md#yolo11n-seg), [YOLOX-Nano](categories/05-person-segmentation/README.md#yolox-nano) | [YOLOX-Nano](categories/05-person-segmentation/README.md#yolox-nano) | [YOLOX-S](categories/05-person-segmentation/README.md#yolox-s) | [D-FINE-S](categories/05-person-segmentation/README.md#d-fine-s), [YOLOX-S](categories/05-person-segmentation/README.md#yolox-s) | [Faster R-CNN ResNet-50 FPN v2 (torchvision)](categories/05-person-segmentation/README.md#faster-rcnn-r50-fpn-v2), [SAM 3 / SAM 3.1](categories/05-person-segmentation/README.md#sam3) |
 | 🎯 Tracking (keep covers stable in video) | [ByteTrack](categories/06-tracking/README.md#bytetrack) | [ByteTrack](categories/06-tracking/README.md#bytetrack) | [ByteTrack](categories/06-tracking/README.md#bytetrack), [roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)](categories/06-tracking/README.md#roboflow-trackers) | [roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)](categories/06-tracking/README.md#roboflow-trackers), [SAM 2.1 video propagation](categories/06-tracking/README.md#sam2-video-predictor) | [roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)](categories/06-tracking/README.md#roboflow-trackers), [SAM 2.1 video propagation](categories/06-tracking/README.md#sam2-video-predictor) |
 | 🚫 Immodest / NSFW scene detection | [GantMan nsfw_model MobileNetV2 1.4-224](categories/07-nsfw/README.md#gantman-mobilenetv2) | [GantMan nsfw_model MobileNetV2 1.4-224](categories/07-nsfw/README.md#gantman-mobilenetv2), [NSFWJS](categories/07-nsfw/README.md#nsfwjs) | [GantMan nsfw_model MobileNetV2 1.4-224](categories/07-nsfw/README.md#gantman-mobilenetv2) | [Freepik nsfw_image_detector (EVA02-B)](categories/07-nsfw/README.md#freepik-nsfw-eva02) | [Freepik nsfw_image_detector (EVA02-B)](categories/07-nsfw/README.md#freepik-nsfw-eva02), [ShieldGemma 2 (4B)](categories/07-nsfw/README.md#shieldgemma-2) |
@@ -43,6 +43,9 @@ category page are educated guesses that we have not benchmarked yet.
 
 Not sure which column you are in? See [device tiers](docs/device-tiers.md). For a step-by-step guide, read
 [how to choose](docs/choosing.md).
+
+Building for one platform? 🍎 Apple, 🤖 Android, 🧭 the browser and 🪟 Windows already ship some of these models, so
+there is nothing to download: see [built-in models by platform](docs/built-in.md).
 
 ## Categories
 
@@ -53,14 +56,14 @@ How many models each category lists, and how many run **well** on each kind of d
 | Category | Models | 📱 | 🌐 | 💻 | 🎮 | ☁️ |
 |---|---|---|---|---|---|---|
 | 🎵 [Music removal](categories/01-music-removal/README.md) | 43 | 5 | 5 | 15 | 37 | 39 |
-| 🔎 [Music detection](categories/02-music-detection/README.md) | 30 | 6 | 6 | 18 | 30 | 29 |
-| 🚻 [Gender recognition (image)](categories/03-gender-recognition/README.md) | 48 | 11 | 11 | 18 | 42 | 45 |
+| 🔎 [Music detection](categories/02-music-detection/README.md) | 31 | 6 | 6 | 18 | 30 | 29 |
+| 🚻 [Gender recognition (image)](categories/03-gender-recognition/README.md) | 52 | 11 | 11 | 18 | 42 | 45 |
 | 🙂 [Face detection (for face blurring)](categories/04-face-detection/README.md) | 37 | 21 | 14 | 22 | 30 | 28 |
-| 🧍 [Person detection & segmentation (for body blurring)](categories/05-person-segmentation/README.md) | 53 | 22 | 18 | 26 | 49 | 47 |
-| 🎯 [Tracking (keep covers stable in video)](categories/06-tracking/README.md) | 15 | 7 | 5 | 8 | 14 | 13 |
-| 🚫 [Immodest / NSFW scene detection](categories/07-nsfw/README.md) | 33 | 3 | 6 | 18 | 28 | 31 |
-| 🗣️ [Voice gender](categories/08-voice-gender/README.md) | 13 | 3 | 3 | 11 | 13 | 13 |
-| **Total** | **272** | | | | | |
+| 🧍 [Person detection & segmentation (for body blurring)](categories/05-person-segmentation/README.md) | 59 | 24 | 18 | 26 | 50 | 47 |
+| 🎯 [Tracking (keep covers stable in video)](categories/06-tracking/README.md) | 16 | 7 | 5 | 8 | 14 | 13 |
+| 🚫 [Immodest / NSFW scene detection](categories/07-nsfw/README.md) | 40 | 5 | 6 | 18 | 29 | 31 |
+| 🗣️ [Voice gender](categories/08-voice-gender/README.md) | 14 | 3 | 3 | 11 | 13 | 13 |
+| **Total** | **292** | | | | | |
 <!-- END GENERATED: overview -->
 
 ## How the pieces fit together
@@ -105,7 +108,7 @@ Every number in the tables links to its source.
 ```
 categories/   one folder per task: README (English) and README.ar.md (Arabic), with comparison tables
 data/models/  one YAML file per model: the single source of truth for every table
-docs/         how to choose, device tiers, licences, glossary, the test queue
+docs/         how to choose, device tiers, built-in models per platform, licences, glossary, the test queue
 bench/        benchmark harness (ready, not yet run), test plans and evaluation datasets
 site/         the interactive table (GitHub Pages)
 scripts/      build.py: validates data/ and regenerates all tables

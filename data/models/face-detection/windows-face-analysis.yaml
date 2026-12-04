@@ -2,6 +2,10 @@ id: windows-face-analysis
 name: Windows.Media.FaceAnalysis FaceDetector
 category: face-detection
 subtask: platform-api
+builtin:
+  platforms: [windows]
+  delivery: os
+  requires: "Windows 10+"
 org: Microsoft
 year: 2015
 links:

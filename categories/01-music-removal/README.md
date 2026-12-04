@@ -82,7 +82,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [Spleeter 2-stem (also 4- and 5-stem)](#spleeter-2stems), [Apple AUAudioMix (system audio unit)](#apple-auaudiomix), [DeepFilterNet 2 / 3](#deepfilternet), [RNNoise](#rnnoise), [Apple AUSoundIsolation (Voice Isolation)](#apple-ausoundisolation), [GTCRN](#gtcrn)
+- 📱 **Phone**: [Spleeter 2-stem (also 4- and 5-stem)](#spleeter-2stems), [Apple AUAudioMix (system audio unit)](#apple-auaudiomix) 🍎, [DeepFilterNet 2 / 3](#deepfilternet), [RNNoise](#rnnoise), [Apple AUSoundIsolation (Voice Isolation)](#apple-ausoundisolation) 🍎, [GTCRN](#gtcrn)
 - 🌐 **Browser**: [Musicless website model (band-split GRU)](#musicless-website-model)
 - 💻 **Desktop CPU**: [HT-Demucs v4](#htdemucs), [SCNet (small / base)](#scnet), [UVR MDX-Net 3_9662 (and 9482, 1_9703, 2_9682)](#uvr-mdx-net-3-9662), [HT-Demucs v4 six-stem (htdemucs_6s)](#htdemucs-6s), [Open-Unmix umxhq / umx](#open-unmix-umxhq), [Open-Unmix umxl](#open-unmix-umxl), [UVR MDX-Net Inst HQ 1-5 (and Inst Main)](#uvr-mdx-net-inst-hq), [UVR MDX-Net Kim Vocal 2 (and Kim Vocal 1)](#uvr-mdx-net-kim-vocal-2), [UVR MDX-Net Voc_FT](#uvr-mdx-net-voc-ft)
 - 🎮 **GPU / Apple silicon**: [BS-RoFormer viperx 1297 (and 1296)](#bs-roformer-viperx-1297), [DTTNet (vocals)](#dttnet), [Mel-Band RoFormer (Kim vocals)](#mel-band-roformer-kim), [Apollo (audio restoration, not a separator)](#apollo), [AudioSep (Separate Anything You Describe)](#audiosep), [Band-Split RNN (BSRNN)](#bsrnn), [BandIt (DnR v2)](#bandit), [BandIt Plus (DnR, ZFTurbo MSST)](#bandit-plus-dnr), [Bandit v2 (DnR v3, multilingual)](#bandit-v2), [Banquet (query-bandit)](#banquet), [becruily Mel-Band / BS-RoFormer models (vocals, deux, karaoke, 124-band duality)](#mel-roformer-becruily), [BS-RoFormer anvuew (ft1)](#bs-roformer-anvuew), [Facebook Denoiser (dns48 / dns64 / master64)](#facebook-denoiser), [Gabox Mel-Band RoFormer models (Vocals FV1-FV7, Inst v1-v10, small_inst)](#mel-roformer-gabox), [Kim Mel-Band RoFormer fine-tunes by unwa (FT, Big Beta, InstVoc Duality, BS HyperACE…)](#mel-roformer-unwa), [MDX23C-8KFFT-InstVoc HQ](#mdx23c), [Mini-BS-RoFormer V2 (46.8M)](#mini-bs-roformer-v2), [MRX (Cocktail Fork)](#mrx-cocktail-fork), [SCNet large / XL / XL IHF](#scnet-xl), [Demucs MDX models (mdx, mdx_extra, mdx_q, mdx_extra_q)](#demucs-mdx-extra), [HT-Demucs v4 fine-tuned (htdemucs_ft)](#htdemucs-ft), [Hybrid Demucs v3 (hdemucs_mmi)](#hdemucs-mmi)
@@ -96,10 +96,10 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | Model | Type | 📱 | 🌐 | 💻 | 🎮 | ☁️ | Size | Headline result | Licence | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [Spleeter 2-stem (also 4- and 5-stem)](#spleeter-2stems) | Vocal / instrumental separation | ✅ | ✅ | ✅ | ✅ | ✅ | 19.6M · 39 MB | speech SI-SDR vs htdemucs -4.85 dB (SIR -4.06 dB) (Naqi, 8 speech-over-music mixes at -5 to +10 dB (speech SI-SDR)) | MIT / MIT (released with the MIT repo) | 🟢 Shipped |
-| [Apple AUAudioMix (system audio unit)](#apple-auaudiomix) | Dialogue / music / effects separation | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | — | proprietary OS API / proprietary, built into the OS 🔒 | ⚪ Candidate |
+| [Apple AUAudioMix (system audio unit)](#apple-auaudiomix) 🍎 | Dialogue / music / effects separation | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | — | proprietary OS API / proprietary, built into the OS 🔒 | ⚪ Candidate |
 | [DeepFilterNet 2 / 3](#deepfilternet) | Speech enhancement / denoising | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | MIT OR Apache-2.0 | ⚪ Candidate |
 | [RNNoise](#rnnoise) | Speech enhancement / denoising | ✅ | ✅ | ✅ | ✅ | ✅ | — | PESQ 2.29 (VCTK-DEMAND (as reported in the GTCRN comparison)) | BSD-3-Clause | ⚪ Candidate |
-| [Apple AUSoundIsolation (Voice Isolation)](#apple-ausoundisolation) | Speech enhancement / denoising | ✅ | ❌ | ✅ | ✅ | ❌ | 0 MB | SI-SDR on English / recitation / singing mixes 8.28 / 5.60 / 6.51 dB (htdemucs 15.00 / 14.03 / 14.01 dB) (Naqi Apple reference controls (speech SI-SDR)) | proprietary OS API / proprietary, built into the OS 🔒 | 🔴 Rejected |
+| [Apple AUSoundIsolation (Voice Isolation)](#apple-ausoundisolation) 🍎 | Speech enhancement / denoising | ✅ | ❌ | ✅ | ✅ | ❌ | 0 MB | SI-SDR on English / recitation / singing mixes 8.28 / 5.60 / 6.51 dB (htdemucs 15.00 / 14.03 / 14.01 dB) (Naqi Apple reference controls (speech SI-SDR)) | proprietary OS API / proprietary, built into the OS 🔒 | 🔴 Rejected |
 | [GTCRN](#gtcrn) | Speech enhancement / denoising | ✅ | ✅ | ✅ | ✅ | ✅ | 0.048M · 0.54 MB | speech SI-SDR, music 0 dB under speech 5.96 dB mean (htdemucs 8.87 dB) (Naqi, 96 speech-over-music mixes (speech SI-SDR)) | MIT | 🔴 Rejected |
 | [Musicless website model (band-split GRU)](#musicless-website-model) | Vocal / instrumental separation | 🟡 | ✅ | ✅ | ✅ | ✅ | 12.0M · 49.6 MB | music removed alone / under loud / under quiet speech 57 / 16.5 / 11.2 dB (Spleeter 40 / 12.7 / 6.2 dB) (Musicless, English and Arabic voice-over and a recitation over 4 music tracks) | MIT (website) / not stated ❓ | 🟢 Shipped |
 | [HT-Demucs v4](#htdemucs) | Vocal / instrumental separation | 🟡 | 🟡 | ✅ | ✅ | ✅ | 42M · 88 MB | vocals SDR 8.18 dB (instrumental 14.49 dB) (MVSEP Multisong (uSDR, private 100-song set)) | MIT / research only (maintainer statement) ⛔ | 🟢 Shipped |
@@ -139,7 +139,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [Band-SCNet (streaming)](#band-scnet) | Vocal / instrumental separation | ❔ | ❔ | ❔ | ❔ | ❔ | — | SDR, mean of 4 stems 7.79 dB at 92 ms latency (MUSDB18-HQ test (paper)) | none found ❓ | ⚪ Candidate |
 | [HS-TasNet (real-time, low latency)](#hs-tasnet) | Vocal / instrumental separation | ❔ | ❔ | ❔ | ❔ | ❔ | — | SDR, mean of 4 stems 4.65 dB (5.55 dB with extra data) at 23 ms latency (MUSDB18-HQ test (paper)) | MIT (community implementation) / none released ❓ | ⚪ Candidate |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -267,6 +267,7 @@ Apple's on-device 'Audio Mix' separator (the Cinematic, Studio and In-Frame styl
 |---|---|
 | Runs on | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
 | Size | 0 MB (Built into the OS.) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 26+, macOS 26+ |
 | Input | system audio unit; may need spatial-capture metadata |
 | Formats | api |
 | Licence | proprietary OS API / proprietary, built into the OS 🔒 — Ships in iOS 26 and macOS 26 as kAudioUnitSubType_AUAudioMix. There is nothing to download or redistribute. |
@@ -328,6 +329,7 @@ Apple's built-in Voice Isolation (the engine behind Voice Isolation in calls and
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻✅ 🎮✅ ☁️❌ |
 | Size | 0 MB (Built into the OS.) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 16+, macOS 13+ (HighQualityVoice: iOS 18+, macOS 15+) |
 | Input | system audio unit, real time |
 | Formats | api |
 | Licence | proprietary OS API / proprietary, built into the OS 🔒 — Built into iOS 16+ and macOS 13+; the HighQualityVoice mode needs iOS 18 or macOS 15. |
@@ -344,7 +346,7 @@ Apple's built-in Voice Isolation (the engine behind Voice Isolation in calls and
 
 **Used in**: [Naqi (Apple)](https://github.com/haithamassoli/NaqiHalalVideoFilter) (Rejected)
 
-> ⚠️ **Caveats**: Naqi rejected it: it damaged singing and Qur'an recitation (about 2.7 dB cut on recitation) and scored about half the SI-SDR of htdemucs.
+> ⚠️ **Caveats**: Naqi rejected it: it damaged singing and Qur'an recitation (about 2.7 dB cut on recitation) and scored about half the SI-SDR of htdemucs. The Voice Isolation microphone mode in Control Center is a separate, live-microphone feature: apps can only read the user's choice (AVCaptureDevice.preferredMicrophoneMode), not apply it to files.
 
 <a id="gtcrn"></a>
 

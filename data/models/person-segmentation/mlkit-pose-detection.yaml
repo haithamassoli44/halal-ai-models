@@ -1,0 +1,47 @@
+id: mlkit-pose-detection
+name: ML Kit Pose Detection
+category: person-segmentation
+subtask: platform-api
+builtin:
+  platforms: [android, apple]
+  delivery: sdk
+  requires: "Android 6+ (API 23); iOS through the ML Kit pod"
+org: Google
+year: 2020
+links:
+  docs: https://developers.google.com/ml-kit/vision/pose-detection
+license:
+  code: ML Kit terms
+  weights: ML Kit terms
+  class: proprietary
+  note: "Closed SDK, beta. Bundled only: the model ships inside the app; there is no Play-services variant."
+size:
+  file_mb: 10.1
+  note: "Android app-size increase for the base SDK; about 13.3 MB for the accurate SDK. Up to 29.6 MB (base) on iOS."
+input: "Camera frames or still images; Google suggests at least 480x360 px for real time"
+formats: [api]
+runs_on:
+  phone: good
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+quality: []
+speed:
+  - device: "Pixel 3 XL, base SDK"
+    value: "about 30 fps"
+    source: https://developers.google.com/ml-kit/vision/pose-detection/android
+  - device: "Pixel 3 XL, accurate SDK"
+    value: "about 23 fps on CPU, about 30 fps on GPU"
+    source: https://developers.google.com/ml-kit/vision/pose-detection/android
+  - device: "iPhone X, base SDK"
+    value: "about 45 fps"
+    source: https://developers.google.com/ml-kit/vision/pose-detection
+status: candidate
+test_priority: low
+summary:
+  en: "Google's 33-point body skeleton for Android and iOS, with an in-frame score per point. It finds a body even when the face is turned away or hidden, so it can draw a cover around one person where a face detector sees nothing."
+  ar: "هيكل الجسم من Google بـ33 نقطة لأندرويد وiOS، مع درجة لكل نقطة تبيّن هل هي داخل الإطار. يجد الجسم حتى إن كان الوجه مُدارًا أو محجوبًا، فيمكن رسم غطاء حول الشخص حيث لا يرى كاشف الوجوه شيئًا."
+caveats:
+  en: "One person per image only: with several people it returns the most confident one, so it cannot cover a group. Beta with no SLA. A skeleton is not a mask: you must pad the landmarks into a box or hull yourself. Adds about 10 MB to the app (13 MB for the accurate model)."
+  ar: "شخص واحد فقط في كل صورة: إن تعدد الأشخاص أعاد أوثقهم، فلا يصلح لتغطية مجموعة. تجريبي (beta) بلا ضمان خدمة. والهيكل ليس قناعًا: عليك توسيع النقاط إلى مستطيل أو غلاف بنفسك. يضيف نحو 10 ميغابايت إلى التطبيق (13 للنموذج الدقيق)."

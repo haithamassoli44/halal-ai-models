@@ -1,0 +1,41 @@
+id: chrome-prompt-api-audio
+name: Chrome Prompt API with audio input (Gemini Nano)
+category: music-detection
+subtask: audio-text
+builtin:
+  platforms: [web]
+  delivery: browser
+  requires: "Desktop Chrome 148+ with a GPU of more than 4 GB VRAM (audio input needs a GPU); 22 GB free disk"
+org: Google
+year: 2025
+links:
+  docs: https://developer.chrome.com/docs/ai/prompt-api
+  demo: https://chrome.dev/web-ai-demos/mediarecorder-audio-prompt
+  web: https://chromestatus.com/feature/5134603979063296
+  code: https://github.com/webmachinelearning/prompt-api
+license:
+  code: Browser API (W3C WebML CG draft)
+  weights: Proprietary (Gemini Nano, not downloadable)
+  class: proprietary
+  note: "The model is downloaded by Chrome on first use and shared across sites."
+size:
+  file_mb: 0
+  note: "Nothing to ship; Chrome downloads Gemini Nano once."
+input: "Text plus audio (AudioBuffer, ArrayBufferView, Blob)"
+formats: [api]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: "no"
+  gpu: ok
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "Chrome's built-in Gemini Nano also takes audio, and the Chrome Platform Status entry lists classifying sound events as a use case. You can ask 'does this clip contain music or singing?' about a short chunk, zero-shot, from a page or extension."
+  ar: "يقبل Gemini Nano المدمج في Chrome الصوت أيضًا، ويذكر سجل Chrome Platform Status تصنيف الأحداث الصوتية من حالات استخدامه. يمكنك أن تسأل «هل يحتوي هذا المقطع على موسيقى أو غناء؟» عن مقطع قصير، دون تدريب مسبق، من صفحة أو إضافة."
+caveats:
+  en: "A general LLM, not an audio tagger: no frame-level timestamps or scores, and no published music-detection accuracy. Audio input requires a GPU (no CPU fallback), desktop Chrome only. Slow per call compared with a dedicated tagger such as YAMNet, so it is better as a second opinion on chunks a cheap detector already flagged."
+  ar: "نموذج لغوي عام لا مصنف صوتي: لا طوابع زمنية لكل إطار ولا درجات، ولا دقة منشورة لكشف الموسيقى. يحتاج إدخال الصوت إلى بطاقة رسوميات (لا بديل بالمعالج)، وفي Chrome لسطح المكتب فقط. وكل استدعاء بطيء مقارنة بمصنف مخصص مثل YAMNet، فهو أنسب رأيًا ثانيًا على مقاطع أشار إليها كاشف رخيص."

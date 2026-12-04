@@ -101,9 +101,9 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [GantMan nsfw_model MobileNetV2 1.4-224](#gantman-mobilenetv2), [NudeNet v3 detector (320n)](#nudenet-v3), [Apple SensitiveContentAnalysis](#apple-sensitive-content-analysis), [MobileNetV4-Conv-S NSFW (taufiqdp)](#mobilenetv4-s-nsfw)
-- 🌐 **Browser**: [Lucid nsfw-4class](#lucid-nsfw-4class), [NSFWJS](#nsfwjs), [SegFormer-B0 clothes (mattmdjaga)](#segformer-b0-clothes)
-- 💻 **Desktop CPU**: [OwenElliott image-safety-classifier (SwiftFormer xs/s/m/l)](#owenelliott-image-safety-classifier), [Bumble Private Detector](#bumble-private-detector), [EraX-NSFW / EraX-Anti-NSFW (YOLO11 n/s/m)](#erax-nsfw), [face-parsing.PyTorch (BiSeNet, CelebAMask-HQ)](#face-parsing-bisenet), [Falconsai nsfw_image_detection (ViT-B/16)](#falconsai-nsfw-vit), [GantMan nsfw_model InceptionV3](#gantman-inceptionv3), [Marqo nsfw-image-detection-384 (ViT-Tiny)](#marqo-nsfw-384), [NudeNet v2 classifier and detector (legacy)](#nudenet-v2), [OpenNSFW2](#opennsfw2), [viddexa nsfw-detection-2 (nano / mini)](#viddexa-nsfw-detection-2), [Yahoo open_nsfw](#yahoo-open-nsfw), [YOLO26s NSFW body-region detector (Pakaho-q1)](#pakaho-yolo26s-nsfw)
+- 📱 **Phone**: [GantMan nsfw_model MobileNetV2 1.4-224](#gantman-mobilenetv2), [NudeNet v3 detector (320n)](#nudenet-v3), [Android ContentSafetyManager (SafetyCore)](#android-content-safety) 🤖, [Apple Foundation Models image input (modesty check)](#apple-foundation-models-modesty) 🍎, [Apple SensitiveContentAnalysis](#apple-sensitive-content-analysis) 🍎, [Apple Vision image classifier (ClassifyImageRequest)](#apple-vision-classify-image) 🍎, [ML Kit GenAI Prompt API as a modesty check (Gemini Nano)](#mlkit-genai-prompt-nsfw) 🤖, [ML Kit Image Labeling (base model)](#mlkit-image-labeling) 🤖🍎, [MobileNetV4-Conv-S NSFW (taufiqdp)](#mobilenetv4-s-nsfw)
+- 🌐 **Browser**: [Chrome Prompt API as a modesty check (Gemini Nano)](#chrome-prompt-api-nsfw) 🧭, [Lucid nsfw-4class](#lucid-nsfw-4class), [NSFWJS](#nsfwjs), [SegFormer-B0 clothes (mattmdjaga)](#segformer-b0-clothes)
+- 💻 **Desktop CPU**: [OwenElliott image-safety-classifier (SwiftFormer xs/s/m/l)](#owenelliott-image-safety-classifier), [Bumble Private Detector](#bumble-private-detector), [EraX-NSFW / EraX-Anti-NSFW (YOLO11 n/s/m)](#erax-nsfw), [face-parsing.PyTorch (BiSeNet, CelebAMask-HQ)](#face-parsing-bisenet), [Falconsai nsfw_image_detection (ViT-B/16)](#falconsai-nsfw-vit), [GantMan nsfw_model InceptionV3](#gantman-inceptionv3), [Marqo nsfw-image-detection-384 (ViT-Tiny)](#marqo-nsfw-384), [NudeNet v2 classifier and detector (legacy)](#nudenet-v2), [OpenNSFW2](#opennsfw2), [viddexa nsfw-detection-2 (nano / mini)](#viddexa-nsfw-detection-2), [Windows AI Image Description (ImageDescriptionGenerator)](#windows-image-description) 🪟, [Yahoo open_nsfw](#yahoo-open-nsfw), [YOLO26s NSFW body-region detector (Pakaho-q1)](#pakaho-yolo26s-nsfw)
 - 🎮 **GPU / Apple silicon**: [NudeNet v3 detector (640m)](#nudenet-v3-640m), [AdamCodd vit-base-nsfw-detector](#adamcodd-vit-nsfw), [Freepik nsfw_image_detector (EVA02-B)](#freepik-nsfw-eva02), [giacomoarienti nsfw-classifier (ViT-B/16)](#giacomoarienti-nsfw-classifier), [LAION CLIP-based NSFW Detector](#laion-clip-nsfw), [LlavaGuard v1.2 0.5B-OV](#llavaguard-0-5b), [SCHP (Self-Correction Human Parsing)](#schp), [SegFormer-B2 clothes (mattmdjaga)](#segformer-b2-clothes), [siglip2-x256-explicit-content](#siglip2-explicit-content), [TostAI nsfw-image-detection-large (FocalNet)](#tostai-nsfw-large)
 - ☁️ **Server GPU**: [LlavaGuard v1.2 7B-OV](#llavaguard-7b), [Sapiens2 body-part segmentation (0.4B–5B)](#sapiens2-seg), [ShieldGemma 2 (4B)](#shieldgemma-2), [VisionGuardrail 4B / 9B](#visionguardrail-4b)
 <!-- END GENERATED: by-tier -->
@@ -115,8 +115,14 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 |---|---|---|---|---|---|---|---|---|---|---|
 | [GantMan nsfw_model MobileNetV2 1.4-224](#gantman-mobilenetv2) | Whole-image classifiers | ✅ | ✅ | ✅ | ✅ | ✅ | 5.1 MB | accuracy (self-reported) ~91.5 % (author's data; via Naqi) | MIT | 🟢 Shipped |
 | [NudeNet v3 detector (320n)](#nudenet-v3) | Region detectors | ✅ | ✅ | ✅ | ✅ | ✅ | 12.2 MB | accuracy 68.0 % (UnsafeBench, independent; via Naqi) | AGPL-3.0 ⚠️ | 🔵 Measured |
-| [Apple SensitiveContentAnalysis](#apple-sensitive-content-analysis) | Whole-image classifiers | 🟡 | ❌ | 🟡 | 🟡 | ❌ | — | — | Apple SDK 🔒 | ⚪ Candidate |
+| [Android ContentSafetyManager (SafetyCore)](#android-content-safety) 🤖 | Whole-image classifiers | 🟡 | ❌ | ❌ | ❌ | ❌ | 0 MB | — | Android platform API / Proprietary (provider app, e.g. SafetyCore) 🔒 | ⚪ Candidate |
+| [Apple Foundation Models image input (modesty check)](#apple-foundation-models-modesty) 🍎 | Vision-language safety models | 🟡 | ❌ | ❌ | 🟡 | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ Candidate |
+| [Apple SensitiveContentAnalysis](#apple-sensitive-content-analysis) 🍎 | Whole-image classifiers | 🟡 | ❌ | 🟡 | 🟡 | ❌ | — | — | Apple SDK 🔒 | ⚪ Candidate |
+| [Apple Vision image classifier (ClassifyImageRequest)](#apple-vision-classify-image) 🍎 | Whole-image classifiers | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | labels 1,303; includes swimsuit, sunbathing, bellydance, leotard, dancing, nightclub, shower, bath, wedding_dress; no bikini, lingerie, cleavage or kiss label (supportedIdentifiers, revision 2 (iOS 27 SDK)) | Apple SDK 🔒 | ⚪ Candidate |
+| [ML Kit GenAI Prompt API as a modesty check (Gemini Nano)](#mlkit-genai-prompt-nsfw) 🤖 | Vision-language safety models | 🟡 | ❌ | ❌ | ❌ | ❌ | 0 MB | — | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ Candidate |
+| [ML Kit Image Labeling (base model)](#mlkit-image-labeling) 🤖🍎 | Whole-image classifiers | ✅ | ❌ | ❌ | ❌ | ❌ | 0.2 MB | — | ML Kit terms 🔒 | ⚪ Candidate |
 | [MobileNetV4-Conv-S NSFW (taufiqdp)](#mobilenetv4-s-nsfw) | Whole-image classifiers | ✅ | ✅ | ✅ | ✅ | ✅ | 2.5M · 10 MB | — | Apache-2.0 | ⚪ Candidate |
+| [Chrome Prompt API as a modesty check (Gemini Nano)](#chrome-prompt-api-nsfw) 🧭 | Vision-language safety models | ❌ | 🟡 | 🟡 | 🟡 | ❌ | 0 MB | — | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ Candidate |
 | [Lucid nsfw-4class](#lucid-nsfw-4class) | Whole-image classifiers | 🟡 | ✅ | ✅ | ✅ | ✅ | 5.6M · 22.5 MB | macro F1 (held-out val) 0.825 (suggestive class 0.731) (author's held-out split) | Apache-2.0 | ⚪ Candidate |
 | [NSFWJS](#nsfwjs) | Whole-image classifiers | 🟡 | ✅ | ✅ | ✅ | 🟡 | 3.5 MB | accuracy (author's data) ~90 % (small), ~93 % (mid) (Infinite Red / GantMan test data) | MIT | ⚪ Candidate |
 | [SegFormer-B0 clothes (mattmdjaga)](#segformer-b0-clothes) | Clothing / human parsing | 🟡 | ✅ | ✅ | ✅ | ✅ | 4.4 MB | — | Apache-2.0 / MIT (card) ❓ | ⚪ Candidate |
@@ -130,6 +136,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [NudeNet v2 classifier and detector (legacy)](#nudenet-v2) | Region detectors | 🟡 | ❔ | ✅ | ✅ | ✅ | 83 MB | — | AGPL-3.0 / unclear ⚠️ | ⚪ Candidate |
 | [OpenNSFW2](#opennsfw2) | Whole-image classifiers | 🟡 | 🟡 | ✅ | ✅ | ✅ | — | — | MIT / BSD-2-Clause | ⚪ Candidate |
 | [viddexa nsfw-detection-2 (nano / mini)](#viddexa-nsfw-detection-2) | Whole-image classifiers | 🟡 | 🟡 | ✅ | ✅ | ✅ | 4M · 16.3 MB | F1 macro, 5 classes (nano) 93.0 % (sexy class 85.2 %) (LSPD test) | Apache-2.0 | ⚪ Candidate |
+| [Windows AI Image Description (ImageDescriptionGenerator)](#windows-image-description) 🪟 | Vision-language safety models | ❌ | ❌ | 🟡 | ❌ | ❌ | 0 MB | — | Windows App SDK / Windows OS component 🔒 | ⚪ Candidate |
 | [Yahoo open_nsfw](#yahoo-open-nsfw) | Whole-image classifiers | 🟡 | 🟡 | ✅ | ✅ | ✅ | 23.8 MB | — | BSD-2-Clause | ⚪ Candidate |
 | [YOLO26s NSFW body-region detector (Pakaho-q1)](#pakaho-yolo26s-nsfw) | Region detectors | 🟡 | 🟡 | ✅ | ✅ | ✅ | 9.47M · 38.2 MB | mAP@50 (19 classes) 0.899 (BELLY_EXPOSED AP50 0.99, ARMPITS_EXPOSED 0.95) (author's 411-image held-out test set) | AGPL-3.0 ⚠️ | ⚪ Candidate |
 | [NudeNet v3 detector (640m)](#nudenet-v3-640m) | Region detectors | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 103.5 MB | BELLY_EXPOSED detections 9 (320n: 0) (Naqi 53 s test Short with an exposed-abdomen shot, threshold 0.2) | AGPL-3.0 ⚠️ | 🔵 Measured |
@@ -147,7 +154,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [ShieldGemma 2 (4B)](#shieldgemma-2) | Vision-language safety models | ❌ | ❌ | ❌ | 🟡 | ✅ | 4000M · 8600 MB | optimal F1, sexually explicit 88.6 (Gemma 3 4B: 82.5) (Google's internal benchmark) | Gemma Terms of Use 📜 | ⚪ Candidate |
 | [VisionGuardrail 4B / 9B](#visionguardrail-4b) | Vision-language safety models | ❌ | ❌ | 🟡 | 🟡 | ✅ | 4000M · 9079 MB | — | Apache-2.0 | ⚪ Candidate |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -303,6 +310,46 @@ Small YOLOv8 detector that boxes 18 body regions, each as EXPOSED or COVERED (br
 
 > ⚠️ **Caveats**: Naqi removed it from its Android app. Naqi's NOTICE says its AGPL obligation blocked shipping and that its only job there, a per-face gender vote, was dropped (FACE_FEMALE fired at 0.65 or more on portraits of men as well, m0-spikes.md). Its benchmark plan separately cites the C3P finding about the NudeNet dataset (see licence note). In Naqi's Apple test the 320 model missed an exposed-abdomen shot and reported an exposed breast on a camera and hand.
 
+<a id="android-content-safety"></a>
+
+### Android ContentSafetyManager (SafetyCore)
+
+Whole-image classifiers · Google · 2026 · ⚪ Candidate
+
+Android's answer to Apple's SensitiveContentAnalysis: requestContentClassification() asks the system content-safety provider (SafetyCore, the engine behind Google Messages' nudity warnings) to rate media as allowed, warning or blocked, on device. Choose it only as an optional extra signal on new Android builds.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Size | 0 MB (Nothing to ship) |
+| Built in | 🤖 Android — In the OS; Android 17 QPR2 (API 37.2) and a content-safety provider such as Android System SafetyCore |
+| Input | A ClassifiableContent (MIME type plus Uri or file descriptor) |
+| Formats | api |
+| Licence | Android platform API / Proprietary (provider app, e.g. SafetyCore) 🔒 — Part of the Android SDK; classification is done by whichever app holds the content-safety role. |
+| Links | [docs](https://developer.android.com/reference/android/app/contentsafety/ContentSafetyManager) · [web](https://support.google.com/product-documentation/answer/16001929) |
+
+> ⚠️ **Caveats**: Returns TYPE_UNCLASSIFIED unless the user has turned content safety on (check isContentSafetyEnabled()), and the verdict follows the user's settings, not yours. Only Android 17 QPR2 (released to Pixels in November 2026) and later, so almost no installed base yet. Google does not document what it detects or which media types it accepts; in Messages it is a nudity warning, so expect nothing on clothed but immodest scenes. One verdict per item, no regions, no scores, no published accuracy.
+
+<a id="apple-foundation-models-modesty"></a>
+
+### Apple Foundation Models image input (modesty check)
+
+Vision-language safety models · Apple · 2026 · ⚪ Candidate
+
+The Apple Intelligence language model, which accepts images from iOS 27 and macOS 27. Ask it a fixed modesty question and force a yes/no answer with @Generable. The app downloads nothing, and when the built-in guardrails block an adult image, that refusal is itself a useful flag.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻❌ 🎮🟡 ☁️❌ |
+| Size | 0 MB (Built into the OS. The system downloads the on-device model with Apple Intelligence: AFM 3 Core (3B) or, on newer devices, AFM 3 Core Advanced (20B sparse). The app ships nothing.) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later) |
+| Input | CGImage, CIImage, CVPixelBuffer or image URL as an Attachment plus a text prompt; the framework rescales the image |
+| Formats | api |
+| Licence | Apple SDK 🔒 — Use is bound by Apple's acceptable-use requirements for the Foundation Models framework. |
+| Links | [docs](https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting) · [web](https://developer.apple.com/documentation/foundationmodels/improving-the-safety-of-generative-model-output) |
+
+> ⚠️ **Caveats**: Works only on Apple Intelligence devices, after the system has downloaded the model, and depends on language, region and free storage; older iPhones and Intel Macs get nothing. Apple publishes no accuracy or per-image latency for image input; expect a language-model call per image, far slower than a classifier, so sample frames. The guardrails, which aim to block 'adult materials', may throw guardrailViolation or refusal instead of answering; permissiveContentTransformations does not apply to @Generable output, so log refusals as a signal. Apple's guardrails were not tuned for modest dress, and the model changes with each OS update, so retest your prompts after updates.
+
 <a id="apple-sensitive-content-analysis"></a>
 
 ### Apple SensitiveContentAnalysis
@@ -315,11 +362,76 @@ Apple's on-device nudity check, free to call from an iOS or macOS app. Choose it
 |---|---|
 | Runs on | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
 | Size | — |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 17+, macOS 14+; app entitlement and the user's Sensitive Content Warning setting |
 | Formats | api |
 | Licence | Apple SDK 🔒 — Built into iOS and macOS; no model file to ship. |
 | Links | [docs](https://developer.apple.com/documentation/sensitivecontentanalysis) |
 
 > ⚠️ **Caveats**: Returns a verdict only when the user has turned on Sensitive Content Warning or Communication Safety. Yes/no for nudity only, so it says nothing about immodest but clothed scenes. Apple platforms only.
+
+<a id="apple-vision-classify-image"></a>
+
+### Apple Vision image classifier (ClassifyImageRequest)
+
+Whole-image classifiers · Apple · 2019 · ⚪ Candidate
+
+Vision's general scene classifier, built into every Apple device, with 1,303 labels. A few of them (swimsuit, sunbathing, bellydance, leotard, nightclub) mark frames that deserve a closer look, so it can act as a free context gate in front of a real immodesty model.
+
+| | |
+|---|---|
+| Runs on | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
+| Size | 0 MB (Built into the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 13+, macOS 10.15+ |
+| Input | any image or pixel buffer; returns a confidence for every label in the taxonomy |
+| Formats | api |
+| Licence | Apple SDK 🔒 — Part of iOS, iPadOS and macOS; nothing to download or redistribute. |
+| Links | [docs](https://developer.apple.com/documentation/vision/classifyimagerequest) · [web](https://developer.apple.com/documentation/vision/classifying-images-for-categorization-and-search) |
+
+**Reported results**
+
+- labels 1,303; includes swimsuit, sunbathing, bellydance, leotard, dancing, nightclub, shower, bath, wedding_dress; no bikini, lingerie, cleavage or kiss label (supportedIdentifiers, revision 2 (iOS 27 SDK)) · [source](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md)
+
+> ⚠️ **Caveats**: A context signal, not a verdict: there are no labels for nudity, underwear, lingerie or a kiss, and no locations, so it cannot say who or what to cover. Apple publishes no per-label accuracy. Scores for small people in a wide shot are unknown, and the taxonomy can change between revisions. It also has music, musical_instrument, guitar and concert labels, which can serve as a weak visual hint of music.
+
+<a id="mlkit-genai-prompt-nsfw"></a>
+
+### ML Kit GenAI Prompt API as a modesty check (Gemini Nano)
+
+Vision-language safety models · Google · 2025 · ⚪ Candidate
+
+The same on-device Gemini Nano Prompt API, used with your own modesty rubric (for example 'are shoulders, thighs or midriff uncovered?') and a JSON schema for the answer. The only free way on Android to ask for a custom definition of immodest rather than plain nudity.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Size | 0 MB (Gemini Nano is managed by Android AICore and shared by all apps.) |
+| Built in | 🤖 Android — In the OS; Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships) |
+| Input | Up to 10 images plus a text prompt; about 4,000 tokens of context in total |
+| Formats | api |
+| Licence | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 — ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s; you may not try to bypass the built-in safety features. |
+| Links | [docs](https://developers.google.com/ml-kit/genai/prompt/android) · [code](https://github.com/googlesamples/mlkit/tree/master/android/genai) |
+
+> ⚠️ **Caveats**: Beta, listed devices only, foreground only (BACKGROUND_USE_BLOCKED), and per-app quotas, so it fits spot checks on a few key frames, not every frame of a video. Gemini Nano's safety layer may refuse or block explicit images instead of labelling them, so treat a refusal or error as 'cover'. Answers vary across Gemini Nano versions. Terms forbid apps likely to be used by under-18s. No published accuracy.
+
+<a id="mlkit-image-labeling"></a>
+
+### ML Kit Image Labeling (base model)
+
+Whole-image classifiers · Google · 2018 · ⚪ Candidate
+
+A free general image tagger with 400+ labels. Its label list includes Swimwear, Skin, Shorts, Leggings, Bathing, Swimming, Pool, Beach and Muscle, so it can act as a cheap first gate that sends frames on to a real NSFW model.
+
+| | |
+|---|---|
+| Runs on | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Size | 0.2 MB (Unbundled Play-services variant (play-services-mlkit-image-labeling): about 200 KB in the app. The bundled variant (com.google.mlkit:image-labeling) adds about 5.7 MB.) |
+| Built in | 🤖 Android · 🍎 Apple (iOS, iPadOS, macOS) — Google Play services; Android 6+ (API 23) with Google Play services; iOS bundles the model |
+| Input | Any image or video frame |
+| Formats | api |
+| Licence | ML Kit terms 🔒 — Closed SDK under Google's terms. |
+| Links | [docs](https://developers.google.com/ml-kit/vision/image-labeling) · [web](https://developers.google.com/ml-kit/vision/image-labeling/label-map) |
+
+> ⚠️ **Caveats**: Not an NSFW model: there is no Bikini, Underwear, Brassiere, Lingerie or Nudity label, and no Woman or Man label either (only Person, Baby, Bride, Selfie). Swimwear and Skin will fire on beach and sports scenes, so use it to raise suspicion, never to clear a frame. No published accuracy. On Android the unbundled model is fetched by Play services on first use; the bundled variant (5.7 MB) avoids that wait.
 
 <a id="mobilenetv4-s-nsfw"></a>
 
@@ -343,6 +455,26 @@ A modern MobileNetV4-Small backbone fine-tuned for NSFW, about 4x cheaper than t
 - Mac host CPU, ONNX Runtime INT8: 1.7 ms/frame · [source](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md)
 
 > ⚠️ **Caveats**: No accuracy has been published, and the model card is empty. Naqi notes it should be re-exported at opset 17 or higher for per-channel INT8.
+
+<a id="chrome-prompt-api-nsfw"></a>
+
+### Chrome Prompt API as a modesty check (Gemini Nano)
+
+Vision-language safety models · Google · 2025 · ⚪ Candidate
+
+The built-in Gemini Nano in desktop Chrome, prompted with your own modesty rubric and a JSON schema (responseConstraint). A natural fit for a filtering extension: no model to bundle, and it can read frames straight from <video> elements on the page.
+
+| | |
+|---|---|
+| Runs on | 📱❌ 🌐🟡 💻🟡 🎮🟡 ☁️❌ |
+| Size | 0 MB (Nothing to ship; Chrome downloads Gemini Nano once.) |
+| Built in | 🧭 Browser built-in — In the browser; Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk |
+| Input | Text plus images, including the current frame of a <video> element |
+| Formats | api |
+| Licence | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 — The model is downloaded by Chrome on first use and shared across sites. |
+| Links | [docs](https://developer.chrome.com/docs/ai/prompt-api) · [demo](https://chrome.dev/web-ai-demos/canvas-image-prompt/) · [code](https://github.com/webmachinelearning/prompt-api) |
+
+> ⚠️ **Caveats**: Desktop Chrome only, with a high hardware bar and a multi-GB first download. Too slow for every frame: use it on sampled or already-flagged frames. The model's safety tuning may refuse explicit images rather than label them, so treat a refusal as 'cover'. No published accuracy on modesty or nudity.
 
 <a id="lucid-nsfw-4class"></a>
 
@@ -631,6 +763,30 @@ EfficientNet classifiers with the same five classes as GantMan (normal, drawing,
 - F1 macro (mini) 96.1 % (sexy class 90.9 %) (LSPD test) · [source](https://huggingface.co/viddexa/nsfw-detection-2-nano)
 
 > ⚠️ **Caveats**: Scores are self-reported on LSPD. No ONNX or TFLite export is published, so you must convert it yourself. The card is inconsistent: one section says suggestive content is labelled safe, while the "sexy" class covers it.
+
+<a id="windows-image-description"></a>
+
+### Windows AI Image Description (ImageDescriptionGenerator)
+
+Vision-language safety models · Microsoft · 2025 · ⚪ Candidate
+
+The on-device captioner of Copilot+ PCs, open to Windows apps. Set the image filter (RacyContentLevel, AdultContentLevel) to a low level and an ImageBlockedByContentModeration status becomes a free racy-image flag; the caption text ('a woman in a swimsuit…') is a further hint for gender and dress.
+
+| | |
+|---|---|
+| Runs on | 📱❌ 🌐❌ 💻🟡 🎮❌ ☁️❌ |
+| Size | 0 MB (Built into the OS on Copilot+ PCs (Florence image encoder feeding Phi Silica)) |
+| Built in | 🪟 Windows — In the OS; Windows 11 Copilot+ PC (NPU); Windows App SDK 1.7+; packaged app with the systemAIModels capability |
+| Input | ImageBuffer; description kind Brief, Detailed, Diagram or Accessible; optional ContentFilterOptions |
+| Formats | api |
+| Licence | Windows App SDK / Windows OS component 🔒 — The model is a Windows component on Copilot+ PCs; the app ships only the Windows App SDK. |
+| Links | [docs](https://learn.microsoft.com/en-us/windows/ai/apis/image-description) · [web](https://learn.microsoft.com/en-us/windows/ai/apis/content-moderation) |
+
+**Speed**
+
+- Copilot+ PC NPU (Microsoft, 2025): about 4 s for a short description, about 7 s for a long one · [source](https://blogs.windows.com/windowsexperience/2025/04/25/enabling-multimodal-functionality-for-phi-silica/)
+
+> ⚠️ **Caveats**: Copilot+ PCs with an NPU only, not available in China, and the app must be MSIX-packaged with the systemAIModels capability. You cannot ask your own question: only four fixed description kinds, tuned for English. Seconds per image, so sample frames. Microsoft does not define what its racy filter covers, and it was not built around modest-dress standards; captions can also be wrong, and Microsoft advises against using them where accuracy is critical. Phi Silica, the language model behind the captions, is being replaced by Aion Instruct from January 2027, so outputs may shift.
 
 <a id="yahoo-open-nsfw"></a>
 

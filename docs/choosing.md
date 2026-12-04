@@ -16,6 +16,9 @@ Four questions decide almost everything. Answer them in order, then use one of t
 Find your column in [device tiers](device-tiers.md). If you ship to several devices, choose for the weakest one, or
 plan a different model per platform (Naqi does: ML Kit on Android, Apple Vision on Apple, YuNet on Windows and the web).
 
+Start with what the platform already ships, if anything fits: it costs no download. See
+[built-in models by platform](built-in.md).
+
 ## 3. How strict?
 
 For covering people, a **missed person is worse than an extra cover**. That changes the choice:

@@ -1,0 +1,39 @@
+id: mlkit-genai-prompt-nsfw
+name: ML Kit GenAI Prompt API as a modesty check (Gemini Nano)
+category: nsfw
+subtask: vlm-guard
+builtin:
+  platforms: [android]
+  delivery: os
+  requires: "Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships)"
+org: Google
+year: 2025
+links:
+  docs: https://developers.google.com/ml-kit/genai/prompt/android
+  code: https://github.com/googlesamples/mlkit/tree/master/android/genai
+license:
+  code: ML Kit GenAI terms
+  weights: Proprietary (Gemini Nano, not downloadable)
+  class: proprietary
+  note: "ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s; you may not try to bypass the built-in safety features."
+size:
+  file_mb: 0
+  note: "Gemini Nano is managed by Android AICore and shared by all apps."
+input: "Up to 10 images plus a text prompt; about 4,000 tokens of context in total"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: medium
+summary:
+  en: "The same on-device Gemini Nano Prompt API, used with your own modesty rubric (for example 'are shoulders, thighs or midriff uncovered?') and a JSON schema for the answer. The only free way on Android to ask for a custom definition of immodest rather than plain nudity."
+  ar: "واجهة Prompt API نفسها لنموذج Gemini Nano على الجهاز، مع معيار احتشام تكتبه أنت (مثل «هل الكتفان أو الفخذان أو البطن مكشوفة؟») ومخطط JSON للإجابة. الطريقة المجانية الوحيدة على أندرويد لطلب تعريف خاص لعدم الاحتشام بدل العري الصريح فقط."
+caveats:
+  en: "Beta, listed devices only, foreground only (BACKGROUND_USE_BLOCKED), and per-app quotas, so it fits spot checks on a few key frames, not every frame of a video. Gemini Nano's safety layer may refuse or block explicit images instead of labelling them, so treat a refusal or error as 'cover'. Answers vary across Gemini Nano versions. Terms forbid apps likely to be used by under-18s. No published accuracy."
+  ar: "تجريبي، وللأجهزة المذكورة فقط، وفي الواجهة فقط (BACKGROUND_USE_BLOCKED)، ومع حصص لكل تطبيق؛ فيناسب الفحص على بضعة إطارات مهمة لا على كل إطار من الفيديو. وقد ترفض طبقة الأمان في Gemini Nano الصور الصريحة أو تحجبها بدل تصنيفها، فاعتبر الرفض أو الخطأ إشارة إلى التغطية. وتختلف الإجابات بين إصدارات Gemini Nano. وتمنع الشروط التطبيقات التي يُرجّح أن يستخدمها من هم دون 18 عامًا. لا دقة منشورة."

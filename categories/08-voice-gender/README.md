@@ -66,7 +66,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [CAM++ gender classifier with confidence gate (AswanthCManoj)](#campplus-gender), [ECAPA-TDNN voice gender classifier (JaesungHuh)](#ecapa-voice-gender), [Pitch (F0) threshold heuristic (pYIN / CREPE / autocorrelation)](#pitch-f0-heuristic)
+- 📱 **Phone**: [Apple Speech voice analytics (SFVoiceAnalytics pitch)](#apple-speech-voice-analytics) 🍎, [CAM++ gender classifier with confidence gate (AswanthCManoj)](#campplus-gender), [ECAPA-TDNN voice gender classifier (JaesungHuh)](#ecapa-voice-gender), [Pitch (F0) threshold heuristic (pYIN / CREPE / autocorrelation)](#pitch-f0-heuristic)
 - 💻 **Desktop CPU**: [Common-Voice-Gender-Detection (prithivMLmods, wav2vec2-base)](#prithivmlmods-common-voice-gender), [Essentia singing-voice gender (Discogs-EffNet / MusiCNN / YAMNet heads)](#essentia-singing-voice-gender), [inaSpeechSegmenter (speech / music / noise + female / male)](#ina-speech-segmenter-gender), [Speaker Gender (EmpirioLabs, XLS-R 300M)](#empiriolabs-speaker-gender), [SpeechBrain ECAPA embeddings + SVM gender (griko)](#ecapa-svm-gender-griko), [wav2vec2 XLSR-53 gender recognition (alefiury)](#wav2vec2-gender-alefiury), [wav2vec2-base gender classification (7wolf)](#wav2vec2-base-gender-7wolf), [wav2vec2-large-robust age & gender, 6 layers (audEERING)](#audeering-w2v2-age-gender-6)
 - 🎮 **GPU / Apple silicon**: [Vox-Profile WavLM-Large age & sex](#vox-profile-wavlm-age-sex), [wav2vec2-large-robust age & gender, 24 layers (audEERING)](#audeering-w2v2-age-gender-24)
 <!-- END GENERATED: by-tier -->
@@ -76,6 +76,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 <!-- BEGIN GENERATED: table -->
 | Model | Type | 📱 | 🌐 | 💻 | 🎮 | ☁️ | Size | Headline result | Licence | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
+| [Apple Speech voice analytics (SFVoiceAnalytics pitch)](#apple-speech-voice-analytics) 🍎 | Signal heuristics (pitch) | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ Candidate |
 | [CAM++ gender classifier with confidence gate (AswanthCManoj)](#campplus-gender) | Utterance classifiers | ✅ | ✅ | ✅ | ✅ | ✅ | 7.26M · 29.7 MB | error rate at confidence ≥ 0.9 1.97% (answers 86.1% of clips) (simulated calls, held-out speakers) | none stated ❓ | ⚪ Candidate |
 | [ECAPA-TDNN voice gender classifier (JaesungHuh)](#ecapa-voice-gender) | Utterance classifiers | ✅ | ✅ | ✅ | ✅ | ✅ | 15.5M · 16.1 MB | accuracy 98.7% (VoxCeleb1 identification test split) | MIT | ⚪ Candidate |
 | [Pitch (F0) threshold heuristic (pYIN / CREPE / autocorrelation)](#pitch-f0-heuristic) | Signal heuristics (pitch) | ✅ | ✅ | ✅ | ✅ | ✅ | — | typical speaking F0 adult men 90–155 Hz, adult women 165–255 Hz (phonetics reference, not a classifier test) | ISC (librosa), MIT (torchcrepe) / MIT (CREPE); none for pYIN | ⚪ Candidate |
@@ -90,7 +91,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [Vox-Profile WavLM-Large age & sex](#vox-profile-wavlm-age-sex) | Utterance classifiers | ❌ | ❌ | 🟡 | ✅ | ✅ | 317.8M · 1271 MB | — | unstated / OpenRAIL (no commercial use) ⛔ | ⚪ Candidate |
 | [wav2vec2-large-robust age & gender, 24 layers (audEERING)](#audeering-w2v2-age-gender-24) | Utterance classifiers | ❌ | ❌ | 🟡 | ✅ | ✅ | 317.5M · 1270 MB | accuracy (female / male / child) ≥ 91.1% (aGender, Common Voice, TIMIT, VoxCeleb2 (each test set)) | MIT / CC-BY-NC-SA-4.0 ⛔ | ⚪ Candidate |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -146,6 +147,26 @@ Other points:
 ## Models in detail
 
 <!-- BEGIN GENERATED: details -->
+<a id="apple-speech-voice-analytics"></a>
+
+### Apple Speech voice analytics (SFVoiceAnalytics pitch)
+
+Signal heuristics (pitch) · Apple · 2019 · ⚪ Candidate
+
+Apple's older speech recogniser returns per-frame pitch and voicing for each transcribed segment. That is enough for a pitch-threshold voice-gender guess with no extra code on iPhone and Mac, but computing F0 yourself is usually simpler and more reliable.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
+| Size | 0 MB (Built into the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 14.5+, macOS 11.3+ (SFSpeechRecognitionMetadata); speech-recognition permission |
+| Input | audio file or buffer through SFSpeechRecognizer; per-frame pitch, voicing, jitter and shimmer for each final transcription segment |
+| Formats | api |
+| Licence | Apple SDK 🔒 — Part of the Speech framework; nothing to download or redistribute. |
+| Links | [docs](https://developer.apple.com/documentation/speech/sfvoiceanalytics) · [web](https://developer.apple.com/documentation/speech/sfvoiceanalytics/pitch) |
+
+> ⚠️ **Caveats**: Only comes as a side product of speech recognition: the user must grant speech-recognition permission, values arrive only with final results and only for stretches the recogniser transcribes, so recitation, singing or an unsupported language may return nothing. Pitch is the natural log of a normalised estimate, not Hz, and Apple does not document the normalisation, so the usual 160 Hz threshold cannot be applied directly. Set requiresOnDeviceRecognition, or the audio may go to Apple's servers. The newer SpeechAnalyzer API (iOS 26) does not expose pitch. Same accuracy limits as any pitch heuristic.
+
 <a id="campplus-gender"></a>
 
 ### CAM++ gender classifier with confidence gate (AswanthCManoj)

@@ -2,6 +2,10 @@ id: apple-vision-person-instance-mask
 name: Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)
 category: person-segmentation
 subtask: platform-api
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 17+, macOS 14+"
 org: Apple
 year: 2023
 links:

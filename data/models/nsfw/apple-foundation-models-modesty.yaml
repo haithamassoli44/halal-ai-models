@@ -1,0 +1,39 @@
+id: apple-foundation-models-modesty
+name: Apple Foundation Models image input (modesty check)
+category: nsfw
+subtask: vlm-guard
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later)"
+org: Apple
+year: 2026
+links:
+  docs: https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting
+  web: https://developer.apple.com/documentation/foundationmodels/improving-the-safety-of-generative-model-output
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Use is bound by Apple's acceptable-use requirements for the Foundation Models framework."
+size:
+  file_mb: 0
+  note: "Built into the OS. The system downloads the on-device model with Apple Intelligence: AFM 3 Core (3B) or, on newer devices, AFM 3 Core Advanced (20B sparse). The app ships nothing."
+input: "CGImage, CIImage, CVPixelBuffer or image URL as an Attachment plus a text prompt; the framework rescales the image"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: "no"
+  gpu: ok
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: medium
+summary:
+  en: "The Apple Intelligence language model, which accepts images from iOS 27 and macOS 27. Ask it a fixed modesty question and force a yes/no answer with @Generable. The app downloads nothing, and when the built-in guardrails block an adult image, that refusal is itself a useful flag."
+  ar: "نموذج اللغة في Apple Intelligence، ويقبل الصور منذ iOS 27 وmacOS 27. اطرح عليه سؤالًا ثابتًا عن الاحتشام، وألزمه بإجابة نعم/لا عبر @Generable. لا يحتاج التطبيق إلى تنزيل أي شيء، وإذا حجبت ضوابط الأمان المدمجة صورةً للبالغين فهذا الرفض نفسه إشارة مفيدة."
+caveats:
+  en: "Works only on Apple Intelligence devices, after the system has downloaded the model, and depends on language, region and free storage; older iPhones and Intel Macs get nothing. Apple publishes no accuracy or per-image latency for image input; expect a language-model call per image, far slower than a classifier, so sample frames. The guardrails, which aim to block 'adult materials', may throw guardrailViolation or refusal instead of answering; permissiveContentTransformations does not apply to @Generable output, so log refusals as a signal. Apple's guardrails were not tuned for modest dress, and the model changes with each OS update, so retest your prompts after updates."
+  ar: "يعمل على أجهزة Apple Intelligence وحدها، وبعد أن ينزّل النظام النموذج، ويتوقف توفره على اللغة والمنطقة والمساحة الفارغة؛ أما أجهزة iPhone الأقدم وأجهزة Mac بمعالجات Intel فلا تحصل عليه. لا تنشر Apple دقة ولا زمن معالجة للصور، فتوقّع استدعاء نموذج لغة لكل صورة، وهو أبطأ بكثير من المصنِّف، فخذ عيّنات من الإطارات. قد تطلق ضوابط الأمان، المصممة لحجب «المواد الخاصة بالبالغين»، خطأ guardrailViolation أو refusal بدل الإجابة؛ ووضع permissiveContentTransformations لا يسري على مخرجات @Generable، فسجّل حالات الرفض إشارةً. هذه الضوابط لم تُضبط على معايير اللباس المحتشم، والنموذج يتغير مع كل تحديث للنظام، فأعد اختبار أسئلتك بعد كل تحديث."

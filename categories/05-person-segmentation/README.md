@@ -60,11 +60,12 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [YOLO11n-seg (Ultralytics)](#yolo11n-seg), [YOLOX-Nano](#yolox-nano), [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](#apple-vision-human-rectangles), [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](#apple-vision-person-segmentation), [YOLO11n / s / m detect (Ultralytics)](#yolo11n), [YOLO26n / s / m detect (Ultralytics)](#yolo26n), [YOLO26n / s / m-seg (Ultralytics)](#yolo26n-seg), [YOLOv8n detect / seg (Ultralytics)](#yolov8n), [D-FINE-N](#d-fine-n), [DEIMv2 Atto / Femto / Pico / N / S](#deimv2), [MediaPipe Object Detector (EfficientDet-Lite0 / SSD-MobileNetV2)](#mediapipe-efficientdet-lite0), [MediaPipe Selfie Segmenter (square / landscape)](#mediapipe-selfie-segmenter), [ML Kit Selfie Segmentation](#mlkit-selfie-segmentation), [ML Kit Subject Segmentation](#mlkit-subject-segmentation), [MODNet (portrait matting)](#modnet), [NanoDet-Plus](#nanodet-plus), [PP-PicoDet XS / S / M / L](#pp-picodet), [RF-DETR Atto / Femto / Pico](#rf-detr-atto-pico), [RTMDet tiny / s / m (detect)](#rtmdet), [YOLO-Wholebody34 N / T / S / C / E (PINTO)](#yolo-wholebody34), [YOLOv10 n / s / m](#yolov10n), [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](#apple-vision-person-instance-mask), [MediaPipe Pose Landmarker (lite / full) as a body detector](#mediapipe-pose-landmarker), [YOLOX-Tiny](#yolox-tiny)
+- 📱 **Phone**: [YOLO11n-seg (Ultralytics)](#yolo11n-seg), [YOLOX-Nano](#yolox-nano), [Apple Vision human body pose (DetectHumanBodyPoseRequest)](#apple-vision-body-pose) 🍎, [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](#apple-vision-human-rectangles) 🍎, [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](#apple-vision-person-segmentation) 🍎, [YOLO11n / s / m detect (Ultralytics)](#yolo11n), [YOLO26n / s / m detect (Ultralytics)](#yolo26n), [YOLO26n / s / m-seg (Ultralytics)](#yolo26n-seg), [YOLOv8n detect / seg (Ultralytics)](#yolov8n), [Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)](#apple-vision-foreground-instance-mask) 🍎, [D-FINE-N](#d-fine-n), [DEIMv2 Atto / Femto / Pico / N / S](#deimv2), [MediaPipe Object Detector (EfficientDet-Lite0 / SSD-MobileNetV2)](#mediapipe-efficientdet-lite0), [MediaPipe Selfie Segmenter (square / landscape)](#mediapipe-selfie-segmenter), [ML Kit Pose Detection](#mlkit-pose-detection) 🤖🍎, [ML Kit Selfie Segmentation](#mlkit-selfie-segmentation) 🤖🍎, [ML Kit Subject Segmentation](#mlkit-subject-segmentation) 🤖, [MODNet (portrait matting)](#modnet), [NanoDet-Plus](#nanodet-plus), [PP-PicoDet XS / S / M / L](#pp-picodet), [RF-DETR Atto / Femto / Pico](#rf-detr-atto-pico), [RTMDet tiny / s / m (detect)](#rtmdet), [YOLO-Wholebody34 N / T / S / C / E (PINTO)](#yolo-wholebody34), [YOLOv10 n / s / m](#yolov10n), [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](#apple-vision-person-instance-mask) 🍎, [MediaPipe Pose Landmarker (lite / full) as a body detector](#mediapipe-pose-landmarker), [YOLOX-Tiny](#yolox-tiny)
 - 🌐 **Browser**: [BodyPix 2.0 (TensorFlow.js)](#bodypix), [DeepLabV3 MobileNet (MediaPipe / torchvision)](#deeplabv3-mobilenet), [MobileSAM / MobileSAMv2](#mobilesam), [Robust Video Matting (RVM) MobileNetV3 / ResNet50](#robust-video-matting)
-- 💻 **Desktop CPU**: [YOLOX-S](#yolox-s), [deepghs anime_person_detection](#deepghs-anime-person), [DEIM (D-FINE / RT-DETRv2 based) N / S / M](#deim-d-fine), [MediaPipe Selfie Multiclass 256](#mediapipe-selfie-multiclass), [RTMDet-Ins tiny / s / m](#rtmdet-ins-s), [YOLO (MultimediaTechLab, MIT YOLOv9/v7)](#yolo-multimediatechlab)
+- 💻 **Desktop CPU**: [YOLOX-S](#yolox-s), [deepghs anime_person_detection](#deepghs-anime-person), [DEIM (D-FINE / RT-DETRv2 based) N / S / M](#deim-d-fine), [MediaPipe Selfie Multiclass 256](#mediapipe-selfie-multiclass), [RTMDet-Ins tiny / s / m](#rtmdet-ins-s), [Windows AI Image Foreground Extractor (ImageForegroundExtractor)](#windows-image-foreground-extractor) 🪟, [Windows AI Image Object Extractor (ImageObjectExtractor)](#windows-image-object-extractor) 🪟, [YOLO (MultimediaTechLab, MIT YOLOv9/v7)](#yolo-multimediatechlab)
 - 🎮 **GPU / Apple silicon**: [D-FINE-S](#d-fine-s), [Faster R-CNN ResNet-50 FPN v2 (torchvision)](#faster-rcnn-r50-fpn-v2), [D-FINE-M](#d-fine-m), [RT-DETRv2 R18 (also RT-DETR R18/R34)](#rt-detrv2-r18), [RT-DETRv2 R50](#rt-detrv2-r50), [BiRefNet (general / lite / portrait / matting)](#birefnet), [EfficientSAM Ti / S](#efficientsam), [EfficientSAM3 / SAM3-LiteText](#efficientsam3), [Grounding DINO T / B](#grounding-dino), [OWLv2 B/16 / L/14](#owlv2), [RF-DETR Nano / Small / Medium / Large](#rf-detr), [RF-DETR-Seg Nano / Small / Medium / Large](#rf-detr-seg), [RT-DETRv4 S / M / L / X](#rt-detrv4), [SAM 2.1 tiny (also small / base+ / large)](#sam2.1-tiny), [Segment Anything (SAM) ViT-B / L / H](#sam-vit), [YOLO-World v2.1 S / M / L / X](#yolo-world), [YOLO12 n / s](#yolo12n), [YOLOX-M](#yolox-m)
 - ☁️ **Server GPU**: [SAM 3 / SAM 3.1](#sam3)
+- ❔ **Unknown (no released weights or no reports yet)**: [Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)](#apple-vision-iterative-segmentation) 🍎
 <!-- END GENERATED: by-tier -->
 
 ## Comparison
@@ -74,18 +75,21 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 |---|---|---|---|---|---|---|---|---|---|---|
 | [YOLO11n-seg (Ultralytics)](#yolo11n-seg) | Instance segmentation (outlines) | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.9M · 5.8 MB | COCO mask mAP50-95 (box) 32.0 (38.9) (COCO val2017) | AGPL-3.0 ⚠️ | 🟢 Shipped |
 | [YOLOX-Nano](#yolox-nano) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | 0.91M · 3.7 MB | women shown (whole Sitr pipeline, hide-women strict) 1 of 299 (0.3 %) (366 Wikimedia Commons photos) | Apache-2.0 | 🟢 Shipped |
-| [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](#apple-vision-human-rectangles) | Built-in platform APIs | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | person recall (IoU ≥ 0.5), revision 2 25.8 % full body; 37.8 % full ∪ upper body (Sitr COCO person-recall set (796 people)) | Apple SDK 🔒 | 🔵 Measured |
-| [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](#apple-vision-person-segmentation) | Built-in platform APIs | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | body-interior points covered (fast / balanced / accurate) 28/28, 25/28, 26/28 (Naqi Apple review, 3 hard cases from two YouTube Shorts) | Apple SDK 🔒 | 🔵 Measured |
+| [Apple Vision human body pose (DetectHumanBodyPoseRequest)](#apple-vision-body-pose) 🍎 | Built-in platform APIs | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | person recall (box = hull of joints, centre rule) 16.6 % overall; 54.4 % large, 22.4 % back views, 0 % small (Sitr COCO person-recall set (796 people)) | Apple SDK 🔒 | 🔵 Measured |
+| [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](#apple-vision-human-rectangles) 🍎 | Built-in platform APIs | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | person recall (IoU ≥ 0.5), revision 2 25.8 % full body; 37.8 % full ∪ upper body (Sitr COCO person-recall set (796 people)) | Apple SDK 🔒 | 🔵 Measured |
+| [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](#apple-vision-person-segmentation) 🍎 | Built-in platform APIs | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | body-interior points covered (fast / balanced / accurate) 28/28, 25/28, 26/28 (Naqi Apple review, 3 hard cases from two YouTube Shorts) | Apple SDK 🔒 | 🔵 Measured |
 | [YOLO11n / s / m detect (Ultralytics)](#yolo11n) | Person detection (boxes) | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.6M | COCO box mAP50-95 (n / s / m) 39.5 / 47.0 / 51.5 (COCO val2017) | AGPL-3.0 ⚠️ | 🔵 Measured |
 | [YOLO26n / s / m detect (Ultralytics)](#yolo26n) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | 2.4M · 9.9 MB | COCO box mAP50-95 (n / s / m) 40.9 / 48.6 / 53.1 (COCO val2017) | AGPL-3.0 ⚠️ | 🔵 Measured |
 | [YOLO26n / s / m-seg (Ultralytics)](#yolo26n-seg) | Instance segmentation (outlines) | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.7M · 5.5 MB | COCO mask mAP50-95 (box), n / s / m 33.9 (39.6) / 40.0 (47.3) / 44.1 (52.5) (COCO val2017) | AGPL-3.0 ⚠️ | 🔵 Measured |
 | [YOLOv8n detect / seg (Ultralytics)](#yolov8n) | Person detection (boxes) | ✅ | 🟡 | ✅ | ✅ | ✅ | 3.2M | COCO box mAP50-95 (det n); seg n mask (box) 37.3; 30.5 (36.7) (COCO val2017) | AGPL-3.0 ⚠️ | 🔵 Measured |
+| [Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)](#apple-vision-foreground-instance-mask) 🍎 | Built-in platform APIs | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ Candidate |
 | [D-FINE-N](#d-fine-n) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | 4M · 4.5 MB | COCO box mAP50-95 42.8 (COCO val2017) | Apache-2.0 | ⚪ Candidate |
 | [DEIMv2 Atto / Femto / Pico / N / S](#deimv2) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | 0.5M | COCO box mAP50-95 (Atto / Femto / Pico / N / S) 23.8 / 31.0 / 38.5 / 43.0 / 50.9 (COCO val2017) | DEIMv2 License / DEIMv2 License (non-commercial) ⛔ | ⚪ Candidate |
 | [MediaPipe Object Detector (EfficientDet-Lite0 / SSD-MobileNetV2)](#mediapipe-efficientdet-lite0) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | Apache-2.0 | ⚪ Candidate |
 | [MediaPipe Selfie Segmenter (square / landscape)](#mediapipe-selfie-segmenter) | Selfie / portrait segmentation and matting | ✅ | ✅ | ✅ | ✅ | ✅ | 0.106M · 0.25 MB | mask IoU 96.5 % (Google's 1,594-image evaluation set (model card)) | Apache-2.0 | ⚪ Candidate |
-| [ML Kit Selfie Segmentation](#mlkit-selfie-segmentation) | Built-in platform APIs | ✅ | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ Candidate |
-| [ML Kit Subject Segmentation](#mlkit-subject-segmentation) | Built-in platform APIs | 🟡 | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ Candidate |
+| [ML Kit Pose Detection](#mlkit-pose-detection) 🤖🍎 | Built-in platform APIs | ✅ | ❌ | ❌ | ❌ | ❌ | 10.1 MB | — | ML Kit terms 🔒 | ⚪ Candidate |
+| [ML Kit Selfie Segmentation](#mlkit-selfie-segmentation) 🤖🍎 | Built-in platform APIs | ✅ | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ Candidate |
+| [ML Kit Subject Segmentation](#mlkit-subject-segmentation) 🤖 | Built-in platform APIs | 🟡 | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ Candidate |
 | [MODNet (portrait matting)](#modnet) | Selfie / portrait segmentation and matting | ✅ | ✅ | ✅ | ✅ | ✅ | 6.6 MB | — | Apache-2.0 | ⚪ Candidate |
 | [NanoDet-Plus](#nanodet-plus) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | Apache-2.0 | ⚪ Candidate |
 | [PP-PicoDet XS / S / M / L](#pp-picodet) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | 1.18M | COCO box mAP50-95 (XS-320 / S-416 / M-416 / L-640) 23.5 / 32.5 / 37.5 / 42.6 (COCO val2017) | Apache-2.0 | ⚪ Candidate |
@@ -93,7 +97,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [RTMDet tiny / s / m (detect)](#rtmdet) | Person detection (boxes) | ✅ | 🟡 | ✅ | ✅ | ✅ | 4.8M | COCO box mAP50-95 (tiny / s / m) 41.1 / 44.6 / 49.4 (COCO val2017) | Apache-2.0 | ⚪ Candidate |
 | [YOLO-Wholebody34 N / T / S / C / E (PINTO)](#yolo-wholebody34) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | 2.4 MB | body AP50-95 (N / T / S / C / E) 0.606 / 0.743 / 0.850 / 0.877 / 0.894 (author's own validation set (not comparable with COCO)) | MIT | ⚪ Candidate |
 | [YOLOv10 n / s / m](#yolov10n) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | 2.3M | COCO box mAP50-95 (n / s / m) 38.5 / 46.3 / 51.1 (COCO val2017) | AGPL-3.0 ⚠️ | ⚪ Candidate |
-| [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](#apple-vision-person-instance-mask) | Built-in platform APIs | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | principal people found / body points covered 10/11, 22/28 (Naqi Apple review, 107 frames) | Apple SDK 🔒 | 🔴 Rejected |
+| [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](#apple-vision-person-instance-mask) 🍎 | Built-in platform APIs | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | principal people found / body points covered 10/11, 22/28 (Naqi Apple review, 107 frames) | Apple SDK 🔒 | 🔴 Rejected |
 | [MediaPipe Pose Landmarker (lite / full) as a body detector](#mediapipe-pose-landmarker) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | — | frames covered by the body blur (lite / full) 1332 / 1241 of 1598 (Naqi Apple body comparison, one 53 s Short) | Apache-2.0 | 🔴 Rejected |
 | [YOLOX-Tiny](#yolox-tiny) | Person detection (boxes) | ✅ | ✅ | ✅ | ✅ | ✅ | 5.06M · 10.3 MB | person recall (IoU ≥ 0.5) 78.9 % at 1280×768; 71.0 % at 640×384 (Sitr COCO person-recall set (200 images, 796 people ≥ 40 px)) | Apache-2.0 | 🔴 Rejected |
 | [BodyPix 2.0 (TensorFlow.js)](#bodypix) | Selfie / portrait segmentation and matting | 🟡 | ✅ | 🟡 | ✅ | 🟡 | — | — | Apache-2.0 | ⚪ Candidate |
@@ -105,6 +109,8 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [DEIM (D-FINE / RT-DETRv2 based) N / S / M](#deim-d-fine) | Person detection (boxes) | 🟡 | 🟡 | ✅ | ✅ | ✅ | 4M | COCO box mAP50-95 (DEIM-D-FINE N / S / M) 43.0 / 49.0 / 52.7 (COCO val2017) | Apache-2.0 | ⚪ Candidate |
 | [MediaPipe Selfie Multiclass 256](#mediapipe-selfie-multiclass) | Selfie / portrait segmentation and matting | 🟡 | 🟡 | ✅ | ✅ | ✅ | 16.4 MB | mean IoU over 6 classes 77.2 % (Google's 918-image evaluation set (model card)) | Apache-2.0 | ⚪ Candidate |
 | [RTMDet-Ins tiny / s / m](#rtmdet-ins-s) | Instance segmentation (outlines) | 🟡 | 🟡 | ✅ | ✅ | ✅ | 10.2M | COCO mask mAP50-95 (box), tiny / s / m 35.4 (40.5) / 38.7 (44.0) / 42.1 (48.8) (COCO val2017) | Apache-2.0 | ⚪ Candidate |
+| [Windows AI Image Foreground Extractor (ImageForegroundExtractor)](#windows-image-foreground-extractor) 🪟 | Built-in platform APIs | ❌ | ❌ | 🟡 | ❌ | ❌ | 0 MB | — | Windows App SDK / Windows OS component 🔒 | ⚪ Candidate |
+| [Windows AI Image Object Extractor (ImageObjectExtractor)](#windows-image-object-extractor) 🪟 | Built-in platform APIs | ❌ | ❌ | 🟡 | ❌ | ❌ | 0 MB | — | Windows App SDK / Windows OS component 🔒 | ⚪ Candidate |
 | [YOLO (MultimediaTechLab, MIT YOLOv9/v7)](#yolo-multimediatechlab) | Person detection (boxes) | 🟡 | 🟡 | ✅ | ✅ | ✅ | — | — | MIT | ⚪ Candidate |
 | [D-FINE-S](#d-fine-s) | Person detection (boxes) | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 10M | COCO box mAP50-95 48.5 (COCO val2017) | Apache-2.0 | 🟢 Shipped |
 | [Faster R-CNN ResNet-50 FPN v2 (torchvision)](#faster-rcnn-r50-fpn-v2) | Person detection (boxes) | ❌ | ❌ | 🟡 | ✅ | ✅ | 43.7M · 167 MB | COCO box mAP50-95 46.7 (COCO val2017) | BSD-3-Clause | 🟢 Shipped |
@@ -125,8 +131,9 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [YOLO12 n / s](#yolo12n) | Person detection (boxes) | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 2.6M | COCO box mAP50-95 (n / s) 40.6 / 48.0 (COCO val2017) | AGPL-3.0 ⚠️ | ⚪ Candidate |
 | [YOLOX-M](#yolox-m) | Person detection (boxes) | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 25.3M · 50.8 MB | person recall (IoU ≥ 0.5) 87.1 % at 1280×768 (Sitr COCO person-recall set) | Apache-2.0 | 🔴 Rejected |
 | [SAM 3 / SAM 3.1](#sam3) | Promptable segmentation (SAM family) | ❌ | ❌ | ❌ | 🟡 | ✅ | 848M | — | SAM License / SAM License (gated) 📜 | ⚪ Candidate |
+| [Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)](#apple-vision-iterative-segmentation) 🍎 | Built-in platform APIs | ❔ | ❌ | ❔ | ❔ | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ Candidate |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -281,6 +288,37 @@ A 3.7 MB Apache-licensed person detector that already runs live in Sitr's Chrome
 
 > ⚠️ **Caveats**: Low COCO accuracy (25.8 AP). Misses small or far people and heavy occlusion; Sitr adds a half-size second pass and covers whole frames when unsure. A new person can stay visible for 125–200 ms before the cover appears at 8 fps sampling.
 
+<a id="apple-vision-body-pose"></a>
+
+### Apple Vision human body pose (DetectHumanBodyPoseRequest)
+
+Built-in platform APIs · Apple · 2020 · 🔵 Measured
+
+Vision's 2D skeleton (19 joints per person), free on every iPhone, iPad and Mac since iOS 14. It can find a body whose face is hidden and tells you where the torso and legs are, but in Sitr's test it found fewer people than the human-rectangles request, so use it only as an extra signal.
+
+| | |
+|---|---|
+| Runs on | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
+| Size | 0 MB (Built into the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 14+, macOS 11+ (revision 2 with hands: iOS 18+, macOS 15+) |
+| Input | any image or pixel buffer; returns one observation of up to 19 named body joints per person |
+| Formats | api |
+| Licence | Apple SDK 🔒 — Part of iOS, iPadOS and macOS; nothing to download or redistribute. |
+| Links | [docs](https://developer.apple.com/documentation/vision/detecthumanbodyposerequest) · [web](https://developer.apple.com/documentation/vision/vndetecthumanbodyposerequest) |
+
+**Reported results**
+
+- person recall (box = hull of joints, centre rule) 16.6 % overall; 54.4 % large, 22.4 % back views, 0 % small (Sitr COCO person-recall set (796 people)) · [source](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md)
+- joints per person 19 (revision 1) · [source](https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname)
+
+**Speed**
+
+- M3 Mac, Vision, 1280 px CGImage (noisy run): 32.0 ms p50 / 73.3 ms p95 · [source](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md)
+
+**Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md) (Measured)
+
+> ⚠️ **Caveats**: Gives joints, not a box or a mask: you build the cover from the joint hull and must pad it generously. On Sitr's COCO set it found 16.6 % of people (25.8 % for human rectangles), none under 80 px and only 22.4 % of back views. Adding it to human rectangles raised recall by under one point at twice the cost. No published results for seated people, loose clothing such as an abaya that hides the limbs, or video.
+
 <a id="apple-vision-human-rectangles"></a>
 
 ### Apple Vision human rectangles (VNDetectHumanRectanglesRequest)
@@ -293,6 +331,7 @@ Free person boxes built into iOS and macOS. Revision 3 (iOS 27) is much better t
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | Size | 0 MB (in the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 13+, macOS 10.15+ (full body from iOS 15) |
 | Input | any image; optional upperBodyOnly |
 | Formats | api |
 | Licence | Apple SDK 🔒 — Built into iOS/macOS. Revision 3 ships with iOS 27. |
@@ -324,6 +363,7 @@ A free, zero-download person mask on iPhone and Mac; the 'fast' level is quick e
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | Size | 0 MB (in the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 15+, macOS 12+ |
 | Input | any image; quality levels fast / balanced / accurate |
 | Formats | api |
 | Licence | Apple SDK 🔒 — Built into iOS/macOS; free to use in apps under Apple's SDK terms. Nothing to download. |
@@ -466,6 +506,26 @@ The older Ultralytics baseline that many fine-tunes (faces, NudeNet) build on. S
 
 > ⚠️ **Caveats**: AGPL. Slower and less accurate than YOLO11n on the same Mac test.
 
+<a id="apple-vision-foreground-instance-mask"></a>
+
+### Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)
+
+Built-in platform APIs · Apple · 2023 · ⚪ Candidate
+
+The 'lift subject from background' engine behind iOS stickers, open to apps: one call returns a mask for each prominent object in the picture. A zero-download way to cut out the main subject of a still, when that subject is a person.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
+| Size | 0 MB (Built into the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 17+, macOS 14+ |
+| Input | any image or pixel buffer; returns an instance mask of the salient foreground objects |
+| Formats | api |
+| Licence | Apple SDK 🔒 — Part of iOS, iPadOS and macOS; nothing to download or redistribute. |
+| Links | [docs](https://developer.apple.com/documentation/vision/generateforegroundinstancemaskrequest) · [web](https://developer.apple.com/documentation/vision/vngenerateforegroundinstancemaskrequest) |
+
+> ⚠️ **Caveats**: Not a person detector: it lifts whatever looks like the main subject (a pet, a cup, a car) and may leave background people out. For people only, Apple's person instance mask and person segmentation requests are the better fit. Apple publishes no accuracy or speed figures, and we know of no test of it on video frames.
+
 <a id="d-fine-n"></a>
 
 ### D-FINE-N
@@ -572,6 +632,32 @@ A 250 KB model that cuts one or two people near the camera out of the background
 
 > ⚠️ **Caveats**: The model card rules out people more than 4 m from the camera and multiple people at very different scales. It gives one mask for all people, so it cannot spare anyone.
 
+<a id="mlkit-pose-detection"></a>
+
+### ML Kit Pose Detection
+
+Built-in platform APIs · Google · 2020 · ⚪ Candidate
+
+Google's 33-point body skeleton for Android and iOS, with an in-frame score per point. It finds a body even when the face is turned away or hidden, so it can draw a cover around one person where a face detector sees nothing.
+
+| | |
+|---|---|
+| Runs on | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Size | 10.1 MB (Android app-size increase for the base SDK; about 13.3 MB for the accurate SDK. Up to 29.6 MB (base) on iOS.) |
+| Built in | 🤖 Android · 🍎 Apple (iOS, iPadOS, macOS) — Bundled by the vendor SDK; Android 6+ (API 23); iOS through the ML Kit pod |
+| Input | Camera frames or still images; Google suggests at least 480x360 px for real time |
+| Formats | api |
+| Licence | ML Kit terms 🔒 — Closed SDK, beta. Bundled only: the model ships inside the app; there is no Play-services variant. |
+| Links | [docs](https://developers.google.com/ml-kit/vision/pose-detection) |
+
+**Speed**
+
+- Pixel 3 XL, base SDK: about 30 fps · [source](https://developers.google.com/ml-kit/vision/pose-detection/android)
+- Pixel 3 XL, accurate SDK: about 23 fps on CPU, about 30 fps on GPU · [source](https://developers.google.com/ml-kit/vision/pose-detection/android)
+- iPhone X, base SDK: about 45 fps · [source](https://developers.google.com/ml-kit/vision/pose-detection)
+
+> ⚠️ **Caveats**: One person per image only: with several people it returns the most confident one, so it cannot cover a group. Beta with no SLA. A skeleton is not a mask: you must pad the landmarks into a box or hull yourself. Adds about 10 MB to the app (13 MB for the accurate model).
+
 <a id="mlkit-selfie-segmentation"></a>
 
 ### ML Kit Selfie Segmentation
@@ -584,6 +670,7 @@ Google's packaged selfie segmenter for Android and iOS, a wrapper around the Med
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
 | Size | — |
+| Built in | 🤖 Android · 🍎 Apple (iOS, iPadOS, macOS) — Bundled by the vendor SDK; Android 5+ or iOS |
 | Input | camera frames or bitmaps |
 | Formats | api |
 | Licence | ML Kit terms 🔒 — Closed SDK, free to use under Google's ML Kit / Google APIs terms; blocks F-Droid style fully-open builds. |
@@ -603,6 +690,7 @@ Gives a separate mask per subject (people, pets, objects) on Android. Usable for
 |---|---|
 | Runs on | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
 | Size | — |
+| Built in | 🤖 Android — Google Play services; Android with Google Play services (beta) |
 | Input | still images only |
 | Formats | api |
 | Licence | ML Kit terms 🔒 — Closed SDK, beta; the model downloads through Google Play services. |
@@ -793,6 +881,7 @@ Apple's per-person masks, which would allow covering some people and not others.
 |---|---|
 | Runs on | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
 | Size | 0 MB (in the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 17+, macOS 14+ |
 | Input | any image |
 | Formats | api |
 | Licence | Apple SDK 🔒 — Built into iOS 17+ / macOS 14+. |
@@ -1083,6 +1172,46 @@ An Apache alternative to YOLO-seg at similar size: RTMDet-Ins-s has better mask 
 - RTX 3090, TensorRT (tiny / s / m): 1.70 / 1.93 / 2.69 ms · [source](https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet)
 
 > ⚠️ **Caveats**: Mubah listed it in its plan and then dropped masks in favour of dilated boxes, so it was never tested. MMDeploy export to mobile is fiddly.
+
+<a id="windows-image-foreground-extractor"></a>
+
+### Windows AI Image Foreground Extractor (ImageForegroundExtractor)
+
+Built-in platform APIs · Microsoft · 2025 · ⚪ Candidate
+
+Background removal built into Copilot+ PCs: one call returns a soft mask of the image's foreground, with no hints needed. A zero-download way to cut out the main subject of a still in a Windows app, when that subject is a person.
+
+| | |
+|---|---|
+| Runs on | 📱❌ 🌐❌ 💻🟡 🎮❌ ☁️❌ |
+| Size | 0 MB (Built into the OS on Copilot+ PCs) |
+| Built in | 🪟 Windows — In the OS; Windows 11 Copilot+ PC (NPU); Windows App SDK 2.0 experimental only; packaged app with the systemAIModels capability |
+| Input | SoftwareBitmap or ImageBuffer; returns a Gray8 soft mask (0 background to 255 foreground) |
+| Formats | api |
+| Licence | Windows App SDK / Windows OS component 🔒 — Marked Experimental in the Windows App SDK. |
+| Links | [docs](https://learn.microsoft.com/en-us/windows/ai/apis/image-foreground-extractor) · [web](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging.imageforegroundextractor) |
+
+> ⚠️ **Caveats**: Only in the experimental Windows App SDK channel, so not yet usable in a Store release built on the stable SDK. Copilot+ PCs with an NPU only. Not a person detector: it separates whatever the model sees as foreground and may drop background people or keep objects. No published speed or accuracy.
+
+<a id="windows-image-object-extractor"></a>
+
+### Windows AI Image Object Extractor (ImageObjectExtractor)
+
+Built-in platform APIs · Microsoft · 2025 · ⚪ Candidate
+
+A promptable segmenter that ships with Copilot+ PCs: give it a box or a few points and it returns the mask of that one object. Pair it with any person detector to turn person boxes into body outlines in a Windows app, with nothing to download.
+
+| | |
+|---|---|
+| Runs on | 📱❌ 🌐❌ 💻🟡 🎮❌ ☁️❌ |
+| Size | 0 MB (Built into the OS on Copilot+ PCs) |
+| Built in | 🪟 Windows — In the OS; Windows 11 Copilot+ PC (NPU); Windows App SDK 1.7+; packaged app with the systemAIModels capability |
+| Input | SoftwareBitmap or ImageBuffer plus hints: include points, exclude points and/or a rectangle (at most 32 coordinates); returns a Gray8 mask |
+| Formats | api |
+| Licence | Windows App SDK / Windows OS component 🔒 — The model is a Windows component on Copilot+ PCs; the app ships only the Windows App SDK. |
+| Links | [docs](https://learn.microsoft.com/en-us/windows/ai/apis/image-object-extractor) · [web](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging.imageobjectextractor) |
+
+> ⚠️ **Caveats**: Copilot+ PCs with an NPU only (ordinary Windows PCs get NotSupportedOnCurrentSystem), and the app must be MSIX-packaged with the systemAIModels capability. It needs a hint, so it does not find people by itself; one object per call, and Microsoft warns that several rectangles in one hint give a poor mask. No published speed or accuracy; Naqi's Windows app has not tried it.
 
 <a id="yolo-multimediatechlab"></a>
 
@@ -1584,4 +1713,24 @@ One model that takes a text prompt such as 'woman' and returns every matching pe
 | Links | [code](https://github.com/facebookresearch/sam3) · [weights](https://huggingface.co/facebook/sam3) |
 
 > ⚠️ **Caveats**: Needs a CUDA GPU with lots of memory; not for phones or browsers. Text prompts like 'woman' carry the same bias and error risks as any gender classifier, so check them before trusting a selective cover. Only the tracker part has a community ONNX port.
+
+<a id="apple-vision-iterative-segmentation"></a>
+
+### Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)
+
+Built-in platform APIs · Apple · 2026 · ⚪ Candidate
+
+Apple's promptable segmenter, new in iOS 27 and macOS 27: give it a point or a box and it returns the mask of that one object. Seed it with a box from Vision's human rectangles to turn a person box into a body outline without shipping a SAM-style model.
+
+| | |
+|---|---|
+| Runs on | 📱❔ 🌐❌ 💻❔ 🎮❔ ☁️❌ |
+| Size | 0 MB (Built into the OS; the model is fetched once by the system (downloadAssets / assetStatus), size not published) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 27+, macOS 27+; the OS downloads the model on first use |
+| Input | image plus a seed point, box or scribble; up to 13 refinement points (11 when seeded with a box); returns one grey mask |
+| Formats | api |
+| Licence | Apple SDK 🔒 — Part of iOS 27 and macOS 27; the model is an Apple-hosted asset, not shipped with the app. |
+| Links | [docs](https://developer.apple.com/documentation/vision/generateiterativesegmentationrequest) · [web](https://developer.apple.com/videos/play/wwdc2026/237/) |
+
+> ⚠️ **Caveats**: One object per request, so a frame with five people needs five calls. The model must be downloaded before first use, which needs a network connection once. Apple gives no model name, speed, accuracy or device list, so treat it as a tool for stills or keyframes until someone measures it on video.
 <!-- END GENERATED: details -->

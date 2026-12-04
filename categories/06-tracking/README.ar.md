@@ -61,7 +61,7 @@
 ## حسب أخف جهاز يعمل عليه النموذج جيدًا
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **الهاتف**: [ByteTrack](#bytetrack), [ML Kit face tracking IDs (enableTracking)](#mlkit-face-tracking), [Naqi IoU tracker with hold and track-level gender vote](#naqi-iou-tracker), [Sitr IoU tracker (Tracker.swift + JS port)](#sitr-iou-tracker), [Apple Vision object tracking (VNTrackObjectRequest)](#apple-vision-track-object), [OC-SORT (and Deep OC-SORT)](#oc-sort), [SORT](#sort)
+- 📱 **الهاتف**: [ByteTrack](#bytetrack), [ML Kit face tracking IDs (enableTracking)](#mlkit-face-tracking) 🤖🍎, [Naqi IoU tracker with hold and track-level gender vote](#naqi-iou-tracker), [Sitr IoU tracker (Tracker.swift + JS port)](#sitr-iou-tracker), [Apple Vision object tracking (VNTrackObjectRequest)](#apple-vision-track-object) 🍎, [ML Kit Object Detection & Tracking (STREAM_MODE IDs)](#mlkit-object-tracking) 🤖🍎, [OC-SORT (and Deep OC-SORT)](#oc-sort), [SORT](#sort)
 - 💻 **معالج الحاسوب**: [BoT-SORT (optional Re-ID)](#bot-sort), [Norfair](#norfair), [roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)](#roboflow-trackers)
 - 🎮 **بطاقة رسوميات / Apple silicon**: [BoxMOT (StrongSORT, Deep OC-SORT, BoostTrack, BoT-SORT…)](#boxmot), [DeepSORT](#deepsort), [EdgeTAM](#edgetam), [EfficientTAM](#efficienttam), [SAM 2.1 video propagation](#sam2-video-predictor)
 <!-- END GENERATED: by-tier -->
@@ -72,10 +72,11 @@
 | النموذج | النوع | 📱 | 🌐 | 💻 | 🎮 | ☁️ | الحجم | أبرز نتيجة | الترخيص | الحالة |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [ByteTrack](#bytetrack) | متتبعات تعتمد على الحركة فقط | ✅ | ✅ | ✅ | ✅ | ✅ | — | MOT17 test MOTA / IDF1 / HOTA 80.3 / 77.3 / 63.1 (MOT17 test (private detector)) | MIT | 🟢 مستخدم فعليًا |
-| [ML Kit face tracking IDs (enableTracking)](#mlkit-face-tracking) | متتبعات تعتمد على الحركة فقط | ✅ | ❌ | ❌ | ❌ | ❌ | — | tracks over 4 identical runs of the same video 11 / 11 / 11 / 13 (Naqi Android test clip) | ML Kit terms 🔒 | 🟢 مستخدم فعليًا |
+| [ML Kit face tracking IDs (enableTracking)](#mlkit-face-tracking) 🤖🍎 | متتبعات تعتمد على الحركة فقط | ✅ | ❌ | ❌ | ❌ | ❌ | — | tracks over 4 identical runs of the same video 11 / 11 / 11 / 13 (Naqi Android test clip) | ML Kit terms 🔒 | 🟢 مستخدم فعليًا |
 | [Naqi IoU tracker with hold and track-level gender vote](#naqi-iou-tracker) | متتبعات تعتمد على الحركة فقط | ✅ | ✅ | ✅ | ✅ | ✅ | — | frames covered by the body blur (vs ByteTrack) 1233 vs 1121 of 1598 (Naqi Apple body comparison, one 53 s Short) | GPL-3.0 (core, Android); Naqi Personal Non-Commercial (Apple app) ⛔ | 🟢 مستخدم فعليًا |
 | [Sitr IoU tracker (Tracker.swift + JS port)](#sitr-iou-tracker) | متتبعات تعتمد على الحركة فقط | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | GPL-3.0 ⚠️ | 🟢 مستخدم فعليًا |
-| [Apple Vision object tracking (VNTrackObjectRequest)](#apple-vision-track-object) | متتبعات تعتمد على المظهر | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ مرشّح |
+| [Apple Vision object tracking (VNTrackObjectRequest)](#apple-vision-track-object) 🍎 | متتبعات تعتمد على المظهر | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ مرشّح |
+| [ML Kit Object Detection & Tracking (STREAM_MODE IDs)](#mlkit-object-tracking) 🤖🍎 | متتبعات تعتمد على الحركة فقط | 🟡 | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ مرشّح |
 | [OC-SORT (and Deep OC-SORT)](#oc-sort) | متتبعات تعتمد على الحركة فقط | ✅ | ✅ | ✅ | ✅ | ✅ | — | MOT17 test HOTA / MOTA / IDF1 63.2 / 78.0 / 77.5 (MOT17 test (private detector)) | MIT | ⚪ مرشّح |
 | [SORT](#sort) | متتبعات تعتمد على الحركة فقط | ✅ | ✅ | ✅ | ✅ | ✅ | — | MOT15 MOTA 34.0 (2D MOT 2015 train sequences) | GPL-3.0 ⚠️ | ⚪ مرشّح |
 | [BoT-SORT (optional Re-ID)](#bot-sort) | متتبعات تعتمد على المظهر | 🟡 | 🟡 | ✅ | ✅ | ✅ | — | MOT17 test MOTA / IDF1 / HOTA (with Re-ID) 80.5 / 80.2 / 65.0 (MOT17 test (private detector)) | MIT / varies (Re-ID model) | ⚪ مرشّح |
@@ -87,7 +88,7 @@
 | [EfficientTAM](#efficienttam) | نشر الأقنعة عبر الإطارات | 🟡 | ❔ | 🟡 | ✅ | ✅ | — | — | Apache-2.0 | ⚪ مرشّح |
 | [SAM 2.1 video propagation](#sam2-video-predictor) | نشر الأقنعة عبر الإطارات | ❌ | 🟡 | 🟡 | ✅ | ✅ | 38.9M | video J&F (tiny / large) 76.5 / 79.5 (SA-V test) | Apache-2.0 | ⚪ مرشّح |
 
-<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
+<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
 <!-- END GENERATED: table -->
 
 الأرقام مأخوذة من الورقة البحثية لكل نموذج أو بطاقته أو من مشاريعنا الشقيقة، على مجموعات بيانات وأجهزة مختلفة،
@@ -185,6 +186,7 @@
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
 | الحجم | — (part of the ML Kit face detector) |
+| مدمج | 🤖 أندرويد · 🍎 Apple (iOS وiPadOS وmacOS) — مضمَّن في حزمة المطوّر; Android 5+ or iOS |
 | المدخلات | camera frames or decoded video frames |
 | الصيغ | api |
 | الترخيص | ML Kit terms 🔒 — Closed SDK under Google's terms; blocks fully open (F-Droid) builds. |
@@ -265,12 +267,33 @@
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | الحجم | 0 MB (in the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 11+, macOS 10.13+ |
 | المدخلات | a seed box, then video frames |
 | الصيغ | api |
 | الترخيص | Apple SDK 🔒 — Built into iOS/macOS; free to use under Apple's SDK terms. |
 | روابط | [docs](https://developer.apple.com/documentation/vision/vntrackobjectrequest) |
 
 > ⚠️ **تنبيهات**: طلب واحد لكل عنصر، فتزيد الكلفة مع عدد الأشخاص، وينحرف حين يستدير الشخص أو يُحجب. لأجهزة Apple فقط.
+
+<a id="mlkit-object-tracking"></a>
+
+### ML Kit Object Detection & Tracking (STREAM_MODE IDs)
+
+متتبعات تعتمد على الحركة فقط · Google · 2019 · ⚪ مرشّح
+
+كاشف الأشياء العام في ML Kit، يعطي كل شيء معرّف تتبع عبر الإطارات في وضع STREAM_MODE. لا يعرف ما هو الإنسان، فلا ينفع إلا لإبقاء المعرّفات ثابتة على مستطيلات تهمك أصلًا في تطبيق أندرويد أو iOS.
+
+| | |
+|---|---|
+| يعمل على | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| الحجم | — (Bundled in the app; Google does not publish the size increase) |
+| مدمج | 🤖 أندرويد · 🍎 Apple (iOS وiPadOS وmacOS) — مضمَّن في حزمة المطوّر; Android 6+ (API 23); iOS through the ML Kit pod |
+| المدخلات | Camera frames (YUV_420_888 / NV21) or bitmaps |
+| الصيغ | api |
+| الترخيص | ML Kit terms 🔒 — Closed SDK. Bundled only (statically linked into the app), per Google's installation-paths table. |
+| روابط | [docs](https://developers.google.com/ml-kit/vision/object-detection) |
+
+> ⚠️ **تنبيهات**: لا توجد فئة «شخص»: المصنف الخشن المدمج لا يعرف إلا الأزياء والطعام والأدوات المنزلية والأماكن والنباتات، فيعود الأشخاص بلا تسمية أو لا يُكشفون أصلًا. يتتبع افتراضيًا الشيء الأبرز فقط، وخمسة أشياء على الأكثر مع enableMultipleObjects، وتنصح Google بعدم تتبع عدة أشياء في البث المباشر. قد يحتاج نحو 30 إطارًا قبل أول كشف، ولا يعطي معرّفات في وضع SINGLE_IMAGE_MODE. يمكن ربط مصنف TFLite خاص، لكنك حينها تشحن نموذجك أنت.
 
 <a id="oc-sort"></a>
 

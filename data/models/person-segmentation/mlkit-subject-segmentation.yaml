@@ -2,6 +2,10 @@ id: mlkit-subject-segmentation
 name: ML Kit Subject Segmentation
 category: person-segmentation
 subtask: platform-api
+builtin:
+  platforms: [android]
+  delivery: play-services
+  requires: "Android with Google Play services (beta)"
 org: Google
 year: 2024
 links:

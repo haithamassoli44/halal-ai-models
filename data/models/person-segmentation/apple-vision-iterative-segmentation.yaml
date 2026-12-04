@@ -1,0 +1,39 @@
+id: apple-vision-iterative-segmentation
+name: Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)
+category: person-segmentation
+subtask: platform-api
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 27+, macOS 27+; the OS downloads the model on first use"
+org: Apple
+year: 2026
+links:
+  docs: https://developer.apple.com/documentation/vision/generateiterativesegmentationrequest
+  web: https://developer.apple.com/videos/play/wwdc2026/237/
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Part of iOS 27 and macOS 27; the model is an Apple-hosted asset, not shipped with the app."
+size:
+  file_mb: 0
+  note: "Built into the OS; the model is fetched once by the system (downloadAssets / assetStatus), size not published"
+input: "image plus a seed point, box or scribble; up to 13 refinement points (11 when seeded with a box); returns one grey mask"
+formats: [api]
+runs_on:
+  phone: "?"
+  browser: "no"
+  cpu: "?"
+  gpu: "?"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "Apple's promptable segmenter, new in iOS 27 and macOS 27: give it a point or a box and it returns the mask of that one object. Seed it with a box from Vision's human rectangles to turn a person box into a body outline without shipping a SAM-style model."
+  ar: "أداة التقطيع بالتلقين من Apple، الجديدة في iOS 27 وmacOS 27: تعطيها نقطة أو مستطيلًا فتعيد قناع ذلك العنصر وحده. غذِّها بمستطيل من طلب مستطيلات الأشخاص في Vision لتحويل مستطيل الشخص إلى حدود جسمه، دون أن يحمل تطبيقك نموذجًا من نوع SAM."
+caveats:
+  en: "One object per request, so a frame with five people needs five calls. The model must be downloaded before first use, which needs a network connection once. Apple gives no model name, speed, accuracy or device list, so treat it as a tool for stills or keyframes until someone measures it on video."
+  ar: "عنصر واحد لكل طلب، فالإطار الذي فيه خمسة أشخاص يحتاج خمسة استدعاءات. ويجب تنزيل النموذج قبل أول استخدام، وهذا يحتاج اتصالًا بالشبكة مرة واحدة. لا تذكر Apple اسم النموذج ولا سرعته ولا دقته ولا الأجهزة المدعومة، فعامله أداةً للصور الثابتة أو الإطارات المفتاحية حتى يقيسه أحد على الفيديو."

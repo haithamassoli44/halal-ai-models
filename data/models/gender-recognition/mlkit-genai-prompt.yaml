@@ -1,0 +1,39 @@
+id: mlkit-genai-prompt
+name: ML Kit GenAI Prompt API (Gemini Nano on AICore)
+category: gender-recognition
+subtask: vlm
+builtin:
+  platforms: [android]
+  delivery: os
+  requires: "Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships)"
+org: Google
+year: 2025
+links:
+  docs: https://developers.google.com/ml-kit/genai/prompt/android
+  code: https://github.com/googlesamples/mlkit/tree/master/android/genai
+license:
+  code: ML Kit GenAI terms
+  weights: Proprietary (Gemini Nano, not downloadable)
+  class: proprietary
+  note: "ML Kit GenAI API Additional Terms: 18+ only, and apps must not be directed at or likely used by under-18s. Generative AI Prohibited Use Policy applies."
+size:
+  file_mb: 0
+  note: "Gemini Nano is managed and downloaded by Android AICore and shared by all apps; only the small genai-prompt library ships in the app."
+input: "Up to 10 images plus a text prompt; about 4,000 tokens of context in total"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: medium
+summary:
+  en: "Direct prompting of the Gemini Nano model that Android ships in AICore, with image plus text input and JSON-structured output. On supported flagships it is a free on-device VLM: ask 'is this person a man or a woman?' about a person crop, with no model in your APK."
+  ar: "تلقين مباشر لنموذج Gemini Nano الذي يشحنه أندرويد ضمن AICore، بمدخلات صورة ونص ومخرجات JSON منظمة. على الهواتف الرائدة المدعومة هو نموذج رؤية ولغة مجاني على الجهاز: اسأل «هل هذا الشخص رجل أم امرأة؟» عن قصاصة الشخص، دون أي نموذج داخل تطبيقك."
+caveats:
+  en: "Beta. Works only on the devices Google lists (mostly 2024+ flagships), and the Gemini Nano version (2, 3 or 4) differs by device, so answers differ too; image support and quality must be checked on each target. Foreground only: calls from the background, including a foreground service with the UI hidden, can fail with BACKGROUND_USE_BLOCKED, which rules out long video jobs in the background. Per-app quotas (BUSY, PER_APP_BATTERY_USE_QUOTA_EXCEEDED) limit how many frames you can send. Not on devices with an unlocked bootloader. The terms forbid apps likely to be used by under-18s, which matters for family filters. Safety filters may refuse or hedge on gender questions; no published gender accuracy or latency."
+  ar: "تجريبي (beta). يعمل فقط على الأجهزة التي تذكرها Google (أغلبها هواتف رائدة من 2024 فما بعد)، ويختلف إصدار Gemini Nano (2 أو 3 أو 4) بين الأجهزة فتختلف الإجابات؛ فلا بد من التحقق من دعم الصور وجودتها على كل جهاز مستهدف. يعمل في الواجهة فقط: قد تفشل الاستدعاءات من الخلفية، ومنها الخدمة الأمامية مع إخفاء الواجهة، بالخطأ BACKGROUND_USE_BLOCKED، وهذا يمنع معالجة الفيديو الطويلة في الخلفية. وحصص الاستخدام لكل تطبيق (BUSY وPER_APP_BATTERY_USE_QUOTA_EXCEEDED) تحدّ من عدد الإطارات الممكن إرسالها. لا يعمل على الأجهزة ذات محمّل الإقلاع المفتوح. وتمنع الشروط التطبيقات التي يُرجّح أن يستخدمها من هم دون 18 عامًا، وهذا مهم لمرشحات العائلة. وقد ترفض فلاتر الأمان أسئلة الجنس أو تتهرب منها؛ ولا توجد دقة ولا سرعة منشورة."

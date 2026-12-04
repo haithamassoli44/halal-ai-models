@@ -2,6 +2,10 @@ id: apple-ausoundisolation
 name: Apple AUSoundIsolation (Voice Isolation)
 category: music-removal
 subtask: speech-enhancement
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 16+, macOS 13+ (HighQualityVoice: iOS 18+, macOS 15+)"
 org: Apple
 year: 2022
 links:
@@ -45,5 +49,5 @@ summary:
   en: "Apple's built-in Voice Isolation (the engine behind Voice Isolation in calls and in Final Cut Pro), with Voice and HighQualityVoice modes and a wet/dry mix. It is fast and needs no download, but it is a speech enhancer, not a music separator."
   ar: "عزل الصوت المدمج في أنظمة Apple (المحرك نفسه وراء ميزة عزل الصوت في المكالمات وفي Final Cut Pro)، بوضعَي Voice وHighQualityVoice ونسبة مزج قابلة للضبط. سريع ولا يحتاج تنزيلًا، لكنه محسّن كلام وليس فاصلًا للموسيقى."
 caveats:
-  en: "Naqi rejected it: it damaged singing and Qur'an recitation (about 2.7 dB cut on recitation) and scored about half the SI-SDR of htdemucs."
-  ar: "رفضه نقي لأنه أضرّ بالغناء وبتلاوة القرآن (خفض التلاوة بنحو 2.7 dB)، وسجّل نحو نصف SI-SDR الخاص بـ htdemucs."
+  en: "Naqi rejected it: it damaged singing and Qur'an recitation (about 2.7 dB cut on recitation) and scored about half the SI-SDR of htdemucs. The Voice Isolation microphone mode in Control Center is a separate, live-microphone feature: apps can only read the user's choice (AVCaptureDevice.preferredMicrophoneMode), not apply it to files."
+  ar: "رفضه نقي لأنه أضرّ بالغناء وبتلاوة القرآن (خفض التلاوة بنحو 2.7 dB)، وسجّل نحو نصف SI-SDR الخاص بـ htdemucs. أما وضع الميكروفون «عزل الصوت» في مركز التحكم فميزة منفصلة للميكروفون المباشر فقط: يستطيع التطبيق قراءة اختيار المستخدم (AVCaptureDevice.preferredMicrophoneMode) ولا يستطيع تطبيقه على الملفات."

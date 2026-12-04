@@ -1,0 +1,43 @@
+id: apple-vision-classify-image
+name: Apple Vision image classifier (ClassifyImageRequest)
+category: nsfw
+subtask: classifier
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 13+, macOS 10.15+"
+org: Apple
+year: 2019
+links:
+  docs: https://developer.apple.com/documentation/vision/classifyimagerequest
+  web: https://developer.apple.com/documentation/vision/classifying-images-for-categorization-and-search
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Part of iOS, iPadOS and macOS; nothing to download or redistribute."
+size:
+  file_mb: 0
+  note: "Built into the OS"
+input: "any image or pixel buffer; returns a confidence for every label in the taxonomy"
+formats: [api]
+runs_on:
+  phone: good
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: "no"
+quality:
+  - metric: labels
+    value: "1,303; includes swimsuit, sunbathing, bellydance, leotard, dancing, nightclub, shower, bath, wedding_dress; no bikini, lingerie, cleavage or kiss label"
+    dataset: supportedIdentifiers, revision 2 (iOS 27 SDK)
+    source: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md
+speed: []
+status: candidate
+test_priority: medium
+summary:
+  en: "Vision's general scene classifier, built into every Apple device, with 1,303 labels. A few of them (swimsuit, sunbathing, bellydance, leotard, nightclub) mark frames that deserve a closer look, so it can act as a free context gate in front of a real immodesty model."
+  ar: "مصنّف المشاهد العام في Vision، مدمج في كل أجهزة Apple، وفيه 1,303 فئات. بعضها (swimsuit وsunbathing وbellydance وleotard وnightclub) يدل على إطارات تستحق فحصًا أدق، فيصلح بوابة سياق مجانية قبل نموذج حقيقي لكشف المشاهد غير المحتشمة."
+caveats:
+  en: "A context signal, not a verdict: there are no labels for nudity, underwear, lingerie or a kiss, and no locations, so it cannot say who or what to cover. Apple publishes no per-label accuracy. Scores for small people in a wide shot are unknown, and the taxonomy can change between revisions. It also has music, musical_instrument, guitar and concert labels, which can serve as a weak visual hint of music."
+  ar: "إشارة سياق لا حكم: ليست فيه فئات للعري أو الملابس الداخلية أو التقبيل، ولا يحدد مواضع، فلا يقول من يُغطّى ولا ما يُغطّى. لا تنشر Apple دقة كل فئة. ودرجاته للأشخاص الصغار في اللقطات الواسعة غير معروفة، وقد تتغير قائمة الفئات بين المراجعات. وفيه أيضًا فئات music وmusical_instrument وguitar وconcert، وقد تكون تلميحًا بصريًا ضعيفًا على وجود الموسيقى."

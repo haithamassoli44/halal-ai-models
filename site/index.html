@@ -77,6 +77,8 @@
         <select id="tier"></select></label>
       <label><span data-i18n="status"></span>
         <select id="status"></select></label>
+      <label><span data-i18n="builtinF"></span>
+        <select id="platform"></select></label>
       <label><input type="checkbox" id="permissive"> <span data-i18n="permissive"></span></label>
       <input type="search" id="q" data-i18n-placeholder="search">
     </div>
@@ -103,8 +105,9 @@ const I18N = {
     compareCol: "Compare", count: n => `${n} models`, compare: "Side by side", clear: "Clear",
     summary: "Summary", caveats: "Caveats", results: "Reported results", speed: "Speed", links: "Links",
     formats: "Formats", input: "Input", usedIn: "Used in", category: "Category", type: "Type", runsOn: "Runs on",
-    legend: "✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Numbers come from different sources and datasets: compare within a source.",
+    legend: "🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Numbers come from different sources and datasets: compare within a source.",
     statuses: { shipped: "Shipped", measured: "Measured", candidate: "Candidate", rejected: "Rejected" },
+    builtinF: "Built into", anyOrNone: "Any model", anyBuiltin: "Any platform", builtin: "Built in", requires: "Requires",
   },
   ar: {
     title: "نماذج الذكاء الاصطناعي الحلال", lang: "English", repo: "GitHub",
@@ -114,8 +117,9 @@ const I18N = {
     compareCol: "قارن", count: n => `${n} نموذجًا`, compare: "مقارنة جنبًا إلى جنب", clear: "مسح",
     summary: "الملخص", caveats: "تنبيهات", results: "نتائج منشورة", speed: "السرعة", links: "روابط",
     formats: "الصيغ", input: "المدخلات", usedIn: "استُخدم في", category: "الفئة", type: "النوع", runsOn: "يعمل على",
-    legend: "✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الأرقام من مصادر ومجموعات بيانات مختلفة: قارن داخل المصدر الواحد.",
+    legend: "🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الأرقام من مصادر ومجموعات بيانات مختلفة: قارن داخل المصدر الواحد.",
     statuses: { shipped: "مستخدم فعليًا", measured: "مُقاس", candidate: "مرشّح", rejected: "مرفوض" },
+    builtinF: "مدمج في", anyOrNone: "كل النماذج", anyBuiltin: "أي منصة", builtin: "مدمج", requires: "يتطلب",
   },
 };
 const LEVEL = { good: "✅", ok: "🟡", no: "❌", "?": "❔" };
@@ -128,7 +132,9 @@ const store = {
 };
 const savedLang = new URLSearchParams(location.search).get("lang") || store.get("lang");
 const state = { lang: savedLang === "ar" || savedLang === "en" ? savedLang : ((navigator.language || "").startsWith("ar") ? "ar" : "en"),
-                cats: new Set(), tier: "", status: "", permissive: false, q: "", open: null, picked: [] };
+                cats: new Set(), tier: "", status: "", platform: "", permissive: false, q: "", open: null, picked: [] };
+const urlPlatform = new URLSearchParams(location.search).get("platform");
+if (["apple", "android", "web", "windows", "*"].includes(urlPlatform)) state.platform = urlPlatform;
 let DATA = null;
 
 const $ = s => document.querySelector(s);
@@ -150,6 +156,15 @@ function licence(m) {
   const l = m.license, txt = !l.weights || l.weights === l.code ? l.code : `${l.code} / ${l.weights}`;
   return `${txt || "?"}${LIC_ICON[l.class]}`;
 }
+function badges(m) {
+  if (!m.builtin) return "";
+  return " " + m.builtin.platforms.map(p => DATA.platforms.find(x => x.id === p).icon).join("");
+}
+function builtinText(m) {
+  const b = m.builtin, L = state.lang;
+  return b.platforms.map(p => { const x = DATA.platforms.find(y => y.id === p); return `${x.icon} ${x.name[L]}`; }).join(" · ") +
+    ` — ${DATA.deliveries[L][b.delivery]}; ${b.requires}`;
+}
 function catOf(m) { return DATA.categories.find(c => c.id === m.category); }
 
 function filtered() {
@@ -158,6 +173,7 @@ function filtered() {
     (!state.cats.size || state.cats.has(m.category)) &&
     (!state.tier || m.runs_on[state.tier] === "good") &&
     (!state.status || m.status === state.status) &&
+    (!state.platform || (m.builtin && (state.platform === "*" || m.builtin.platforms.includes(state.platform)))) &&
     (!state.permissive || m.license.class === "permissive") &&
     (!q || [m.name, m.org, m.id, m.summary.en, m.summary.ar].join(" ").toLowerCase().includes(q)));
 }
@@ -175,6 +191,8 @@ function renderStatic() {
     `<option value="${x.id}" ${state.tier === x.id ? "selected" : ""}>${x.icon} ${esc(x.name[state.lang])}</option>`).join("");
   $("#status").innerHTML = `<option value="">${t("all")}</option>` + Object.entries(t("statuses")).map(([k, v]) =>
     `<option value="${k}" ${state.status === k ? "selected" : ""}>${STATUS_ICON[k]} ${v}</option>`).join("");
+  $("#platform").innerHTML = `<option value="">${t("anyOrNone")}</option><option value="*" ${state.platform === "*" ? "selected" : ""}>${t("anyBuiltin")}</option>` +
+    DATA.platforms.map(x => `<option value="${x.id}" ${state.platform === x.id ? "selected" : ""}>${x.icon} ${esc(x.name[state.lang])}</option>`).join("");
   $("#head").innerHTML = `<th>${t("compareCol")}</th><th>${t("model")}</th>` +
     DATA.tiers.map(x => `<th class="t" title="${esc(x.name[state.lang])}">${x.icon}</th>`).join("") +
     `<th>${t("size")}</th><th>${t("result")}</th><th>${t("licence")}</th><th>${t("status")}</th>`;
@@ -188,6 +206,7 @@ function detailHtml(m) {
   parts.push(list(t("results"), m.quality, q => `${esc(q.metric || "")} ${esc(q.value)}${q.dataset ? ` (${esc(q.dataset)})` : ""}${q.note ? ` — ${esc(q.note)}` : ""}${src(q)}`));
   parts.push(list(t("speed"), m.speed, s => `${esc(s.device || "?")}: ${esc(s.value)}${s.note ? ` — ${esc(s.note)}` : ""}${src(s)}`));
   const meta = [];
+  if (m.builtin) meta.push(`<b>${t("builtin")}</b>: ${esc(builtinText(m))}`);
   if (m.input) meta.push(`<b>${t("input")}</b>: ${esc(m.input)}`);
   if (m.formats) meta.push(`<b>${t("formats")}</b>: ${esc(m.formats.join(", "))}`);
   if (m.license.note) meta.push(`<b>${t("licence")}</b>: ${esc(m.license.note)}`);
@@ -204,7 +223,7 @@ function renderTable() {
     const c = catOf(m);
     const main = `<tr class="model" data-id="${m.id}">
       <td><input type="checkbox" data-pick="${m.id}" ${state.picked.includes(m.id) ? "checked" : ""} aria-label="${t("compareCol")} ${esc(m.name)}"></td>
-      <td><div class="name">${esc(m.name)}</div><div class="muted">${c.icon} ${esc(c.subtasks[m.subtask][L])}${m.org ? " · " + esc(m.org) : ""}</div></td>
+      <td><div class="name">${esc(m.name)}${badges(m)}</div><div class="muted">${c.icon} ${esc(c.subtasks[m.subtask][L])}${m.org ? " · " + esc(m.org) : ""}</div></td>
       ${DATA.tiers.map(x => `<td class="t">${LEVEL[m.runs_on[x.id]]}</td>`).join("")}
       <td>${esc(size(m))}</td><td>${esc(headline(m))}</td>
       <td class="${m.license.class !== "permissive" ? "lic-flag" : ""}">${esc(licence(m))}</td>
@@ -224,6 +243,7 @@ function renderCompare() {
     [t("category"), m => `${catOf(m).icon} ${esc(catOf(m).name[L])}`],
     [t("type"), m => esc(catOf(m).subtasks[m.subtask][L])],
     [t("runsOn"), m => DATA.tiers.map(x => `${x.icon}${LEVEL[m.runs_on[x.id]]}`).join(" ")],
+    [t("builtin"), m => m.builtin ? esc(builtinText(m)) : "—"],
     [t("size"), m => esc(size(m))],
     [t("result"), m => esc(headline(m))],
     [t("speed"), m => esc((m.speed || []).map(s => `${s.device}: ${s.value}`).join("; ") || "—")],
@@ -245,6 +265,7 @@ function bind() {
   };
   $("#tier").onchange = e => { state.tier = e.target.value; renderTable(); };
   $("#status").onchange = e => { state.status = e.target.value; renderTable(); };
+  $("#platform").onchange = e => { state.platform = e.target.value; renderTable(); };
   $("#permissive").onchange = e => { state.permissive = e.target.checked; renderTable(); };
   $("#q").oninput = e => { state.q = e.target.value; renderTable(); };
   $("#clear").onclick = () => { state.picked = []; renderTable(); };

@@ -34,7 +34,7 @@
 | 🎵 إزالة الموسيقى | [HT-Demucs v4](categories/01-music-removal/README.ar.md#htdemucs), [Spleeter 2-stem (also 4- and 5-stem)](categories/01-music-removal/README.ar.md#spleeter-2stems) | [Spleeter 2-stem (also 4- and 5-stem)](categories/01-music-removal/README.ar.md#spleeter-2stems) | [HT-Demucs v4](categories/01-music-removal/README.ar.md#htdemucs) | [HT-Demucs v4](categories/01-music-removal/README.ar.md#htdemucs), [Mel-Band RoFormer (Kim vocals)](categories/01-music-removal/README.ar.md#mel-band-roformer-kim) | [Bandit v2 (DnR v3, multilingual)](categories/01-music-removal/README.ar.md#bandit-v2), [Mel-Band RoFormer (Kim vocals)](categories/01-music-removal/README.ar.md#mel-band-roformer-kim) |
 | 🔎 كشف الموسيقى | [CED-Tiny](categories/02-music-detection/README.ar.md#ced-tiny), [YAMNet](categories/02-music-detection/README.ar.md#yamnet) | [CED-Tiny](categories/02-music-detection/README.ar.md#ced-tiny), [YAMNet](categories/02-music-detection/README.ar.md#yamnet) | [EfficientAT mn10](categories/02-music-detection/README.ar.md#efficientat-mn10), [PANNs CNN14](categories/02-music-detection/README.ar.md#panns-cnn14) | [CED-Base](categories/02-music-detection/README.ar.md#ced-base) | [CED-Base](categories/02-music-detection/README.ar.md#ced-base), [Whisper-AT](categories/02-music-detection/README.ar.md#whisper-at) |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [InsightFace genderage (buffalo_l)](categories/03-gender-recognition/README.ar.md#insightface-genderage), [PaddleClas PULC person_attribute (PP-LCNet)](categories/03-gender-recognition/README.ar.md#pulc-person-attribute) | [Sitr MobileNetV3-Large 128 (distilled face gender)](categories/03-gender-recognition/README.ar.md#sitr-mnv3l-128) | [PaddleClas PULC person_attribute (PP-LCNet)](categories/03-gender-recognition/README.ar.md#pulc-person-attribute), [Sitr MobileNetV3-Large 128 (distilled face gender)](categories/03-gender-recognition/README.ar.md#sitr-mnv3l-128) | [FairFace gender ViT-B/16 (dima806)](categories/03-gender-recognition/README.ar.md#fairface-vit-dima806), [SigLIP2 zero-shot on body crops (base-patch16-256)](categories/03-gender-recognition/README.ar.md#siglip2-zero-shot) | [MiVOLO v2 (face + body)](categories/03-gender-recognition/README.ar.md#mivolo-v2), [SigLIP2 zero-shot on body crops (base-patch16-256)](categories/03-gender-recognition/README.ar.md#siglip2-zero-shot) |
-| 🙂 كشف الوجوه (لحجبها) | [Apple Vision face detection](categories/04-face-detection/README.ar.md#apple-vision-face), [Google ML Kit Face Detection](categories/04-face-detection/README.ar.md#mlkit-face) | [YuNet 2023mar (OpenCV Zoo)](categories/04-face-detection/README.ar.md#yunet) | [YuNet 2023mar (OpenCV Zoo)](categories/04-face-detection/README.ar.md#yunet) | [Apple Vision face detection](categories/04-face-detection/README.ar.md#apple-vision-face), [SCRFD-10G (InsightFace det_10g)](categories/04-face-detection/README.ar.md#scrfd-10g) | [SCRFD-10G (InsightFace det_10g)](categories/04-face-detection/README.ar.md#scrfd-10g) |
+| 🙂 كشف الوجوه (لحجبها) | [Apple Vision face detection](categories/04-face-detection/README.ar.md#apple-vision-face) 🍎, [Google ML Kit Face Detection](categories/04-face-detection/README.ar.md#mlkit-face) 🤖🍎 | [YuNet 2023mar (OpenCV Zoo)](categories/04-face-detection/README.ar.md#yunet) | [YuNet 2023mar (OpenCV Zoo)](categories/04-face-detection/README.ar.md#yunet) | [Apple Vision face detection](categories/04-face-detection/README.ar.md#apple-vision-face) 🍎, [SCRFD-10G (InsightFace det_10g)](categories/04-face-detection/README.ar.md#scrfd-10g) | [SCRFD-10G (InsightFace det_10g)](categories/04-face-detection/README.ar.md#scrfd-10g) |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLO11n-seg (Ultralytics)](categories/05-person-segmentation/README.ar.md#yolo11n-seg), [YOLOX-Nano](categories/05-person-segmentation/README.ar.md#yolox-nano) | [YOLOX-Nano](categories/05-person-segmentation/README.ar.md#yolox-nano) | [YOLOX-S](categories/05-person-segmentation/README.ar.md#yolox-s) | [D-FINE-S](categories/05-person-segmentation/README.ar.md#d-fine-s), [YOLOX-S](categories/05-person-segmentation/README.ar.md#yolox-s) | [Faster R-CNN ResNet-50 FPN v2 (torchvision)](categories/05-person-segmentation/README.ar.md#faster-rcnn-r50-fpn-v2), [SAM 3 / SAM 3.1](categories/05-person-segmentation/README.ar.md#sam3) |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [ByteTrack](categories/06-tracking/README.ar.md#bytetrack) | [ByteTrack](categories/06-tracking/README.ar.md#bytetrack) | [ByteTrack](categories/06-tracking/README.ar.md#bytetrack), [roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)](categories/06-tracking/README.ar.md#roboflow-trackers) | [roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)](categories/06-tracking/README.ar.md#roboflow-trackers), [SAM 2.1 video propagation](categories/06-tracking/README.ar.md#sam2-video-predictor) | [roboflow/trackers (SORT, ByteTrack, OC-SORT, C-BIoU, BoT-SORT, McByte)](categories/06-tracking/README.ar.md#roboflow-trackers), [SAM 2.1 video propagation](categories/06-tracking/README.ar.md#sam2-video-predictor) |
 | 🚫 كشف المشاهد غير المحتشمة | [GantMan nsfw_model MobileNetV2 1.4-224](categories/07-nsfw/README.ar.md#gantman-mobilenetv2) | [GantMan nsfw_model MobileNetV2 1.4-224](categories/07-nsfw/README.ar.md#gantman-mobilenetv2), [NSFWJS](categories/07-nsfw/README.ar.md#nsfwjs) | [GantMan nsfw_model MobileNetV2 1.4-224](categories/07-nsfw/README.ar.md#gantman-mobilenetv2) | [Freepik nsfw_image_detector (EVA02-B)](categories/07-nsfw/README.ar.md#freepik-nsfw-eva02) | [Freepik nsfw_image_detector (EVA02-B)](categories/07-nsfw/README.ar.md#freepik-nsfw-eva02), [ShieldGemma 2 (4B)](categories/07-nsfw/README.ar.md#shieldgemma-2) |
@@ -43,6 +43,9 @@
 
 لست متأكدًا من العمود الذي يخصك؟ انظر [فئات الأجهزة](docs/device-tiers.ar.md). ولدليل خطوة بخطوة اقرأ
 [كيف تختار](docs/choosing.ar.md).
+
+تبني لمنصة واحدة؟ في 🍎 Apple و🤖 أندرويد و🧭 المتصفح و🪟 ويندوز نماذج مدمجة لا تحتاج إلى تنزيل: انظر
+[النماذج المدمجة في كل منصة](docs/built-in.ar.md).
 
 ## الفئات
 
@@ -53,14 +56,14 @@
 | الفئة | النماذج | 📱 | 🌐 | 💻 | 🎮 | ☁️ |
 |---|---|---|---|---|---|---|
 | 🎵 [إزالة الموسيقى](categories/01-music-removal/README.ar.md) | 43 | 5 | 5 | 15 | 37 | 39 |
-| 🔎 [كشف الموسيقى](categories/02-music-detection/README.ar.md) | 30 | 6 | 6 | 18 | 30 | 29 |
-| 🚻 [التعرف على الذكر والأنثى (صورة)](categories/03-gender-recognition/README.ar.md) | 48 | 11 | 11 | 18 | 42 | 45 |
+| 🔎 [كشف الموسيقى](categories/02-music-detection/README.ar.md) | 31 | 6 | 6 | 18 | 30 | 29 |
+| 🚻 [التعرف على الذكر والأنثى (صورة)](categories/03-gender-recognition/README.ar.md) | 52 | 11 | 11 | 18 | 42 | 45 |
 | 🙂 [كشف الوجوه (لحجبها)](categories/04-face-detection/README.ar.md) | 37 | 21 | 14 | 22 | 30 | 28 |
-| 🧍 [كشف الأشخاص وتقطيعهم (لحجب الجسم)](categories/05-person-segmentation/README.ar.md) | 53 | 22 | 18 | 26 | 49 | 47 |
-| 🎯 [التتبع (ثبات التغطية في الفيديو)](categories/06-tracking/README.ar.md) | 15 | 7 | 5 | 8 | 14 | 13 |
-| 🚫 [كشف المشاهد غير المحتشمة](categories/07-nsfw/README.ar.md) | 33 | 3 | 6 | 18 | 28 | 31 |
-| 🗣️ [جنس الصوت](categories/08-voice-gender/README.ar.md) | 13 | 3 | 3 | 11 | 13 | 13 |
-| **المجموع** | **272** | | | | | |
+| 🧍 [كشف الأشخاص وتقطيعهم (لحجب الجسم)](categories/05-person-segmentation/README.ar.md) | 59 | 24 | 18 | 26 | 50 | 47 |
+| 🎯 [التتبع (ثبات التغطية في الفيديو)](categories/06-tracking/README.ar.md) | 16 | 7 | 5 | 8 | 14 | 13 |
+| 🚫 [كشف المشاهد غير المحتشمة](categories/07-nsfw/README.ar.md) | 40 | 5 | 6 | 18 | 29 | 31 |
+| 🗣️ [جنس الصوت](categories/08-voice-gender/README.ar.md) | 14 | 3 | 3 | 11 | 13 | 13 |
+| **المجموع** | **292** | | | | | |
 <!-- END GENERATED: overview -->
 
 ## كيف تترابط الأجزاء
@@ -109,7 +112,7 @@ flowchart RL
 ```
 categories/   مجلد لكل مهمة: README بالإنجليزية وREADME.ar.md بالعربية، مع جداول المقارنة
 data/models/  ملف YAML لكل نموذج: المصدر الوحيد لكل الجداول
-docs/         كيف تختار، فئات الأجهزة، التراخيص، المصطلحات، قائمة الاختبار
+docs/         كيف تختار، فئات الأجهزة، النماذج المدمجة في كل منصة، التراخيص، المصطلحات، قائمة الاختبار
 bench/        أداة القياس (جاهزة ولم تُشغَّل بعد)، وخطط الاختبار، وبيانات التقييم
 site/         الجدول التفاعلي (GitHub Pages)
 scripts/      build.py: يتحقق من data/ ويعيد توليد كل الجداول

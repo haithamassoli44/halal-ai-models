@@ -2,6 +2,10 @@ id: mlkit-selfie-segmentation
 name: ML Kit Selfie Segmentation
 category: person-segmentation
 subtask: platform-api
+builtin:
+  platforms: [android, apple]
+  delivery: sdk
+  requires: "Android 5+ or iOS"
 org: Google
 year: 2021
 links:

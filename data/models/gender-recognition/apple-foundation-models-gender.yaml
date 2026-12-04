@@ -1,0 +1,43 @@
+id: apple-foundation-models-gender
+name: Apple Foundation Models image input (gender question)
+category: gender-recognition
+subtask: vlm
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later)"
+org: Apple
+year: 2026
+links:
+  docs: https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting
+  web: https://developer.apple.com/apple-intelligence/acceptable-use-requirements-for-the-foundation-models-framework/
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Apple's acceptable-use requirements forbid classifying individuals from biometric data to infer sensitive attributes."
+size:
+  file_mb: 0
+  note: "Built into the OS. The system downloads the on-device model with Apple Intelligence: AFM 3 Core (3B) or, on newer devices, AFM 3 Core Advanced (20B sparse). The app ships nothing."
+input: "person crop as an Attachment (CGImage, CIImage, CVPixelBuffer or image URL) plus a text prompt"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: "no"
+  gpu: ok
+  server: "no"
+quality: []
+speed: []
+used_in:
+  - project: Naqi (Apple)
+    role: rejected
+    link: https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md
+status: candidate
+test_priority: low
+summary:
+  en: "The Apple Intelligence language model reads images from iOS 27, so technically you can show it a person crop and ask 'man or woman?' with a @Generable enum, with nothing to download. Apple's usage rules are the problem, not the API: read them before you build on it."
+  ar: "يقرأ نموذج اللغة في Apple Intelligence الصور منذ iOS 27، فيمكن تقنيًا أن تعرض عليه صورة شخص مقصوصة وتسأله «رجل أم امرأة؟» عبر تعداد @Generable، دون أي تنزيل. المشكلة في قواعد الاستخدام عند Apple لا في الواجهة نفسها، فاقرأها قبل أن تبني عليه."
+caveats:
+  en: "Apple's acceptable-use requirements forbid using the framework to classify individuals based on biometric data to infer sensitive attributes, and Naqi's Apple plan excluded it for gender for that reason; check with App Review before shipping. Apart from that: Apple Intelligence devices only, after the model download, region and language limits, no published accuracy or latency, and the model may refuse or hedge on questions about a person. It changes with every OS update."
+  ar: "تمنع قواعد الاستخدام المقبول عند Apple استعمال الإطار لتصنيف الأفراد من بياناتهم الحيوية لاستنتاج سمات حساسة، ولهذا السبب استبعدته خطة Naqi لأجهزة Apple من مهمة تحديد الجنس؛ فتحقّق مع مراجعة App Store قبل النشر. وفوق ذلك: يعمل على أجهزة Apple Intelligence وحدها بعد تنزيل النموذج، مع قيود المنطقة واللغة، ولا دقة ولا زمن منشورين، وقد يرفض النموذج الأسئلة عن الأشخاص أو يتهرب منها. ويتغير مع كل تحديث للنظام."

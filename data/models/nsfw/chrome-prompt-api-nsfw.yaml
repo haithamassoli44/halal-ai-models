@@ -1,0 +1,40 @@
+id: chrome-prompt-api-nsfw
+name: Chrome Prompt API as a modesty check (Gemini Nano)
+category: nsfw
+subtask: vlm-guard
+builtin:
+  platforms: [web]
+  delivery: browser
+  requires: "Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk"
+org: Google
+year: 2025
+links:
+  docs: https://developer.chrome.com/docs/ai/prompt-api
+  demo: https://chrome.dev/web-ai-demos/canvas-image-prompt/
+  code: https://github.com/webmachinelearning/prompt-api
+license:
+  code: Browser API (W3C WebML CG draft)
+  weights: Proprietary (Gemini Nano, not downloadable)
+  class: proprietary
+  note: "The model is downloaded by Chrome on first use and shared across sites."
+size:
+  file_mb: 0
+  note: "Nothing to ship; Chrome downloads Gemini Nano once."
+input: "Text plus images, including the current frame of a <video> element"
+formats: [api]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: ok
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: medium
+summary:
+  en: "The built-in Gemini Nano in desktop Chrome, prompted with your own modesty rubric and a JSON schema (responseConstraint). A natural fit for a filtering extension: no model to bundle, and it can read frames straight from <video> elements on the page."
+  ar: "نموذج Gemini Nano المدمج في Chrome لسطح المكتب، مع معيار احتشام تكتبه أنت ومخطط JSON للإجابة (responseConstraint). مناسب جدًا لإضافة ترشيح: لا نموذج لتضمينه، ويستطيع قراءة الإطارات مباشرة من عناصر <video> في الصفحة."
+caveats:
+  en: "Desktop Chrome only, with a high hardware bar and a multi-GB first download. Too slow for every frame: use it on sampled or already-flagged frames. The model's safety tuning may refuse explicit images rather than label them, so treat a refusal as 'cover'. No published accuracy on modesty or nudity."
+  ar: "في Chrome لسطح المكتب فقط، بمتطلبات عتاد عالية وتنزيل أول بعدة غيغابايتات. أبطأ من أن يعمل على كل إطار: استخدمه على عينات من الإطارات أو على إطارات أشارت إليها أداة أخرى. وقد يرفض النموذج بسبب ضبط الأمان الصور الصريحة بدل تصنيفها، فاعتبر الرفض إشارة إلى التغطية. لا دقة منشورة للاحتشام أو العري."

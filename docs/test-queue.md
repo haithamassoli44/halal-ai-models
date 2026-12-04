@@ -47,8 +47,8 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🚻 Gender recognition (image) | [CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)](../categories/03-gender-recognition/README.md#openclip-zero-shot) | ⚪ Candidate | 🟡 | 🟡 | 🟡 | ✅ | ✅ | MIT |
 | 🚻 Gender recognition (image) | [Meta Perception Encoder (PE-Core) + linear probe](../categories/03-gender-recognition/README.md#pe-core-linear-probe) | ⚪ Candidate | ❔ | ❔ | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🚻 Gender recognition (image) | [MiVOLO v2 (face + body)](../categories/03-gender-recognition/README.md#mivolo-v2) | 🔴 Rejected | ❌ | ❌ | 🟡 | 🟡 | ✅ | Apache-2.0 / CC BY-NC 4.0 ⛔ |
-| 🙂 Face detection (for face blurring) | [Apple Vision face detection](../categories/04-face-detection/README.md#apple-vision-face) | 🟢 Shipped | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple OS API 🔒 |
-| 🙂 Face detection (for face blurring) | [Google ML Kit Face Detection](../categories/04-face-detection/README.md#mlkit-face) | 🟢 Shipped | ✅ | ❌ | ❌ | ❌ | ❌ | Proprietary (Google APIs ToS) 🔒 |
+| 🙂 Face detection (for face blurring) | [Apple Vision face detection](../categories/04-face-detection/README.md#apple-vision-face) 🍎 | 🟢 Shipped | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple OS API 🔒 |
+| 🙂 Face detection (for face blurring) | [Google ML Kit Face Detection](../categories/04-face-detection/README.md#mlkit-face) 🤖🍎 | 🟢 Shipped | ✅ | ❌ | ❌ | ❌ | ❌ | Proprietary (Google APIs ToS) 🔒 |
 | 🙂 Face detection (for face blurring) | [YuNet 2023mar (OpenCV Zoo)](../categories/04-face-detection/README.md#yunet) | 🟢 Shipped | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🙂 Face detection (for face blurring) | [BlazeFace full-range (and sparse)](../categories/04-face-detection/README.md#blazeface-full-range) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🙂 Face detection (for face blurring) | [CenterFace](../categories/04-face-detection/README.md#centerface) | ⚪ Candidate | ✅ | 🟡 | ✅ | ✅ | ✅ | MIT |
@@ -84,12 +84,12 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🗣️ Voice gender | [inaSpeechSegmenter (speech / music / noise + female / male)](../categories/08-voice-gender/README.md#ina-speech-segmenter-gender) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT |
 | 🗣️ Voice gender | [Speaker Gender (EmpirioLabs, XLS-R 300M)](../categories/08-voice-gender/README.md#empiriolabs-speaker-gender) | ⚪ Candidate | ❌ | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
 
-### Priority: Medium (89)
+### Priority: Medium (96)
 
 | Category | Model | Status | 📱 | 🌐 | 💻 | 🎮 | ☁️ | Licence |
 |---|---|---|---|---|---|---|---|---|
 | 🎵 Music removal | [Spleeter 2-stem (also 4- and 5-stem)](../categories/01-music-removal/README.md#spleeter-2stems) | 🟢 Shipped | ✅ | ✅ | ✅ | ✅ | ✅ | MIT / MIT (released with the MIT repo) |
-| 🎵 Music removal | [Apple AUAudioMix (system audio unit)](../categories/01-music-removal/README.md#apple-auaudiomix) | ⚪ Candidate | 🟡 | ❌ | 🟡 | 🟡 | ❌ | proprietary OS API / proprietary, built into the OS 🔒 |
+| 🎵 Music removal | [Apple AUAudioMix (system audio unit)](../categories/01-music-removal/README.md#apple-auaudiomix) 🍎 | ⚪ Candidate | 🟡 | ❌ | 🟡 | 🟡 | ❌ | proprietary OS API / proprietary, built into the OS 🔒 |
 | 🎵 Music removal | [DeepFilterNet 2 / 3](../categories/01-music-removal/README.md#deepfilternet) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | MIT OR Apache-2.0 |
 | 🎵 Music removal | [Musicless website model (band-split GRU)](../categories/01-music-removal/README.md#musicless-website-model) | 🟢 Shipped | 🟡 | ✅ | ✅ | ✅ | ✅ | MIT (website) / not stated ❓ |
 | 🎵 Music removal | [UVR MDX-Net Kim Vocal 2 (and Kim Vocal 1)](../categories/01-music-removal/README.md#uvr-mdx-net-kim-vocal-2) | 🔴 Rejected | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT (UVR GUI) / none stated ❓ |
@@ -103,7 +103,7 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🎵 Music removal | [SCNet large / XL / XL IHF](../categories/01-music-removal/README.md#scnet-xl) | ⚪ Candidate | ❌ | ❔ | 🟡 | ✅ | ✅ | MIT / none stated ❓ |
 | 🎵 Music removal | [HT-Demucs v4 fine-tuned (htdemucs_ft)](../categories/01-music-removal/README.md#htdemucs-ft) | 🔴 Rejected | ❌ | 🟡 | 🟡 | ✅ | ✅ | MIT / research only (maintainer statement) ⛔ |
 | 🎵 Music removal | [SAM Audio (small / base / large)](../categories/01-music-removal/README.md#sam-audio) | ⚪ Candidate | ❌ | ❌ | ❌ | 🟡 | ✅ | SAM License / SAM License (gated) 📜 |
-| 🔎 Music detection | [Apple SoundAnalysis built-in classifier](../categories/02-music-detection/README.md#apple-soundanalysis) | ⚪ Candidate | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK terms 🔒 |
+| 🔎 Music detection | [Apple SoundAnalysis built-in classifier](../categories/02-music-detection/README.md#apple-soundanalysis) 🍎 | ⚪ Candidate | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK terms 🔒 |
 | 🔎 Music detection | [Silero VAD](../categories/02-music-detection/README.md#silero-vad) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🔎 Music detection | [CED-Mini / CED-Small](../categories/02-music-detection/README.md#ced-mini) | ⚪ Candidate | 🟡 | ✅ | ✅ | ✅ | ✅ | GPL-3.0 / Apache-2.0 |
 | 🔎 Music detection | [inaVAMOS](../categories/02-music-detection/README.md#inavamos) | 🔴 Rejected | ❌ | ❌ | ✅ | ✅ | ✅ | Pantagruel Research-only License ⛔ |
@@ -111,7 +111,9 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🔎 Music detection | [MTUCI MusicDetection (WavLM)](../categories/02-music-detection/README.md#mtuci-music-detection) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | CC-BY-NC-4.0 ⛔ |
 | 🔎 Music detection | [Whisper-AT](../categories/02-music-detection/README.md#whisper-at) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | BSD-2-Clause |
 | 🚻 Gender recognition (image) | [face-gender-lcnet-050 (kunkunlin1221)](../categories/03-gender-recognition/README.md#face-gender-lcnet-050) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
+| 🚻 Gender recognition (image) | [ML Kit GenAI Prompt API (Gemini Nano on AICore)](../categories/03-gender-recognition/README.md#mlkit-genai-prompt) 🤖 | ⚪ Candidate | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 |
 | 🚻 Gender recognition (image) | [MobileCLIP / MobileCLIP2 zero-shot (S0)](../categories/03-gender-recognition/README.md#mobileclip-zero-shot) | 🔴 Rejected | ✅ | ✅ | ✅ | ✅ | ✅ | Apple custom licence (repo LICENSE) / Apple AMLR (research use) ⛔ |
+| 🚻 Gender recognition (image) | [Chrome Prompt API with image input (Gemini Nano)](../categories/03-gender-recognition/README.md#chrome-prompt-api) 🧭 | ⚪ Candidate | ❌ | 🟡 | 🟡 | 🟡 | ❌ | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 |
 | 🚻 Gender recognition (image) | [face-api.js age_gender_model](../categories/03-gender-recognition/README.md#face-api-js-age-gender) | ⚪ Candidate | 🟡 | ✅ | ✅ | ✅ | ✅ | MIT / MIT (bundled) |
 | 🚻 Gender recognition (image) | [Human (vladmandic) face description models](../categories/03-gender-recognition/README.md#human-js-gender) | 🔴 Rejected | 🟡 | ✅ | ✅ | ✅ | ✅ | MIT / inherited from each original model ❓ |
 | 🚻 Gender recognition (image) | [FairFace ResNet-34 (official)](../categories/03-gender-recognition/README.md#fairface-resnet34) | 🔴 Rejected | 🟡 | 🟡 | ✅ | ✅ | ✅ | none stated ❓ |
@@ -135,8 +137,8 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🙂 Face detection (for face blurring) | [DamoFD (0.5G / 2.5G / 10G / 34G)](../categories/04-face-detection/README.md#damofd) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🙂 Face detection (for face blurring) | [RetinaFace ResNet-50](../categories/04-face-detection/README.md#retinaface-r50) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | MIT |
 | 🙂 Face detection (for face blurring) | [YOLO Face+Person Detector (YOLOv8x)](../categories/04-face-detection/README.md#yolo-face-person) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | AGPL-3.0 ⚠️ |
-| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](../categories/05-person-segmentation/README.md#apple-vision-human-rectangles) | 🔵 Measured | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
-| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](../categories/05-person-segmentation/README.md#apple-vision-person-segmentation) | 🔵 Measured | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](../categories/05-person-segmentation/README.md#apple-vision-human-rectangles) 🍎 | 🔵 Measured | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](../categories/05-person-segmentation/README.md#apple-vision-person-segmentation) 🍎 | 🔵 Measured | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLO11n / s / m detect (Ultralytics)](../categories/05-person-segmentation/README.md#yolo11n) | 🔵 Measured | ✅ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLO26n / s / m detect (Ultralytics)](../categories/05-person-segmentation/README.md#yolo26n) | 🔵 Measured | ✅ | ✅ | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLO26n / s / m-seg (Ultralytics)](../categories/05-person-segmentation/README.md#yolo26n-seg) | 🔵 Measured | ✅ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
@@ -154,15 +156,20 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🧍 Person detection & segmentation (for body blurring) | [RT-DETRv4 S / M / L / X](../categories/05-person-segmentation/README.md#rt-detrv4) | ⚪ Candidate | 🟡 | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLO-World v2.1 S / M / L / X](../categories/05-person-segmentation/README.md#yolo-world) | ⚪ Candidate | 🟡 | 🟡 | 🟡 | ✅ | ✅ | GPL-3.0 ⚠️ |
 | 🧍 Person detection & segmentation (for body blurring) | [SAM 3 / SAM 3.1](../categories/05-person-segmentation/README.md#sam3) | ⚪ Candidate | ❌ | ❌ | ❌ | 🟡 | ✅ | SAM License / SAM License (gated) 📜 |
-| 🎯 Tracking (keep covers stable in video) | [ML Kit face tracking IDs (enableTracking)](../categories/06-tracking/README.md#mlkit-face-tracking) | 🟢 Shipped | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
+| 🎯 Tracking (keep covers stable in video) | [ML Kit face tracking IDs (enableTracking)](../categories/06-tracking/README.md#mlkit-face-tracking) 🤖🍎 | 🟢 Shipped | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
 | 🎯 Tracking (keep covers stable in video) | [Naqi IoU tracker with hold and track-level gender vote](../categories/06-tracking/README.md#naqi-iou-tracker) | 🟢 Shipped | ✅ | ✅ | ✅ | ✅ | ✅ | GPL-3.0 (core, Android); Naqi Personal Non-Commercial (Apple app) ⛔ |
 | 🎯 Tracking (keep covers stable in video) | [OC-SORT (and Deep OC-SORT)](../categories/06-tracking/README.md#oc-sort) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🎯 Tracking (keep covers stable in video) | [BoT-SORT (optional Re-ID)](../categories/06-tracking/README.md#bot-sort) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT / varies (Re-ID model) |
 | 🎯 Tracking (keep covers stable in video) | [EfficientTAM](../categories/06-tracking/README.md#efficienttam) | ⚪ Candidate | 🟡 | ❔ | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🚫 Immodest / NSFW scene detection | [NudeNet v3 detector (320n)](../categories/07-nsfw/README.md#nudenet-v3) | 🔵 Measured | ✅ | ✅ | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
+| 🚫 Immodest / NSFW scene detection | [Apple Foundation Models image input (modesty check)](../categories/07-nsfw/README.md#apple-foundation-models-modesty) 🍎 | ⚪ Candidate | 🟡 | ❌ | ❌ | 🟡 | ❌ | Apple SDK 🔒 |
+| 🚫 Immodest / NSFW scene detection | [Apple Vision image classifier (ClassifyImageRequest)](../categories/07-nsfw/README.md#apple-vision-classify-image) 🍎 | ⚪ Candidate | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🚫 Immodest / NSFW scene detection | [ML Kit GenAI Prompt API as a modesty check (Gemini Nano)](../categories/07-nsfw/README.md#mlkit-genai-prompt-nsfw) 🤖 | ⚪ Candidate | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 |
+| 🚫 Immodest / NSFW scene detection | [Chrome Prompt API as a modesty check (Gemini Nano)](../categories/07-nsfw/README.md#chrome-prompt-api-nsfw) 🧭 | ⚪ Candidate | ❌ | 🟡 | 🟡 | 🟡 | ❌ | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 |
 | 🚫 Immodest / NSFW scene detection | [NSFWJS](../categories/07-nsfw/README.md#nsfwjs) | ⚪ Candidate | 🟡 | ✅ | ✅ | ✅ | 🟡 | MIT |
 | 🚫 Immodest / NSFW scene detection | [SegFormer-B0 clothes (mattmdjaga)](../categories/07-nsfw/README.md#segformer-b0-clothes) | ⚪ Candidate | 🟡 | ✅ | ✅ | ✅ | ✅ | Apache-2.0 / MIT (card) ❓ |
 | 🚫 Immodest / NSFW scene detection | [Falconsai nsfw_image_detection (ViT-B/16)](../categories/07-nsfw/README.md#falconsai-nsfw-vit) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
+| 🚫 Immodest / NSFW scene detection | [Windows AI Image Description (ImageDescriptionGenerator)](../categories/07-nsfw/README.md#windows-image-description) 🪟 | ⚪ Candidate | ❌ | ❌ | 🟡 | ❌ | ❌ | Windows App SDK / Windows OS component 🔒 |
 | 🚫 Immodest / NSFW scene detection | [YOLO26s NSFW body-region detector (Pakaho-q1)](../categories/07-nsfw/README.md#pakaho-yolo26s-nsfw) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🚫 Immodest / NSFW scene detection | [NudeNet v3 detector (640m)](../categories/07-nsfw/README.md#nudenet-v3-640m) | 🔵 Measured | 🟡 | 🟡 | 🟡 | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🚫 Immodest / NSFW scene detection | [LAION CLIP-based NSFW Detector](../categories/07-nsfw/README.md#laion-clip-nsfw) | ⚪ Candidate | ❌ | 🟡 | 🟡 | ✅ | ✅ | MIT |
@@ -178,12 +185,12 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🗣️ Voice gender | [wav2vec2-large-robust age & gender, 6 layers (audEERING)](../categories/08-voice-gender/README.md#audeering-w2v2-age-gender-6) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT / CC-BY-NC-SA-4.0 ⛔ |
 | 🗣️ Voice gender | [wav2vec2-large-robust age & gender, 24 layers (audEERING)](../categories/08-voice-gender/README.md#audeering-w2v2-age-gender-24) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | MIT / CC-BY-NC-SA-4.0 ⛔ |
 
-### Priority: Low (120)
+### Priority: Low (133)
 
 | Category | Model | Status | 📱 | 🌐 | 💻 | 🎮 | ☁️ | Licence |
 |---|---|---|---|---|---|---|---|---|
 | 🎵 Music removal | [RNNoise](../categories/01-music-removal/README.md#rnnoise) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | BSD-3-Clause |
-| 🎵 Music removal | [Apple AUSoundIsolation (Voice Isolation)](../categories/01-music-removal/README.md#apple-ausoundisolation) | 🔴 Rejected | ✅ | ❌ | ✅ | ✅ | ❌ | proprietary OS API / proprietary, built into the OS 🔒 |
+| 🎵 Music removal | [Apple AUSoundIsolation (Voice Isolation)](../categories/01-music-removal/README.md#apple-ausoundisolation) 🍎 | 🔴 Rejected | ✅ | ❌ | ✅ | ✅ | ❌ | proprietary OS API / proprietary, built into the OS 🔒 |
 | 🎵 Music removal | [GTCRN](../categories/01-music-removal/README.md#gtcrn) | 🔴 Rejected | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🎵 Music removal | [HT-Demucs v4 six-stem (htdemucs_6s)](../categories/01-music-removal/README.md#htdemucs-6s) | ⚪ Candidate | ❔ | 🟡 | ✅ | ✅ | ✅ | MIT / research only (maintainer statement) ⛔ |
 | 🎵 Music removal | [Open-Unmix umxhq / umx](../categories/01-music-removal/README.md#open-unmix-umxhq) | ⚪ Candidate | ❔ | 🟡 | ✅ | ✅ | ✅ | MIT / none stated ❓ |
@@ -205,6 +212,7 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🎵 Music removal | [HS-TasNet (real-time, low latency)](../categories/01-music-removal/README.md#hs-tasnet) | ⚪ Candidate | ❔ | ❔ | ❔ | ❔ | ❔ | MIT (community implementation) / none released ❓ |
 | 🔎 Music detection | [TEN VAD](../categories/02-music-detection/README.md#ten-vad) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 with Agora conditions 📜 |
 | 🔎 Music detection | [WebRTC VAD](../categories/02-music-detection/README.md#webrtc-vad) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | BSD-3-Clause |
+| 🔎 Music detection | [Chrome Prompt API with audio input (Gemini Nano)](../categories/02-music-detection/README.md#chrome-prompt-api-audio) 🧭 | ⚪ Candidate | ❌ | 🟡 | ❌ | 🟡 | ❌ | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 |
 | 🔎 Music detection | [Essentia models (voice/instrumental and others)](../categories/02-music-detection/README.md#essentia-models) | ⚪ Candidate | ❔ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 / CC-BY-NC-SA-4.0 ⛔ |
 | 🔎 Music detection | [Opus encoder speech/music classifier](../categories/02-music-detection/README.md#opus-speech-music) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | BSD-3-Clause |
 | 🔎 Music detection | [PANNs MobileNetV1 / V2](../categories/02-music-detection/README.md#panns-mobilenet) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT / CC-BY-4.0 |
@@ -215,6 +223,8 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🔎 Music detection | [HTS-AT](../categories/02-music-detection/README.md#hts-at) | ⚪ Candidate | ❌ | ❔ | 🟡 | ✅ | ✅ | MIT / not stated ❓ |
 | 🔎 Music detection | [MS-CLAP (Microsoft CLAP)](../categories/02-music-detection/README.md#ms-clap) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | MIT / MS-PL ⚠️ |
 | 🔎 Music detection | [PaSST](../categories/02-music-detection/README.md#passt) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | Apache-2.0 |
+| 🚻 Gender recognition (image) | [Apple Foundation Models image input (gender question)](../categories/03-gender-recognition/README.md#apple-foundation-models-gender) 🍎 | ⚪ Candidate | 🟡 | ❌ | ❌ | 🟡 | ❌ | Apple SDK 🔒 |
+| 🚻 Gender recognition (image) | [ML Kit GenAI Image Description API](../categories/03-gender-recognition/README.md#mlkit-genai-image-description) 🤖 | ⚪ Candidate | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit GenAI terms / Proprietary (Gemini Nano + task LoRA) 🔒 |
 | 🚻 Gender recognition (image) | [crangana/trained-gender (ResNet-50, FairFace)](../categories/03-gender-recognition/README.md#crangana-trained-gender) | 🔴 Rejected | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🚻 Gender recognition (image) | [OpenVINO age-gender-recognition-retail-0013](../categories/03-gender-recognition/README.md#openvino-age-gender-retail-0013) | 🔴 Rejected | ✅ | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🚻 Gender recognition (image) | [Sitr EdgeNeXt-XXS 160 (distilled face gender)](../categories/03-gender-recognition/README.md#sitr-edgenext-xxs-160) | 🔴 Rejected | ✅ | ✅ | ✅ | ✅ | ✅ | GPL-3.0 ⚠️ |
@@ -245,12 +255,12 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🙂 Face detection (for face blurring) | [lbpcascade_animeface](../categories/04-face-detection/README.md#lbpcascade-animeface) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | no licence file ❓ |
 | 🙂 Face detection (for face blurring) | [libfacedetection (CNN, C++)](../categories/04-face-detection/README.md#libfacedetection) | ⚪ Candidate | ✅ | 🟡 | ✅ | ✅ | ✅ | BSD-3-Clause |
 | 🙂 Face detection (for face blurring) | [OpenCV Haar cascade (frontal face)](../categories/04-face-detection/README.md#opencv-haar-face) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 / Intel BSD-style licence |
-| 🙂 Face detection (for face blurring) | [Shape Detection API FaceDetector (browser)](../categories/04-face-detection/README.md#shape-detection-face) | ⚪ Candidate | 🟡 | 🟡 | ❌ | ❌ | ❌ | Browser API / OS-provided 🔒 |
+| 🙂 Face detection (for face blurring) | [Shape Detection API FaceDetector (browser)](../categories/04-face-detection/README.md#shape-detection-face) 🧭 | ⚪ Candidate | 🟡 | 🟡 | ❌ | ❌ | ❌ | Browser API / OS-provided 🔒 |
 | 🙂 Face detection (for face blurring) | [Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)](../categories/04-face-detection/README.md#ulfg-1mb) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🙂 Face detection (for face blurring) | [YOLO face detection 320 (wesjos)](../categories/04-face-detection/README.md#yolo-face-320) | ⚪ Candidate | ✅ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🙂 Face detection (for face blurring) | [face-api.js (TinyFaceDetector / SSD MobileNetV1)](../categories/04-face-detection/README.md#face-api-js) | ⚪ Candidate | 🟡 | ✅ | 🟡 | 🟡 | 🟡 | MIT |
 | 🙂 Face detection (for face blurring) | [vladmandic/human (BlazeFace-back + FaceMesh)](../categories/04-face-detection/README.md#human-js) | ⚪ Candidate | 🟡 | ✅ | 🟡 | 🟡 | 🟡 | MIT / various (bundled models) |
-| 🙂 Face detection (for face blurring) | [Windows.Media.FaceAnalysis FaceDetector](../categories/04-face-detection/README.md#windows-face-analysis) | ⚪ Candidate | ❌ | ❌ | ✅ | ✅ | ❌ | Windows OS API 🔒 |
+| 🙂 Face detection (for face blurring) | [Windows.Media.FaceAnalysis FaceDetector](../categories/04-face-detection/README.md#windows-face-analysis) 🪟 | ⚪ Candidate | ❌ | ❌ | ✅ | ✅ | ❌ | Windows OS API 🔒 |
 | 🙂 Face detection (for face blurring) | [anime-face-detector (hysts)](../categories/04-face-detection/README.md#hysts-anime-face-detector) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | MIT |
 | 🙂 Face detection (for face blurring) | [dlib face detectors (HOG and MMOD CNN)](../categories/04-face-detection/README.md#dlib-face) | ⚪ Candidate | 🟡 | ❌ | 🟡 | ✅ | ✅ | BSL-1.0 / Public domain |
 | 🙂 Face detection (for face blurring) | [MTCNN](../categories/04-face-detection/README.md#mtcnn) | ⚪ Candidate | 🟡 | 🟡 | 🟡 | ✅ | ✅ | MIT / none stated ❓ |
@@ -259,17 +269,22 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🙂 Face detection (for face blurring) | [DSFD (Dual Shot Face Detector)](../categories/04-face-detection/README.md#dsfd) | ⚪ Candidate | ❌ | ❌ | ❌ | 🟡 | ✅ | Tencent academic-research-only licence ⛔ |
 | 🙂 Face detection (for face blurring) | [FDLite](../categories/04-face-detection/README.md#fdlite) | ⚪ Candidate | ❔ | ❔ | ❔ | ❔ | ❔ | not published ❓ |
 | 🙂 Face detection (for face blurring) | [Niqab-Face detector and dataset](../categories/04-face-detection/README.md#niqab-face-detector) | ⚪ Candidate | ❔ | ❔ | ❔ | ❔ | ❔ | not published ❓ |
+| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision human body pose (DetectHumanBodyPoseRequest)](../categories/05-person-segmentation/README.md#apple-vision-body-pose) 🍎 | 🔵 Measured | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLOv8n detect / seg (Ultralytics)](../categories/05-person-segmentation/README.md#yolov8n) | 🔵 Measured | ✅ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
-| 🧍 Person detection & segmentation (for body blurring) | [ML Kit Selfie Segmentation](../categories/05-person-segmentation/README.md#mlkit-selfie-segmentation) | ⚪ Candidate | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
-| 🧍 Person detection & segmentation (for body blurring) | [ML Kit Subject Segmentation](../categories/05-person-segmentation/README.md#mlkit-subject-segmentation) | ⚪ Candidate | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
+| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)](../categories/05-person-segmentation/README.md#apple-vision-foreground-instance-mask) 🍎 | ⚪ Candidate | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
+| 🧍 Person detection & segmentation (for body blurring) | [ML Kit Pose Detection](../categories/05-person-segmentation/README.md#mlkit-pose-detection) 🤖🍎 | ⚪ Candidate | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
+| 🧍 Person detection & segmentation (for body blurring) | [ML Kit Selfie Segmentation](../categories/05-person-segmentation/README.md#mlkit-selfie-segmentation) 🤖🍎 | ⚪ Candidate | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
+| 🧍 Person detection & segmentation (for body blurring) | [ML Kit Subject Segmentation](../categories/05-person-segmentation/README.md#mlkit-subject-segmentation) 🤖 | ⚪ Candidate | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
 | 🧍 Person detection & segmentation (for body blurring) | [MODNet (portrait matting)](../categories/05-person-segmentation/README.md#modnet) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🧍 Person detection & segmentation (for body blurring) | [NanoDet-Plus](../categories/05-person-segmentation/README.md#nanodet-plus) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🧍 Person detection & segmentation (for body blurring) | [RF-DETR Atto / Femto / Pico](../categories/05-person-segmentation/README.md#rf-detr-atto-pico) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | PML-1.0 ⛔ |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLOv10 n / s / m](../categories/05-person-segmentation/README.md#yolov10n) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
-| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](../categories/05-person-segmentation/README.md#apple-vision-person-instance-mask) | 🔴 Rejected | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
+| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](../categories/05-person-segmentation/README.md#apple-vision-person-instance-mask) 🍎 | 🔴 Rejected | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
 | 🧍 Person detection & segmentation (for body blurring) | [MediaPipe Pose Landmarker (lite / full) as a body detector](../categories/05-person-segmentation/README.md#mediapipe-pose-landmarker) | 🔴 Rejected | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🧍 Person detection & segmentation (for body blurring) | [BodyPix 2.0 (TensorFlow.js)](../categories/05-person-segmentation/README.md#bodypix) | ⚪ Candidate | 🟡 | ✅ | 🟡 | ✅ | 🟡 | Apache-2.0 |
 | 🧍 Person detection & segmentation (for body blurring) | [DeepLabV3 MobileNet (MediaPipe / torchvision)](../categories/05-person-segmentation/README.md#deeplabv3-mobilenet) | ⚪ Candidate | 🟡 | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
+| 🧍 Person detection & segmentation (for body blurring) | [Windows AI Image Foreground Extractor (ImageForegroundExtractor)](../categories/05-person-segmentation/README.md#windows-image-foreground-extractor) 🪟 | ⚪ Candidate | ❌ | ❌ | 🟡 | ❌ | ❌ | Windows App SDK / Windows OS component 🔒 |
+| 🧍 Person detection & segmentation (for body blurring) | [Windows AI Image Object Extractor (ImageObjectExtractor)](../categories/05-person-segmentation/README.md#windows-image-object-extractor) 🪟 | ⚪ Candidate | ❌ | ❌ | 🟡 | ❌ | ❌ | Windows App SDK / Windows OS component 🔒 |
 | 🧍 Person detection & segmentation (for body blurring) | [D-FINE-M](../categories/05-person-segmentation/README.md#d-fine-m) | 🔵 Measured | ❌ | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🧍 Person detection & segmentation (for body blurring) | [RT-DETRv2 R50](../categories/05-person-segmentation/README.md#rt-detrv2-r50) | 🔵 Measured | ❌ | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🧍 Person detection & segmentation (for body blurring) | [BiRefNet (general / lite / portrait / matting)](../categories/05-person-segmentation/README.md#birefnet) | ⚪ Candidate | ❌ | 🟡 | 🟡 | ✅ | ✅ | MIT |
@@ -280,13 +295,17 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🧍 Person detection & segmentation (for body blurring) | [Segment Anything (SAM) ViT-B / L / H](../categories/05-person-segmentation/README.md#sam-vit) | ⚪ Candidate | ❌ | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLO12 n / s](../categories/05-person-segmentation/README.md#yolo12n) | ⚪ Candidate | 🟡 | 🟡 | 🟡 | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🧍 Person detection & segmentation (for body blurring) | [YOLOX-M](../categories/05-person-segmentation/README.md#yolox-m) | 🔴 Rejected | 🟡 | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
+| 🧍 Person detection & segmentation (for body blurring) | [Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)](../categories/05-person-segmentation/README.md#apple-vision-iterative-segmentation) 🍎 | ⚪ Candidate | ❔ | ❌ | ❔ | ❔ | ❌ | Apple SDK 🔒 |
 | 🎯 Tracking (keep covers stable in video) | [Sitr IoU tracker (Tracker.swift + JS port)](../categories/06-tracking/README.md#sitr-iou-tracker) | 🟢 Shipped | ✅ | ✅ | ✅ | ✅ | ✅ | GPL-3.0 ⚠️ |
-| 🎯 Tracking (keep covers stable in video) | [Apple Vision object tracking (VNTrackObjectRequest)](../categories/06-tracking/README.md#apple-vision-track-object) | ⚪ Candidate | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🎯 Tracking (keep covers stable in video) | [Apple Vision object tracking (VNTrackObjectRequest)](../categories/06-tracking/README.md#apple-vision-track-object) 🍎 | ⚪ Candidate | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🎯 Tracking (keep covers stable in video) | [ML Kit Object Detection & Tracking (STREAM_MODE IDs)](../categories/06-tracking/README.md#mlkit-object-tracking) 🤖🍎 | ⚪ Candidate | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
 | 🎯 Tracking (keep covers stable in video) | [SORT](../categories/06-tracking/README.md#sort) | ⚪ Candidate | ✅ | ✅ | ✅ | ✅ | ✅ | GPL-3.0 ⚠️ |
 | 🎯 Tracking (keep covers stable in video) | [Norfair](../categories/06-tracking/README.md#norfair) | ⚪ Candidate | ❌ | ❌ | ✅ | ✅ | ✅ | BSD-3-Clause |
 | 🎯 Tracking (keep covers stable in video) | [BoxMOT (StrongSORT, Deep OC-SORT, BoostTrack, BoT-SORT…)](../categories/06-tracking/README.md#boxmot) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | AGPL-3.0 / varies (Re-ID models) ⚠️ |
 | 🎯 Tracking (keep covers stable in video) | [DeepSORT](../categories/06-tracking/README.md#deepsort) | ⚪ Candidate | 🟡 | 🟡 | 🟡 | ✅ | ✅ | GPL-3.0 / GPL-3.0 (repo) ⚠️ |
-| 🚫 Immodest / NSFW scene detection | [Apple SensitiveContentAnalysis](../categories/07-nsfw/README.md#apple-sensitive-content-analysis) | ⚪ Candidate | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
+| 🚫 Immodest / NSFW scene detection | [Android ContentSafetyManager (SafetyCore)](../categories/07-nsfw/README.md#android-content-safety) 🤖 | ⚪ Candidate | 🟡 | ❌ | ❌ | ❌ | ❌ | Android platform API / Proprietary (provider app, e.g. SafetyCore) 🔒 |
+| 🚫 Immodest / NSFW scene detection | [Apple SensitiveContentAnalysis](../categories/07-nsfw/README.md#apple-sensitive-content-analysis) 🍎 | ⚪ Candidate | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
+| 🚫 Immodest / NSFW scene detection | [ML Kit Image Labeling (base model)](../categories/07-nsfw/README.md#mlkit-image-labeling) 🤖🍎 | ⚪ Candidate | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
 | 🚫 Immodest / NSFW scene detection | [Lucid nsfw-4class](../categories/07-nsfw/README.md#lucid-nsfw-4class) | ⚪ Candidate | 🟡 | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🚫 Immodest / NSFW scene detection | [Bumble Private Detector](../categories/07-nsfw/README.md#bumble-private-detector) | ⚪ Candidate | 🟡 | ❔ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🚫 Immodest / NSFW scene detection | [EraX-NSFW / EraX-Anti-NSFW (YOLO11 n/s/m)](../categories/07-nsfw/README.md#erax-nsfw) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
@@ -300,6 +319,7 @@ To change a priority, edit `test_priority` in the model's YAML file and run `pyt
 | 🚫 Immodest / NSFW scene detection | [TostAI nsfw-image-detection-large (FocalNet)](../categories/07-nsfw/README.md#tostai-nsfw-large) | ⚪ Candidate | ❌ | ❔ | 🟡 | ✅ | ✅ | CC-BY-NC-SA-4.0 ⛔ |
 | 🚫 Immodest / NSFW scene detection | [LlavaGuard v1.2 7B-OV](../categories/07-nsfw/README.md#llavaguard-7b) | ⚪ Candidate | ❌ | ❌ | ❌ | 🟡 | ✅ | unclear ❓ |
 | 🚫 Immodest / NSFW scene detection | [Sapiens2 body-part segmentation (0.4B–5B)](../categories/07-nsfw/README.md#sapiens2-seg) | ⚪ Candidate | ❌ | ❌ | ❌ | 🟡 | ✅ | Sapiens2 License 📜 |
+| 🗣️ Voice gender | [Apple Speech voice analytics (SFVoiceAnalytics pitch)](../categories/08-voice-gender/README.md#apple-speech-voice-analytics) 🍎 | ⚪ Candidate | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
 | 🗣️ Voice gender | [wav2vec2-base gender classification (7wolf)](../categories/08-voice-gender/README.md#wav2vec2-base-gender-7wolf) | ⚪ Candidate | 🟡 | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🗣️ Voice gender | [Vox-Profile WavLM-Large age & sex](../categories/08-voice-gender/README.md#vox-profile-wavlm-age-sex) | ⚪ Candidate | ❌ | ❌ | 🟡 | ✅ | ✅ | unstated / OpenRAIL (no commercial use) ⛔ |
 <!-- END GENERATED: queue -->

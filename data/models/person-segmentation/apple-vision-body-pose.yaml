@@ -1,0 +1,53 @@
+id: apple-vision-body-pose
+name: Apple Vision human body pose (DetectHumanBodyPoseRequest)
+category: person-segmentation
+subtask: platform-api
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 14+, macOS 11+ (revision 2 with hands: iOS 18+, macOS 15+)"
+org: Apple
+year: 2020
+links:
+  docs: https://developer.apple.com/documentation/vision/detecthumanbodyposerequest
+  web: https://developer.apple.com/documentation/vision/vndetecthumanbodyposerequest
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Part of iOS, iPadOS and macOS; nothing to download or redistribute."
+size:
+  file_mb: 0
+  note: "Built into the OS"
+input: "any image or pixel buffer; returns one observation of up to 19 named body joints per person"
+formats: [api]
+runs_on:
+  phone: good
+  browser: "no"
+  cpu: ok
+  gpu: good
+  server: "no"
+quality:
+  - metric: person recall (box = hull of joints, centre rule)
+    value: "16.6 % overall; 54.4 % large, 22.4 % back views, 0 % small"
+    dataset: Sitr COCO person-recall set (796 people)
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+  - metric: joints per person
+    value: "19 (revision 1)"
+    source: https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname
+speed:
+  - device: "M3 Mac, Vision, 1280 px CGImage (noisy run)"
+    value: "32.0 ms p50 / 73.3 ms p95"
+    source: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+used_in:
+  - project: Sitr (macOS)
+    role: measured
+    link: https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md
+status: measured
+test_priority: low
+summary:
+  en: "Vision's 2D skeleton (19 joints per person), free on every iPhone, iPad and Mac since iOS 14. It can find a body whose face is hidden and tells you where the torso and legs are, but in Sitr's test it found fewer people than the human-rectangles request, so use it only as an extra signal."
+  ar: "هيكل الجسم ثنائي الأبعاد في Vision (‏19 مفصلًا لكل شخص)، متاح مجانًا على كل iPhone وiPad وMac منذ iOS 14. قد يجد جسمًا وجهُه مخفي، ويحدد موضع الجذع والساقين، لكنه في اختبار Sitr وجد أشخاصًا أقل من طلب مستطيلات الأشخاص، فاستخدمه إشارة إضافية فقط."
+caveats:
+  en: "Gives joints, not a box or a mask: you build the cover from the joint hull and must pad it generously. On Sitr's COCO set it found 16.6 % of people (25.8 % for human rectangles), none under 80 px and only 22.4 % of back views. Adding it to human rectangles raised recall by under one point at twice the cost. No published results for seated people, loose clothing such as an abaya that hides the limbs, or video."
+  ar: "يعطي مفاصل لا مستطيلًا ولا قناعًا: تبني التغطية من الغلاف المحيط بالمفاصل، ويجب توسيعها بسخاء. في مجموعة Sitr من COCO وجد 16.6٪ من الأشخاص (مقابل 25.8٪ لمستطيلات الأشخاص)، ولم يجد أي شخص أقصر من 80 بكسل، ولم يجد إلا 22.4٪ من الأشخاص المصوَّرين من الخلف. وإضافته إلى مستطيلات الأشخاص رفعت نسبة الاكتشاف أقل من نقطة واحدة بضعف الكلفة. لا نتائج منشورة للجالسين، ولا للباس الفضفاض كالعباءة الذي يخفي الأطراف، ولا للفيديو."

@@ -87,7 +87,7 @@
 ## حسب أخف جهاز يعمل عليه النموذج جيدًا
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **الهاتف**: [Spleeter 2-stem (also 4- and 5-stem)](#spleeter-2stems), [Apple AUAudioMix (system audio unit)](#apple-auaudiomix), [DeepFilterNet 2 / 3](#deepfilternet), [RNNoise](#rnnoise), [Apple AUSoundIsolation (Voice Isolation)](#apple-ausoundisolation), [GTCRN](#gtcrn)
+- 📱 **الهاتف**: [Spleeter 2-stem (also 4- and 5-stem)](#spleeter-2stems), [Apple AUAudioMix (system audio unit)](#apple-auaudiomix) 🍎, [DeepFilterNet 2 / 3](#deepfilternet), [RNNoise](#rnnoise), [Apple AUSoundIsolation (Voice Isolation)](#apple-ausoundisolation) 🍎, [GTCRN](#gtcrn)
 - 🌐 **المتصفح**: [Musicless website model (band-split GRU)](#musicless-website-model)
 - 💻 **معالج الحاسوب**: [HT-Demucs v4](#htdemucs), [SCNet (small / base)](#scnet), [UVR MDX-Net 3_9662 (and 9482, 1_9703, 2_9682)](#uvr-mdx-net-3-9662), [HT-Demucs v4 six-stem (htdemucs_6s)](#htdemucs-6s), [Open-Unmix umxhq / umx](#open-unmix-umxhq), [Open-Unmix umxl](#open-unmix-umxl), [UVR MDX-Net Inst HQ 1-5 (and Inst Main)](#uvr-mdx-net-inst-hq), [UVR MDX-Net Kim Vocal 2 (and Kim Vocal 1)](#uvr-mdx-net-kim-vocal-2), [UVR MDX-Net Voc_FT](#uvr-mdx-net-voc-ft)
 - 🎮 **بطاقة رسوميات / Apple silicon**: [BS-RoFormer viperx 1297 (and 1296)](#bs-roformer-viperx-1297), [DTTNet (vocals)](#dttnet), [Mel-Band RoFormer (Kim vocals)](#mel-band-roformer-kim), [Apollo (audio restoration, not a separator)](#apollo), [AudioSep (Separate Anything You Describe)](#audiosep), [Band-Split RNN (BSRNN)](#bsrnn), [BandIt (DnR v2)](#bandit), [BandIt Plus (DnR, ZFTurbo MSST)](#bandit-plus-dnr), [Bandit v2 (DnR v3, multilingual)](#bandit-v2), [Banquet (query-bandit)](#banquet), [becruily Mel-Band / BS-RoFormer models (vocals, deux, karaoke, 124-band duality)](#mel-roformer-becruily), [BS-RoFormer anvuew (ft1)](#bs-roformer-anvuew), [Facebook Denoiser (dns48 / dns64 / master64)](#facebook-denoiser), [Gabox Mel-Band RoFormer models (Vocals FV1-FV7, Inst v1-v10, small_inst)](#mel-roformer-gabox), [Kim Mel-Band RoFormer fine-tunes by unwa (FT, Big Beta, InstVoc Duality, BS HyperACE…)](#mel-roformer-unwa), [MDX23C-8KFFT-InstVoc HQ](#mdx23c), [Mini-BS-RoFormer V2 (46.8M)](#mini-bs-roformer-v2), [MRX (Cocktail Fork)](#mrx-cocktail-fork), [SCNet large / XL / XL IHF](#scnet-xl), [Demucs MDX models (mdx, mdx_extra, mdx_q, mdx_extra_q)](#demucs-mdx-extra), [HT-Demucs v4 fine-tuned (htdemucs_ft)](#htdemucs-ft), [Hybrid Demucs v3 (hdemucs_mmi)](#hdemucs-mmi)
@@ -101,10 +101,10 @@
 | النموذج | النوع | 📱 | 🌐 | 💻 | 🎮 | ☁️ | الحجم | أبرز نتيجة | الترخيص | الحالة |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [Spleeter 2-stem (also 4- and 5-stem)](#spleeter-2stems) | فصل الصوت البشري عن الموسيقى | ✅ | ✅ | ✅ | ✅ | ✅ | 19.6M · 39 MB | speech SI-SDR vs htdemucs -4.85 dB (SIR -4.06 dB) (Naqi, 8 speech-over-music mixes at -5 to +10 dB (speech SI-SDR)) | MIT / MIT (released with the MIT repo) | 🟢 مستخدم فعليًا |
-| [Apple AUAudioMix (system audio unit)](#apple-auaudiomix) | فصل الحوار عن الموسيقى والمؤثرات | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | — | proprietary OS API / proprietary, built into the OS 🔒 | ⚪ مرشّح |
+| [Apple AUAudioMix (system audio unit)](#apple-auaudiomix) 🍎 | فصل الحوار عن الموسيقى والمؤثرات | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | — | proprietary OS API / proprietary, built into the OS 🔒 | ⚪ مرشّح |
 | [DeepFilterNet 2 / 3](#deepfilternet) | تحسين الكلام وإزالة الضجيج | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | MIT OR Apache-2.0 | ⚪ مرشّح |
 | [RNNoise](#rnnoise) | تحسين الكلام وإزالة الضجيج | ✅ | ✅ | ✅ | ✅ | ✅ | — | PESQ 2.29 (VCTK-DEMAND (as reported in the GTCRN comparison)) | BSD-3-Clause | ⚪ مرشّح |
-| [Apple AUSoundIsolation (Voice Isolation)](#apple-ausoundisolation) | تحسين الكلام وإزالة الضجيج | ✅ | ❌ | ✅ | ✅ | ❌ | 0 MB | SI-SDR on English / recitation / singing mixes 8.28 / 5.60 / 6.51 dB (htdemucs 15.00 / 14.03 / 14.01 dB) (Naqi Apple reference controls (speech SI-SDR)) | proprietary OS API / proprietary, built into the OS 🔒 | 🔴 مرفوض |
+| [Apple AUSoundIsolation (Voice Isolation)](#apple-ausoundisolation) 🍎 | تحسين الكلام وإزالة الضجيج | ✅ | ❌ | ✅ | ✅ | ❌ | 0 MB | SI-SDR on English / recitation / singing mixes 8.28 / 5.60 / 6.51 dB (htdemucs 15.00 / 14.03 / 14.01 dB) (Naqi Apple reference controls (speech SI-SDR)) | proprietary OS API / proprietary, built into the OS 🔒 | 🔴 مرفوض |
 | [GTCRN](#gtcrn) | تحسين الكلام وإزالة الضجيج | ✅ | ✅ | ✅ | ✅ | ✅ | 0.048M · 0.54 MB | speech SI-SDR, music 0 dB under speech 5.96 dB mean (htdemucs 8.87 dB) (Naqi, 96 speech-over-music mixes (speech SI-SDR)) | MIT | 🔴 مرفوض |
 | [Musicless website model (band-split GRU)](#musicless-website-model) | فصل الصوت البشري عن الموسيقى | 🟡 | ✅ | ✅ | ✅ | ✅ | 12.0M · 49.6 MB | music removed alone / under loud / under quiet speech 57 / 16.5 / 11.2 dB (Spleeter 40 / 12.7 / 6.2 dB) (Musicless, English and Arabic voice-over and a recitation over 4 music tracks) | MIT (website) / not stated ❓ | 🟢 مستخدم فعليًا |
 | [HT-Demucs v4](#htdemucs) | فصل الصوت البشري عن الموسيقى | 🟡 | 🟡 | ✅ | ✅ | ✅ | 42M · 88 MB | vocals SDR 8.18 dB (instrumental 14.49 dB) (MVSEP Multisong (uSDR, private 100-song set)) | MIT / research only (maintainer statement) ⛔ | 🟢 مستخدم فعليًا |
@@ -144,7 +144,7 @@
 | [Band-SCNet (streaming)](#band-scnet) | فصل الصوت البشري عن الموسيقى | ❔ | ❔ | ❔ | ❔ | ❔ | — | SDR, mean of 4 stems 7.79 dB at 92 ms latency (MUSDB18-HQ test (paper)) | none found ❓ | ⚪ مرشّح |
 | [HS-TasNet (real-time, low latency)](#hs-tasnet) | فصل الصوت البشري عن الموسيقى | ❔ | ❔ | ❔ | ❔ | ❔ | — | SDR, mean of 4 stems 4.65 dB (5.55 dB with extra data) at 23 ms latency (MUSDB18-HQ test (paper)) | MIT (community implementation) / none released ❓ | ⚪ مرشّح |
 
-<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
+<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
 <!-- END GENERATED: table -->
 
 الأرقام مأخوذة من الورقة البحثية لكل نموذج أو بطاقته أو من مشاريعنا الشقيقة، على مجموعات بيانات وأجهزة مختلفة،
@@ -268,6 +268,7 @@
 |---|---|
 | يعمل على | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
 | الحجم | 0 MB (Built into the OS.) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 26+, macOS 26+ |
 | المدخلات | system audio unit; may need spatial-capture metadata |
 | الصيغ | api |
 | الترخيص | proprietary OS API / proprietary, built into the OS 🔒 — Ships in iOS 26 and macOS 26 as kAudioUnitSubType_AUAudioMix. There is nothing to download or redistribute. |
@@ -329,6 +330,7 @@
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻✅ 🎮✅ ☁️❌ |
 | الحجم | 0 MB (Built into the OS.) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 16+, macOS 13+ (HighQualityVoice: iOS 18+, macOS 15+) |
 | المدخلات | system audio unit, real time |
 | الصيغ | api |
 | الترخيص | proprietary OS API / proprietary, built into the OS 🔒 — Built into iOS 16+ and macOS 13+; the HighQualityVoice mode needs iOS 18 or macOS 15. |
@@ -345,7 +347,7 @@
 
 **استُخدم في**: [Naqi (Apple)](https://github.com/haithamassoli/NaqiHalalVideoFilter) (مرفوض)
 
-> ⚠️ **تنبيهات**: رفضه نقي لأنه أضرّ بالغناء وبتلاوة القرآن (خفض التلاوة بنحو 2.7 dB)، وسجّل نحو نصف SI-SDR الخاص بـ htdemucs.
+> ⚠️ **تنبيهات**: رفضه نقي لأنه أضرّ بالغناء وبتلاوة القرآن (خفض التلاوة بنحو 2.7 dB)، وسجّل نحو نصف SI-SDR الخاص بـ htdemucs. أما وضع الميكروفون «عزل الصوت» في مركز التحكم فميزة منفصلة للميكروفون المباشر فقط: يستطيع التطبيق قراءة اختيار المستخدم (AVCaptureDevice.preferredMicrophoneMode) ولا يستطيع تطبيقه على الملفات.
 
 <a id="gtcrn"></a>
 

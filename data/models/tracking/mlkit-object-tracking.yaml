@@ -1,0 +1,37 @@
+id: mlkit-object-tracking
+name: ML Kit Object Detection & Tracking (STREAM_MODE IDs)
+category: tracking
+subtask: motion
+builtin:
+  platforms: [android, apple]
+  delivery: sdk
+  requires: "Android 6+ (API 23); iOS through the ML Kit pod"
+org: Google
+year: 2019
+links:
+  docs: https://developers.google.com/ml-kit/vision/object-detection
+license:
+  code: ML Kit terms
+  weights: ML Kit terms
+  class: proprietary
+  note: "Closed SDK. Bundled only (statically linked into the app), per Google's installation-paths table."
+size:
+  note: "Bundled in the app; Google does not publish the size increase"
+input: "Camera frames (YUV_420_888 / NV21) or bitmaps"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "ML Kit's generic object detector, which gives each object a tracking ID across frames in STREAM_MODE. It does not know what a person is, so it is only useful as a way to keep IDs on boxes you already care about in an Android or iOS app."
+  ar: "كاشف الأشياء العام في ML Kit، يعطي كل شيء معرّف تتبع عبر الإطارات في وضع STREAM_MODE. لا يعرف ما هو الإنسان، فلا ينفع إلا لإبقاء المعرّفات ثابتة على مستطيلات تهمك أصلًا في تطبيق أندرويد أو iOS."
+caveats:
+  en: "No person class: the built-in coarse classifier knows only fashion goods, food, home goods, places and plants, so people come back unlabelled or not at all. Tracks only the most prominent object by default, at most five with enableMultipleObjects, and Google advises against multiple objects in live streams. May need about 30 frames before the first detection, and gives no IDs in SINGLE_IMAGE_MODE. A custom TFLite classifier can be plugged in, but then you ship your own model."
+  ar: "لا توجد فئة «شخص»: المصنف الخشن المدمج لا يعرف إلا الأزياء والطعام والأدوات المنزلية والأماكن والنباتات، فيعود الأشخاص بلا تسمية أو لا يُكشفون أصلًا. يتتبع افتراضيًا الشيء الأبرز فقط، وخمسة أشياء على الأكثر مع enableMultipleObjects، وتنصح Google بعدم تتبع عدة أشياء في البث المباشر. قد يحتاج نحو 30 إطارًا قبل أول كشف، ولا يعطي معرّفات في وضع SINGLE_IMAGE_MODE. يمكن ربط مصنف TFLite خاص، لكنك حينها تشحن نموذجك أنت."

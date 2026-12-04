@@ -1,0 +1,39 @@
+id: apple-vision-foreground-instance-mask
+name: Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)
+category: person-segmentation
+subtask: platform-api
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 17+, macOS 14+"
+org: Apple
+year: 2023
+links:
+  docs: https://developer.apple.com/documentation/vision/generateforegroundinstancemaskrequest
+  web: https://developer.apple.com/documentation/vision/vngenerateforegroundinstancemaskrequest
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Part of iOS, iPadOS and macOS; nothing to download or redistribute."
+size:
+  file_mb: 0
+  note: "Built into the OS"
+input: "any image or pixel buffer; returns an instance mask of the salient foreground objects"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: ok
+  gpu: ok
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "The 'lift subject from background' engine behind iOS stickers, open to apps: one call returns a mask for each prominent object in the picture. A zero-download way to cut out the main subject of a still, when that subject is a person."
+  ar: "محرك «رفع العنصر من الخلفية» الذي تقوم عليه ملصقات iOS، وهو متاح للتطبيقات: استدعاء واحد يعيد قناعًا لكل عنصر بارز في الصورة. طريقة بلا تنزيل لقصّ العنصر الرئيسي في صورة ثابتة إذا كان شخصًا."
+caveats:
+  en: "Not a person detector: it lifts whatever looks like the main subject (a pet, a cup, a car) and may leave background people out. For people only, Apple's person instance mask and person segmentation requests are the better fit. Apple publishes no accuracy or speed figures, and we know of no test of it on video frames."
+  ar: "ليس كاشف أشخاص: يرفع كل ما يبدو العنصرَ الرئيسي (حيوانًا أليفًا أو كوبًا أو سيارة)، وقد يُغفل الأشخاص في الخلفية. وللأشخاص وحدهم، فطلبا أقنعة الأشخاص وتقطيع الأشخاص من Apple أنسب. لا تنشر Apple أرقامًا لدقته أو سرعته، ولا نعرف اختبارًا له على إطارات الفيديو."

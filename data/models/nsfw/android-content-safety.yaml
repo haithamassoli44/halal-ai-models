@@ -1,0 +1,39 @@
+id: android-content-safety
+name: Android ContentSafetyManager (SafetyCore)
+category: nsfw
+subtask: classifier
+builtin:
+  platforms: [android]
+  delivery: os
+  requires: "Android 17 QPR2 (API 37.2) and a content-safety provider such as Android System SafetyCore"
+org: Google
+year: 2026
+links:
+  docs: https://developer.android.com/reference/android/app/contentsafety/ContentSafetyManager
+  web: https://support.google.com/product-documentation/answer/16001929
+license:
+  code: Android platform API
+  weights: Proprietary (provider app, e.g. SafetyCore)
+  class: proprietary
+  note: "Part of the Android SDK; classification is done by whichever app holds the content-safety role."
+size:
+  file_mb: 0
+  note: "Nothing to ship"
+input: "A ClassifiableContent (MIME type plus Uri or file descriptor)"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "Android's answer to Apple's SensitiveContentAnalysis: requestContentClassification() asks the system content-safety provider (SafetyCore, the engine behind Google Messages' nudity warnings) to rate media as allowed, warning or blocked, on device. Choose it only as an optional extra signal on new Android builds."
+  ar: "نظير SensitiveContentAnalysis من Apple على أندرويد: الدالة requestContentClassification() تطلب من مزوّد أمان المحتوى في النظام (SafetyCore، المحرك وراء تحذيرات العري في Google Messages) تقييم الوسائط بأنها مسموحة أو تستحق تحذيرًا أو محجوبة، على الجهاز نفسه. اختره إشارة إضافية اختيارية على إصدارات أندرويد الحديثة فقط."
+caveats:
+  en: "Returns TYPE_UNCLASSIFIED unless the user has turned content safety on (check isContentSafetyEnabled()), and the verdict follows the user's settings, not yours. Only Android 17 QPR2 (released to Pixels in November 2026) and later, so almost no installed base yet. Google does not document what it detects or which media types it accepts; in Messages it is a nudity warning, so expect nothing on clothed but immodest scenes. One verdict per item, no regions, no scores, no published accuracy."
+  ar: "يعيد TYPE_UNCLASSIFIED ما لم يفعّل المستخدم ميزة أمان المحتوى (تحقق عبر isContentSafetyEnabled())، والحكم يتبع إعدادات المستخدم لا إعداداتك. متاح فقط من أندرويد 17 QPR2 (صدر لهواتف Pixel في نوفمبر 2026) فما بعد، فلا تكاد توجد أجهزة تدعمه بعد. ولا توثّق Google ما يكشفه ولا أنواع الوسائط التي يقبلها؛ وهو في تطبيق الرسائل تحذير من العري، فلا تتوقع منه شيئًا في المشاهد غير المحتشمة مع وجود لباس. حكم واحد لكل عنصر، بلا مناطق ولا درجات، ولا دقة منشورة."

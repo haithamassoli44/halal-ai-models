@@ -249,6 +249,54 @@
    }
   }
  ],
+ "platforms": [
+  {
+   "id": "apple",
+   "icon": "🍎",
+   "name": {
+    "en": "Apple (iOS, iPadOS, macOS)",
+    "ar": "Apple (iOS وiPadOS وmacOS)"
+   }
+  },
+  {
+   "id": "android",
+   "icon": "🤖",
+   "name": {
+    "en": "Android",
+    "ar": "أندرويد"
+   }
+  },
+  {
+   "id": "web",
+   "icon": "🧭",
+   "name": {
+    "en": "Browser built-in",
+    "ar": "مدمج في المتصفح"
+   }
+  },
+  {
+   "id": "windows",
+   "icon": "🪟",
+   "name": {
+    "en": "Windows",
+    "ar": "ويندوز"
+   }
+  }
+ ],
+ "deliveries": {
+  "en": {
+   "os": "In the OS",
+   "play-services": "Google Play services",
+   "sdk": "Bundled by the vendor SDK",
+   "browser": "In the browser"
+  },
+  "ar": {
+   "os": "داخل نظام التشغيل",
+   "play-services": "خدمات Google Play",
+   "sdk": "مضمَّن في حزمة المطوّر",
+   "browser": "داخل المتصفح"
+  }
+ },
  "tiers": [
   {
    "id": "phone",
@@ -297,6 +345,13 @@
    "name": "Apple Vision face detection",
    "category": "face-detection",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 11+, macOS 10.13+"
+   },
    "org": "Apple",
    "year": 2017,
    "links": {
@@ -376,6 +431,14 @@
    "name": "Google ML Kit Face Detection",
    "category": "face-detection",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "android",
+     "apple"
+    ],
+    "delivery": "sdk",
+    "requires": "Android 5+ or iOS; optional unbundled model via Google Play services"
+   },
    "org": "Google",
    "year": 2018,
    "links": {
@@ -1175,6 +1238,13 @@
    "name": "Shape Detection API FaceDetector (browser)",
    "category": "face-detection",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "web"
+    ],
+    "delivery": "browser",
+    "requires": "Chrome behind an experimental flag; uses the OS face detector underneath"
+   },
    "org": "W3C WICG / Chromium",
    "year": 2019,
    "links": {
@@ -1774,6 +1844,13 @@
    "name": "Windows.Media.FaceAnalysis FaceDetector",
    "category": "face-detection",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "windows"
+    ],
+    "delivery": "os",
+    "requires": "Windows 10+"
+   },
    "org": "Microsoft",
    "year": 2015,
    "links": {
@@ -2438,6 +2515,66 @@
    "lightest": "phone"
   },
   {
+   "id": "apple-foundation-models-gender",
+   "name": "Apple Foundation Models image input (gender question)",
+   "category": "gender-recognition",
+   "subtask": "vlm",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later)"
+   },
+   "org": "Apple",
+   "year": 2026,
+   "links": {
+    "docs": "https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting",
+    "web": "https://developer.apple.com/apple-intelligence/acceptable-use-requirements-for-the-foundation-models-framework/"
+   },
+   "license": {
+    "code": "Apple SDK",
+    "weights": "Apple SDK",
+    "class": "proprietary",
+    "note": "Apple's acceptable-use requirements forbid classifying individuals from biometric data to infer sensitive attributes."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS. The system downloads the on-device model with Apple Intelligence: AFM 3 Core (3B) or, on newer devices, AFM 3 Core Advanced (20B sparse). The app ships nothing."
+   },
+   "input": "person crop as an Attachment (CGImage, CIImage, CVPixelBuffer or image URL) plus a text prompt",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "ok",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "used_in": [
+    {
+     "project": "Naqi (Apple)",
+     "role": "rejected",
+     "link": "https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md"
+    }
+   ],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "The Apple Intelligence language model reads images from iOS 27, so technically you can show it a person crop and ask 'man or woman?' with a @Generable enum, with nothing to download. Apple's usage rules are the problem, not the API: read them before you build on it.",
+    "ar": "يقرأ نموذج اللغة في Apple Intelligence الصور منذ iOS 27، فيمكن تقنيًا أن تعرض عليه صورة شخص مقصوصة وتسأله «رجل أم امرأة؟» عبر تعداد @Generable، دون أي تنزيل. المشكلة في قواعد الاستخدام عند Apple لا في الواجهة نفسها، فاقرأها قبل أن تبني عليه."
+   },
+   "caveats": {
+    "en": "Apple's acceptable-use requirements forbid using the framework to classify individuals based on biometric data to infer sensitive attributes, and Naqi's Apple plan excluded it for gender for that reason; check with App Review before shipping. Apart from that: Apple Intelligence devices only, after the model download, region and language limits, no published accuracy or latency, and the model may refuse or hedge on questions about a person. It changes with every OS update.",
+    "ar": "تمنع قواعد الاستخدام المقبول عند Apple استعمال الإطار لتصنيف الأفراد من بياناتهم الحيوية لاستنتاج سمات حساسة، ولهذا السبب استبعدته خطة Naqi لأجهزة Apple من مهمة تحديد الجنس؛ فتحقّق مع مراجعة App Store قبل النشر. وفوق ذلك: يعمل على أجهزة Apple Intelligence وحدها بعد تنزيل النموذج، مع قيود المنطقة واللغة، ولا دقة ولا زمن منشورين، وقد يرفض النموذج الأسئلة عن الأشخاص أو يتهرب منها. ويتغير مع كل تحديث للنظام."
+   },
+   "lightest": "phone"
+  },
+  {
    "id": "face-gender-lcnet-050",
    "name": "face-gender-lcnet-050 (kunkunlin1221)",
    "category": "gender-recognition",
@@ -2476,6 +2613,112 @@
    "caveats": {
     "en": "No accuracy, no data description, no input size on the card. Listed in Naqi's benchmark plan but never run.",
     "ar": "لا دقة ولا وصف للبيانات ولا حجم للمدخلات في بطاقته. مدرج في خطة قياس Naqi لكنه لم يُشغَّل."
+   },
+   "lightest": "phone"
+  },
+  {
+   "id": "mlkit-genai-image-description",
+   "name": "ML Kit GenAI Image Description API",
+   "category": "gender-recognition",
+   "subtask": "vlm",
+   "builtin": {
+    "platforms": [
+     "android"
+    ],
+    "delivery": "os",
+    "requires": "Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships)"
+   },
+   "org": "Google",
+   "year": 2025,
+   "links": {
+    "docs": "https://developers.google.com/ml-kit/genai/image-description/android",
+    "code": "https://github.com/googlesamples/mlkit/tree/master/android/genai"
+   },
+   "license": {
+    "code": "ML Kit GenAI terms",
+    "weights": "Proprietary (Gemini Nano + task LoRA)",
+    "class": "proprietary",
+    "note": "ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Uses Gemini Nano in AICore plus a small task adapter it downloads on first use."
+   },
+   "input": "One bitmap; no prompt",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "A fixed-prompt captioner on Gemini Nano that returns one short sentence per image (alt-text style). Captions often name 'a woman' or 'a man', so you can keyword-match them, but the Prompt API on the same devices gives you far more control.",
+    "ar": "واصف صور بتلقين ثابت على Gemini Nano يعيد جملة قصيرة لكل صورة (بأسلوب النص البديل). كثيرًا ما يذكر الوصف «امرأة» أو «رجل» فيمكن مطابقة الكلمات، لكن Prompt API على الأجهزة نفسها يعطيك تحكمًا أكبر بكثير."
+   },
+   "caveats": {
+    "en": "Beta. You cannot ask a question, so the caption may simply say 'a person'. Same limits as the Prompt API: listed devices only, foreground only, per-app quotas, and terms that exclude apps likely used by under-18s. English captions; no published accuracy or speed.",
+    "ar": "تجريبي. لا يمكنك طرح سؤال، فقد يقول الوصف «شخص» فقط. وله قيود Prompt API نفسها: للأجهزة المذكورة فقط، وفي الواجهة فقط، مع حصص لكل تطبيق، وشروط تستبعد التطبيقات التي يُرجّح أن يستخدمها من هم دون 18 عامًا. الوصف بالإنجليزية، ولا دقة ولا سرعة منشورة."
+   },
+   "lightest": "phone"
+  },
+  {
+   "id": "mlkit-genai-prompt",
+   "name": "ML Kit GenAI Prompt API (Gemini Nano on AICore)",
+   "category": "gender-recognition",
+   "subtask": "vlm",
+   "builtin": {
+    "platforms": [
+     "android"
+    ],
+    "delivery": "os",
+    "requires": "Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships)"
+   },
+   "org": "Google",
+   "year": 2025,
+   "links": {
+    "docs": "https://developers.google.com/ml-kit/genai/prompt/android",
+    "code": "https://github.com/googlesamples/mlkit/tree/master/android/genai"
+   },
+   "license": {
+    "code": "ML Kit GenAI terms",
+    "weights": "Proprietary (Gemini Nano, not downloadable)",
+    "class": "proprietary",
+    "note": "ML Kit GenAI API Additional Terms: 18+ only, and apps must not be directed at or likely used by under-18s. Generative AI Prohibited Use Policy applies."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Gemini Nano is managed and downloaded by Android AICore and shared by all apps; only the small genai-prompt library ships in the app."
+   },
+   "input": "Up to 10 images plus a text prompt; about 4,000 tokens of context in total",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "medium",
+   "summary": {
+    "en": "Direct prompting of the Gemini Nano model that Android ships in AICore, with image plus text input and JSON-structured output. On supported flagships it is a free on-device VLM: ask 'is this person a man or a woman?' about a person crop, with no model in your APK.",
+    "ar": "تلقين مباشر لنموذج Gemini Nano الذي يشحنه أندرويد ضمن AICore، بمدخلات صورة ونص ومخرجات JSON منظمة. على الهواتف الرائدة المدعومة هو نموذج رؤية ولغة مجاني على الجهاز: اسأل «هل هذا الشخص رجل أم امرأة؟» عن قصاصة الشخص، دون أي نموذج داخل تطبيقك."
+   },
+   "caveats": {
+    "en": "Beta. Works only on the devices Google lists (mostly 2024+ flagships), and the Gemini Nano version (2, 3 or 4) differs by device, so answers differ too; image support and quality must be checked on each target. Foreground only: calls from the background, including a foreground service with the UI hidden, can fail with BACKGROUND_USE_BLOCKED, which rules out long video jobs in the background. Per-app quotas (BUSY, PER_APP_BATTERY_USE_QUOTA_EXCEEDED) limit how many frames you can send. Not on devices with an unlocked bootloader. The terms forbid apps likely to be used by under-18s, which matters for family filters. Safety filters may refuse or hedge on gender questions; no published gender accuracy or latency.",
+    "ar": "تجريبي (beta). يعمل فقط على الأجهزة التي تذكرها Google (أغلبها هواتف رائدة من 2024 فما بعد)، ويختلف إصدار Gemini Nano (2 أو 3 أو 4) بين الأجهزة فتختلف الإجابات؛ فلا بد من التحقق من دعم الصور وجودتها على كل جهاز مستهدف. يعمل في الواجهة فقط: قد تفشل الاستدعاءات من الخلفية، ومنها الخدمة الأمامية مع إخفاء الواجهة، بالخطأ BACKGROUND_USE_BLOCKED، وهذا يمنع معالجة الفيديو الطويلة في الخلفية. وحصص الاستخدام لكل تطبيق (BUSY وPER_APP_BATTERY_USE_QUOTA_EXCEEDED) تحدّ من عدد الإطارات الممكن إرسالها. لا يعمل على الأجهزة ذات محمّل الإقلاع المفتوح. وتمنع الشروط التطبيقات التي يُرجّح أن يستخدمها من هم دون 18 عامًا، وهذا مهم لمرشحات العائلة. وقد ترفض فلاتر الأمان أسئلة الجنس أو تتهرب منها؛ ولا توجد دقة ولا سرعة منشورة."
    },
    "lightest": "phone"
   },
@@ -2997,6 +3240,60 @@
     "ar": "ينبّه المؤلف إلى أن نموذج الجنس مفرط التخصيص (overfitted) «وغير عملي»، وأن النماذج المدرَّبة مسبقًا ليست مخصصة لصور العالم الحقيقي. ورفضه Sitr بسبب ترخيص بيانات التدريب."
    },
    "lightest": "phone"
+  },
+  {
+   "id": "chrome-prompt-api",
+   "name": "Chrome Prompt API with image input (Gemini Nano)",
+   "category": "gender-recognition",
+   "subtask": "vlm",
+   "builtin": {
+    "platforms": [
+     "web"
+    ],
+    "delivery": "browser",
+    "requires": "Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk"
+   },
+   "org": "Google",
+   "year": 2025,
+   "links": {
+    "docs": "https://developer.chrome.com/docs/ai/prompt-api",
+    "demo": "https://chrome.dev/web-ai-demos/canvas-image-prompt/",
+    "code": "https://github.com/webmachinelearning/prompt-api"
+   },
+   "license": {
+    "code": "Browser API (W3C WebML CG draft)",
+    "weights": "Proprietary (Gemini Nano, not downloadable)",
+    "class": "proprietary",
+    "note": "The model is downloaded by Chrome on first use and shared across sites."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Nothing to ship; Chrome downloads Gemini Nano once (several GB, see chrome://on-device-internals)."
+   },
+   "input": "Text plus images (Blob, canvas, ImageBitmap, VideoFrame, the current frame of a <video>, ...)",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "no",
+    "browser": "ok",
+    "cpu": "ok",
+    "gpu": "ok",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "medium",
+   "summary": {
+    "en": "LanguageModel.create({expectedInputs: [{type: 'image'}]}) gives a web page or extension a free on-device VLM in desktop Chrome. You can pass the current frame of a <video> element and ask for the gender of a cropped person with a JSON responseConstraint.",
+    "ar": "LanguageModel.create({expectedInputs: [{type: 'image'}]}) تمنح صفحة الويب أو الإضافة نموذج رؤية ولغة مجانيًا على الجهاز في Chrome لسطح المكتب. يمكنك تمرير الإطار الحالي لعنصر <video> وطلب جنس الشخص المقتطع مع قيد إجابة بصيغة JSON (responseConstraint)."
+   },
+   "caveats": {
+    "en": "Desktop only: no Chrome for Android or iOS, and Edge's own Prompt API (Aion Instruct) is text-only. The hardware bar (more than 4 GB VRAM, or 16 GB RAM on CPU, plus 22 GB free disk) excludes many laptops, and the first use waits for a multi-GB download on an unmetered connection. Not available in Web Workers. Inference with images is slow by Google's own note, so sample a few frames rather than every frame. Prompt languages: en, ja, es, de, fr. No published accuracy, latency or refusal rate for gender questions.",
+    "ar": "لسطح المكتب فقط: لا يعمل في Chrome على أندرويد أو iOS، وواجهة Prompt API في Edge (نموذج Aion Instruct) نصية فقط. ومتطلبات العتاد (ذاكرة رسوميات أكثر من 4 غيغابايت، أو 16 غيغابايت ذاكرة مع المعالج، و22 غيغابايت مساحة فارغة) تستبعد كثيرًا من الحواسيب المحمولة، وأول استخدام ينتظر تنزيلًا بعدة غيغابايتات عبر اتصال غير محدود. لا يعمل في Web Workers. والاستدلال مع الصور بطيء بحسب ملاحظة Google نفسها، فخذ عينات من الإطارات لا كل إطار. لغات التلقين: en وja وes وde وfr. لا دقة ولا سرعة ولا نسبة رفض منشورة لأسئلة الجنس."
+   },
+   "lightest": "browser"
   },
   {
    "id": "face-api-js-age-gender",
@@ -5063,6 +5360,13 @@
    "name": "Apple SoundAnalysis built-in classifier",
    "category": "music-detection",
    "subtask": "audio-tagging",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 15+, macOS 12+"
+   },
    "org": "Apple",
    "year": 2021,
    "links": {
@@ -5372,6 +5676,61 @@
    "summary": {
     "en": "The middle CED sizes. Choose Mini for a browser or desktop gate when Tiny misses too much; Small is close to Base at a quarter of its size.",
     "ar": "الأحجام المتوسطة من CED. اختر Mini بوابةً في المتصفح أو على الحاسوب إن فاتت Tiny أشياء كثيرة، وSmall قريب من Base بربع حجمه."
+   },
+   "lightest": "browser"
+  },
+  {
+   "id": "chrome-prompt-api-audio",
+   "name": "Chrome Prompt API with audio input (Gemini Nano)",
+   "category": "music-detection",
+   "subtask": "audio-text",
+   "builtin": {
+    "platforms": [
+     "web"
+    ],
+    "delivery": "browser",
+    "requires": "Desktop Chrome 148+ with a GPU of more than 4 GB VRAM (audio input needs a GPU); 22 GB free disk"
+   },
+   "org": "Google",
+   "year": 2025,
+   "links": {
+    "docs": "https://developer.chrome.com/docs/ai/prompt-api",
+    "demo": "https://chrome.dev/web-ai-demos/mediarecorder-audio-prompt",
+    "web": "https://chromestatus.com/feature/5134603979063296",
+    "code": "https://github.com/webmachinelearning/prompt-api"
+   },
+   "license": {
+    "code": "Browser API (W3C WebML CG draft)",
+    "weights": "Proprietary (Gemini Nano, not downloadable)",
+    "class": "proprietary",
+    "note": "The model is downloaded by Chrome on first use and shared across sites."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Nothing to ship; Chrome downloads Gemini Nano once."
+   },
+   "input": "Text plus audio (AudioBuffer, ArrayBufferView, Blob)",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "no",
+    "browser": "ok",
+    "cpu": "no",
+    "gpu": "ok",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "Chrome's built-in Gemini Nano also takes audio, and the Chrome Platform Status entry lists classifying sound events as a use case. You can ask 'does this clip contain music or singing?' about a short chunk, zero-shot, from a page or extension.",
+    "ar": "يقبل Gemini Nano المدمج في Chrome الصوت أيضًا، ويذكر سجل Chrome Platform Status تصنيف الأحداث الصوتية من حالات استخدامه. يمكنك أن تسأل «هل يحتوي هذا المقطع على موسيقى أو غناء؟» عن مقطع قصير، دون تدريب مسبق، من صفحة أو إضافة."
+   },
+   "caveats": {
+    "en": "A general LLM, not an audio tagger: no frame-level timestamps or scores, and no published music-detection accuracy. Audio input requires a GPU (no CPU fallback), desktop Chrome only. Slow per call compared with a dedicated tagger such as YAMNet, so it is better as a second opinion on chunks a cheap detector already flagged.",
+    "ar": "نموذج لغوي عام لا مصنف صوتي: لا طوابع زمنية لكل إطار ولا درجات، ولا دقة منشورة لكشف الموسيقى. يحتاج إدخال الصوت إلى بطاقة رسوميات (لا بديل بالمعالج)، وفي Chrome لسطح المكتب فقط. وكل استدعاء بطيء مقارنة بمصنف مخصص مثل YAMNet، فهو أنسب رأيًا ثانيًا على مقاطع أشار إليها كاشف رخيص."
    },
    "lightest": "browser"
   },
@@ -6803,6 +7162,13 @@
    "name": "Apple AUAudioMix (system audio unit)",
    "category": "music-removal",
    "subtask": "dialogue-separation",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 26+, macOS 26+"
+   },
    "org": "Apple",
    "year": 2025,
    "links": {
@@ -6937,6 +7303,13 @@
    "name": "Apple AUSoundIsolation (Voice Isolation)",
    "category": "music-removal",
    "subtask": "speech-enhancement",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 16+, macOS 13+ (HighQualityVoice: iOS 18+, macOS 15+)"
+   },
    "org": "Apple",
    "year": 2022,
    "links": {
@@ -6998,8 +7371,8 @@
     "ar": "عزل الصوت المدمج في أنظمة Apple (المحرك نفسه وراء ميزة عزل الصوت في المكالمات وفي Final Cut Pro)، بوضعَي Voice وHighQualityVoice ونسبة مزج قابلة للضبط. سريع ولا يحتاج تنزيلًا، لكنه محسّن كلام وليس فاصلًا للموسيقى."
    },
    "caveats": {
-    "en": "Naqi rejected it: it damaged singing and Qur'an recitation (about 2.7 dB cut on recitation) and scored about half the SI-SDR of htdemucs.",
-    "ar": "رفضه نقي لأنه أضرّ بالغناء وبتلاوة القرآن (خفض التلاوة بنحو 2.7 dB)، وسجّل نحو نصف SI-SDR الخاص بـ htdemucs."
+    "en": "Naqi rejected it: it damaged singing and Qur'an recitation (about 2.7 dB cut on recitation) and scored about half the SI-SDR of htdemucs. The Voice Isolation microphone mode in Control Center is a separate, live-microphone feature: apps can only read the user's choice (AVCaptureDevice.preferredMicrophoneMode), not apply it to files.",
+    "ar": "رفضه نقي لأنه أضرّ بالغناء وبتلاوة القرآن (خفض التلاوة بنحو 2.7 dB)، وسجّل نحو نصف SI-SDR الخاص بـ htdemucs. أما وضع الميكروفون «عزل الصوت» في مركز التحكم فميزة منفصلة للميكروفون المباشر فقط: يستطيع التطبيق قراءة اختيار المستخدم (AVCaptureDevice.preferredMicrophoneMode) ولا يستطيع تطبيقه على الملفات."
    },
    "lightest": "phone"
   },
@@ -9591,10 +9964,123 @@
    "lightest": "phone"
   },
   {
+   "id": "android-content-safety",
+   "name": "Android ContentSafetyManager (SafetyCore)",
+   "category": "nsfw",
+   "subtask": "classifier",
+   "builtin": {
+    "platforms": [
+     "android"
+    ],
+    "delivery": "os",
+    "requires": "Android 17 QPR2 (API 37.2) and a content-safety provider such as Android System SafetyCore"
+   },
+   "org": "Google",
+   "year": 2026,
+   "links": {
+    "docs": "https://developer.android.com/reference/android/app/contentsafety/ContentSafetyManager",
+    "web": "https://support.google.com/product-documentation/answer/16001929"
+   },
+   "license": {
+    "code": "Android platform API",
+    "weights": "Proprietary (provider app, e.g. SafetyCore)",
+    "class": "proprietary",
+    "note": "Part of the Android SDK; classification is done by whichever app holds the content-safety role."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Nothing to ship"
+   },
+   "input": "A ClassifiableContent (MIME type plus Uri or file descriptor)",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "Android's answer to Apple's SensitiveContentAnalysis: requestContentClassification() asks the system content-safety provider (SafetyCore, the engine behind Google Messages' nudity warnings) to rate media as allowed, warning or blocked, on device. Choose it only as an optional extra signal on new Android builds.",
+    "ar": "نظير SensitiveContentAnalysis من Apple على أندرويد: الدالة requestContentClassification() تطلب من مزوّد أمان المحتوى في النظام (SafetyCore، المحرك وراء تحذيرات العري في Google Messages) تقييم الوسائط بأنها مسموحة أو تستحق تحذيرًا أو محجوبة، على الجهاز نفسه. اختره إشارة إضافية اختيارية على إصدارات أندرويد الحديثة فقط."
+   },
+   "caveats": {
+    "en": "Returns TYPE_UNCLASSIFIED unless the user has turned content safety on (check isContentSafetyEnabled()), and the verdict follows the user's settings, not yours. Only Android 17 QPR2 (released to Pixels in November 2026) and later, so almost no installed base yet. Google does not document what it detects or which media types it accepts; in Messages it is a nudity warning, so expect nothing on clothed but immodest scenes. One verdict per item, no regions, no scores, no published accuracy.",
+    "ar": "يعيد TYPE_UNCLASSIFIED ما لم يفعّل المستخدم ميزة أمان المحتوى (تحقق عبر isContentSafetyEnabled())، والحكم يتبع إعدادات المستخدم لا إعداداتك. متاح فقط من أندرويد 17 QPR2 (صدر لهواتف Pixel في نوفمبر 2026) فما بعد، فلا تكاد توجد أجهزة تدعمه بعد. ولا توثّق Google ما يكشفه ولا أنواع الوسائط التي يقبلها؛ وهو في تطبيق الرسائل تحذير من العري، فلا تتوقع منه شيئًا في المشاهد غير المحتشمة مع وجود لباس. حكم واحد لكل عنصر، بلا مناطق ولا درجات، ولا دقة منشورة."
+   },
+   "lightest": "phone"
+  },
+  {
+   "id": "apple-foundation-models-modesty",
+   "name": "Apple Foundation Models image input (modesty check)",
+   "category": "nsfw",
+   "subtask": "vlm-guard",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later)"
+   },
+   "org": "Apple",
+   "year": 2026,
+   "links": {
+    "docs": "https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting",
+    "web": "https://developer.apple.com/documentation/foundationmodels/improving-the-safety-of-generative-model-output"
+   },
+   "license": {
+    "code": "Apple SDK",
+    "weights": "Apple SDK",
+    "class": "proprietary",
+    "note": "Use is bound by Apple's acceptable-use requirements for the Foundation Models framework."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS. The system downloads the on-device model with Apple Intelligence: AFM 3 Core (3B) or, on newer devices, AFM 3 Core Advanced (20B sparse). The app ships nothing."
+   },
+   "input": "CGImage, CIImage, CVPixelBuffer or image URL as an Attachment plus a text prompt; the framework rescales the image",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "ok",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "medium",
+   "summary": {
+    "en": "The Apple Intelligence language model, which accepts images from iOS 27 and macOS 27. Ask it a fixed modesty question and force a yes/no answer with @Generable. The app downloads nothing, and when the built-in guardrails block an adult image, that refusal is itself a useful flag.",
+    "ar": "نموذج اللغة في Apple Intelligence، ويقبل الصور منذ iOS 27 وmacOS 27. اطرح عليه سؤالًا ثابتًا عن الاحتشام، وألزمه بإجابة نعم/لا عبر @Generable. لا يحتاج التطبيق إلى تنزيل أي شيء، وإذا حجبت ضوابط الأمان المدمجة صورةً للبالغين فهذا الرفض نفسه إشارة مفيدة."
+   },
+   "caveats": {
+    "en": "Works only on Apple Intelligence devices, after the system has downloaded the model, and depends on language, region and free storage; older iPhones and Intel Macs get nothing. Apple publishes no accuracy or per-image latency for image input; expect a language-model call per image, far slower than a classifier, so sample frames. The guardrails, which aim to block 'adult materials', may throw guardrailViolation or refusal instead of answering; permissiveContentTransformations does not apply to @Generable output, so log refusals as a signal. Apple's guardrails were not tuned for modest dress, and the model changes with each OS update, so retest your prompts after updates.",
+    "ar": "يعمل على أجهزة Apple Intelligence وحدها، وبعد أن ينزّل النظام النموذج، ويتوقف توفره على اللغة والمنطقة والمساحة الفارغة؛ أما أجهزة iPhone الأقدم وأجهزة Mac بمعالجات Intel فلا تحصل عليه. لا تنشر Apple دقة ولا زمن معالجة للصور، فتوقّع استدعاء نموذج لغة لكل صورة، وهو أبطأ بكثير من المصنِّف، فخذ عيّنات من الإطارات. قد تطلق ضوابط الأمان، المصممة لحجب «المواد الخاصة بالبالغين»، خطأ guardrailViolation أو refusal بدل الإجابة؛ ووضع permissiveContentTransformations لا يسري على مخرجات @Generable، فسجّل حالات الرفض إشارةً. هذه الضوابط لم تُضبط على معايير اللباس المحتشم، والنموذج يتغير مع كل تحديث للنظام، فأعد اختبار أسئلتك بعد كل تحديث."
+   },
+   "lightest": "phone"
+  },
+  {
    "id": "apple-sensitive-content-analysis",
    "name": "Apple SensitiveContentAnalysis",
    "category": "nsfw",
    "subtask": "classifier",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 17+, macOS 14+; app entitlement and the user's Sensitive Content Warning setting"
+   },
    "org": "Apple",
    "year": 2023,
    "links": {
@@ -9625,6 +10111,173 @@
    "caveats": {
     "en": "Returns a verdict only when the user has turned on Sensitive Content Warning or Communication Safety. Yes/no for nudity only, so it says nothing about immodest but clothed scenes. Apple platforms only.",
     "ar": "لا يعيد حكمًا إلا إذا فعّل المستخدم ميزة Sensitive Content Warning أو Communication Safety. إجابته نعم/لا للعري فقط، فلا يقول شيئًا عن المشاهد غير المحتشمة مع وجود لباس. يعمل على منصات Apple فقط."
+   },
+   "lightest": "phone"
+  },
+  {
+   "id": "apple-vision-classify-image",
+   "name": "Apple Vision image classifier (ClassifyImageRequest)",
+   "category": "nsfw",
+   "subtask": "classifier",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 13+, macOS 10.15+"
+   },
+   "org": "Apple",
+   "year": 2019,
+   "links": {
+    "docs": "https://developer.apple.com/documentation/vision/classifyimagerequest",
+    "web": "https://developer.apple.com/documentation/vision/classifying-images-for-categorization-and-search"
+   },
+   "license": {
+    "code": "Apple SDK",
+    "weights": "Apple SDK",
+    "class": "proprietary",
+    "note": "Part of iOS, iPadOS and macOS; nothing to download or redistribute."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS"
+   },
+   "input": "any image or pixel buffer; returns a confidence for every label in the taxonomy",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "good",
+    "browser": "no",
+    "cpu": "ok",
+    "gpu": "good",
+    "server": "no"
+   },
+   "quality": [
+    {
+     "metric": "labels",
+     "value": "1,303; includes swimsuit, sunbathing, bellydance, leotard, dancing, nightclub, shower, bath, wedding_dress; no bikini, lingerie, cleavage or kiss label",
+     "dataset": "supportedIdentifiers, revision 2 (iOS 27 SDK)",
+     "source": "https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md"
+    }
+   ],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "medium",
+   "summary": {
+    "en": "Vision's general scene classifier, built into every Apple device, with 1,303 labels. A few of them (swimsuit, sunbathing, bellydance, leotard, nightclub) mark frames that deserve a closer look, so it can act as a free context gate in front of a real immodesty model.",
+    "ar": "مصنّف المشاهد العام في Vision، مدمج في كل أجهزة Apple، وفيه 1,303 فئات. بعضها (swimsuit وsunbathing وbellydance وleotard وnightclub) يدل على إطارات تستحق فحصًا أدق، فيصلح بوابة سياق مجانية قبل نموذج حقيقي لكشف المشاهد غير المحتشمة."
+   },
+   "caveats": {
+    "en": "A context signal, not a verdict: there are no labels for nudity, underwear, lingerie or a kiss, and no locations, so it cannot say who or what to cover. Apple publishes no per-label accuracy. Scores for small people in a wide shot are unknown, and the taxonomy can change between revisions. It also has music, musical_instrument, guitar and concert labels, which can serve as a weak visual hint of music.",
+    "ar": "إشارة سياق لا حكم: ليست فيه فئات للعري أو الملابس الداخلية أو التقبيل، ولا يحدد مواضع، فلا يقول من يُغطّى ولا ما يُغطّى. لا تنشر Apple دقة كل فئة. ودرجاته للأشخاص الصغار في اللقطات الواسعة غير معروفة، وقد تتغير قائمة الفئات بين المراجعات. وفيه أيضًا فئات music وmusical_instrument وguitar وconcert، وقد تكون تلميحًا بصريًا ضعيفًا على وجود الموسيقى."
+   },
+   "lightest": "phone"
+  },
+  {
+   "id": "mlkit-genai-prompt-nsfw",
+   "name": "ML Kit GenAI Prompt API as a modesty check (Gemini Nano)",
+   "category": "nsfw",
+   "subtask": "vlm-guard",
+   "builtin": {
+    "platforms": [
+     "android"
+    ],
+    "delivery": "os",
+    "requires": "Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships)"
+   },
+   "org": "Google",
+   "year": 2025,
+   "links": {
+    "docs": "https://developers.google.com/ml-kit/genai/prompt/android",
+    "code": "https://github.com/googlesamples/mlkit/tree/master/android/genai"
+   },
+   "license": {
+    "code": "ML Kit GenAI terms",
+    "weights": "Proprietary (Gemini Nano, not downloadable)",
+    "class": "proprietary",
+    "note": "ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s; you may not try to bypass the built-in safety features."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Gemini Nano is managed by Android AICore and shared by all apps."
+   },
+   "input": "Up to 10 images plus a text prompt; about 4,000 tokens of context in total",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "medium",
+   "summary": {
+    "en": "The same on-device Gemini Nano Prompt API, used with your own modesty rubric (for example 'are shoulders, thighs or midriff uncovered?') and a JSON schema for the answer. The only free way on Android to ask for a custom definition of immodest rather than plain nudity.",
+    "ar": "واجهة Prompt API نفسها لنموذج Gemini Nano على الجهاز، مع معيار احتشام تكتبه أنت (مثل «هل الكتفان أو الفخذان أو البطن مكشوفة؟») ومخطط JSON للإجابة. الطريقة المجانية الوحيدة على أندرويد لطلب تعريف خاص لعدم الاحتشام بدل العري الصريح فقط."
+   },
+   "caveats": {
+    "en": "Beta, listed devices only, foreground only (BACKGROUND_USE_BLOCKED), and per-app quotas, so it fits spot checks on a few key frames, not every frame of a video. Gemini Nano's safety layer may refuse or block explicit images instead of labelling them, so treat a refusal or error as 'cover'. Answers vary across Gemini Nano versions. Terms forbid apps likely to be used by under-18s. No published accuracy.",
+    "ar": "تجريبي، وللأجهزة المذكورة فقط، وفي الواجهة فقط (BACKGROUND_USE_BLOCKED)، ومع حصص لكل تطبيق؛ فيناسب الفحص على بضعة إطارات مهمة لا على كل إطار من الفيديو. وقد ترفض طبقة الأمان في Gemini Nano الصور الصريحة أو تحجبها بدل تصنيفها، فاعتبر الرفض أو الخطأ إشارة إلى التغطية. وتختلف الإجابات بين إصدارات Gemini Nano. وتمنع الشروط التطبيقات التي يُرجّح أن يستخدمها من هم دون 18 عامًا. لا دقة منشورة."
+   },
+   "lightest": "phone"
+  },
+  {
+   "id": "mlkit-image-labeling",
+   "name": "ML Kit Image Labeling (base model)",
+   "category": "nsfw",
+   "subtask": "classifier",
+   "builtin": {
+    "platforms": [
+     "android",
+     "apple"
+    ],
+    "delivery": "play-services",
+    "requires": "Android 6+ (API 23) with Google Play services; iOS bundles the model"
+   },
+   "org": "Google",
+   "year": 2018,
+   "links": {
+    "docs": "https://developers.google.com/ml-kit/vision/image-labeling",
+    "web": "https://developers.google.com/ml-kit/vision/image-labeling/label-map"
+   },
+   "license": {
+    "code": "ML Kit terms",
+    "weights": "ML Kit terms",
+    "class": "proprietary",
+    "note": "Closed SDK under Google's terms."
+   },
+   "size": {
+    "file_mb": 0.2,
+    "note": "Unbundled Play-services variant (play-services-mlkit-image-labeling): about 200 KB in the app. The bundled variant (com.google.mlkit:image-labeling) adds about 5.7 MB."
+   },
+   "input": "Any image or video frame",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "good",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "A free general image tagger with 400+ labels. Its label list includes Swimwear, Skin, Shorts, Leggings, Bathing, Swimming, Pool, Beach and Muscle, so it can act as a cheap first gate that sends frames on to a real NSFW model.",
+    "ar": "مصنف صور عام ومجاني بأكثر من 400 تسمية. تضم قائمته Swimwear (لباس سباحة) وSkin (بشرة) وShorts وLeggings وBathing وSwimming وPool وBeach وMuscle، فيصلح بوابة أولى رخيصة ترسل الإطارات المشبوهة إلى نموذج حقيقي لكشف المحتوى غير المحتشم."
+   },
+   "caveats": {
+    "en": "Not an NSFW model: there is no Bikini, Underwear, Brassiere, Lingerie or Nudity label, and no Woman or Man label either (only Person, Baby, Bride, Selfie). Swimwear and Skin will fire on beach and sports scenes, so use it to raise suspicion, never to clear a frame. No published accuracy. On Android the unbundled model is fetched by Play services on first use; the bundled variant (5.7 MB) avoids that wait.",
+    "ar": "ليس نموذجًا لكشف المحتوى غير المحتشم: لا توجد تسمية Bikini ولا Underwear ولا Brassiere ولا Lingerie ولا Nudity، ولا تسمية Woman أو Man كذلك (فقط Person وBaby وBride وSelfie). وستظهر Swimwear وSkin في مشاهد الشاطئ والرياضة، فاستخدمه لرفع الشك لا لتبرئة إطار. لا دقة منشورة. على أندرويد تنزّل خدمات Play النموذج غير المضمّن عند أول استخدام، والنسخة المضمّنة (5.7 ميغابايت) تتجنب هذا الانتظار."
    },
    "lightest": "phone"
   },
@@ -9680,6 +10333,60 @@
     "ar": "لم تُنشر له أي دقة، وبطاقة النموذج فارغة. يذكر Naqi أنه يحتاج إعادة تصدير بـ opset 17 أو أعلى ليُكمَّم INT8 لكل قناة."
    },
    "lightest": "phone"
+  },
+  {
+   "id": "chrome-prompt-api-nsfw",
+   "name": "Chrome Prompt API as a modesty check (Gemini Nano)",
+   "category": "nsfw",
+   "subtask": "vlm-guard",
+   "builtin": {
+    "platforms": [
+     "web"
+    ],
+    "delivery": "browser",
+    "requires": "Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk"
+   },
+   "org": "Google",
+   "year": 2025,
+   "links": {
+    "docs": "https://developer.chrome.com/docs/ai/prompt-api",
+    "demo": "https://chrome.dev/web-ai-demos/canvas-image-prompt/",
+    "code": "https://github.com/webmachinelearning/prompt-api"
+   },
+   "license": {
+    "code": "Browser API (W3C WebML CG draft)",
+    "weights": "Proprietary (Gemini Nano, not downloadable)",
+    "class": "proprietary",
+    "note": "The model is downloaded by Chrome on first use and shared across sites."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Nothing to ship; Chrome downloads Gemini Nano once."
+   },
+   "input": "Text plus images, including the current frame of a <video> element",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "no",
+    "browser": "ok",
+    "cpu": "ok",
+    "gpu": "ok",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "medium",
+   "summary": {
+    "en": "The built-in Gemini Nano in desktop Chrome, prompted with your own modesty rubric and a JSON schema (responseConstraint). A natural fit for a filtering extension: no model to bundle, and it can read frames straight from <video> elements on the page.",
+    "ar": "نموذج Gemini Nano المدمج في Chrome لسطح المكتب، مع معيار احتشام تكتبه أنت ومخطط JSON للإجابة (responseConstraint). مناسب جدًا لإضافة ترشيح: لا نموذج لتضمينه، ويستطيع قراءة الإطارات مباشرة من عناصر <video> في الصفحة."
+   },
+   "caveats": {
+    "en": "Desktop Chrome only, with a high hardware bar and a multi-GB first download. Too slow for every frame: use it on sampled or already-flagged frames. The model's safety tuning may refuse explicit images rather than label them, so treat a refusal as 'cover'. No published accuracy on modesty or nudity.",
+    "ar": "في Chrome لسطح المكتب فقط، بمتطلبات عتاد عالية وتنزيل أول بعدة غيغابايتات. أبطأ من أن يعمل على كل إطار: استخدمه على عينات من الإطارات أو على إطارات أشارت إليها أداة أخرى. وقد يرفض النموذج بسبب ضبط الأمان الصور الصريحة بدل تصنيفها، فاعتبر الرفض إشارة إلى التغطية. لا دقة منشورة للاحتشام أو العري."
+   },
+   "lightest": "browser"
   },
   {
    "id": "lucid-nsfw-4class",
@@ -10357,6 +11064,65 @@
    "caveats": {
     "en": "Scores are self-reported on LSPD. No ONNX or TFLite export is published, so you must convert it yourself. The card is inconsistent: one section says suggestive content is labelled safe, while the \"sexy\" class covers it.",
     "ar": "النتائج معلنة من المؤلفين على LSPD. لا توجد نسخة ONNX أو TFLite منشورة، فعليك تحويله بنفسك. البطاقة متناقضة: قسم منها يقول إن المحتوى الموحي يُصنّف آمنًا، بينما فئة «sexy» تغطيه."
+   },
+   "lightest": "cpu"
+  },
+  {
+   "id": "windows-image-description",
+   "name": "Windows AI Image Description (ImageDescriptionGenerator)",
+   "category": "nsfw",
+   "subtask": "vlm-guard",
+   "builtin": {
+    "platforms": [
+     "windows"
+    ],
+    "delivery": "os",
+    "requires": "Windows 11 Copilot+ PC (NPU); Windows App SDK 1.7+; packaged app with the systemAIModels capability"
+   },
+   "org": "Microsoft",
+   "year": 2025,
+   "links": {
+    "docs": "https://learn.microsoft.com/en-us/windows/ai/apis/image-description",
+    "web": "https://learn.microsoft.com/en-us/windows/ai/apis/content-moderation"
+   },
+   "license": {
+    "code": "Windows App SDK",
+    "weights": "Windows OS component",
+    "class": "proprietary",
+    "note": "The model is a Windows component on Copilot+ PCs; the app ships only the Windows App SDK."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS on Copilot+ PCs (Florence image encoder feeding Phi Silica)"
+   },
+   "input": "ImageBuffer; description kind Brief, Detailed, Diagram or Accessible; optional ContentFilterOptions",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "no",
+    "browser": "no",
+    "cpu": "ok",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [
+    {
+     "device": "Copilot+ PC NPU (Microsoft, 2025)",
+     "value": "about 4 s for a short description, about 7 s for a long one",
+     "source": "https://blogs.windows.com/windowsexperience/2025/04/25/enabling-multimodal-functionality-for-phi-silica/"
+    }
+   ],
+   "status": "candidate",
+   "test_priority": "medium",
+   "summary": {
+    "en": "The on-device captioner of Copilot+ PCs, open to Windows apps. Set the image filter (RacyContentLevel, AdultContentLevel) to a low level and an ImageBlockedByContentModeration status becomes a free racy-image flag; the caption text ('a woman in a swimsuit…') is a further hint for gender and dress.",
+    "ar": "مولّد أوصاف الصور الذي يعمل على أجهزة Copilot+ PC، وهو متاح لتطبيقات ويندوز. اضبط مرشح الصور (RacyContentLevel وAdultContentLevel) على مستوى منخفض، فتصبح الحالة ImageBlockedByContentModeration إشارة مجانية إلى الصور الخادشة؛ ونص الوصف («امرأة في ثوب سباحة…») تلميح إضافي عن الجنس واللباس."
+   },
+   "caveats": {
+    "en": "Copilot+ PCs with an NPU only, not available in China, and the app must be MSIX-packaged with the systemAIModels capability. You cannot ask your own question: only four fixed description kinds, tuned for English. Seconds per image, so sample frames. Microsoft does not define what its racy filter covers, and it was not built around modest-dress standards; captions can also be wrong, and Microsoft advises against using them where accuracy is critical. Phi Silica, the language model behind the captions, is being replaced by Aion Instruct from January 2027, so outputs may shift.",
+    "ar": "يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط، وغير متاح في الصين، ويجب أن يُحزَم التطبيق بصيغة MSIX مع صلاحية systemAIModels. لا يمكنك أن تطرح سؤالك الخاص: هناك أربعة أنواع ثابتة من الأوصاف فقط، ومضبوطة للإنجليزية. يستغرق ثوانيَ لكل صورة، فخذ عيّنات من الإطارات. لا تحدد Microsoft ما يشمله مرشح الصور الخادشة، ولم يُصمَّم على معايير اللباس المحتشم؛ وقد تخطئ الأوصاف أيضًا، وتنصح Microsoft بعدم الاعتماد عليها حيث تكون الدقة حاسمة. ويحل Aion Instruct محل Phi Silica، نموذج اللغة الذي يولّد الأوصاف، ابتداءً من يناير 2027، فقد تتغير النتائج."
    },
    "lightest": "cpu"
   },
@@ -11417,10 +12183,95 @@
    "lightest": "phone"
   },
   {
+   "id": "apple-vision-body-pose",
+   "name": "Apple Vision human body pose (DetectHumanBodyPoseRequest)",
+   "category": "person-segmentation",
+   "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 14+, macOS 11+ (revision 2 with hands: iOS 18+, macOS 15+)"
+   },
+   "org": "Apple",
+   "year": 2020,
+   "links": {
+    "docs": "https://developer.apple.com/documentation/vision/detecthumanbodyposerequest",
+    "web": "https://developer.apple.com/documentation/vision/vndetecthumanbodyposerequest"
+   },
+   "license": {
+    "code": "Apple SDK",
+    "weights": "Apple SDK",
+    "class": "proprietary",
+    "note": "Part of iOS, iPadOS and macOS; nothing to download or redistribute."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS"
+   },
+   "input": "any image or pixel buffer; returns one observation of up to 19 named body joints per person",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "good",
+    "browser": "no",
+    "cpu": "ok",
+    "gpu": "good",
+    "server": "no"
+   },
+   "quality": [
+    {
+     "metric": "person recall (box = hull of joints, centre rule)",
+     "value": "16.6 % overall; 54.4 % large, 22.4 % back views, 0 % small",
+     "dataset": "Sitr COCO person-recall set (796 people)",
+     "source": "https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md"
+    },
+    {
+     "metric": "joints per person",
+     "value": "19 (revision 1)",
+     "source": "https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname"
+    }
+   ],
+   "speed": [
+    {
+     "device": "M3 Mac, Vision, 1280 px CGImage (noisy run)",
+     "value": "32.0 ms p50 / 73.3 ms p95",
+     "source": "https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md"
+    }
+   ],
+   "used_in": [
+    {
+     "project": "Sitr (macOS)",
+     "role": "measured",
+     "link": "https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md"
+    }
+   ],
+   "status": "measured",
+   "test_priority": "low",
+   "summary": {
+    "en": "Vision's 2D skeleton (19 joints per person), free on every iPhone, iPad and Mac since iOS 14. It can find a body whose face is hidden and tells you where the torso and legs are, but in Sitr's test it found fewer people than the human-rectangles request, so use it only as an extra signal.",
+    "ar": "هيكل الجسم ثنائي الأبعاد في Vision (‏19 مفصلًا لكل شخص)، متاح مجانًا على كل iPhone وiPad وMac منذ iOS 14. قد يجد جسمًا وجهُه مخفي، ويحدد موضع الجذع والساقين، لكنه في اختبار Sitr وجد أشخاصًا أقل من طلب مستطيلات الأشخاص، فاستخدمه إشارة إضافية فقط."
+   },
+   "caveats": {
+    "en": "Gives joints, not a box or a mask: you build the cover from the joint hull and must pad it generously. On Sitr's COCO set it found 16.6 % of people (25.8 % for human rectangles), none under 80 px and only 22.4 % of back views. Adding it to human rectangles raised recall by under one point at twice the cost. No published results for seated people, loose clothing such as an abaya that hides the limbs, or video.",
+    "ar": "يعطي مفاصل لا مستطيلًا ولا قناعًا: تبني التغطية من الغلاف المحيط بالمفاصل، ويجب توسيعها بسخاء. في مجموعة Sitr من COCO وجد 16.6٪ من الأشخاص (مقابل 25.8٪ لمستطيلات الأشخاص)، ولم يجد أي شخص أقصر من 80 بكسل، ولم يجد إلا 22.4٪ من الأشخاص المصوَّرين من الخلف. وإضافته إلى مستطيلات الأشخاص رفعت نسبة الاكتشاف أقل من نقطة واحدة بضعف الكلفة. لا نتائج منشورة للجالسين، ولا للباس الفضفاض كالعباءة الذي يخفي الأطراف، ولا للفيديو."
+   },
+   "lightest": "phone"
+  },
+  {
    "id": "apple-vision-human-rectangles",
    "name": "Apple Vision human rectangles (VNDetectHumanRectanglesRequest)",
    "category": "person-segmentation",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 13+, macOS 10.15+ (full body from iOS 15)"
+   },
    "org": "Apple",
    "year": 2019,
    "links": {
@@ -11503,6 +12354,13 @@
    "name": "Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)",
    "category": "person-segmentation",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 15+, macOS 12+"
+   },
    "org": "Apple",
    "year": 2021,
    "links": {
@@ -11904,6 +12762,59 @@
    "lightest": "phone"
   },
   {
+   "id": "apple-vision-foreground-instance-mask",
+   "name": "Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)",
+   "category": "person-segmentation",
+   "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 17+, macOS 14+"
+   },
+   "org": "Apple",
+   "year": 2023,
+   "links": {
+    "docs": "https://developer.apple.com/documentation/vision/generateforegroundinstancemaskrequest",
+    "web": "https://developer.apple.com/documentation/vision/vngenerateforegroundinstancemaskrequest"
+   },
+   "license": {
+    "code": "Apple SDK",
+    "weights": "Apple SDK",
+    "class": "proprietary",
+    "note": "Part of iOS, iPadOS and macOS; nothing to download or redistribute."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS"
+   },
+   "input": "any image or pixel buffer; returns an instance mask of the salient foreground objects",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "ok",
+    "gpu": "ok",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "The 'lift subject from background' engine behind iOS stickers, open to apps: one call returns a mask for each prominent object in the picture. A zero-download way to cut out the main subject of a still, when that subject is a person.",
+    "ar": "محرك «رفع العنصر من الخلفية» الذي تقوم عليه ملصقات iOS، وهو متاح للتطبيقات: استدعاء واحد يعيد قناعًا لكل عنصر بارز في الصورة. طريقة بلا تنزيل لقصّ العنصر الرئيسي في صورة ثابتة إذا كان شخصًا."
+   },
+   "caveats": {
+    "en": "Not a person detector: it lifts whatever looks like the main subject (a pet, a cup, a car) and may leave background people out. For people only, Apple's person instance mask and person segmentation requests are the better fit. Apple publishes no accuracy or speed figures, and we know of no test of it on video frames.",
+    "ar": "ليس كاشف أشخاص: يرفع كل ما يبدو العنصرَ الرئيسي (حيوانًا أليفًا أو كوبًا أو سيارة)، وقد يُغفل الأشخاص في الخلفية. وللأشخاص وحدهم، فطلبا أقنعة الأشخاص وتقطيع الأشخاص من Apple أنسب. لا تنشر Apple أرقامًا لدقته أو سرعته، ولا نعرف اختبارًا له على إطارات الفيديو."
+   },
+   "lightest": "phone"
+  },
+  {
    "id": "d-fine-n",
    "name": "D-FINE-N",
    "category": "person-segmentation",
@@ -12149,10 +13060,87 @@
    "lightest": "phone"
   },
   {
+   "id": "mlkit-pose-detection",
+   "name": "ML Kit Pose Detection",
+   "category": "person-segmentation",
+   "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "android",
+     "apple"
+    ],
+    "delivery": "sdk",
+    "requires": "Android 6+ (API 23); iOS through the ML Kit pod"
+   },
+   "org": "Google",
+   "year": 2020,
+   "links": {
+    "docs": "https://developers.google.com/ml-kit/vision/pose-detection"
+   },
+   "license": {
+    "code": "ML Kit terms",
+    "weights": "ML Kit terms",
+    "class": "proprietary",
+    "note": "Closed SDK, beta. Bundled only: the model ships inside the app; there is no Play-services variant."
+   },
+   "size": {
+    "file_mb": 10.1,
+    "note": "Android app-size increase for the base SDK; about 13.3 MB for the accurate SDK. Up to 29.6 MB (base) on iOS."
+   },
+   "input": "Camera frames or still images; Google suggests at least 480x360 px for real time",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "good",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [
+    {
+     "device": "Pixel 3 XL, base SDK",
+     "value": "about 30 fps",
+     "source": "https://developers.google.com/ml-kit/vision/pose-detection/android"
+    },
+    {
+     "device": "Pixel 3 XL, accurate SDK",
+     "value": "about 23 fps on CPU, about 30 fps on GPU",
+     "source": "https://developers.google.com/ml-kit/vision/pose-detection/android"
+    },
+    {
+     "device": "iPhone X, base SDK",
+     "value": "about 45 fps",
+     "source": "https://developers.google.com/ml-kit/vision/pose-detection"
+    }
+   ],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "Google's 33-point body skeleton for Android and iOS, with an in-frame score per point. It finds a body even when the face is turned away or hidden, so it can draw a cover around one person where a face detector sees nothing.",
+    "ar": "هيكل الجسم من Google بـ33 نقطة لأندرويد وiOS، مع درجة لكل نقطة تبيّن هل هي داخل الإطار. يجد الجسم حتى إن كان الوجه مُدارًا أو محجوبًا، فيمكن رسم غطاء حول الشخص حيث لا يرى كاشف الوجوه شيئًا."
+   },
+   "caveats": {
+    "en": "One person per image only: with several people it returns the most confident one, so it cannot cover a group. Beta with no SLA. A skeleton is not a mask: you must pad the landmarks into a box or hull yourself. Adds about 10 MB to the app (13 MB for the accurate model).",
+    "ar": "شخص واحد فقط في كل صورة: إن تعدد الأشخاص أعاد أوثقهم، فلا يصلح لتغطية مجموعة. تجريبي (beta) بلا ضمان خدمة. والهيكل ليس قناعًا: عليك توسيع النقاط إلى مستطيل أو غلاف بنفسك. يضيف نحو 10 ميغابايت إلى التطبيق (13 للنموذج الدقيق)."
+   },
+   "lightest": "phone"
+  },
+  {
    "id": "mlkit-selfie-segmentation",
    "name": "ML Kit Selfie Segmentation",
    "category": "person-segmentation",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "android",
+     "apple"
+    ],
+    "delivery": "sdk",
+    "requires": "Android 5+ or iOS"
+   },
    "org": "Google",
    "year": 2021,
    "links": {
@@ -12192,6 +13180,13 @@
    "name": "ML Kit Subject Segmentation",
    "category": "person-segmentation",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "android"
+    ],
+    "delivery": "play-services",
+    "requires": "Android with Google Play services (beta)"
+   },
    "org": "Google",
    "year": 2024,
    "links": {
@@ -12626,6 +13621,13 @@
    "name": "Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)",
    "category": "person-segmentation",
    "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 17+, macOS 14+"
+   },
    "org": "Apple",
    "year": 2023,
    "links": {
@@ -13320,6 +14322,112 @@
    "caveats": {
     "en": "Mubah listed it in its plan and then dropped masks in favour of dilated boxes, so it was never tested. MMDeploy export to mobile is fiddly.",
     "ar": "أدرجه Mubah في خطته ثم تخلى عن الأقنعة لصالح مستطيلات موسّعة، فلم يُختبر قط. والتصدير للهواتف عبر MMDeploy مرهق."
+   },
+   "lightest": "cpu"
+  },
+  {
+   "id": "windows-image-foreground-extractor",
+   "name": "Windows AI Image Foreground Extractor (ImageForegroundExtractor)",
+   "category": "person-segmentation",
+   "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "windows"
+    ],
+    "delivery": "os",
+    "requires": "Windows 11 Copilot+ PC (NPU); Windows App SDK 2.0 experimental only; packaged app with the systemAIModels capability"
+   },
+   "org": "Microsoft",
+   "year": 2025,
+   "links": {
+    "docs": "https://learn.microsoft.com/en-us/windows/ai/apis/image-foreground-extractor",
+    "web": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging.imageforegroundextractor"
+   },
+   "license": {
+    "code": "Windows App SDK",
+    "weights": "Windows OS component",
+    "class": "proprietary",
+    "note": "Marked Experimental in the Windows App SDK."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS on Copilot+ PCs"
+   },
+   "input": "SoftwareBitmap or ImageBuffer; returns a Gray8 soft mask (0 background to 255 foreground)",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "no",
+    "browser": "no",
+    "cpu": "ok",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "Background removal built into Copilot+ PCs: one call returns a soft mask of the image's foreground, with no hints needed. A zero-download way to cut out the main subject of a still in a Windows app, when that subject is a person.",
+    "ar": "إزالة الخلفية المدمجة في أجهزة Copilot+ PC: استدعاء واحد يعيد قناعًا متدرجًا لمقدمة الصورة دون حاجة إلى تلميحات. طريقة بلا تنزيل لقصّ العنصر الرئيسي في صورة ثابتة داخل تطبيق ويندوز إذا كان شخصًا."
+   },
+   "caveats": {
+    "en": "Only in the experimental Windows App SDK channel, so not yet usable in a Store release built on the stable SDK. Copilot+ PCs with an NPU only. Not a person detector: it separates whatever the model sees as foreground and may drop background people or keep objects. No published speed or accuracy.",
+    "ar": "متاح في القناة التجريبية من Windows App SDK فقط، فلا يصلح بعد لإصدار في المتجر مبني على النسخة المستقرة. يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط. وليس كاشف أشخاص: يفصل ما يراه النموذج مقدمةً للصورة، وقد يُسقط الأشخاص في الخلفية أو يُبقي أشياء أخرى. لا سرعة ولا دقة منشورتين."
+   },
+   "lightest": "cpu"
+  },
+  {
+   "id": "windows-image-object-extractor",
+   "name": "Windows AI Image Object Extractor (ImageObjectExtractor)",
+   "category": "person-segmentation",
+   "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "windows"
+    ],
+    "delivery": "os",
+    "requires": "Windows 11 Copilot+ PC (NPU); Windows App SDK 1.7+; packaged app with the systemAIModels capability"
+   },
+   "org": "Microsoft",
+   "year": 2025,
+   "links": {
+    "docs": "https://learn.microsoft.com/en-us/windows/ai/apis/image-object-extractor",
+    "web": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging.imageobjectextractor"
+   },
+   "license": {
+    "code": "Windows App SDK",
+    "weights": "Windows OS component",
+    "class": "proprietary",
+    "note": "The model is a Windows component on Copilot+ PCs; the app ships only the Windows App SDK."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS on Copilot+ PCs"
+   },
+   "input": "SoftwareBitmap or ImageBuffer plus hints: include points, exclude points and/or a rectangle (at most 32 coordinates); returns a Gray8 mask",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "no",
+    "browser": "no",
+    "cpu": "ok",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "A promptable segmenter that ships with Copilot+ PCs: give it a box or a few points and it returns the mask of that one object. Pair it with any person detector to turn person boxes into body outlines in a Windows app, with nothing to download.",
+    "ar": "أداة تقطيع بالتلقين مدمجة في أجهزة Copilot+ PC: تعطيها مستطيلًا أو بضع نقاط فتعيد قناع ذلك العنصر وحده. اقرنها بأي كاشف أشخاص لتحويل مستطيلات الأشخاص إلى حدود أجسامهم في تطبيق ويندوز، دون أي تنزيل."
+   },
+   "caveats": {
+    "en": "Copilot+ PCs with an NPU only (ordinary Windows PCs get NotSupportedOnCurrentSystem), and the app must be MSIX-packaged with the systemAIModels capability. It needs a hint, so it does not find people by itself; one object per call, and Microsoft warns that several rectangles in one hint give a poor mask. No published speed or accuracy; Naqi's Windows app has not tried it.",
+    "ar": "يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط (أما أجهزة ويندوز العادية فتعيد NotSupportedOnCurrentSystem)، ويجب أن يُحزَم التطبيق بصيغة MSIX مع صلاحية systemAIModels. يحتاج إلى تلميح، فلا يجد الأشخاص بنفسه؛ وعنصر واحد في كل استدعاء، وتحذّر Microsoft من أن وضع عدة مستطيلات في تلميح واحد يعطي قناعًا رديئًا. لا سرعة ولا دقة منشورتين، ولم يجرّبه تطبيق Naqi على ويندوز."
    },
    "lightest": "cpu"
   },
@@ -14527,6 +15635,59 @@
    "lightest": "server"
   },
   {
+   "id": "apple-vision-iterative-segmentation",
+   "name": "Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)",
+   "category": "person-segmentation",
+   "subtask": "platform-api",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 27+, macOS 27+; the OS downloads the model on first use"
+   },
+   "org": "Apple",
+   "year": 2026,
+   "links": {
+    "docs": "https://developer.apple.com/documentation/vision/generateiterativesegmentationrequest",
+    "web": "https://developer.apple.com/videos/play/wwdc2026/237/"
+   },
+   "license": {
+    "code": "Apple SDK",
+    "weights": "Apple SDK",
+    "class": "proprietary",
+    "note": "Part of iOS 27 and macOS 27; the model is an Apple-hosted asset, not shipped with the app."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS; the model is fetched once by the system (downloadAssets / assetStatus), size not published"
+   },
+   "input": "image plus a seed point, box or scribble; up to 13 refinement points (11 when seeded with a box); returns one grey mask",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "?",
+    "browser": "no",
+    "cpu": "?",
+    "gpu": "?",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "Apple's promptable segmenter, new in iOS 27 and macOS 27: give it a point or a box and it returns the mask of that one object. Seed it with a box from Vision's human rectangles to turn a person box into a body outline without shipping a SAM-style model.",
+    "ar": "أداة التقطيع بالتلقين من Apple، الجديدة في iOS 27 وmacOS 27: تعطيها نقطة أو مستطيلًا فتعيد قناع ذلك العنصر وحده. غذِّها بمستطيل من طلب مستطيلات الأشخاص في Vision لتحويل مستطيل الشخص إلى حدود جسمه، دون أن يحمل تطبيقك نموذجًا من نوع SAM."
+   },
+   "caveats": {
+    "en": "One object per request, so a frame with five people needs five calls. The model must be downloaded before first use, which needs a network connection once. Apple gives no model name, speed, accuracy or device list, so treat it as a tool for stills or keyframes until someone measures it on video.",
+    "ar": "عنصر واحد لكل طلب، فالإطار الذي فيه خمسة أشخاص يحتاج خمسة استدعاءات. ويجب تنزيل النموذج قبل أول استخدام، وهذا يحتاج اتصالًا بالشبكة مرة واحدة. لا تذكر Apple اسم النموذج ولا سرعته ولا دقته ولا الأجهزة المدعومة، فعامله أداةً للصور الثابتة أو الإطارات المفتاحية حتى يقيسه أحد على الفيديو."
+   },
+   "lightest": null
+  },
+  {
    "id": "bytetrack",
    "name": "ByteTrack",
    "category": "tracking",
@@ -14613,6 +15774,14 @@
    "name": "ML Kit face tracking IDs (enableTracking)",
    "category": "tracking",
    "subtask": "motion",
+   "builtin": {
+    "platforms": [
+     "android",
+     "apple"
+    ],
+    "delivery": "sdk",
+    "requires": "Android 5+ or iOS"
+   },
    "org": "Google",
    "year": 2018,
    "links": {
@@ -14805,6 +15974,13 @@
    "name": "Apple Vision object tracking (VNTrackObjectRequest)",
    "category": "tracking",
    "subtask": "appearance",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 11+, macOS 10.13+"
+   },
    "org": "Apple",
    "year": 2017,
    "links": {
@@ -14840,6 +16016,58 @@
    "caveats": {
     "en": "One request per object, so cost grows with the number of people; it drifts when the person turns or is occluded. Apple-only.",
     "ar": "طلب واحد لكل عنصر، فتزيد الكلفة مع عدد الأشخاص، وينحرف حين يستدير الشخص أو يُحجب. لأجهزة Apple فقط."
+   },
+   "lightest": "phone"
+  },
+  {
+   "id": "mlkit-object-tracking",
+   "name": "ML Kit Object Detection & Tracking (STREAM_MODE IDs)",
+   "category": "tracking",
+   "subtask": "motion",
+   "builtin": {
+    "platforms": [
+     "android",
+     "apple"
+    ],
+    "delivery": "sdk",
+    "requires": "Android 6+ (API 23); iOS through the ML Kit pod"
+   },
+   "org": "Google",
+   "year": 2019,
+   "links": {
+    "docs": "https://developers.google.com/ml-kit/vision/object-detection"
+   },
+   "license": {
+    "code": "ML Kit terms",
+    "weights": "ML Kit terms",
+    "class": "proprietary",
+    "note": "Closed SDK. Bundled only (statically linked into the app), per Google's installation-paths table."
+   },
+   "size": {
+    "note": "Bundled in the app; Google does not publish the size increase"
+   },
+   "input": "Camera frames (YUV_420_888 / NV21) or bitmaps",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "no",
+    "gpu": "no",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "ML Kit's generic object detector, which gives each object a tracking ID across frames in STREAM_MODE. It does not know what a person is, so it is only useful as a way to keep IDs on boxes you already care about in an Android or iOS app.",
+    "ar": "كاشف الأشياء العام في ML Kit، يعطي كل شيء معرّف تتبع عبر الإطارات في وضع STREAM_MODE. لا يعرف ما هو الإنسان، فلا ينفع إلا لإبقاء المعرّفات ثابتة على مستطيلات تهمك أصلًا في تطبيق أندرويد أو iOS."
+   },
+   "caveats": {
+    "en": "No person class: the built-in coarse classifier knows only fashion goods, food, home goods, places and plants, so people come back unlabelled or not at all. Tracks only the most prominent object by default, at most five with enableMultipleObjects, and Google advises against multiple objects in live streams. May need about 30 frames before the first detection, and gives no IDs in SINGLE_IMAGE_MODE. A custom TFLite classifier can be plugged in, but then you ship your own model.",
+    "ar": "لا توجد فئة «شخص»: المصنف الخشن المدمج لا يعرف إلا الأزياء والطعام والأدوات المنزلية والأماكن والنباتات، فيعود الأشخاص بلا تسمية أو لا يُكشفون أصلًا. يتتبع افتراضيًا الشيء الأبرز فقط، وخمسة أشياء على الأكثر مع enableMultipleObjects، وتنصح Google بعدم تتبع عدة أشياء في البث المباشر. قد يحتاج نحو 30 إطارًا قبل أول كشف، ولا يعطي معرّفات في وضع SINGLE_IMAGE_MODE. يمكن ربط مصنف TFLite خاص، لكنك حينها تشحن نموذجك أنت."
    },
    "lightest": "phone"
   },
@@ -15369,6 +16597,59 @@
     "ar": "تزيد الكلفة مع عدد الأشخاص المتتبَّعين، ولا يكتشف أشخاصًا جددًا، فأعد تشغيل الكاشف كل بضعة إطارات وأضف القادمين الجدد. وقد ينحرف القناع إلى الخلفية بعد حجب طويل، فوسّعه."
    },
    "lightest": "gpu"
+  },
+  {
+   "id": "apple-speech-voice-analytics",
+   "name": "Apple Speech voice analytics (SFVoiceAnalytics pitch)",
+   "category": "voice-gender",
+   "subtask": "heuristic",
+   "builtin": {
+    "platforms": [
+     "apple"
+    ],
+    "delivery": "os",
+    "requires": "iOS 14.5+, macOS 11.3+ (SFSpeechRecognitionMetadata); speech-recognition permission"
+   },
+   "org": "Apple",
+   "year": 2019,
+   "links": {
+    "docs": "https://developer.apple.com/documentation/speech/sfvoiceanalytics",
+    "web": "https://developer.apple.com/documentation/speech/sfvoiceanalytics/pitch"
+   },
+   "license": {
+    "code": "Apple SDK",
+    "weights": "Apple SDK",
+    "class": "proprietary",
+    "note": "Part of the Speech framework; nothing to download or redistribute."
+   },
+   "size": {
+    "file_mb": 0,
+    "note": "Built into the OS"
+   },
+   "input": "audio file or buffer through SFSpeechRecognizer; per-frame pitch, voicing, jitter and shimmer for each final transcription segment",
+   "formats": [
+    "api"
+   ],
+   "runs_on": {
+    "phone": "ok",
+    "browser": "no",
+    "cpu": "ok",
+    "gpu": "ok",
+    "server": "no"
+   },
+   "quality": [],
+   "speed": [],
+   "status": "candidate",
+   "test_priority": "low",
+   "summary": {
+    "en": "Apple's older speech recogniser returns per-frame pitch and voicing for each transcribed segment. That is enough for a pitch-threshold voice-gender guess with no extra code on iPhone and Mac, but computing F0 yourself is usually simpler and more reliable.",
+    "ar": "يعيد مُعرِّف الكلام الأقدم من Apple طبقة الصوت ودرجة الجهر لكل إطار في كل مقطع مفرَّغ نصيًا. هذا يكفي لتخمين جنس الصوت بعتبة الطبقة دون شيفرة إضافية على iPhone وMac، لكن حساب التردد الأساسي (F0) بنفسك أبسط في الغالب وأوثق."
+   },
+   "caveats": {
+    "en": "Only comes as a side product of speech recognition: the user must grant speech-recognition permission, values arrive only with final results and only for stretches the recogniser transcribes, so recitation, singing or an unsupported language may return nothing. Pitch is the natural log of a normalised estimate, not Hz, and Apple does not document the normalisation, so the usual 160 Hz threshold cannot be applied directly. Set requiresOnDeviceRecognition, or the audio may go to Apple's servers. The newer SpeechAnalyzer API (iOS 26) does not expose pitch. Same accuracy limits as any pitch heuristic.",
+    "ar": "لا يأتي إلا ناتجًا جانبيًا للتعرف على الكلام: يجب أن يمنح المستخدم إذن التعرف على الكلام، ولا تصل القيم إلا مع النتائج النهائية ولا تغطي إلا المقاطع التي فرّغها المُعرِّف نصيًا، فقد لا تعيد التلاوة أو الغناء أو لغة غير مدعومة شيئًا. والطبقة لوغاريتم طبيعي لتقدير مُطبَّع لا قيمة بالهرتز، ولا توثّق Apple طريقة التطبيع، فلا تصلح عتبة 160 Hz المعتادة مباشرة. فعّل requiresOnDeviceRecognition وإلا فقد يُرسَل الصوت إلى خوادم Apple. وواجهة SpeechAnalyzer الأحدث (iOS 26) لا تعطي الطبقة. وحدود دقته هي حدود أي قاعدة تعتمد على الطبقة."
+   },
+   "lightest": "phone"
   },
   {
    "id": "campplus-gender",

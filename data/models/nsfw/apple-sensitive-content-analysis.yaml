@@ -2,6 +2,10 @@ id: apple-sensitive-content-analysis
 name: Apple SensitiveContentAnalysis
 category: nsfw
 subtask: classifier
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 17+, macOS 14+; app entitlement and the user's Sensitive Content Warning setting"
 org: Apple
 year: 2023
 links:

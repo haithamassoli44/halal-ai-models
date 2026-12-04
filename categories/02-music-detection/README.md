@@ -71,8 +71,8 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [YAMNet](#yamnet), [Apple SoundAnalysis built-in classifier](#apple-soundanalysis), [CED-Tiny](#ced-tiny), [Silero VAD](#silero-vad), [TEN VAD](#ten-vad), [WebRTC VAD](#webrtc-vad)
-- 🌐 **Browser**: [CED-Mini / CED-Small](#ced-mini)
+- 📱 **Phone**: [YAMNet](#yamnet), [Apple SoundAnalysis built-in classifier](#apple-soundanalysis) 🍎, [CED-Tiny](#ced-tiny), [Silero VAD](#silero-vad), [TEN VAD](#ten-vad), [WebRTC VAD](#webrtc-vad)
+- 🌐 **Browser**: [CED-Mini / CED-Small](#ced-mini), [Chrome Prompt API with audio input (Gemini Nano)](#chrome-prompt-api-audio) 🧭
 - 💻 **Desktop CPU**: [inaSpeechSegmenter](#ina-speech-segmenter), [PANNs CNN14](#panns-cnn14), [EfficientAT mn04 / mn05](#efficientat-mn04), [EfficientAT mn10](#efficientat-mn10), [Essentia models (voice/instrumental and others)](#essentia-models), [Opus encoder speech/music classifier](#opus-speech-music), [PANNs MobileNetV1 / V2](#panns-mobilenet), [pyannote segmentation-3.0](#pyannote-segmentation-3), [sherpa-onnx Zipformer audio tagging](#sherpa-zipformer-audio-tagging), [TVSM CRNN (speech and music activity)](#tvsm-crnn), [inaVAMOS](#inavamos), [PretrainedSED frame_mn06 / frame_mn10](#pretrainedsed-mn06)
 - 🎮 **GPU / Apple silicon**: [AST (Audio Spectrogram Transformer)](#ast), [BEATs](#beats), [CED-Base](#ced-base), [Dasheng (base)](#dasheng-base), [EfficientAT mn40 (and mn20 / mn30)](#efficientat-mn40), [HTS-AT](#hts-at), [LAION CLAP](#laion-clap), [MS-CLAP (Microsoft CLAP)](#ms-clap), [MTUCI MusicDetection (WavLM)](#mtuci-music-detection), [PaSST](#passt), [Whisper-AT](#whisper-at)
 <!-- END GENERATED: by-tier -->
@@ -83,12 +83,13 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | Model | Type | 📱 | 🌐 | 💻 | 🎮 | ☁️ | Size | Headline result | Licence | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [YAMNet](#yamnet) | General audio tagging (AudioSet) | ✅ | ✅ | ✅ | ✅ | ✅ | 3.7M · 4.1 MB | music F1 (frame-level) 90.3 (MIREX2015 + OpenBMAT + Seyerlehner (mean)) | Apache-2.0 | 🟢 Shipped |
-| [Apple SoundAnalysis built-in classifier](#apple-soundanalysis) | General audio tagging (AudioSet) | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | labels 303, incl. music, singing, choir_singing, humming, speech; no chant label | Apple SDK terms 🔒 | ⚪ Candidate |
+| [Apple SoundAnalysis built-in classifier](#apple-soundanalysis) 🍎 | General audio tagging (AudioSet) | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | labels 303, incl. music, singing, choir_singing, humming, speech; no chant label | Apple SDK terms 🔒 | ⚪ Candidate |
 | [CED-Tiny](#ced-tiny) | General audio tagging (AudioSet) | ✅ | ✅ | ✅ | ✅ | ✅ | 5.5M · 6.7 MB | AudioSet mAP 48.1 (AudioSet eval (AS-2M training)) | GPL-3.0 / Apache-2.0 | ⚪ Candidate |
 | [Silero VAD](#silero-vad) | Voice activity detection | ✅ | ✅ | ✅ | ✅ | ✅ | 2.2 MB | speech F1 95.0 (InaGVAD test (French TV and radio)) | MIT | ⚪ Candidate |
 | [TEN VAD](#ten-vad) | Voice activity detection | ✅ | ✅ | ✅ | ✅ | ✅ | 0.3 MB | — | Apache-2.0 with Agora conditions 📜 | ⚪ Candidate |
 | [WebRTC VAD](#webrtc-vad) | Voice activity detection | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | BSD-3-Clause | ⚪ Candidate |
 | [CED-Mini / CED-Small](#ced-mini) | General audio tagging (AudioSet) | 🟡 | ✅ | ✅ | ✅ | ✅ | 9.6M · 10.9 MB | AudioSet mAP 49.0 (AudioSet eval (AS-2M training)) | GPL-3.0 / Apache-2.0 | ⚪ Candidate |
+| [Chrome Prompt API with audio input (Gemini Nano)](#chrome-prompt-api-audio) 🧭 | Audio-text embeddings (zero-shot) | ❌ | 🟡 | ❌ | 🟡 | ❌ | 0 MB | — | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ Candidate |
 | [inaSpeechSegmenter](#ina-speech-segmenter) | Speech / music segmentation | ❌ | ❌ | ✅ | ✅ | ✅ | 3.2 MB | music F1 (frame-level) 67.8 (MIREX2015 + OpenBMAT + Seyerlehner (mean)) | MIT | 🔵 Measured |
 | [PANNs CNN14](#panns-cnn14) | General audio tagging (AudioSet) | ❌ | ❌ | ✅ | ✅ | ✅ | 80.8M · 327 MB | music F1 (frame-level) 91.3 (MIREX2015 + OpenBMAT + Seyerlehner (mean)) | MIT / CC-BY-4.0 | 🔵 Measured |
 | [EfficientAT mn04 / mn05](#efficientat-mn04) | General audio tagging (AudioSet) | 🟡 | 🟡 | ✅ | ✅ | ✅ | 0.98M | AudioSet mAP 43.2 (AudioSet eval) | MIT | ⚪ Candidate |
@@ -113,7 +114,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [PaSST](#passt) | General audio tagging (AudioSet) | ❌ | ❌ | 🟡 | ✅ | ✅ | — | AudioSet mAP 47.6 (passt_s_swa_p16_128_ap476) (AudioSet eval) | Apache-2.0 | ⚪ Candidate |
 | [Whisper-AT](#whisper-at) | General audio tagging (AudioSet) | ❌ | ❌ | 🟡 | ✅ | ✅ | — | AudioSet mAP 42.1 (large-v1); tiny 36.5 (AudioSet eval) | BSD-2-Clause | ⚪ Candidate |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -271,6 +272,7 @@ Apple's on-device sound classifier, free on every iPhone and Mac. Choose it for 
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | Size | 0 MB (Built into the OS (SNClassifierIdentifierVersion1).) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 15+, macOS 12+ |
 | Input | any sample rate; configurable window duration |
 | Formats | api |
 | Licence | Apple SDK terms 🔒 — Part of iOS 15+ / macOS 12+; nothing to download or redistribute. |
@@ -394,6 +396,26 @@ The middle CED sizes. Choose Mini for a browser or desktop gate when Tiny misses
 **Reported results**
 
 - AudioSet mAP 49.0 (AudioSet eval (AS-2M training)) · [source](https://huggingface.co/mispeech/ced-mini)
+
+<a id="chrome-prompt-api-audio"></a>
+
+### Chrome Prompt API with audio input (Gemini Nano)
+
+Audio-text embeddings (zero-shot) · Google · 2025 · ⚪ Candidate
+
+Chrome's built-in Gemini Nano also takes audio, and the Chrome Platform Status entry lists classifying sound events as a use case. You can ask 'does this clip contain music or singing?' about a short chunk, zero-shot, from a page or extension.
+
+| | |
+|---|---|
+| Runs on | 📱❌ 🌐🟡 💻❌ 🎮🟡 ☁️❌ |
+| Size | 0 MB (Nothing to ship; Chrome downloads Gemini Nano once.) |
+| Built in | 🧭 Browser built-in — In the browser; Desktop Chrome 148+ with a GPU of more than 4 GB VRAM (audio input needs a GPU); 22 GB free disk |
+| Input | Text plus audio (AudioBuffer, ArrayBufferView, Blob) |
+| Formats | api |
+| Licence | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 — The model is downloaded by Chrome on first use and shared across sites. |
+| Links | [docs](https://developer.chrome.com/docs/ai/prompt-api) · [demo](https://chrome.dev/web-ai-demos/mediarecorder-audio-prompt) · [web](https://chromestatus.com/feature/5134603979063296) · [code](https://github.com/webmachinelearning/prompt-api) |
+
+> ⚠️ **Caveats**: A general LLM, not an audio tagger: no frame-level timestamps or scores, and no published music-detection accuracy. Audio input requires a GPU (no CPU fallback), desktop Chrome only. Slow per call compared with a dedicated tagger such as YAMNet, so it is better as a second opinion on chunks a cheap detector already flagged.
 
 <a id="ina-speech-segmenter"></a>
 

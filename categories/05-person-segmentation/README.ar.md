@@ -62,11 +62,12 @@
 ## حسب أخف جهاز يعمل عليه النموذج جيدًا
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **الهاتف**: [YOLO11n-seg (Ultralytics)](#yolo11n-seg), [YOLOX-Nano](#yolox-nano), [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](#apple-vision-human-rectangles), [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](#apple-vision-person-segmentation), [YOLO11n / s / m detect (Ultralytics)](#yolo11n), [YOLO26n / s / m detect (Ultralytics)](#yolo26n), [YOLO26n / s / m-seg (Ultralytics)](#yolo26n-seg), [YOLOv8n detect / seg (Ultralytics)](#yolov8n), [D-FINE-N](#d-fine-n), [DEIMv2 Atto / Femto / Pico / N / S](#deimv2), [MediaPipe Object Detector (EfficientDet-Lite0 / SSD-MobileNetV2)](#mediapipe-efficientdet-lite0), [MediaPipe Selfie Segmenter (square / landscape)](#mediapipe-selfie-segmenter), [ML Kit Selfie Segmentation](#mlkit-selfie-segmentation), [ML Kit Subject Segmentation](#mlkit-subject-segmentation), [MODNet (portrait matting)](#modnet), [NanoDet-Plus](#nanodet-plus), [PP-PicoDet XS / S / M / L](#pp-picodet), [RF-DETR Atto / Femto / Pico](#rf-detr-atto-pico), [RTMDet tiny / s / m (detect)](#rtmdet), [YOLO-Wholebody34 N / T / S / C / E (PINTO)](#yolo-wholebody34), [YOLOv10 n / s / m](#yolov10n), [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](#apple-vision-person-instance-mask), [MediaPipe Pose Landmarker (lite / full) as a body detector](#mediapipe-pose-landmarker), [YOLOX-Tiny](#yolox-tiny)
+- 📱 **الهاتف**: [YOLO11n-seg (Ultralytics)](#yolo11n-seg), [YOLOX-Nano](#yolox-nano), [Apple Vision human body pose (DetectHumanBodyPoseRequest)](#apple-vision-body-pose) 🍎, [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](#apple-vision-human-rectangles) 🍎, [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](#apple-vision-person-segmentation) 🍎, [YOLO11n / s / m detect (Ultralytics)](#yolo11n), [YOLO26n / s / m detect (Ultralytics)](#yolo26n), [YOLO26n / s / m-seg (Ultralytics)](#yolo26n-seg), [YOLOv8n detect / seg (Ultralytics)](#yolov8n), [Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)](#apple-vision-foreground-instance-mask) 🍎, [D-FINE-N](#d-fine-n), [DEIMv2 Atto / Femto / Pico / N / S](#deimv2), [MediaPipe Object Detector (EfficientDet-Lite0 / SSD-MobileNetV2)](#mediapipe-efficientdet-lite0), [MediaPipe Selfie Segmenter (square / landscape)](#mediapipe-selfie-segmenter), [ML Kit Pose Detection](#mlkit-pose-detection) 🤖🍎, [ML Kit Selfie Segmentation](#mlkit-selfie-segmentation) 🤖🍎, [ML Kit Subject Segmentation](#mlkit-subject-segmentation) 🤖, [MODNet (portrait matting)](#modnet), [NanoDet-Plus](#nanodet-plus), [PP-PicoDet XS / S / M / L](#pp-picodet), [RF-DETR Atto / Femto / Pico](#rf-detr-atto-pico), [RTMDet tiny / s / m (detect)](#rtmdet), [YOLO-Wholebody34 N / T / S / C / E (PINTO)](#yolo-wholebody34), [YOLOv10 n / s / m](#yolov10n), [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](#apple-vision-person-instance-mask) 🍎, [MediaPipe Pose Landmarker (lite / full) as a body detector](#mediapipe-pose-landmarker), [YOLOX-Tiny](#yolox-tiny)
 - 🌐 **المتصفح**: [BodyPix 2.0 (TensorFlow.js)](#bodypix), [DeepLabV3 MobileNet (MediaPipe / torchvision)](#deeplabv3-mobilenet), [MobileSAM / MobileSAMv2](#mobilesam), [Robust Video Matting (RVM) MobileNetV3 / ResNet50](#robust-video-matting)
-- 💻 **معالج الحاسوب**: [YOLOX-S](#yolox-s), [deepghs anime_person_detection](#deepghs-anime-person), [DEIM (D-FINE / RT-DETRv2 based) N / S / M](#deim-d-fine), [MediaPipe Selfie Multiclass 256](#mediapipe-selfie-multiclass), [RTMDet-Ins tiny / s / m](#rtmdet-ins-s), [YOLO (MultimediaTechLab, MIT YOLOv9/v7)](#yolo-multimediatechlab)
+- 💻 **معالج الحاسوب**: [YOLOX-S](#yolox-s), [deepghs anime_person_detection](#deepghs-anime-person), [DEIM (D-FINE / RT-DETRv2 based) N / S / M](#deim-d-fine), [MediaPipe Selfie Multiclass 256](#mediapipe-selfie-multiclass), [RTMDet-Ins tiny / s / m](#rtmdet-ins-s), [Windows AI Image Foreground Extractor (ImageForegroundExtractor)](#windows-image-foreground-extractor) 🪟, [Windows AI Image Object Extractor (ImageObjectExtractor)](#windows-image-object-extractor) 🪟, [YOLO (MultimediaTechLab, MIT YOLOv9/v7)](#yolo-multimediatechlab)
 - 🎮 **بطاقة رسوميات / Apple silicon**: [D-FINE-S](#d-fine-s), [Faster R-CNN ResNet-50 FPN v2 (torchvision)](#faster-rcnn-r50-fpn-v2), [D-FINE-M](#d-fine-m), [RT-DETRv2 R18 (also RT-DETR R18/R34)](#rt-detrv2-r18), [RT-DETRv2 R50](#rt-detrv2-r50), [BiRefNet (general / lite / portrait / matting)](#birefnet), [EfficientSAM Ti / S](#efficientsam), [EfficientSAM3 / SAM3-LiteText](#efficientsam3), [Grounding DINO T / B](#grounding-dino), [OWLv2 B/16 / L/14](#owlv2), [RF-DETR Nano / Small / Medium / Large](#rf-detr), [RF-DETR-Seg Nano / Small / Medium / Large](#rf-detr-seg), [RT-DETRv4 S / M / L / X](#rt-detrv4), [SAM 2.1 tiny (also small / base+ / large)](#sam2.1-tiny), [Segment Anything (SAM) ViT-B / L / H](#sam-vit), [YOLO-World v2.1 S / M / L / X](#yolo-world), [YOLO12 n / s](#yolo12n), [YOLOX-M](#yolox-m)
 - ☁️ **خادم**: [SAM 3 / SAM 3.1](#sam3)
+- ❔ **غير معروف (لا أوزان منشورة أو لا تقارير بعد)**: [Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)](#apple-vision-iterative-segmentation) 🍎
 <!-- END GENERATED: by-tier -->
 
 ## المقارنة
@@ -76,18 +77,21 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | [YOLO11n-seg (Ultralytics)](#yolo11n-seg) | تقطيع الأشخاص (حدود دقيقة) | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.9M · 5.8 MB | COCO mask mAP50-95 (box) 32.0 (38.9) (COCO val2017) | AGPL-3.0 ⚠️ | 🟢 مستخدم فعليًا |
 | [YOLOX-Nano](#yolox-nano) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | 0.91M · 3.7 MB | women shown (whole Sitr pipeline, hide-women strict) 1 of 299 (0.3 %) (366 Wikimedia Commons photos) | Apache-2.0 | 🟢 مستخدم فعليًا |
-| [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](#apple-vision-human-rectangles) | واجهات مدمجة في النظام | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | person recall (IoU ≥ 0.5), revision 2 25.8 % full body; 37.8 % full ∪ upper body (Sitr COCO person-recall set (796 people)) | Apple SDK 🔒 | 🔵 مُقاس |
-| [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](#apple-vision-person-segmentation) | واجهات مدمجة في النظام | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | body-interior points covered (fast / balanced / accurate) 28/28, 25/28, 26/28 (Naqi Apple review, 3 hard cases from two YouTube Shorts) | Apple SDK 🔒 | 🔵 مُقاس |
+| [Apple Vision human body pose (DetectHumanBodyPoseRequest)](#apple-vision-body-pose) 🍎 | واجهات مدمجة في النظام | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | person recall (box = hull of joints, centre rule) 16.6 % overall; 54.4 % large, 22.4 % back views, 0 % small (Sitr COCO person-recall set (796 people)) | Apple SDK 🔒 | 🔵 مُقاس |
+| [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](#apple-vision-human-rectangles) 🍎 | واجهات مدمجة في النظام | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | person recall (IoU ≥ 0.5), revision 2 25.8 % full body; 37.8 % full ∪ upper body (Sitr COCO person-recall set (796 people)) | Apple SDK 🔒 | 🔵 مُقاس |
+| [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](#apple-vision-person-segmentation) 🍎 | واجهات مدمجة في النظام | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | body-interior points covered (fast / balanced / accurate) 28/28, 25/28, 26/28 (Naqi Apple review, 3 hard cases from two YouTube Shorts) | Apple SDK 🔒 | 🔵 مُقاس |
 | [YOLO11n / s / m detect (Ultralytics)](#yolo11n) | كشف الأشخاص (مستطيلات) | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.6M | COCO box mAP50-95 (n / s / m) 39.5 / 47.0 / 51.5 (COCO val2017) | AGPL-3.0 ⚠️ | 🔵 مُقاس |
 | [YOLO26n / s / m detect (Ultralytics)](#yolo26n) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | 2.4M · 9.9 MB | COCO box mAP50-95 (n / s / m) 40.9 / 48.6 / 53.1 (COCO val2017) | AGPL-3.0 ⚠️ | 🔵 مُقاس |
 | [YOLO26n / s / m-seg (Ultralytics)](#yolo26n-seg) | تقطيع الأشخاص (حدود دقيقة) | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.7M · 5.5 MB | COCO mask mAP50-95 (box), n / s / m 33.9 (39.6) / 40.0 (47.3) / 44.1 (52.5) (COCO val2017) | AGPL-3.0 ⚠️ | 🔵 مُقاس |
 | [YOLOv8n detect / seg (Ultralytics)](#yolov8n) | كشف الأشخاص (مستطيلات) | ✅ | 🟡 | ✅ | ✅ | ✅ | 3.2M | COCO box mAP50-95 (det n); seg n mask (box) 37.3; 30.5 (36.7) (COCO val2017) | AGPL-3.0 ⚠️ | 🔵 مُقاس |
+| [Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)](#apple-vision-foreground-instance-mask) 🍎 | واجهات مدمجة في النظام | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ مرشّح |
 | [D-FINE-N](#d-fine-n) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | 4M · 4.5 MB | COCO box mAP50-95 42.8 (COCO val2017) | Apache-2.0 | ⚪ مرشّح |
 | [DEIMv2 Atto / Femto / Pico / N / S](#deimv2) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | 0.5M | COCO box mAP50-95 (Atto / Femto / Pico / N / S) 23.8 / 31.0 / 38.5 / 43.0 / 50.9 (COCO val2017) | DEIMv2 License / DEIMv2 License (non-commercial) ⛔ | ⚪ مرشّح |
 | [MediaPipe Object Detector (EfficientDet-Lite0 / SSD-MobileNetV2)](#mediapipe-efficientdet-lite0) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | Apache-2.0 | ⚪ مرشّح |
 | [MediaPipe Selfie Segmenter (square / landscape)](#mediapipe-selfie-segmenter) | تقطيع الصور الشخصية وفصل الخلفية | ✅ | ✅ | ✅ | ✅ | ✅ | 0.106M · 0.25 MB | mask IoU 96.5 % (Google's 1,594-image evaluation set (model card)) | Apache-2.0 | ⚪ مرشّح |
-| [ML Kit Selfie Segmentation](#mlkit-selfie-segmentation) | واجهات مدمجة في النظام | ✅ | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ مرشّح |
-| [ML Kit Subject Segmentation](#mlkit-subject-segmentation) | واجهات مدمجة في النظام | 🟡 | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ مرشّح |
+| [ML Kit Pose Detection](#mlkit-pose-detection) 🤖🍎 | واجهات مدمجة في النظام | ✅ | ❌ | ❌ | ❌ | ❌ | 10.1 MB | — | ML Kit terms 🔒 | ⚪ مرشّح |
+| [ML Kit Selfie Segmentation](#mlkit-selfie-segmentation) 🤖🍎 | واجهات مدمجة في النظام | ✅ | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ مرشّح |
+| [ML Kit Subject Segmentation](#mlkit-subject-segmentation) 🤖 | واجهات مدمجة في النظام | 🟡 | ❌ | ❌ | ❌ | ❌ | — | — | ML Kit terms 🔒 | ⚪ مرشّح |
 | [MODNet (portrait matting)](#modnet) | تقطيع الصور الشخصية وفصل الخلفية | ✅ | ✅ | ✅ | ✅ | ✅ | 6.6 MB | — | Apache-2.0 | ⚪ مرشّح |
 | [NanoDet-Plus](#nanodet-plus) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | Apache-2.0 | ⚪ مرشّح |
 | [PP-PicoDet XS / S / M / L](#pp-picodet) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | 1.18M | COCO box mAP50-95 (XS-320 / S-416 / M-416 / L-640) 23.5 / 32.5 / 37.5 / 42.6 (COCO val2017) | Apache-2.0 | ⚪ مرشّح |
@@ -95,7 +99,7 @@
 | [RTMDet tiny / s / m (detect)](#rtmdet) | كشف الأشخاص (مستطيلات) | ✅ | 🟡 | ✅ | ✅ | ✅ | 4.8M | COCO box mAP50-95 (tiny / s / m) 41.1 / 44.6 / 49.4 (COCO val2017) | Apache-2.0 | ⚪ مرشّح |
 | [YOLO-Wholebody34 N / T / S / C / E (PINTO)](#yolo-wholebody34) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | 2.4 MB | body AP50-95 (N / T / S / C / E) 0.606 / 0.743 / 0.850 / 0.877 / 0.894 (author's own validation set (not comparable with COCO)) | MIT | ⚪ مرشّح |
 | [YOLOv10 n / s / m](#yolov10n) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | 2.3M | COCO box mAP50-95 (n / s / m) 38.5 / 46.3 / 51.1 (COCO val2017) | AGPL-3.0 ⚠️ | ⚪ مرشّح |
-| [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](#apple-vision-person-instance-mask) | واجهات مدمجة في النظام | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | principal people found / body points covered 10/11, 22/28 (Naqi Apple review, 107 frames) | Apple SDK 🔒 | 🔴 مرفوض |
+| [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](#apple-vision-person-instance-mask) 🍎 | واجهات مدمجة في النظام | 🟡 | ❌ | 🟡 | 🟡 | ❌ | 0 MB | principal people found / body points covered 10/11, 22/28 (Naqi Apple review, 107 frames) | Apple SDK 🔒 | 🔴 مرفوض |
 | [MediaPipe Pose Landmarker (lite / full) as a body detector](#mediapipe-pose-landmarker) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | — | frames covered by the body blur (lite / full) 1332 / 1241 of 1598 (Naqi Apple body comparison, one 53 s Short) | Apache-2.0 | 🔴 مرفوض |
 | [YOLOX-Tiny](#yolox-tiny) | كشف الأشخاص (مستطيلات) | ✅ | ✅ | ✅ | ✅ | ✅ | 5.06M · 10.3 MB | person recall (IoU ≥ 0.5) 78.9 % at 1280×768; 71.0 % at 640×384 (Sitr COCO person-recall set (200 images, 796 people ≥ 40 px)) | Apache-2.0 | 🔴 مرفوض |
 | [BodyPix 2.0 (TensorFlow.js)](#bodypix) | تقطيع الصور الشخصية وفصل الخلفية | 🟡 | ✅ | 🟡 | ✅ | 🟡 | — | — | Apache-2.0 | ⚪ مرشّح |
@@ -107,6 +111,8 @@
 | [DEIM (D-FINE / RT-DETRv2 based) N / S / M](#deim-d-fine) | كشف الأشخاص (مستطيلات) | 🟡 | 🟡 | ✅ | ✅ | ✅ | 4M | COCO box mAP50-95 (DEIM-D-FINE N / S / M) 43.0 / 49.0 / 52.7 (COCO val2017) | Apache-2.0 | ⚪ مرشّح |
 | [MediaPipe Selfie Multiclass 256](#mediapipe-selfie-multiclass) | تقطيع الصور الشخصية وفصل الخلفية | 🟡 | 🟡 | ✅ | ✅ | ✅ | 16.4 MB | mean IoU over 6 classes 77.2 % (Google's 918-image evaluation set (model card)) | Apache-2.0 | ⚪ مرشّح |
 | [RTMDet-Ins tiny / s / m](#rtmdet-ins-s) | تقطيع الأشخاص (حدود دقيقة) | 🟡 | 🟡 | ✅ | ✅ | ✅ | 10.2M | COCO mask mAP50-95 (box), tiny / s / m 35.4 (40.5) / 38.7 (44.0) / 42.1 (48.8) (COCO val2017) | Apache-2.0 | ⚪ مرشّح |
+| [Windows AI Image Foreground Extractor (ImageForegroundExtractor)](#windows-image-foreground-extractor) 🪟 | واجهات مدمجة في النظام | ❌ | ❌ | 🟡 | ❌ | ❌ | 0 MB | — | Windows App SDK / Windows OS component 🔒 | ⚪ مرشّح |
+| [Windows AI Image Object Extractor (ImageObjectExtractor)](#windows-image-object-extractor) 🪟 | واجهات مدمجة في النظام | ❌ | ❌ | 🟡 | ❌ | ❌ | 0 MB | — | Windows App SDK / Windows OS component 🔒 | ⚪ مرشّح |
 | [YOLO (MultimediaTechLab, MIT YOLOv9/v7)](#yolo-multimediatechlab) | كشف الأشخاص (مستطيلات) | 🟡 | 🟡 | ✅ | ✅ | ✅ | — | — | MIT | ⚪ مرشّح |
 | [D-FINE-S](#d-fine-s) | كشف الأشخاص (مستطيلات) | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 10M | COCO box mAP50-95 48.5 (COCO val2017) | Apache-2.0 | 🟢 مستخدم فعليًا |
 | [Faster R-CNN ResNet-50 FPN v2 (torchvision)](#faster-rcnn-r50-fpn-v2) | كشف الأشخاص (مستطيلات) | ❌ | ❌ | 🟡 | ✅ | ✅ | 43.7M · 167 MB | COCO box mAP50-95 46.7 (COCO val2017) | BSD-3-Clause | 🟢 مستخدم فعليًا |
@@ -127,8 +133,9 @@
 | [YOLO12 n / s](#yolo12n) | كشف الأشخاص (مستطيلات) | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 2.6M | COCO box mAP50-95 (n / s) 40.6 / 48.0 (COCO val2017) | AGPL-3.0 ⚠️ | ⚪ مرشّح |
 | [YOLOX-M](#yolox-m) | كشف الأشخاص (مستطيلات) | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 25.3M · 50.8 MB | person recall (IoU ≥ 0.5) 87.1 % at 1280×768 (Sitr COCO person-recall set) | Apache-2.0 | 🔴 مرفوض |
 | [SAM 3 / SAM 3.1](#sam3) | تقطيع بالتلقين (عائلة SAM) | ❌ | ❌ | ❌ | 🟡 | ✅ | 848M | — | SAM License / SAM License (gated) 📜 | ⚪ مرشّح |
+| [Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)](#apple-vision-iterative-segmentation) 🍎 | واجهات مدمجة في النظام | ❔ | ❌ | ❔ | ❔ | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ مرشّح |
 
-<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
+<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
 <!-- END GENERATED: table -->
 
 الأرقام مأخوذة من الورقة البحثية لكل نموذج أو بطاقته أو من مشاريعنا الشقيقة، على مجموعات بيانات وأجهزة مختلفة،
@@ -281,6 +288,37 @@
 
 > ⚠️ **تنبيهات**: دقته على COCO منخفضة (25.8). يفوته الأشخاص الصغار أو البعيدون ومن يحجبهم شيء آخر؛ لذلك يضيف Sitr مرورًا ثانيًا بنصف الحجم ويغطي الإطار كله عند الشك. قد يظهر شخص جديد 125–200 ملي ثانية قبل أن تظهر التغطية عند أخذ 8 إطارات في الثانية.
 
+<a id="apple-vision-body-pose"></a>
+
+### Apple Vision human body pose (DetectHumanBodyPoseRequest)
+
+واجهات مدمجة في النظام · Apple · 2020 · 🔵 مُقاس
+
+هيكل الجسم ثنائي الأبعاد في Vision (‏19 مفصلًا لكل شخص)، متاح مجانًا على كل iPhone وiPad وMac منذ iOS 14. قد يجد جسمًا وجهُه مخفي، ويحدد موضع الجذع والساقين، لكنه في اختبار Sitr وجد أشخاصًا أقل من طلب مستطيلات الأشخاص، فاستخدمه إشارة إضافية فقط.
+
+| | |
+|---|---|
+| يعمل على | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
+| الحجم | 0 MB (Built into the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 14+, macOS 11+ (revision 2 with hands: iOS 18+, macOS 15+) |
+| المدخلات | any image or pixel buffer; returns one observation of up to 19 named body joints per person |
+| الصيغ | api |
+| الترخيص | Apple SDK 🔒 — Part of iOS, iPadOS and macOS; nothing to download or redistribute. |
+| روابط | [docs](https://developer.apple.com/documentation/vision/detecthumanbodyposerequest) · [web](https://developer.apple.com/documentation/vision/vndetecthumanbodyposerequest) |
+
+**نتائج منشورة**
+
+- person recall (box = hull of joints, centre rule) 16.6 % overall; 54.4 % large, 22.4 % back views, 0 % small (Sitr COCO person-recall set (796 people)) · [المصدر](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md)
+- joints per person 19 (revision 1) · [المصدر](https://developer.apple.com/documentation/vision/vnhumanbodyposeobservation/jointname)
+
+**السرعة**
+
+- M3 Mac, Vision, 1280 px CGImage (noisy run): 32.0 ms p50 / 73.3 ms p95 · [المصدر](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md)
+
+**استُخدم في**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/detect.md) (مُقاس)
+
+> ⚠️ **تنبيهات**: يعطي مفاصل لا مستطيلًا ولا قناعًا: تبني التغطية من الغلاف المحيط بالمفاصل، ويجب توسيعها بسخاء. في مجموعة Sitr من COCO وجد 16.6٪ من الأشخاص (مقابل 25.8٪ لمستطيلات الأشخاص)، ولم يجد أي شخص أقصر من 80 بكسل، ولم يجد إلا 22.4٪ من الأشخاص المصوَّرين من الخلف. وإضافته إلى مستطيلات الأشخاص رفعت نسبة الاكتشاف أقل من نقطة واحدة بضعف الكلفة. لا نتائج منشورة للجالسين، ولا للباس الفضفاض كالعباءة الذي يخفي الأطراف، ولا للفيديو.
+
 <a id="apple-vision-human-rectangles"></a>
 
 ### Apple Vision human rectangles (VNDetectHumanRectanglesRequest)
@@ -293,6 +331,7 @@
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | الحجم | 0 MB (in the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 13+, macOS 10.15+ (full body from iOS 15) |
 | المدخلات | any image; optional upperBodyOnly |
 | الصيغ | api |
 | الترخيص | Apple SDK 🔒 — Built into iOS/macOS. Revision 3 ships with iOS 27. |
@@ -324,6 +363,7 @@
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | الحجم | 0 MB (in the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 15+, macOS 12+ |
 | المدخلات | any image; quality levels fast / balanced / accurate |
 | الصيغ | api |
 | الترخيص | Apple SDK 🔒 — Built into iOS/macOS; free to use in apps under Apple's SDK terms. Nothing to download. |
@@ -466,6 +506,26 @@
 
 > ⚠️ **تنبيهات**: ترخيص AGPL. أبطأ وأقل دقة من YOLO11n في اختبار الماك نفسه.
 
+<a id="apple-vision-foreground-instance-mask"></a>
+
+### Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)
+
+واجهات مدمجة في النظام · Apple · 2023 · ⚪ مرشّح
+
+محرك «رفع العنصر من الخلفية» الذي تقوم عليه ملصقات iOS، وهو متاح للتطبيقات: استدعاء واحد يعيد قناعًا لكل عنصر بارز في الصورة. طريقة بلا تنزيل لقصّ العنصر الرئيسي في صورة ثابتة إذا كان شخصًا.
+
+| | |
+|---|---|
+| يعمل على | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
+| الحجم | 0 MB (Built into the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 17+, macOS 14+ |
+| المدخلات | any image or pixel buffer; returns an instance mask of the salient foreground objects |
+| الصيغ | api |
+| الترخيص | Apple SDK 🔒 — Part of iOS, iPadOS and macOS; nothing to download or redistribute. |
+| روابط | [docs](https://developer.apple.com/documentation/vision/generateforegroundinstancemaskrequest) · [web](https://developer.apple.com/documentation/vision/vngenerateforegroundinstancemaskrequest) |
+
+> ⚠️ **تنبيهات**: ليس كاشف أشخاص: يرفع كل ما يبدو العنصرَ الرئيسي (حيوانًا أليفًا أو كوبًا أو سيارة)، وقد يُغفل الأشخاص في الخلفية. وللأشخاص وحدهم، فطلبا أقنعة الأشخاص وتقطيع الأشخاص من Apple أنسب. لا تنشر Apple أرقامًا لدقته أو سرعته، ولا نعرف اختبارًا له على إطارات الفيديو.
+
 <a id="d-fine-n"></a>
 
 ### D-FINE-N
@@ -572,6 +632,32 @@
 
 > ⚠️ **تنبيهات**: تستبعد بطاقة النموذج الأشخاص الأبعد من 4 أمتار عن الكاميرا وتعدد الأشخاص بأحجام متباينة. ويعطي قناعًا واحدًا لكل الأشخاص، فلا يمكنه استثناء أحد من التغطية.
 
+<a id="mlkit-pose-detection"></a>
+
+### ML Kit Pose Detection
+
+واجهات مدمجة في النظام · Google · 2020 · ⚪ مرشّح
+
+هيكل الجسم من Google بـ33 نقطة لأندرويد وiOS، مع درجة لكل نقطة تبيّن هل هي داخل الإطار. يجد الجسم حتى إن كان الوجه مُدارًا أو محجوبًا، فيمكن رسم غطاء حول الشخص حيث لا يرى كاشف الوجوه شيئًا.
+
+| | |
+|---|---|
+| يعمل على | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| الحجم | 10.1 MB (Android app-size increase for the base SDK; about 13.3 MB for the accurate SDK. Up to 29.6 MB (base) on iOS.) |
+| مدمج | 🤖 أندرويد · 🍎 Apple (iOS وiPadOS وmacOS) — مضمَّن في حزمة المطوّر; Android 6+ (API 23); iOS through the ML Kit pod |
+| المدخلات | Camera frames or still images; Google suggests at least 480x360 px for real time |
+| الصيغ | api |
+| الترخيص | ML Kit terms 🔒 — Closed SDK, beta. Bundled only: the model ships inside the app; there is no Play-services variant. |
+| روابط | [docs](https://developers.google.com/ml-kit/vision/pose-detection) |
+
+**السرعة**
+
+- Pixel 3 XL, base SDK: about 30 fps · [المصدر](https://developers.google.com/ml-kit/vision/pose-detection/android)
+- Pixel 3 XL, accurate SDK: about 23 fps on CPU, about 30 fps on GPU · [المصدر](https://developers.google.com/ml-kit/vision/pose-detection/android)
+- iPhone X, base SDK: about 45 fps · [المصدر](https://developers.google.com/ml-kit/vision/pose-detection)
+
+> ⚠️ **تنبيهات**: شخص واحد فقط في كل صورة: إن تعدد الأشخاص أعاد أوثقهم، فلا يصلح لتغطية مجموعة. تجريبي (beta) بلا ضمان خدمة. والهيكل ليس قناعًا: عليك توسيع النقاط إلى مستطيل أو غلاف بنفسك. يضيف نحو 10 ميغابايت إلى التطبيق (13 للنموذج الدقيق).
+
 <a id="mlkit-selfie-segmentation"></a>
 
 ### ML Kit Selfie Segmentation
@@ -584,6 +670,7 @@
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
 | الحجم | — |
+| مدمج | 🤖 أندرويد · 🍎 Apple (iOS وiPadOS وmacOS) — مضمَّن في حزمة المطوّر; Android 5+ or iOS |
 | المدخلات | camera frames or bitmaps |
 | الصيغ | api |
 | الترخيص | ML Kit terms 🔒 — Closed SDK, free to use under Google's ML Kit / Google APIs terms; blocks F-Droid style fully-open builds. |
@@ -603,6 +690,7 @@
 |---|---|
 | يعمل على | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
 | الحجم | — |
+| مدمج | 🤖 أندرويد — خدمات Google Play; Android with Google Play services (beta) |
 | المدخلات | still images only |
 | الصيغ | api |
 | الترخيص | ML Kit terms 🔒 — Closed SDK, beta; the model downloads through Google Play services. |
@@ -793,6 +881,7 @@
 |---|---|
 | يعمل على | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
 | الحجم | 0 MB (in the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 17+, macOS 14+ |
 | المدخلات | any image |
 | الصيغ | api |
 | الترخيص | Apple SDK 🔒 — Built into iOS 17+ / macOS 14+. |
@@ -1083,6 +1172,46 @@
 - RTX 3090, TensorRT (tiny / s / m): 1.70 / 1.93 / 2.69 ms · [المصدر](https://github.com/open-mmlab/mmdetection/tree/main/configs/rtmdet)
 
 > ⚠️ **تنبيهات**: أدرجه Mubah في خطته ثم تخلى عن الأقنعة لصالح مستطيلات موسّعة، فلم يُختبر قط. والتصدير للهواتف عبر MMDeploy مرهق.
+
+<a id="windows-image-foreground-extractor"></a>
+
+### Windows AI Image Foreground Extractor (ImageForegroundExtractor)
+
+واجهات مدمجة في النظام · Microsoft · 2025 · ⚪ مرشّح
+
+إزالة الخلفية المدمجة في أجهزة Copilot+ PC: استدعاء واحد يعيد قناعًا متدرجًا لمقدمة الصورة دون حاجة إلى تلميحات. طريقة بلا تنزيل لقصّ العنصر الرئيسي في صورة ثابتة داخل تطبيق ويندوز إذا كان شخصًا.
+
+| | |
+|---|---|
+| يعمل على | 📱❌ 🌐❌ 💻🟡 🎮❌ ☁️❌ |
+| الحجم | 0 MB (Built into the OS on Copilot+ PCs) |
+| مدمج | 🪟 ويندوز — داخل نظام التشغيل; Windows 11 Copilot+ PC (NPU); Windows App SDK 2.0 experimental only; packaged app with the systemAIModels capability |
+| المدخلات | SoftwareBitmap or ImageBuffer; returns a Gray8 soft mask (0 background to 255 foreground) |
+| الصيغ | api |
+| الترخيص | Windows App SDK / Windows OS component 🔒 — Marked Experimental in the Windows App SDK. |
+| روابط | [docs](https://learn.microsoft.com/en-us/windows/ai/apis/image-foreground-extractor) · [web](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging.imageforegroundextractor) |
+
+> ⚠️ **تنبيهات**: متاح في القناة التجريبية من Windows App SDK فقط، فلا يصلح بعد لإصدار في المتجر مبني على النسخة المستقرة. يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط. وليس كاشف أشخاص: يفصل ما يراه النموذج مقدمةً للصورة، وقد يُسقط الأشخاص في الخلفية أو يُبقي أشياء أخرى. لا سرعة ولا دقة منشورتين.
+
+<a id="windows-image-object-extractor"></a>
+
+### Windows AI Image Object Extractor (ImageObjectExtractor)
+
+واجهات مدمجة في النظام · Microsoft · 2025 · ⚪ مرشّح
+
+أداة تقطيع بالتلقين مدمجة في أجهزة Copilot+ PC: تعطيها مستطيلًا أو بضع نقاط فتعيد قناع ذلك العنصر وحده. اقرنها بأي كاشف أشخاص لتحويل مستطيلات الأشخاص إلى حدود أجسامهم في تطبيق ويندوز، دون أي تنزيل.
+
+| | |
+|---|---|
+| يعمل على | 📱❌ 🌐❌ 💻🟡 🎮❌ ☁️❌ |
+| الحجم | 0 MB (Built into the OS on Copilot+ PCs) |
+| مدمج | 🪟 ويندوز — داخل نظام التشغيل; Windows 11 Copilot+ PC (NPU); Windows App SDK 1.7+; packaged app with the systemAIModels capability |
+| المدخلات | SoftwareBitmap or ImageBuffer plus hints: include points, exclude points and/or a rectangle (at most 32 coordinates); returns a Gray8 mask |
+| الصيغ | api |
+| الترخيص | Windows App SDK / Windows OS component 🔒 — The model is a Windows component on Copilot+ PCs; the app ships only the Windows App SDK. |
+| روابط | [docs](https://learn.microsoft.com/en-us/windows/ai/apis/image-object-extractor) · [web](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.windows.ai.imaging.imageobjectextractor) |
+
+> ⚠️ **تنبيهات**: يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط (أما أجهزة ويندوز العادية فتعيد NotSupportedOnCurrentSystem)، ويجب أن يُحزَم التطبيق بصيغة MSIX مع صلاحية systemAIModels. يحتاج إلى تلميح، فلا يجد الأشخاص بنفسه؛ وعنصر واحد في كل استدعاء، وتحذّر Microsoft من أن وضع عدة مستطيلات في تلميح واحد يعطي قناعًا رديئًا. لا سرعة ولا دقة منشورتين، ولم يجرّبه تطبيق Naqi على ويندوز.
 
 <a id="yolo-multimediatechlab"></a>
 
@@ -1584,6 +1713,26 @@
 | روابط | [code](https://github.com/facebookresearch/sam3) · [weights](https://huggingface.co/facebook/sam3) |
 
 > ⚠️ **تنبيهات**: يحتاج بطاقة رسوميات CUDA بذاكرة كبيرة، ولا يصلح للهواتف أو المتصفحات. والأوصاف النصية مثل «امرأة» تحمل مخاطر التحيز والخطأ نفسها التي في أي مصنف للجنس، فتحقق منها قبل الاعتماد على تغطية انتقائية. ولا يوجد تصدير مجتمعي إلى ONNX إلا لجزء التتبع.
+
+<a id="apple-vision-iterative-segmentation"></a>
+
+### Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)
+
+واجهات مدمجة في النظام · Apple · 2026 · ⚪ مرشّح
+
+أداة التقطيع بالتلقين من Apple، الجديدة في iOS 27 وmacOS 27: تعطيها نقطة أو مستطيلًا فتعيد قناع ذلك العنصر وحده. غذِّها بمستطيل من طلب مستطيلات الأشخاص في Vision لتحويل مستطيل الشخص إلى حدود جسمه، دون أن يحمل تطبيقك نموذجًا من نوع SAM.
+
+| | |
+|---|---|
+| يعمل على | 📱❔ 🌐❌ 💻❔ 🎮❔ ☁️❌ |
+| الحجم | 0 MB (Built into the OS; the model is fetched once by the system (downloadAssets / assetStatus), size not published) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 27+, macOS 27+; the OS downloads the model on first use |
+| المدخلات | image plus a seed point, box or scribble; up to 13 refinement points (11 when seeded with a box); returns one grey mask |
+| الصيغ | api |
+| الترخيص | Apple SDK 🔒 — Part of iOS 27 and macOS 27; the model is an Apple-hosted asset, not shipped with the app. |
+| روابط | [docs](https://developer.apple.com/documentation/vision/generateiterativesegmentationrequest) · [web](https://developer.apple.com/videos/play/wwdc2026/237/) |
+
+> ⚠️ **تنبيهات**: عنصر واحد لكل طلب، فالإطار الذي فيه خمسة أشخاص يحتاج خمسة استدعاءات. ويجب تنزيل النموذج قبل أول استخدام، وهذا يحتاج اتصالًا بالشبكة مرة واحدة. لا تذكر Apple اسم النموذج ولا سرعته ولا دقته ولا الأجهزة المدعومة، فعامله أداةً للصور الثابتة أو الإطارات المفتاحية حتى يقيسه أحد على الفيديو.
 <!-- END GENERATED: details -->
 
 </div>

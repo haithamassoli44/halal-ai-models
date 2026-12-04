@@ -2,6 +2,10 @@ id: apple-vision-track-object
 name: Apple Vision object tracking (VNTrackObjectRequest)
 category: tracking
 subtask: appearance
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 11+, macOS 10.13+"
 org: Apple
 year: 2017
 links:

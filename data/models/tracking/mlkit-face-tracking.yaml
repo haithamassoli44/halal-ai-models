@@ -2,6 +2,10 @@ id: mlkit-face-tracking
 name: ML Kit face tracking IDs (enableTracking)
 category: tracking
 subtask: motion
+builtin:
+  platforms: [android, apple]
+  delivery: sdk
+  requires: "Android 5+ or iOS"
 org: Google
 year: 2018
 links:

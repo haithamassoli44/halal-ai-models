@@ -2,6 +2,10 @@ id: shape-detection-face
 name: Shape Detection API FaceDetector (browser)
 category: face-detection
 subtask: platform-api
+builtin:
+  platforms: [web]
+  delivery: browser
+  requires: "Chrome behind an experimental flag; uses the OS face detector underneath"
 org: W3C WICG / Chromium
 year: 2019
 links:

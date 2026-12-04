@@ -1,0 +1,39 @@
+id: mlkit-genai-image-description
+name: ML Kit GenAI Image Description API
+category: gender-recognition
+subtask: vlm
+builtin:
+  platforms: [android]
+  delivery: os
+  requires: "Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships)"
+org: Google
+year: 2025
+links:
+  docs: https://developers.google.com/ml-kit/genai/image-description/android
+  code: https://github.com/googlesamples/mlkit/tree/master/android/genai
+license:
+  code: ML Kit GenAI terms
+  weights: Proprietary (Gemini Nano + task LoRA)
+  class: proprietary
+  note: "ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s."
+size:
+  file_mb: 0
+  note: "Uses Gemini Nano in AICore plus a small task adapter it downloads on first use."
+input: "One bitmap; no prompt"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: "no"
+  gpu: "no"
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "A fixed-prompt captioner on Gemini Nano that returns one short sentence per image (alt-text style). Captions often name 'a woman' or 'a man', so you can keyword-match them, but the Prompt API on the same devices gives you far more control."
+  ar: "واصف صور بتلقين ثابت على Gemini Nano يعيد جملة قصيرة لكل صورة (بأسلوب النص البديل). كثيرًا ما يذكر الوصف «امرأة» أو «رجل» فيمكن مطابقة الكلمات، لكن Prompt API على الأجهزة نفسها يعطيك تحكمًا أكبر بكثير."
+caveats:
+  en: "Beta. You cannot ask a question, so the caption may simply say 'a person'. Same limits as the Prompt API: listed devices only, foreground only, per-app quotas, and terms that exclude apps likely used by under-18s. English captions; no published accuracy or speed."
+  ar: "تجريبي. لا يمكنك طرح سؤال، فقد يقول الوصف «شخص» فقط. وله قيود Prompt API نفسها: للأجهزة المذكورة فقط، وفي الواجهة فقط، مع حصص لكل تطبيق، وشروط تستبعد التطبيقات التي يُرجّح أن يستخدمها من هم دون 18 عامًا. الوصف بالإنجليزية، ولا دقة ولا سرعة منشورة."

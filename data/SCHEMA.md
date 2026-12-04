@@ -67,6 +67,19 @@ caveats:                         # optional
   ar: "يُبقي الغناء: فاصل الأصوات لا يميّز الغناء من الكلام."
 ```
 
+## Built-in platform APIs
+
+Models that come with the operating system, Google Play services, a vendor SDK or the browser get an extra
+`builtin` block right after `subtask`. They are listed per platform in [docs/built-in.md](../docs/built-in.md).
+
+```yaml
+builtin:
+  platforms: [apple]             # apple | android | web | windows (several allowed)
+  delivery: os                   # os = inside the OS (incl. Android AICore) | play-services = Google Play services
+                                 # downloads it | sdk = the vendor SDK bundles it in your app | browser = inside the browser
+  requires: "iOS 17+, macOS 14+" # minimum OS / hardware, short English string
+```
+
 ## Device tiers
 
 | Key | Icon | English | العربية |

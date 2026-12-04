@@ -99,9 +99,9 @@ flowchart LR
 ## حسب أخف جهاز يعمل عليه النموذج جيدًا
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **الهاتف**: [GantMan nsfw_model MobileNetV2 1.4-224](#gantman-mobilenetv2), [NudeNet v3 detector (320n)](#nudenet-v3), [Apple SensitiveContentAnalysis](#apple-sensitive-content-analysis), [MobileNetV4-Conv-S NSFW (taufiqdp)](#mobilenetv4-s-nsfw)
-- 🌐 **المتصفح**: [Lucid nsfw-4class](#lucid-nsfw-4class), [NSFWJS](#nsfwjs), [SegFormer-B0 clothes (mattmdjaga)](#segformer-b0-clothes)
-- 💻 **معالج الحاسوب**: [OwenElliott image-safety-classifier (SwiftFormer xs/s/m/l)](#owenelliott-image-safety-classifier), [Bumble Private Detector](#bumble-private-detector), [EraX-NSFW / EraX-Anti-NSFW (YOLO11 n/s/m)](#erax-nsfw), [face-parsing.PyTorch (BiSeNet, CelebAMask-HQ)](#face-parsing-bisenet), [Falconsai nsfw_image_detection (ViT-B/16)](#falconsai-nsfw-vit), [GantMan nsfw_model InceptionV3](#gantman-inceptionv3), [Marqo nsfw-image-detection-384 (ViT-Tiny)](#marqo-nsfw-384), [NudeNet v2 classifier and detector (legacy)](#nudenet-v2), [OpenNSFW2](#opennsfw2), [viddexa nsfw-detection-2 (nano / mini)](#viddexa-nsfw-detection-2), [Yahoo open_nsfw](#yahoo-open-nsfw), [YOLO26s NSFW body-region detector (Pakaho-q1)](#pakaho-yolo26s-nsfw)
+- 📱 **الهاتف**: [GantMan nsfw_model MobileNetV2 1.4-224](#gantman-mobilenetv2), [NudeNet v3 detector (320n)](#nudenet-v3), [Android ContentSafetyManager (SafetyCore)](#android-content-safety) 🤖, [Apple Foundation Models image input (modesty check)](#apple-foundation-models-modesty) 🍎, [Apple SensitiveContentAnalysis](#apple-sensitive-content-analysis) 🍎, [Apple Vision image classifier (ClassifyImageRequest)](#apple-vision-classify-image) 🍎, [ML Kit GenAI Prompt API as a modesty check (Gemini Nano)](#mlkit-genai-prompt-nsfw) 🤖, [ML Kit Image Labeling (base model)](#mlkit-image-labeling) 🤖🍎, [MobileNetV4-Conv-S NSFW (taufiqdp)](#mobilenetv4-s-nsfw)
+- 🌐 **المتصفح**: [Chrome Prompt API as a modesty check (Gemini Nano)](#chrome-prompt-api-nsfw) 🧭, [Lucid nsfw-4class](#lucid-nsfw-4class), [NSFWJS](#nsfwjs), [SegFormer-B0 clothes (mattmdjaga)](#segformer-b0-clothes)
+- 💻 **معالج الحاسوب**: [OwenElliott image-safety-classifier (SwiftFormer xs/s/m/l)](#owenelliott-image-safety-classifier), [Bumble Private Detector](#bumble-private-detector), [EraX-NSFW / EraX-Anti-NSFW (YOLO11 n/s/m)](#erax-nsfw), [face-parsing.PyTorch (BiSeNet, CelebAMask-HQ)](#face-parsing-bisenet), [Falconsai nsfw_image_detection (ViT-B/16)](#falconsai-nsfw-vit), [GantMan nsfw_model InceptionV3](#gantman-inceptionv3), [Marqo nsfw-image-detection-384 (ViT-Tiny)](#marqo-nsfw-384), [NudeNet v2 classifier and detector (legacy)](#nudenet-v2), [OpenNSFW2](#opennsfw2), [viddexa nsfw-detection-2 (nano / mini)](#viddexa-nsfw-detection-2), [Windows AI Image Description (ImageDescriptionGenerator)](#windows-image-description) 🪟, [Yahoo open_nsfw](#yahoo-open-nsfw), [YOLO26s NSFW body-region detector (Pakaho-q1)](#pakaho-yolo26s-nsfw)
 - 🎮 **بطاقة رسوميات / Apple silicon**: [NudeNet v3 detector (640m)](#nudenet-v3-640m), [AdamCodd vit-base-nsfw-detector](#adamcodd-vit-nsfw), [Freepik nsfw_image_detector (EVA02-B)](#freepik-nsfw-eva02), [giacomoarienti nsfw-classifier (ViT-B/16)](#giacomoarienti-nsfw-classifier), [LAION CLIP-based NSFW Detector](#laion-clip-nsfw), [LlavaGuard v1.2 0.5B-OV](#llavaguard-0-5b), [SCHP (Self-Correction Human Parsing)](#schp), [SegFormer-B2 clothes (mattmdjaga)](#segformer-b2-clothes), [siglip2-x256-explicit-content](#siglip2-explicit-content), [TostAI nsfw-image-detection-large (FocalNet)](#tostai-nsfw-large)
 - ☁️ **خادم**: [LlavaGuard v1.2 7B-OV](#llavaguard-7b), [Sapiens2 body-part segmentation (0.4B–5B)](#sapiens2-seg), [ShieldGemma 2 (4B)](#shieldgemma-2), [VisionGuardrail 4B / 9B](#visionguardrail-4b)
 <!-- END GENERATED: by-tier -->
@@ -113,8 +113,14 @@ flowchart LR
 |---|---|---|---|---|---|---|---|---|---|---|
 | [GantMan nsfw_model MobileNetV2 1.4-224](#gantman-mobilenetv2) | مصنفات للصورة كاملة | ✅ | ✅ | ✅ | ✅ | ✅ | 5.1 MB | accuracy (self-reported) ~91.5 % (author's data; via Naqi) | MIT | 🟢 مستخدم فعليًا |
 | [NudeNet v3 detector (320n)](#nudenet-v3) | كواشف للمناطق | ✅ | ✅ | ✅ | ✅ | ✅ | 12.2 MB | accuracy 68.0 % (UnsafeBench, independent; via Naqi) | AGPL-3.0 ⚠️ | 🔵 مُقاس |
-| [Apple SensitiveContentAnalysis](#apple-sensitive-content-analysis) | مصنفات للصورة كاملة | 🟡 | ❌ | 🟡 | 🟡 | ❌ | — | — | Apple SDK 🔒 | ⚪ مرشّح |
+| [Android ContentSafetyManager (SafetyCore)](#android-content-safety) 🤖 | مصنفات للصورة كاملة | 🟡 | ❌ | ❌ | ❌ | ❌ | 0 MB | — | Android platform API / Proprietary (provider app, e.g. SafetyCore) 🔒 | ⚪ مرشّح |
+| [Apple Foundation Models image input (modesty check)](#apple-foundation-models-modesty) 🍎 | نماذج أمان بالرؤية واللغة | 🟡 | ❌ | ❌ | 🟡 | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ مرشّح |
+| [Apple SensitiveContentAnalysis](#apple-sensitive-content-analysis) 🍎 | مصنفات للصورة كاملة | 🟡 | ❌ | 🟡 | 🟡 | ❌ | — | — | Apple SDK 🔒 | ⚪ مرشّح |
+| [Apple Vision image classifier (ClassifyImageRequest)](#apple-vision-classify-image) 🍎 | مصنفات للصورة كاملة | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | labels 1,303; includes swimsuit, sunbathing, bellydance, leotard, dancing, nightclub, shower, bath, wedding_dress; no bikini, lingerie, cleavage or kiss label (supportedIdentifiers, revision 2 (iOS 27 SDK)) | Apple SDK 🔒 | ⚪ مرشّح |
+| [ML Kit GenAI Prompt API as a modesty check (Gemini Nano)](#mlkit-genai-prompt-nsfw) 🤖 | نماذج أمان بالرؤية واللغة | 🟡 | ❌ | ❌ | ❌ | ❌ | 0 MB | — | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ مرشّح |
+| [ML Kit Image Labeling (base model)](#mlkit-image-labeling) 🤖🍎 | مصنفات للصورة كاملة | ✅ | ❌ | ❌ | ❌ | ❌ | 0.2 MB | — | ML Kit terms 🔒 | ⚪ مرشّح |
 | [MobileNetV4-Conv-S NSFW (taufiqdp)](#mobilenetv4-s-nsfw) | مصنفات للصورة كاملة | ✅ | ✅ | ✅ | ✅ | ✅ | 2.5M · 10 MB | — | Apache-2.0 | ⚪ مرشّح |
+| [Chrome Prompt API as a modesty check (Gemini Nano)](#chrome-prompt-api-nsfw) 🧭 | نماذج أمان بالرؤية واللغة | ❌ | 🟡 | 🟡 | 🟡 | ❌ | 0 MB | — | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ مرشّح |
 | [Lucid nsfw-4class](#lucid-nsfw-4class) | مصنفات للصورة كاملة | 🟡 | ✅ | ✅ | ✅ | ✅ | 5.6M · 22.5 MB | macro F1 (held-out val) 0.825 (suggestive class 0.731) (author's held-out split) | Apache-2.0 | ⚪ مرشّح |
 | [NSFWJS](#nsfwjs) | مصنفات للصورة كاملة | 🟡 | ✅ | ✅ | ✅ | 🟡 | 3.5 MB | accuracy (author's data) ~90 % (small), ~93 % (mid) (Infinite Red / GantMan test data) | MIT | ⚪ مرشّح |
 | [SegFormer-B0 clothes (mattmdjaga)](#segformer-b0-clothes) | تحليل الملابس وأجزاء الجسم | 🟡 | ✅ | ✅ | ✅ | ✅ | 4.4 MB | — | Apache-2.0 / MIT (card) ❓ | ⚪ مرشّح |
@@ -128,6 +134,7 @@ flowchart LR
 | [NudeNet v2 classifier and detector (legacy)](#nudenet-v2) | كواشف للمناطق | 🟡 | ❔ | ✅ | ✅ | ✅ | 83 MB | — | AGPL-3.0 / unclear ⚠️ | ⚪ مرشّح |
 | [OpenNSFW2](#opennsfw2) | مصنفات للصورة كاملة | 🟡 | 🟡 | ✅ | ✅ | ✅ | — | — | MIT / BSD-2-Clause | ⚪ مرشّح |
 | [viddexa nsfw-detection-2 (nano / mini)](#viddexa-nsfw-detection-2) | مصنفات للصورة كاملة | 🟡 | 🟡 | ✅ | ✅ | ✅ | 4M · 16.3 MB | F1 macro, 5 classes (nano) 93.0 % (sexy class 85.2 %) (LSPD test) | Apache-2.0 | ⚪ مرشّح |
+| [Windows AI Image Description (ImageDescriptionGenerator)](#windows-image-description) 🪟 | نماذج أمان بالرؤية واللغة | ❌ | ❌ | 🟡 | ❌ | ❌ | 0 MB | — | Windows App SDK / Windows OS component 🔒 | ⚪ مرشّح |
 | [Yahoo open_nsfw](#yahoo-open-nsfw) | مصنفات للصورة كاملة | 🟡 | 🟡 | ✅ | ✅ | ✅ | 23.8 MB | — | BSD-2-Clause | ⚪ مرشّح |
 | [YOLO26s NSFW body-region detector (Pakaho-q1)](#pakaho-yolo26s-nsfw) | كواشف للمناطق | 🟡 | 🟡 | ✅ | ✅ | ✅ | 9.47M · 38.2 MB | mAP@50 (19 classes) 0.899 (BELLY_EXPOSED AP50 0.99, ARMPITS_EXPOSED 0.95) (author's 411-image held-out test set) | AGPL-3.0 ⚠️ | ⚪ مرشّح |
 | [NudeNet v3 detector (640m)](#nudenet-v3-640m) | كواشف للمناطق | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 103.5 MB | BELLY_EXPOSED detections 9 (320n: 0) (Naqi 53 s test Short with an exposed-abdomen shot, threshold 0.2) | AGPL-3.0 ⚠️ | 🔵 مُقاس |
@@ -145,7 +152,7 @@ flowchart LR
 | [ShieldGemma 2 (4B)](#shieldgemma-2) | نماذج أمان بالرؤية واللغة | ❌ | ❌ | ❌ | 🟡 | ✅ | 4000M · 8600 MB | optimal F1, sexually explicit 88.6 (Gemma 3 4B: 82.5) (Google's internal benchmark) | Gemma Terms of Use 📜 | ⚪ مرشّح |
 | [VisionGuardrail 4B / 9B](#visionguardrail-4b) | نماذج أمان بالرؤية واللغة | ❌ | ❌ | 🟡 | 🟡 | ✅ | 4000M · 9079 MB | — | Apache-2.0 | ⚪ مرشّح |
 
-<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
+<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
 <!-- END GENERATED: table -->
 
 الأرقام مأخوذة من الورقة البحثية لكل نموذج أو بطاقته أو من مشاريعنا الشقيقة، على مجموعات بيانات وأجهزة مختلفة،
@@ -296,6 +303,46 @@ AGPL. إن احتجت المناطق اليوم فنموذج Pakaho هو ما ي
 
 > ⚠️ **تنبيهات**: أزاله Naqi من تطبيق أندرويد. يذكر ملف NOTICE في Naqi أن التزامات ترخيص AGPL منعت شحنه، وأن مهمته الوحيدة هناك، وهي التصويت على جنس كل وجه، أُلغيت (إذ أعطى FACE_FEMALE درجة 0.65 فأكثر لصور رجال أيضًا، حسب m0-spikes.md). وتذكر خطة القياس في Naqi بشكل منفصل ما أعلنه C3P عن مجموعة بيانات NudeNet (انظر ملاحظة الترخيص). في اختبار Naqi على Apple فات نموذج 320 لقطة بطن مكشوف، وأبلغ عن صدر مكشوف على كاميرا ويد.
 
+<a id="android-content-safety"></a>
+
+### Android ContentSafetyManager (SafetyCore)
+
+مصنفات للصورة كاملة · Google · 2026 · ⚪ مرشّح
+
+نظير SensitiveContentAnalysis من Apple على أندرويد: الدالة requestContentClassification() تطلب من مزوّد أمان المحتوى في النظام (SafetyCore، المحرك وراء تحذيرات العري في Google Messages) تقييم الوسائط بأنها مسموحة أو تستحق تحذيرًا أو محجوبة، على الجهاز نفسه. اختره إشارة إضافية اختيارية على إصدارات أندرويد الحديثة فقط.
+
+| | |
+|---|---|
+| يعمل على | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| الحجم | 0 MB (Nothing to ship) |
+| مدمج | 🤖 أندرويد — داخل نظام التشغيل; Android 17 QPR2 (API 37.2) and a content-safety provider such as Android System SafetyCore |
+| المدخلات | A ClassifiableContent (MIME type plus Uri or file descriptor) |
+| الصيغ | api |
+| الترخيص | Android platform API / Proprietary (provider app, e.g. SafetyCore) 🔒 — Part of the Android SDK; classification is done by whichever app holds the content-safety role. |
+| روابط | [docs](https://developer.android.com/reference/android/app/contentsafety/ContentSafetyManager) · [web](https://support.google.com/product-documentation/answer/16001929) |
+
+> ⚠️ **تنبيهات**: يعيد TYPE_UNCLASSIFIED ما لم يفعّل المستخدم ميزة أمان المحتوى (تحقق عبر isContentSafetyEnabled())، والحكم يتبع إعدادات المستخدم لا إعداداتك. متاح فقط من أندرويد 17 QPR2 (صدر لهواتف Pixel في نوفمبر 2026) فما بعد، فلا تكاد توجد أجهزة تدعمه بعد. ولا توثّق Google ما يكشفه ولا أنواع الوسائط التي يقبلها؛ وهو في تطبيق الرسائل تحذير من العري، فلا تتوقع منه شيئًا في المشاهد غير المحتشمة مع وجود لباس. حكم واحد لكل عنصر، بلا مناطق ولا درجات، ولا دقة منشورة.
+
+<a id="apple-foundation-models-modesty"></a>
+
+### Apple Foundation Models image input (modesty check)
+
+نماذج أمان بالرؤية واللغة · Apple · 2026 · ⚪ مرشّح
+
+نموذج اللغة في Apple Intelligence، ويقبل الصور منذ iOS 27 وmacOS 27. اطرح عليه سؤالًا ثابتًا عن الاحتشام، وألزمه بإجابة نعم/لا عبر @Generable. لا يحتاج التطبيق إلى تنزيل أي شيء، وإذا حجبت ضوابط الأمان المدمجة صورةً للبالغين فهذا الرفض نفسه إشارة مفيدة.
+
+| | |
+|---|---|
+| يعمل على | 📱🟡 🌐❌ 💻❌ 🎮🟡 ☁️❌ |
+| الحجم | 0 MB (Built into the OS. The system downloads the on-device model with Apple Intelligence: AFM 3 Core (3B) or, on newer devices, AFM 3 Core Advanced (20B sparse). The app ships nothing.) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later) |
+| المدخلات | CGImage, CIImage, CVPixelBuffer or image URL as an Attachment plus a text prompt; the framework rescales the image |
+| الصيغ | api |
+| الترخيص | Apple SDK 🔒 — Use is bound by Apple's acceptable-use requirements for the Foundation Models framework. |
+| روابط | [docs](https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting) · [web](https://developer.apple.com/documentation/foundationmodels/improving-the-safety-of-generative-model-output) |
+
+> ⚠️ **تنبيهات**: يعمل على أجهزة Apple Intelligence وحدها، وبعد أن ينزّل النظام النموذج، ويتوقف توفره على اللغة والمنطقة والمساحة الفارغة؛ أما أجهزة iPhone الأقدم وأجهزة Mac بمعالجات Intel فلا تحصل عليه. لا تنشر Apple دقة ولا زمن معالجة للصور، فتوقّع استدعاء نموذج لغة لكل صورة، وهو أبطأ بكثير من المصنِّف، فخذ عيّنات من الإطارات. قد تطلق ضوابط الأمان، المصممة لحجب «المواد الخاصة بالبالغين»، خطأ guardrailViolation أو refusal بدل الإجابة؛ ووضع permissiveContentTransformations لا يسري على مخرجات @Generable، فسجّل حالات الرفض إشارةً. هذه الضوابط لم تُضبط على معايير اللباس المحتشم، والنموذج يتغير مع كل تحديث للنظام، فأعد اختبار أسئلتك بعد كل تحديث.
+
 <a id="apple-sensitive-content-analysis"></a>
 
 ### Apple SensitiveContentAnalysis
@@ -308,11 +355,76 @@ AGPL. إن احتجت المناطق اليوم فنموذج Pakaho هو ما ي
 |---|---|
 | يعمل على | 📱🟡 🌐❌ 💻🟡 🎮🟡 ☁️❌ |
 | الحجم | — |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 17+, macOS 14+; app entitlement and the user's Sensitive Content Warning setting |
 | الصيغ | api |
 | الترخيص | Apple SDK 🔒 — Built into iOS and macOS; no model file to ship. |
 | روابط | [docs](https://developer.apple.com/documentation/sensitivecontentanalysis) |
 
 > ⚠️ **تنبيهات**: لا يعيد حكمًا إلا إذا فعّل المستخدم ميزة Sensitive Content Warning أو Communication Safety. إجابته نعم/لا للعري فقط، فلا يقول شيئًا عن المشاهد غير المحتشمة مع وجود لباس. يعمل على منصات Apple فقط.
+
+<a id="apple-vision-classify-image"></a>
+
+### Apple Vision image classifier (ClassifyImageRequest)
+
+مصنفات للصورة كاملة · Apple · 2019 · ⚪ مرشّح
+
+مصنّف المشاهد العام في Vision، مدمج في كل أجهزة Apple، وفيه 1,303 فئات. بعضها (swimsuit وsunbathing وbellydance وleotard وnightclub) يدل على إطارات تستحق فحصًا أدق، فيصلح بوابة سياق مجانية قبل نموذج حقيقي لكشف المشاهد غير المحتشمة.
+
+| | |
+|---|---|
+| يعمل على | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
+| الحجم | 0 MB (Built into the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 13+, macOS 10.15+ |
+| المدخلات | any image or pixel buffer; returns a confidence for every label in the taxonomy |
+| الصيغ | api |
+| الترخيص | Apple SDK 🔒 — Part of iOS, iPadOS and macOS; nothing to download or redistribute. |
+| روابط | [docs](https://developer.apple.com/documentation/vision/classifyimagerequest) · [web](https://developer.apple.com/documentation/vision/classifying-images-for-categorization-and-search) |
+
+**نتائج منشورة**
+
+- labels 1,303; includes swimsuit, sunbathing, bellydance, leotard, dancing, nightclub, shower, bath, wedding_dress; no bikini, lingerie, cleavage or kiss label (supportedIdentifiers, revision 2 (iOS 27 SDK)) · [المصدر](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md)
+
+> ⚠️ **تنبيهات**: إشارة سياق لا حكم: ليست فيه فئات للعري أو الملابس الداخلية أو التقبيل، ولا يحدد مواضع، فلا يقول من يُغطّى ولا ما يُغطّى. لا تنشر Apple دقة كل فئة. ودرجاته للأشخاص الصغار في اللقطات الواسعة غير معروفة، وقد تتغير قائمة الفئات بين المراجعات. وفيه أيضًا فئات music وmusical_instrument وguitar وconcert، وقد تكون تلميحًا بصريًا ضعيفًا على وجود الموسيقى.
+
+<a id="mlkit-genai-prompt-nsfw"></a>
+
+### ML Kit GenAI Prompt API as a modesty check (Gemini Nano)
+
+نماذج أمان بالرؤية واللغة · Google · 2025 · ⚪ مرشّح
+
+واجهة Prompt API نفسها لنموذج Gemini Nano على الجهاز، مع معيار احتشام تكتبه أنت (مثل «هل الكتفان أو الفخذان أو البطن مكشوفة؟») ومخطط JSON للإجابة. الطريقة المجانية الوحيدة على أندرويد لطلب تعريف خاص لعدم الاحتشام بدل العري الصريح فقط.
+
+| | |
+|---|---|
+| يعمل على | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| الحجم | 0 MB (Gemini Nano is managed by Android AICore and shared by all apps.) |
+| مدمج | 🤖 أندرويد — داخل نظام التشغيل; Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships) |
+| المدخلات | Up to 10 images plus a text prompt; about 4,000 tokens of context in total |
+| الصيغ | api |
+| الترخيص | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 — ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s; you may not try to bypass the built-in safety features. |
+| روابط | [docs](https://developers.google.com/ml-kit/genai/prompt/android) · [code](https://github.com/googlesamples/mlkit/tree/master/android/genai) |
+
+> ⚠️ **تنبيهات**: تجريبي، وللأجهزة المذكورة فقط، وفي الواجهة فقط (BACKGROUND_USE_BLOCKED)، ومع حصص لكل تطبيق؛ فيناسب الفحص على بضعة إطارات مهمة لا على كل إطار من الفيديو. وقد ترفض طبقة الأمان في Gemini Nano الصور الصريحة أو تحجبها بدل تصنيفها، فاعتبر الرفض أو الخطأ إشارة إلى التغطية. وتختلف الإجابات بين إصدارات Gemini Nano. وتمنع الشروط التطبيقات التي يُرجّح أن يستخدمها من هم دون 18 عامًا. لا دقة منشورة.
+
+<a id="mlkit-image-labeling"></a>
+
+### ML Kit Image Labeling (base model)
+
+مصنفات للصورة كاملة · Google · 2018 · ⚪ مرشّح
+
+مصنف صور عام ومجاني بأكثر من 400 تسمية. تضم قائمته Swimwear (لباس سباحة) وSkin (بشرة) وShorts وLeggings وBathing وSwimming وPool وBeach وMuscle، فيصلح بوابة أولى رخيصة ترسل الإطارات المشبوهة إلى نموذج حقيقي لكشف المحتوى غير المحتشم.
+
+| | |
+|---|---|
+| يعمل على | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| الحجم | 0.2 MB (Unbundled Play-services variant (play-services-mlkit-image-labeling): about 200 KB in the app. The bundled variant (com.google.mlkit:image-labeling) adds about 5.7 MB.) |
+| مدمج | 🤖 أندرويد · 🍎 Apple (iOS وiPadOS وmacOS) — خدمات Google Play; Android 6+ (API 23) with Google Play services; iOS bundles the model |
+| المدخلات | Any image or video frame |
+| الصيغ | api |
+| الترخيص | ML Kit terms 🔒 — Closed SDK under Google's terms. |
+| روابط | [docs](https://developers.google.com/ml-kit/vision/image-labeling) · [web](https://developers.google.com/ml-kit/vision/image-labeling/label-map) |
+
+> ⚠️ **تنبيهات**: ليس نموذجًا لكشف المحتوى غير المحتشم: لا توجد تسمية Bikini ولا Underwear ولا Brassiere ولا Lingerie ولا Nudity، ولا تسمية Woman أو Man كذلك (فقط Person وBaby وBride وSelfie). وستظهر Swimwear وSkin في مشاهد الشاطئ والرياضة، فاستخدمه لرفع الشك لا لتبرئة إطار. لا دقة منشورة. على أندرويد تنزّل خدمات Play النموذج غير المضمّن عند أول استخدام، والنسخة المضمّنة (5.7 ميغابايت) تتجنب هذا الانتظار.
 
 <a id="mobilenetv4-s-nsfw"></a>
 
@@ -336,6 +448,26 @@ AGPL. إن احتجت المناطق اليوم فنموذج Pakaho هو ما ي
 - Mac host CPU, ONNX Runtime INT8: 1.7 ms/frame · [المصدر](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/model-benchmark-plan.md)
 
 > ⚠️ **تنبيهات**: لم تُنشر له أي دقة، وبطاقة النموذج فارغة. يذكر Naqi أنه يحتاج إعادة تصدير بـ opset 17 أو أعلى ليُكمَّم INT8 لكل قناة.
+
+<a id="chrome-prompt-api-nsfw"></a>
+
+### Chrome Prompt API as a modesty check (Gemini Nano)
+
+نماذج أمان بالرؤية واللغة · Google · 2025 · ⚪ مرشّح
+
+نموذج Gemini Nano المدمج في Chrome لسطح المكتب، مع معيار احتشام تكتبه أنت ومخطط JSON للإجابة (responseConstraint). مناسب جدًا لإضافة ترشيح: لا نموذج لتضمينه، ويستطيع قراءة الإطارات مباشرة من عناصر <video> في الصفحة.
+
+| | |
+|---|---|
+| يعمل على | 📱❌ 🌐🟡 💻🟡 🎮🟡 ☁️❌ |
+| الحجم | 0 MB (Nothing to ship; Chrome downloads Gemini Nano once.) |
+| مدمج | 🧭 مدمج في المتصفح — داخل المتصفح; Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk |
+| المدخلات | Text plus images, including the current frame of a <video> element |
+| الصيغ | api |
+| الترخيص | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 — The model is downloaded by Chrome on first use and shared across sites. |
+| روابط | [docs](https://developer.chrome.com/docs/ai/prompt-api) · [demo](https://chrome.dev/web-ai-demos/canvas-image-prompt/) · [code](https://github.com/webmachinelearning/prompt-api) |
+
+> ⚠️ **تنبيهات**: في Chrome لسطح المكتب فقط، بمتطلبات عتاد عالية وتنزيل أول بعدة غيغابايتات. أبطأ من أن يعمل على كل إطار: استخدمه على عينات من الإطارات أو على إطارات أشارت إليها أداة أخرى. وقد يرفض النموذج بسبب ضبط الأمان الصور الصريحة بدل تصنيفها، فاعتبر الرفض إشارة إلى التغطية. لا دقة منشورة للاحتشام أو العري.
 
 <a id="lucid-nsfw-4class"></a>
 
@@ -624,6 +756,30 @@ AGPL. إن احتجت المناطق اليوم فنموذج Pakaho هو ما ي
 - F1 macro (mini) 96.1 % (sexy class 90.9 %) (LSPD test) · [المصدر](https://huggingface.co/viddexa/nsfw-detection-2-nano)
 
 > ⚠️ **تنبيهات**: النتائج معلنة من المؤلفين على LSPD. لا توجد نسخة ONNX أو TFLite منشورة، فعليك تحويله بنفسك. البطاقة متناقضة: قسم منها يقول إن المحتوى الموحي يُصنّف آمنًا، بينما فئة «sexy» تغطيه.
+
+<a id="windows-image-description"></a>
+
+### Windows AI Image Description (ImageDescriptionGenerator)
+
+نماذج أمان بالرؤية واللغة · Microsoft · 2025 · ⚪ مرشّح
+
+مولّد أوصاف الصور الذي يعمل على أجهزة Copilot+ PC، وهو متاح لتطبيقات ويندوز. اضبط مرشح الصور (RacyContentLevel وAdultContentLevel) على مستوى منخفض، فتصبح الحالة ImageBlockedByContentModeration إشارة مجانية إلى الصور الخادشة؛ ونص الوصف («امرأة في ثوب سباحة…») تلميح إضافي عن الجنس واللباس.
+
+| | |
+|---|---|
+| يعمل على | 📱❌ 🌐❌ 💻🟡 🎮❌ ☁️❌ |
+| الحجم | 0 MB (Built into the OS on Copilot+ PCs (Florence image encoder feeding Phi Silica)) |
+| مدمج | 🪟 ويندوز — داخل نظام التشغيل; Windows 11 Copilot+ PC (NPU); Windows App SDK 1.7+; packaged app with the systemAIModels capability |
+| المدخلات | ImageBuffer; description kind Brief, Detailed, Diagram or Accessible; optional ContentFilterOptions |
+| الصيغ | api |
+| الترخيص | Windows App SDK / Windows OS component 🔒 — The model is a Windows component on Copilot+ PCs; the app ships only the Windows App SDK. |
+| روابط | [docs](https://learn.microsoft.com/en-us/windows/ai/apis/image-description) · [web](https://learn.microsoft.com/en-us/windows/ai/apis/content-moderation) |
+
+**السرعة**
+
+- Copilot+ PC NPU (Microsoft, 2025): about 4 s for a short description, about 7 s for a long one · [المصدر](https://blogs.windows.com/windowsexperience/2025/04/25/enabling-multimodal-functionality-for-phi-silica/)
+
+> ⚠️ **تنبيهات**: يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط، وغير متاح في الصين، ويجب أن يُحزَم التطبيق بصيغة MSIX مع صلاحية systemAIModels. لا يمكنك أن تطرح سؤالك الخاص: هناك أربعة أنواع ثابتة من الأوصاف فقط، ومضبوطة للإنجليزية. يستغرق ثوانيَ لكل صورة، فخذ عيّنات من الإطارات. لا تحدد Microsoft ما يشمله مرشح الصور الخادشة، ولم يُصمَّم على معايير اللباس المحتشم؛ وقد تخطئ الأوصاف أيضًا، وتنصح Microsoft بعدم الاعتماد عليها حيث تكون الدقة حاسمة. ويحل Aion Instruct محل Phi Silica، نموذج اللغة الذي يولّد الأوصاف، ابتداءً من يناير 2027، فقد تتغير النتائج.
 
 <a id="yahoo-open-nsfw"></a>
 

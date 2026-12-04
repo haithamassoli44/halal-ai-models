@@ -1,0 +1,40 @@
+id: chrome-prompt-api
+name: Chrome Prompt API with image input (Gemini Nano)
+category: gender-recognition
+subtask: vlm
+builtin:
+  platforms: [web]
+  delivery: browser
+  requires: "Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk"
+org: Google
+year: 2025
+links:
+  docs: https://developer.chrome.com/docs/ai/prompt-api
+  demo: https://chrome.dev/web-ai-demos/canvas-image-prompt/
+  code: https://github.com/webmachinelearning/prompt-api
+license:
+  code: Browser API (W3C WebML CG draft)
+  weights: Proprietary (Gemini Nano, not downloadable)
+  class: proprietary
+  note: "The model is downloaded by Chrome on first use and shared across sites."
+size:
+  file_mb: 0
+  note: "Nothing to ship; Chrome downloads Gemini Nano once (several GB, see chrome://on-device-internals)."
+input: "Text plus images (Blob, canvas, ImageBitmap, VideoFrame, the current frame of a <video>, ...)"
+formats: [api]
+runs_on:
+  phone: "no"
+  browser: ok
+  cpu: ok
+  gpu: ok
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: medium
+summary:
+  en: "LanguageModel.create({expectedInputs: [{type: 'image'}]}) gives a web page or extension a free on-device VLM in desktop Chrome. You can pass the current frame of a <video> element and ask for the gender of a cropped person with a JSON responseConstraint."
+  ar: "LanguageModel.create({expectedInputs: [{type: 'image'}]}) تمنح صفحة الويب أو الإضافة نموذج رؤية ولغة مجانيًا على الجهاز في Chrome لسطح المكتب. يمكنك تمرير الإطار الحالي لعنصر <video> وطلب جنس الشخص المقتطع مع قيد إجابة بصيغة JSON (responseConstraint)."
+caveats:
+  en: "Desktop only: no Chrome for Android or iOS, and Edge's own Prompt API (Aion Instruct) is text-only. The hardware bar (more than 4 GB VRAM, or 16 GB RAM on CPU, plus 22 GB free disk) excludes many laptops, and the first use waits for a multi-GB download on an unmetered connection. Not available in Web Workers. Inference with images is slow by Google's own note, so sample a few frames rather than every frame. Prompt languages: en, ja, es, de, fr. No published accuracy, latency or refusal rate for gender questions."
+  ar: "لسطح المكتب فقط: لا يعمل في Chrome على أندرويد أو iOS، وواجهة Prompt API في Edge (نموذج Aion Instruct) نصية فقط. ومتطلبات العتاد (ذاكرة رسوميات أكثر من 4 غيغابايت، أو 16 غيغابايت ذاكرة مع المعالج، و22 غيغابايت مساحة فارغة) تستبعد كثيرًا من الحواسيب المحمولة، وأول استخدام ينتظر تنزيلًا بعدة غيغابايتات عبر اتصال غير محدود. لا يعمل في Web Workers. والاستدلال مع الصور بطيء بحسب ملاحظة Google نفسها، فخذ عينات من الإطارات لا كل إطار. لغات التلقين: en وja وes وde وfr. لا دقة ولا سرعة ولا نسبة رفض منشورة لأسئلة الجنس."

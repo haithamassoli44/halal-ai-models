@@ -1,0 +1,39 @@
+id: apple-speech-voice-analytics
+name: Apple Speech voice analytics (SFVoiceAnalytics pitch)
+category: voice-gender
+subtask: heuristic
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 14.5+, macOS 11.3+ (SFSpeechRecognitionMetadata); speech-recognition permission"
+org: Apple
+year: 2019
+links:
+  docs: https://developer.apple.com/documentation/speech/sfvoiceanalytics
+  web: https://developer.apple.com/documentation/speech/sfvoiceanalytics/pitch
+license:
+  code: Apple SDK
+  weights: Apple SDK
+  class: proprietary
+  note: "Part of the Speech framework; nothing to download or redistribute."
+size:
+  file_mb: 0
+  note: "Built into the OS"
+input: "audio file or buffer through SFSpeechRecognizer; per-frame pitch, voicing, jitter and shimmer for each final transcription segment"
+formats: [api]
+runs_on:
+  phone: ok
+  browser: "no"
+  cpu: ok
+  gpu: ok
+  server: "no"
+quality: []
+speed: []
+status: candidate
+test_priority: low
+summary:
+  en: "Apple's older speech recogniser returns per-frame pitch and voicing for each transcribed segment. That is enough for a pitch-threshold voice-gender guess with no extra code on iPhone and Mac, but computing F0 yourself is usually simpler and more reliable."
+  ar: "يعيد مُعرِّف الكلام الأقدم من Apple طبقة الصوت ودرجة الجهر لكل إطار في كل مقطع مفرَّغ نصيًا. هذا يكفي لتخمين جنس الصوت بعتبة الطبقة دون شيفرة إضافية على iPhone وMac، لكن حساب التردد الأساسي (F0) بنفسك أبسط في الغالب وأوثق."
+caveats:
+  en: "Only comes as a side product of speech recognition: the user must grant speech-recognition permission, values arrive only with final results and only for stretches the recogniser transcribes, so recitation, singing or an unsupported language may return nothing. Pitch is the natural log of a normalised estimate, not Hz, and Apple does not document the normalisation, so the usual 160 Hz threshold cannot be applied directly. Set requiresOnDeviceRecognition, or the audio may go to Apple's servers. The newer SpeechAnalyzer API (iOS 26) does not expose pitch. Same accuracy limits as any pitch heuristic."
+  ar: "لا يأتي إلا ناتجًا جانبيًا للتعرف على الكلام: يجب أن يمنح المستخدم إذن التعرف على الكلام، ولا تصل القيم إلا مع النتائج النهائية ولا تغطي إلا المقاطع التي فرّغها المُعرِّف نصيًا، فقد لا تعيد التلاوة أو الغناء أو لغة غير مدعومة شيئًا. والطبقة لوغاريتم طبيعي لتقدير مُطبَّع لا قيمة بالهرتز، ولا توثّق Apple طريقة التطبيع، فلا تصلح عتبة 160 Hz المعتادة مباشرة. فعّل requiresOnDeviceRecognition وإلا فقد يُرسَل الصوت إلى خوادم Apple. وواجهة SpeechAnalyzer الأحدث (iOS 26) لا تعطي الطبقة. وحدود دقته هي حدود أي قاعدة تعتمد على الطبقة."

@@ -72,8 +72,8 @@
 ## حسب أخف جهاز يعمل عليه النموذج جيدًا
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **الهاتف**: [YAMNet](#yamnet), [Apple SoundAnalysis built-in classifier](#apple-soundanalysis), [CED-Tiny](#ced-tiny), [Silero VAD](#silero-vad), [TEN VAD](#ten-vad), [WebRTC VAD](#webrtc-vad)
-- 🌐 **المتصفح**: [CED-Mini / CED-Small](#ced-mini)
+- 📱 **الهاتف**: [YAMNet](#yamnet), [Apple SoundAnalysis built-in classifier](#apple-soundanalysis) 🍎, [CED-Tiny](#ced-tiny), [Silero VAD](#silero-vad), [TEN VAD](#ten-vad), [WebRTC VAD](#webrtc-vad)
+- 🌐 **المتصفح**: [CED-Mini / CED-Small](#ced-mini), [Chrome Prompt API with audio input (Gemini Nano)](#chrome-prompt-api-audio) 🧭
 - 💻 **معالج الحاسوب**: [inaSpeechSegmenter](#ina-speech-segmenter), [PANNs CNN14](#panns-cnn14), [EfficientAT mn04 / mn05](#efficientat-mn04), [EfficientAT mn10](#efficientat-mn10), [Essentia models (voice/instrumental and others)](#essentia-models), [Opus encoder speech/music classifier](#opus-speech-music), [PANNs MobileNetV1 / V2](#panns-mobilenet), [pyannote segmentation-3.0](#pyannote-segmentation-3), [sherpa-onnx Zipformer audio tagging](#sherpa-zipformer-audio-tagging), [TVSM CRNN (speech and music activity)](#tvsm-crnn), [inaVAMOS](#inavamos), [PretrainedSED frame_mn06 / frame_mn10](#pretrainedsed-mn06)
 - 🎮 **بطاقة رسوميات / Apple silicon**: [AST (Audio Spectrogram Transformer)](#ast), [BEATs](#beats), [CED-Base](#ced-base), [Dasheng (base)](#dasheng-base), [EfficientAT mn40 (and mn20 / mn30)](#efficientat-mn40), [HTS-AT](#hts-at), [LAION CLAP](#laion-clap), [MS-CLAP (Microsoft CLAP)](#ms-clap), [MTUCI MusicDetection (WavLM)](#mtuci-music-detection), [PaSST](#passt), [Whisper-AT](#whisper-at)
 <!-- END GENERATED: by-tier -->
@@ -84,12 +84,13 @@
 | النموذج | النوع | 📱 | 🌐 | 💻 | 🎮 | ☁️ | الحجم | أبرز نتيجة | الترخيص | الحالة |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [YAMNet](#yamnet) | تصنيف صوتي عام (AudioSet) | ✅ | ✅ | ✅ | ✅ | ✅ | 3.7M · 4.1 MB | music F1 (frame-level) 90.3 (MIREX2015 + OpenBMAT + Seyerlehner (mean)) | Apache-2.0 | 🟢 مستخدم فعليًا |
-| [Apple SoundAnalysis built-in classifier](#apple-soundanalysis) | تصنيف صوتي عام (AudioSet) | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | labels 303, incl. music, singing, choir_singing, humming, speech; no chant label | Apple SDK terms 🔒 | ⚪ مرشّح |
+| [Apple SoundAnalysis built-in classifier](#apple-soundanalysis) 🍎 | تصنيف صوتي عام (AudioSet) | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | labels 303, incl. music, singing, choir_singing, humming, speech; no chant label | Apple SDK terms 🔒 | ⚪ مرشّح |
 | [CED-Tiny](#ced-tiny) | تصنيف صوتي عام (AudioSet) | ✅ | ✅ | ✅ | ✅ | ✅ | 5.5M · 6.7 MB | AudioSet mAP 48.1 (AudioSet eval (AS-2M training)) | GPL-3.0 / Apache-2.0 | ⚪ مرشّح |
 | [Silero VAD](#silero-vad) | كشف وجود الكلام | ✅ | ✅ | ✅ | ✅ | ✅ | 2.2 MB | speech F1 95.0 (InaGVAD test (French TV and radio)) | MIT | ⚪ مرشّح |
 | [TEN VAD](#ten-vad) | كشف وجود الكلام | ✅ | ✅ | ✅ | ✅ | ✅ | 0.3 MB | — | Apache-2.0 with Agora conditions 📜 | ⚪ مرشّح |
 | [WebRTC VAD](#webrtc-vad) | كشف وجود الكلام | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | BSD-3-Clause | ⚪ مرشّح |
 | [CED-Mini / CED-Small](#ced-mini) | تصنيف صوتي عام (AudioSet) | 🟡 | ✅ | ✅ | ✅ | ✅ | 9.6M · 10.9 MB | AudioSet mAP 49.0 (AudioSet eval (AS-2M training)) | GPL-3.0 / Apache-2.0 | ⚪ مرشّح |
+| [Chrome Prompt API with audio input (Gemini Nano)](#chrome-prompt-api-audio) 🧭 | تضمين صوت ونص (بلا تدريب مسبق) | ❌ | 🟡 | ❌ | 🟡 | ❌ | 0 MB | — | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ مرشّح |
 | [inaSpeechSegmenter](#ina-speech-segmenter) | تقسيم الكلام والموسيقى | ❌ | ❌ | ✅ | ✅ | ✅ | 3.2 MB | music F1 (frame-level) 67.8 (MIREX2015 + OpenBMAT + Seyerlehner (mean)) | MIT | 🔵 مُقاس |
 | [PANNs CNN14](#panns-cnn14) | تصنيف صوتي عام (AudioSet) | ❌ | ❌ | ✅ | ✅ | ✅ | 80.8M · 327 MB | music F1 (frame-level) 91.3 (MIREX2015 + OpenBMAT + Seyerlehner (mean)) | MIT / CC-BY-4.0 | 🔵 مُقاس |
 | [EfficientAT mn04 / mn05](#efficientat-mn04) | تصنيف صوتي عام (AudioSet) | 🟡 | 🟡 | ✅ | ✅ | ✅ | 0.98M | AudioSet mAP 43.2 (AudioSet eval) | MIT | ⚪ مرشّح |
@@ -114,7 +115,7 @@
 | [PaSST](#passt) | تصنيف صوتي عام (AudioSet) | ❌ | ❌ | 🟡 | ✅ | ✅ | — | AudioSet mAP 47.6 (passt_s_swa_p16_128_ap476) (AudioSet eval) | Apache-2.0 | ⚪ مرشّح |
 | [Whisper-AT](#whisper-at) | تصنيف صوتي عام (AudioSet) | ❌ | ❌ | 🟡 | ✅ | ✅ | — | AudioSet mAP 42.1 (large-v1); tiny 36.5 (AudioSet eval) | BSD-2-Clause | ⚪ مرشّح |
 
-<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
+<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
 <!-- END GENERATED: table -->
 
 الأرقام مأخوذة من الورقة البحثية لكل نموذج أو بطاقته أو من مشاريعنا الشقيقة، على مجموعات بيانات وأجهزة مختلفة،
@@ -261,6 +262,7 @@
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | الحجم | 0 MB (Built into the OS (SNClassifierIdentifierVersion1).) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 15+, macOS 12+ |
 | المدخلات | any sample rate; configurable window duration |
 | الصيغ | api |
 | الترخيص | Apple SDK terms 🔒 — Part of iOS 15+ / macOS 12+; nothing to download or redistribute. |
@@ -384,6 +386,26 @@
 **نتائج منشورة**
 
 - AudioSet mAP 49.0 (AudioSet eval (AS-2M training)) · [المصدر](https://huggingface.co/mispeech/ced-mini)
+
+<a id="chrome-prompt-api-audio"></a>
+
+### Chrome Prompt API with audio input (Gemini Nano)
+
+تضمين صوت ونص (بلا تدريب مسبق) · Google · 2025 · ⚪ مرشّح
+
+يقبل Gemini Nano المدمج في Chrome الصوت أيضًا، ويذكر سجل Chrome Platform Status تصنيف الأحداث الصوتية من حالات استخدامه. يمكنك أن تسأل «هل يحتوي هذا المقطع على موسيقى أو غناء؟» عن مقطع قصير، دون تدريب مسبق، من صفحة أو إضافة.
+
+| | |
+|---|---|
+| يعمل على | 📱❌ 🌐🟡 💻❌ 🎮🟡 ☁️❌ |
+| الحجم | 0 MB (Nothing to ship; Chrome downloads Gemini Nano once.) |
+| مدمج | 🧭 مدمج في المتصفح — داخل المتصفح; Desktop Chrome 148+ with a GPU of more than 4 GB VRAM (audio input needs a GPU); 22 GB free disk |
+| المدخلات | Text plus audio (AudioBuffer, ArrayBufferView, Blob) |
+| الصيغ | api |
+| الترخيص | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 — The model is downloaded by Chrome on first use and shared across sites. |
+| روابط | [docs](https://developer.chrome.com/docs/ai/prompt-api) · [demo](https://chrome.dev/web-ai-demos/mediarecorder-audio-prompt) · [web](https://chromestatus.com/feature/5134603979063296) · [code](https://github.com/webmachinelearning/prompt-api) |
+
+> ⚠️ **تنبيهات**: نموذج لغوي عام لا مصنف صوتي: لا طوابع زمنية لكل إطار ولا درجات، ولا دقة منشورة لكشف الموسيقى. يحتاج إدخال الصوت إلى بطاقة رسوميات (لا بديل بالمعالج)، وفي Chrome لسطح المكتب فقط. وكل استدعاء بطيء مقارنة بمصنف مخصص مثل YAMNet، فهو أنسب رأيًا ثانيًا على مقاطع أشار إليها كاشف رخيص.
 
 <a id="ina-speech-segmenter"></a>
 

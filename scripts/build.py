@@ -42,6 +42,17 @@ FORMATS = {
     "ggml", "mlx", "caffe", "tensorflow", "paddle", "api", "cpp", "safetensors", "jax", "keras", "wasm",
 }
 LINK_KEYS = {"code", "weights", "paper", "demo", "onnx", "tflite", "coreml", "web", "docs"}
+PLATFORMS = ["apple", "android", "web", "windows"]
+PLATFORM_ICON = {"apple": "🍎", "android": "🤖", "web": "🧭", "windows": "🪟"}
+PLATFORM_NAME = {
+    "en": {"apple": "Apple (iOS, iPadOS, macOS)", "android": "Android", "web": "Browser built-in", "windows": "Windows"},
+    "ar": {"apple": "Apple (iOS وiPadOS وmacOS)", "android": "أندرويد", "web": "مدمج في المتصفح", "windows": "ويندوز"},
+}
+DELIVERIES = ["os", "play-services", "sdk", "browser"]
+DELIVERY_NAME = {
+    "en": {"os": "In the OS", "play-services": "Google Play services", "sdk": "Bundled by the vendor SDK", "browser": "In the browser"},
+    "ar": {"os": "داخل نظام التشغيل", "play-services": "خدمات Google Play", "sdk": "مضمَّن في حزمة المطوّر", "browser": "داخل المتصفح"},
+}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*[a-z0-9]$")
 
 T = {
@@ -50,14 +61,16 @@ T = {
         "status": "Status", "tier": "Device", "pick": "Recommended", "none": "—", "links": "Links",
         "results": "Reported results", "speed": "Speed", "used_in": "Used in", "caveats": "Caveats",
         "params": "M params", "category": "Category", "models": "Models", "priority": "Priority",
-        "why": "Runs on", "input": "Input", "formats": "Formats",
+        "why": "Runs on", "input": "Input", "formats": "Formats", "builtin": "Built in", "requires": "Requires",
+        "delivery": "Delivery",
     },
     "ar": {
         "model": "النموذج", "type": "النوع", "size": "الحجم", "quality": "أبرز نتيجة", "license": "الترخيص",
         "status": "الحالة", "tier": "الجهاز", "pick": "المقترح", "none": "—", "links": "روابط",
         "results": "نتائج منشورة", "speed": "السرعة", "used_in": "استُخدم في", "caveats": "تنبيهات",
         "params": "مليون معامل", "category": "الفئة", "models": "النماذج", "priority": "الأولوية",
-        "why": "يعمل على", "input": "المدخلات", "formats": "الصيغ",
+        "why": "يعمل على", "input": "المدخلات", "formats": "الصيغ", "builtin": "مدمج", "requires": "يتطلب",
+        "delivery": "مصدره",
     },
 }
 
@@ -139,6 +152,14 @@ def validate(m: dict, path: Path, cats: dict) -> None:
         for q in m.get(key) or []:
             if "value" not in q:
                 raise Invalid(f"{key} entry without value")
+    if "builtin" in m:
+        b = m["builtin"]
+        if not isinstance(b, dict) or not b.get("platforms") or not set(b["platforms"]) <= set(PLATFORMS):
+            raise Invalid(f"builtin.platforms must be a list from {PLATFORMS}")
+        if b.get("delivery") not in DELIVERIES:
+            raise Invalid(f"builtin.delivery must be one of {DELIVERIES}")
+        if not b.get("requires"):
+            raise Invalid("builtin.requires is missing")
     for u in m.get("used_in") or []:
         if u.get("role") not in ("shipped", "measured", "rejected"):
             raise Invalid("used_in.role must be shipped | measured | rejected")
@@ -190,8 +211,14 @@ def fmt_license(m: dict) -> str:
     return f"{text or '?'}{LICENSE_ICON[lic['class']]}"
 
 
+def badges(m: dict) -> str:
+    """Platform icons for built-in APIs, e.g. " 🍎🤖"."""
+    b = m.get("builtin")
+    return " " + "".join(PLATFORM_ICON[x] for x in b["platforms"]) if b else ""
+
+
 def name_link(m: dict, lang: str) -> str:
-    return f"[{cell(m['name'])}](#{m['id']})"
+    return f"[{cell(m['name'])}](#{m['id']}){badges(m)}"
 
 
 def tier_cells(m: dict) -> str:
@@ -265,6 +292,10 @@ def details(models: list[dict], cat: dict, lang: str) -> str:
         b.append("")
         runs = " ".join(f"{TIER_ICON[x]}{LEVELS[str(m['runs_on'][x])]}" for x in TIERS)
         rows = [(t["why"], runs), (t["size"], fmt_size(m) + (f" ({m['size']['note']})" if (m.get('size') or {}).get('note') else ""))]
+        if m.get("builtin"):
+            bi = m["builtin"]
+            rows.append((t["builtin"], " · ".join(f"{PLATFORM_ICON[x]} {PLATFORM_NAME[lang][x]}" for x in bi["platforms"])
+                         + f" — {DELIVERY_NAME[lang][bi['delivery']]}; {bi['requires']}"))
         if m.get("input"):
             rows.append((t["input"], m["input"]))
         if m.get("formats"):
@@ -328,7 +359,7 @@ def root_picks(models: list[dict], cats: list[dict], lang: str) -> str:
         row = [f"{c['icon']} {c['name'][lang]}"]
         for x in TIERS:
             chosen = [m for m in models if m["category"] == c["id"] and x in (m.get("pick") or [])]
-            row.append(", ".join(f"[{cell(m['name'])}](categories/{c['dir']}/{readme}#{m['id']})" for m in chosen) or "—")
+            row.append(", ".join(f"[{cell(m['name'])}](categories/{c['dir']}/{readme}#{m['id']}){badges(m)}" for m in chosen) or "—")
         lines.append("| " + " | ".join(row) + " |")
     return "\n".join(lines)
 
@@ -349,10 +380,53 @@ def test_queue(models: list[dict], cats: list[dict], lang: str) -> str:
         for m in sorted(group, key=lambda m: ([c["id"] for c in cats].index(m["category"]), sort_key(m))):
             c = cat_by[m["category"]]
             out.append(
-                f"| {c['icon']} {c['name'][lang]} | [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}) | "
+                f"| {c['icon']} {c['name'][lang]} | [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}){badges(m)} | "
                 f"{STATUS_ICON[m['status']]} {STATUS_NAME[lang][m['status']]} | {tier_cells(m)} | {cell(fmt_license(m))} |")
         out.append("")
     return "\n".join(out).rstrip()
+
+
+def builtin_lists(models: list[dict], cats: list[dict], lang: str) -> str:
+    t = T[lang]
+    readme = "README.md" if lang == "en" else "README.ar.md"
+    order = [c["id"] for c in cats]
+    cat_by = {c["id"]: c for c in cats}
+    out = []
+    for pf in PLATFORMS:
+        group = [m for m in models if pf in ((m.get("builtin") or {}).get("platforms") or [])]
+        if not group:
+            continue
+        out.append(f'<a id="{pf}"></a>')
+        out.append("")
+        out.append(f"### {PLATFORM_ICON[pf]} {PLATFORM_NAME[lang][pf]} ({len(group)})")
+        out.append("")
+        out.append(f"| {t['category']} | {t['model']} | {t['delivery']} | {t['requires']} | " + " | ".join(TIER_ICON[x] for x in TIERS)
+                   + f" | {t['status']} |")
+        out.append("|" + "---|" * (5 + len(TIERS)))
+        for m in sorted(group, key=lambda m: (order.index(m["category"]), sort_key(m))):
+            c = cat_by[m["category"]]
+            bi = m["builtin"]
+            out.append(f"| {c['icon']} {c['name'][lang]} | [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}) | "
+                       f"{DELIVERY_NAME[lang][bi['delivery']]} | {cell(bi['requires'])} | {tier_cells(m)} | "
+                       f"{STATUS_ICON[m['status']]} {STATUS_NAME[lang][m['status']]} |")
+        out.append("")
+    return "\n".join(out).rstrip()
+
+
+def builtin_coverage(models: list[dict], cats: list[dict], lang: str) -> str:
+    """Category x platform grid: links to the built-in models, or — when the platform ships nothing."""
+    t = T[lang]
+    readme = "README.md" if lang == "en" else "README.ar.md"
+    head = [t["category"], *[f"{PLATFORM_ICON[x]} {PLATFORM_NAME[lang][x]}" for x in PLATFORMS]]
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for c in cats:
+        row = [f"{c['icon']} {c['name'][lang]}"]
+        for pf in PLATFORMS:
+            ms = sorted((m for m in models if m["category"] == c["id"] and pf in ((m.get("builtin") or {}).get("platforms") or [])),
+                        key=sort_key)
+            row.append(", ".join(f"[{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']})" for m in ms) or "—")
+        lines.append("| " + " | ".join(row) + " |")
+    return "\n".join(lines)
 
 
 def license_flags(models: list[dict], cats: list[dict], lang: str) -> str:
@@ -415,8 +489,8 @@ def main() -> int:
         return 1
 
     outputs: dict[Path, str] = {}
-    note = {"en": "<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>",
-            "ar": "<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>"}
+    note = {"en": "<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>",
+            "ar": "<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>"}
     try:
         for c in cats:
             ms = [m for m in models if m["category"] == c["id"]]
@@ -437,6 +511,9 @@ def main() -> int:
         for lang, fname in (("en", "test-queue.md"), ("ar", "test-queue.ar.md")):
             p = ROOT / "docs" / fname
             outputs[p] = fill(p.read_text(encoding="utf-8"), {"queue": test_queue(models, cats, lang)}, p)
+        for lang, fname in (("en", "built-in.md"), ("ar", "built-in.ar.md")):
+            p = ROOT / "docs" / fname
+            outputs[p] = fill(p.read_text(encoding="utf-8"), {"coverage": builtin_coverage(models, cats, lang), "platforms": builtin_lists(models, cats, lang)}, p)
         for lang, fname in (("en", "licenses.md"), ("ar", "licenses.ar.md")):
             p = ROOT / "docs" / fname
             outputs[p] = fill(p.read_text(encoding="utf-8"), {"flags": license_flags(models, cats, lang)}, p)
@@ -446,6 +523,8 @@ def main() -> int:
 
     site = {
         "categories": cats,
+        "platforms": [{"id": x, "icon": PLATFORM_ICON[x], "name": {l: PLATFORM_NAME[l][x] for l in ("en", "ar")}} for x in PLATFORMS],
+        "deliveries": {l: DELIVERY_NAME[l] for l in ("en", "ar")},
         "tiers": [{"id": x, "icon": TIER_ICON[x], "name": {l: TIER_NAME[l][x] for l in ("en", "ar")}} for x in TIERS],
         "models": [dict(m, lightest=lightest(m)) for m in sorted(models, key=lambda m: (m["category"], sort_key(m)))],
     }

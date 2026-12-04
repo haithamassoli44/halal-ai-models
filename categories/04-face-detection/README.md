@@ -52,19 +52,19 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 <!-- BEGIN GENERATED: picks -->
 | Device | Recommended |
 |---|---|
-| 📱 Phone | [Apple Vision face detection](#apple-vision-face), [Google ML Kit Face Detection](#mlkit-face) |
+| 📱 Phone | [Apple Vision face detection](#apple-vision-face) 🍎, [Google ML Kit Face Detection](#mlkit-face) 🤖🍎 |
 | 🌐 Browser | [YuNet 2023mar (OpenCV Zoo)](#yunet) |
 | 💻 Desktop CPU | [YuNet 2023mar (OpenCV Zoo)](#yunet) |
-| 🎮 GPU / Apple silicon | [Apple Vision face detection](#apple-vision-face), [SCRFD-10G (InsightFace det_10g)](#scrfd-10g) |
+| 🎮 GPU / Apple silicon | [Apple Vision face detection](#apple-vision-face) 🍎, [SCRFD-10G (InsightFace det_10g)](#scrfd-10g) |
 | ☁️ Server GPU | [SCRFD-10G (InsightFace det_10g)](#scrfd-10g) |
 <!-- END GENERATED: picks -->
 
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [Apple Vision face detection](#apple-vision-face), [Google ML Kit Face Detection](#mlkit-face), [YuNet 2023mar (OpenCV Zoo)](#yunet), [BlazeFace full-range (and sparse)](#blazeface-full-range), [BlazeFace short-range (MediaPipe)](#blazeface-short), [CenterFace](#centerface), [deepghs anime_face_detection (YOLOv8 n / s)](#deepghs-anime-face), [lbpcascade_animeface](#lbpcascade-animeface), [libfacedetection (CNN, C++)](#libfacedetection), [Lightweight-Face-Detection (Qualcomm AI Hub)](#qualcomm-lightweight-face), [MediaPipe Face Detector task](#mediapipe-face-detector), [OpenCV Haar cascade (frontal face)](#opencv-haar-face), [RetinaFace MobileNet-0.25](#retinaface-mnet025), [SCRFD-2.5G](#scrfd-2.5g), [SCRFD-500M](#scrfd-500m), [Shape Detection API FaceDetector (browser)](#shape-detection-face), [Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)](#ulfg-1mb), [YOLO face detection 320 (wesjos)](#yolo-face-320), [YOLO-face family (YOLO11 / 12 / 26, akanametov)](#yolo26n-face), [YOLOv5-Face (n-0.5 to l)](#yolov5-face), [YOLOv8n-face](#yolov8n-face), [YuNet 2026may (dynamic input)](#yunet-2026may)
+- 📱 **Phone**: [Apple Vision face detection](#apple-vision-face) 🍎, [Google ML Kit Face Detection](#mlkit-face) 🤖🍎, [YuNet 2023mar (OpenCV Zoo)](#yunet), [BlazeFace full-range (and sparse)](#blazeface-full-range), [BlazeFace short-range (MediaPipe)](#blazeface-short), [CenterFace](#centerface), [deepghs anime_face_detection (YOLOv8 n / s)](#deepghs-anime-face), [lbpcascade_animeface](#lbpcascade-animeface), [libfacedetection (CNN, C++)](#libfacedetection), [Lightweight-Face-Detection (Qualcomm AI Hub)](#qualcomm-lightweight-face), [MediaPipe Face Detector task](#mediapipe-face-detector), [OpenCV Haar cascade (frontal face)](#opencv-haar-face), [RetinaFace MobileNet-0.25](#retinaface-mnet025), [SCRFD-2.5G](#scrfd-2.5g), [SCRFD-500M](#scrfd-500m), [Shape Detection API FaceDetector (browser)](#shape-detection-face) 🧭, [Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)](#ulfg-1mb), [YOLO face detection 320 (wesjos)](#yolo-face-320), [YOLO-face family (YOLO11 / 12 / 26, akanametov)](#yolo26n-face), [YOLOv5-Face (n-0.5 to l)](#yolov5-face), [YOLOv8n-face](#yolov8n-face), [YuNet 2026may (dynamic input)](#yunet-2026may)
 - 🌐 **Browser**: [face-api.js (TinyFaceDetector / SSD MobileNetV1)](#face-api-js), [vladmandic/human (BlazeFace-back + FaceMesh)](#human-js)
-- 💻 **Desktop CPU**: [SCRFD-10G (InsightFace det_10g)](#scrfd-10g), [DamoFD (0.5G / 2.5G / 10G / 34G)](#damofd), [Windows.Media.FaceAnalysis FaceDetector](#windows-face-analysis)
+- 💻 **Desktop CPU**: [SCRFD-10G (InsightFace det_10g)](#scrfd-10g), [DamoFD (0.5G / 2.5G / 10G / 34G)](#damofd), [Windows.Media.FaceAnalysis FaceDetector](#windows-face-analysis) 🪟
 - 🎮 **GPU / Apple silicon**: [anime-face-detector (hysts)](#hysts-anime-face-detector), [dlib face detectors (HOG and MMOD CNN)](#dlib-face), [MTCNN](#mtcnn), [RetinaFace ResNet-50](#retinaface-r50), [SCRFD-34G](#scrfd-34g), [YOLO Face+Person Detector (YOLOv8x)](#yolo-face-person), [yolov8_animeface (YOLOv8x6)](#yolov8-animeface)
 - ☁️ **Server GPU**: [DSFD (Dual Shot Face Detector)](#dsfd)
 - ❔ **Unknown (no released weights or no reports yet)**: [FDLite](#fdlite), [Niqab-Face detector and dataset](#niqab-face-detector)
@@ -75,8 +75,8 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 <!-- BEGIN GENERATED: table -->
 | Model | Type | 📱 | 🌐 | 💻 | 🎮 | ☁️ | Size | Headline result | Licence | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [Apple Vision face detection](#apple-vision-face) | Built-in platform APIs | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | smallest faces found 17–23 px long side (5.7% of a 360 px frame) (Naqi QA clip test-video.mp4, 360×640 detector buffer) | Apple OS API 🔒 | 🟢 Shipped |
-| [Google ML Kit Face Detection](#mlkit-face) | Built-in platform APIs | ✅ | ❌ | ❌ | ❌ | ❌ | 6.9 MB | returned boxes that were not faces ~23% (Naqi QA clips (two vlogs), FAST mode) | Proprietary (Google APIs ToS) 🔒 | 🟢 Shipped |
+| [Apple Vision face detection](#apple-vision-face) 🍎 | Built-in platform APIs | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | smallest faces found 17–23 px long side (5.7% of a 360 px frame) (Naqi QA clip test-video.mp4, 360×640 detector buffer) | Apple OS API 🔒 | 🟢 Shipped |
+| [Google ML Kit Face Detection](#mlkit-face) 🤖🍎 | Built-in platform APIs | ✅ | ❌ | ❌ | ❌ | ❌ | 6.9 MB | returned boxes that were not faces ~23% (Naqi QA clips (two vlogs), FAST mode) | Proprietary (Google APIs ToS) 🔒 | 🟢 Shipped |
 | [YuNet 2023mar (OpenCV Zoo)](#yunet) | Face detection | ✅ | ✅ | ✅ | ✅ | ✅ | 0.23 MB | WIDER FACE hard AP 0.750 (easy 0.884, medium 0.866) (WIDER FACE val (OpenCV Zoo table; the zoo intro gives 0.834 / 0.824 / 0.708)) | MIT | 🟢 Shipped |
 | [BlazeFace full-range (and sparse)](#blazeface-full-range) | Face detection | ✅ | ✅ | ✅ | ✅ | ✅ | 1.08 MB | average recall / precision (perceived gender groups) 98.9% / 99.8% (Google fairness set of consented images (model card); not WIDER FACE) | Apache-2.0 | ⚪ Candidate |
 | [BlazeFace short-range (MediaPipe)](#blazeface-short) | Face detection | ✅ | ✅ | ✅ | ✅ | ✅ | 0.23 MB | average recall / precision (perceived gender groups) 98.4% / 99.9% (Google fairness set of consented selfie-style AR images (model card)) | Apache-2.0 | ⚪ Candidate |
@@ -90,7 +90,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [RetinaFace MobileNet-0.25](#retinaface-mnet025) | Face detection | ✅ | ✅ | ✅ | ✅ | ✅ | 1.7 MB | WIDER FACE hard AP 73.82 (easy 90.70, medium 88.16) (WIDER FACE val, original scale (biubug6 port)) | MIT | ⚪ Candidate |
 | [SCRFD-2.5G](#scrfd-2.5g) | Face detection | ✅ | ✅ | ✅ | ✅ | ✅ | 0.67M · 2.8 MB | WIDER FACE hard AP 77.87 (easy 93.78, medium 92.16) (WIDER FACE val) | MIT / InsightFace non-commercial research only ⛔ | ⚪ Candidate |
 | [SCRFD-500M](#scrfd-500m) | Face detection | ✅ | ✅ | ✅ | ✅ | ✅ | 0.57M · 2.5 MB | WIDER FACE hard AP 68.51 (easy 90.57, medium 88.12) (WIDER FACE val) | MIT / InsightFace non-commercial research only ⛔ | ⚪ Candidate |
-| [Shape Detection API FaceDetector (browser)](#shape-detection-face) | Built-in platform APIs | 🟡 | 🟡 | ❌ | ❌ | ❌ | 0 MB | — | Browser API / OS-provided 🔒 | ⚪ Candidate |
+| [Shape Detection API FaceDetector (browser)](#shape-detection-face) 🧭 | Built-in platform APIs | 🟡 | 🟡 | ❌ | ❌ | ❌ | 0 MB | — | Browser API / OS-provided 🔒 | ⚪ Candidate |
 | [Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)](#ulfg-1mb) | Face detection | ✅ | ✅ | ✅ | ✅ | ✅ | 1.04 MB | WIDER FACE hard AP (RFB, 640×480) 0.579 (easy 0.855, medium 0.822) (WIDER FACE val) | MIT | ⚪ Candidate |
 | [YOLO face detection 320 (wesjos)](#yolo-face-320) | Face detection | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.53M · 5.5 MB | mAP50-95 0.914 (author's own auto-labelled validation set (5,797 images), not WIDER FACE) | AGPL-3.0 ⚠️ | ⚪ Candidate |
 | [YOLO-face family (YOLO11 / 12 / 26, akanametov)](#yolo26n-face) | Face detection | ✅ | 🟡 | ✅ | ✅ | ✅ | 5.9 MB | — | GPL-3.0 / AGPL-3.0 ⚠️ | ⚪ Candidate |
@@ -101,7 +101,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [vladmandic/human (BlazeFace-back + FaceMesh)](#human-js) | Face detection | 🟡 | ✅ | 🟡 | 🟡 | 🟡 | — | — | MIT / various (bundled models) | ⚪ Candidate |
 | [SCRFD-10G (InsightFace det_10g)](#scrfd-10g) | Face detection | 🟡 | 🟡 | ✅ | ✅ | ✅ | 4.23M · 16.9 MB | WIDER FACE hard AP (10G_KPS, the det_10g build) 82.80 (easy 95.40, medium 94.01) (WIDER FACE val) | MIT / InsightFace non-commercial research only ⛔ | 🟢 Shipped |
 | [DamoFD (0.5G / 2.5G / 10G / 34G)](#damofd) | Face detection | 🟡 | 🟡 | ✅ | ✅ | ✅ | 0.44M | WIDER FACE hard AP (2.5G) 78.70 (easy 92.82, medium 91.48) (WIDER FACE val) | Apache-2.0 | ⚪ Candidate |
-| [Windows.Media.FaceAnalysis FaceDetector](#windows-face-analysis) | Built-in platform APIs | ❌ | ❌ | ✅ | ✅ | ❌ | 0 MB | — | Windows OS API 🔒 | ⚪ Candidate |
+| [Windows.Media.FaceAnalysis FaceDetector](#windows-face-analysis) 🪟 | Built-in platform APIs | ❌ | ❌ | ✅ | ✅ | ❌ | 0 MB | — | Windows OS API 🔒 | ⚪ Candidate |
 | [anime-face-detector (hysts)](#hysts-anime-face-detector) | Cartoon / anime faces | ❌ | ❌ | 🟡 | ✅ | ✅ | — | — | MIT | ⚪ Candidate |
 | [dlib face detectors (HOG and MMOD CNN)](#dlib-face) | Face detection | 🟡 | ❌ | 🟡 | ✅ | ✅ | — | — | BSL-1.0 / Public domain | ⚪ Candidate |
 | [MTCNN](#mtcnn) | Face detection | 🟡 | 🟡 | 🟡 | ✅ | ✅ | — | — | MIT / none stated ❓ | ⚪ Candidate |
@@ -113,7 +113,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [FDLite](#fdlite) | Face detection | ❔ | ❔ | ❔ | ❔ | ❔ | 0.26M | WIDER FACE hard AP 82.2 (easy 92.3, medium 89.8) (WIDER FACE val (paper; not re-checked)) | not published ❓ | ⚪ Candidate |
 | [Niqab-Face detector and dataset](#niqab-face-detector) | Face detection | ❔ | ❔ | ❔ | ❔ | ❔ | — | — | not published ❓ | ⚪ Candidate |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -194,6 +194,7 @@ The face detector built into every iPhone, iPad and Mac: zero download, a few mi
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | Size | 0 MB (Built into the OS) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 11+, macOS 10.13+ |
 | Input | Any CVPixelBuffer or CGImage; no minimum-size setting |
 | Formats | api |
 | Licence | Apple OS API 🔒 — Part of iOS, iPadOS and macOS; nothing to download or redistribute. |
@@ -224,6 +225,7 @@ Google's on-device face detector for Android and iOS, with built-in tracking IDs
 |---|---|
 | Runs on | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
 | Size | 6.9 MB (App-size increase for the bundled model; about 0.8 MB with the unbundled Play-services model) |
+| Built in | 🤖 Android · 🍎 Apple (iOS, iPadOS, macOS) — Bundled by the vendor SDK; Android 5+ or iOS; optional unbundled model via Google Play services |
 | Input | Any; Google asks for faces of at least 100×100 px (200×200 for contours). minFaceSize defaults to 0.1 of image width. |
 | Formats | api |
 | Licence | Proprietary (Google APIs ToS) 🔒 — Free to use, closed source; blocks F-Droid distribution. |
@@ -565,6 +567,7 @@ A browser-native face detector that calls the OS detector with no model download
 |---|---|
 | Runs on | 📱🟡 🌐🟡 💻❌ 🎮❌ ☁️❌ |
 | Size | 0 MB (Nothing to download) |
+| Built in | 🧭 Browser built-in — In the browser; Chrome behind an experimental flag; uses the OS face detector underneath |
 | Formats | api |
 | Licence | Browser API / OS-provided 🔒 — The browser forwards to the operating system's detector, so behaviour differs per OS. |
 | Links | [docs](https://developer.chrome.com/docs/capabilities/shape-detection) |
@@ -815,6 +818,7 @@ The face detector built into Windows 10/11 (WinRT), with a FaceTracker companion
 |---|---|
 | Runs on | 📱❌ 🌐❌ 💻✅ 🎮✅ ☁️❌ |
 | Size | 0 MB (Built into Windows 10 and 11) |
+| Built in | 🪟 Windows — In the OS; Windows 10+ |
 | Input | SoftwareBitmap; settable min and max face size in pixels |
 | Formats | api |
 | Licence | Windows OS API 🔒 |

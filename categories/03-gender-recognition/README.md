@@ -81,8 +81,8 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [InsightFace genderage (buffalo_l)](#insightface-genderage), [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128), [face-gender-lcnet-050 (kunkunlin1221)](#face-gender-lcnet-050), [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute), [YOLO-Wholebody34 male/female classes (PINTO)](#yolo-wholebody34-gender), [crangana/trained-gender (ResNet-50, FairFace)](#crangana-trained-gender), [MobileCLIP / MobileCLIP2 zero-shot (S0)](#mobileclip-zero-shot), [OpenVINO age-gender-recognition-retail-0013](#openvino-age-gender-retail-0013), [Sitr EdgeNeXt-XXS 160 (distilled face gender)](#sitr-edgenext-xxs-160), [Sitr MobileNetV3-Small 128 (distilled face gender)](#sitr-mnv3s-128), [SSR-Net gender](#ssr-net-gender)
-- 🌐 **Browser**: [face-api.js age_gender_model](#face-api-js-age-gender), [Human (vladmandic) face description models](#human-js-gender)
+- 📱 **Phone**: [InsightFace genderage (buffalo_l)](#insightface-genderage), [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128), [Apple Foundation Models image input (gender question)](#apple-foundation-models-gender) 🍎, [face-gender-lcnet-050 (kunkunlin1221)](#face-gender-lcnet-050), [ML Kit GenAI Image Description API](#mlkit-genai-image-description) 🤖, [ML Kit GenAI Prompt API (Gemini Nano on AICore)](#mlkit-genai-prompt) 🤖, [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute), [YOLO-Wholebody34 male/female classes (PINTO)](#yolo-wholebody34-gender), [crangana/trained-gender (ResNet-50, FairFace)](#crangana-trained-gender), [MobileCLIP / MobileCLIP2 zero-shot (S0)](#mobileclip-zero-shot), [OpenVINO age-gender-recognition-retail-0013](#openvino-age-gender-retail-0013), [Sitr EdgeNeXt-XXS 160 (distilled face gender)](#sitr-edgenext-xxs-160), [Sitr MobileNetV3-Small 128 (distilled face gender)](#sitr-mnv3s-128), [SSR-Net gender](#ssr-net-gender)
+- 🌐 **Browser**: [Chrome Prompt API with image input (Gemini Nano)](#chrome-prompt-api) 🧭, [face-api.js age_gender_model](#face-api-js-age-gender), [Human (vladmandic) face description models](#human-js-gender)
 - 💻 **Desktop CPU**: [Levi & Hassner gender_net (Caffe, Adience)](#levi-hassner-gender-net), [LFM2-VL 450M / 1.6B](#lfm2-vl-450m), [OpenVINO person-attributes-recognition-crossroad-0238](#openvino-person-attributes-0238), [SmolVLM 256M / 500M](#smolvlm-256m), [FairFace ResNet-34 (official)](#fairface-resnet34)
 - 🎮 **GPU / Apple silicon**: [FairFace gender ViT-B/16 (dima806)](#fairface-vit-dima806), [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot), [Awiros person-attribute-recognition (ConvNeXt V2 Tiny)](#awiros-person-attribute), [CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)](#openclip-zero-shot), [dima806/man_woman_face_image_detection (ViT-B/16)](#dima806-man-woman-face), [FastVLM 0.5B / 1.5B (Apple)](#fastvlm-0-5b), [Florence-2 (base / large)](#florence-2), [Gemma 4 E2B / E4B](#gemma-4-e2b), [inaFaceAnalyzer (ResNet-50 age + gender)](#inafaceanalyzer), [InternVL3.5-1B](#internvl3-5-1b), [Meta Perception Encoder (PE-Core) + linear probe](#pe-core-linear-probe), [MiVOLO v1 (mivolo_d1, 224)](#mivolo-v1), [Moondream 2](#moondream2), [NTQAI pedestrian_gender_recognition (BEiT-base)](#ntqai-pedestrian-gender), [PaliGemma 2 3B](#paligemma2-3b), [Qwen2.5-VL-3B](#qwen2-5-vl-3b), [Qwen3-VL-2B / 4B](#qwen3-vl-2b), [Qwen3.5-0.8B (multimodal)](#qwen3-5-0-8b), [Rethinking of PAR (strong baselines)](#rethinking-par), [syntheticbot/clip-face-attribute-classifier (CLIP ViT-L/14)](#syntheticbot-clip-face-attribute), [abhilash88/age-gender-prediction (ViT, UTKFace)](#abhilash88-age-gender), [DeepFace gender (VGG-Face)](#deepface-gender), [prithivMLmods Gender-Classifier-Mini (SigLIP2 fine-tune)](#prithivmlmods-gender-classifier-mini), [rizvandwiki/gender-classification (ViT, HuggingPics)](#rizvandwiki-gender-classification), [Sitr Create ML scene print + logistic regression](#sitr-createml-gender)
 - ☁️ **Server GPU**: [AWS Rekognition DetectFaces (Gender)](#aws-rekognition-gender), [FaceScanPaliGemma_Gender (NYU Abu Dhabi)](#facescan-paligemma-gender), [LLaVA-NeXT-34B (reference VLM)](#llava-next-34b), [OpenPAR toolkit (PromptPAR, SequencePAR, LLM-PAR…)](#openpar), [MiVOLO v2 (face + body)](#mivolo-v2)
@@ -95,7 +95,10 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 |---|---|---|---|---|---|---|---|---|---|---|
 | [InsightFace genderage (buffalo_l)](#insightface-genderage) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 0.33M · 1.3 MB | female-track accuracy / women exposed (Women mode) 94.8 % (55/58) / 4.5 % (3/67) (Naqi vlog bench: 82 YuNet face tracks, mostly one woman, only 2 male tracks) | MIT / Non-commercial research only ⛔ | 🟢 Shipped |
 | [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 17 MB | women shown as men / men covered 1.2 % / 15.4 % (Commons); 2.3 % / 9.4 % (FairFace val) (232 Wikimedia Commons portraits (3-view rule); 10,919 FairFace val faces (2-view rule)) | GPL-3.0 ⚠️ | 🟢 Shipped |
+| [Apple Foundation Models image input (gender question)](#apple-foundation-models-gender) 🍎 | Small vision-language models | 🟡 | ❌ | ❌ | 🟡 | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ Candidate |
 | [face-gender-lcnet-050 (kunkunlin1221)](#face-gender-lcnet-050) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 2.4 MB | — | Apache-2.0 | ⚪ Candidate |
+| [ML Kit GenAI Image Description API](#mlkit-genai-image-description) 🤖 | Small vision-language models | 🟡 | ❌ | ❌ | ❌ | ❌ | 0 MB | — | ML Kit GenAI terms / Proprietary (Gemini Nano + task LoRA) 🔒 | ⚪ Candidate |
+| [ML Kit GenAI Prompt API (Gemini Nano on AICore)](#mlkit-genai-prompt) 🤖 | Small vision-language models | 🟡 | ❌ | ❌ | ❌ | ❌ | 0 MB | — | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ Candidate |
 | [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute) | From the body / person crop | ✅ | 🟡 | ✅ | ✅ | ✅ | 7.1 MB | mA over all 26 attributes 78.59 % (PA-100K) | Apache-2.0 | ⚪ Candidate |
 | [YOLO-Wholebody34 male/female classes (PINTO)](#yolo-wholebody34-gender) | From the body / person crop | ✅ | ✅ | ✅ | ✅ | ✅ | 2.4 MB | female AP / male AP T 0.717 / 0.768; S 0.887 / 0.894; N 0.430 / 0.593 (author's labels on COCO val) | MIT | ⚪ Candidate |
 | [crangana/trained-gender (ResNet-50, FairFace)](#crangana-trained-gender) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 23.7 MB | accuracy / Unknown (P < 0.80) 89.5 % / 15.3 % (Sitr Commons set, 334 single-face images) | Apache-2.0 | 🔴 Rejected |
@@ -104,6 +107,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [Sitr EdgeNeXt-XXS 160 (distilled face gender)](#sitr-edgenext-xxs-160) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 4.8 MB | women shown as men / men covered 2.4 % / 15.4 % (Commons); 1.9 % / 8.4 % (FairFace val) (232 Commons portraits; 10,919 FairFace val faces) | GPL-3.0 ⚠️ | 🔴 Rejected |
 | [Sitr MobileNetV3-Small 128 (distilled face gender)](#sitr-mnv3s-128) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 6.1 MB | women shown as men / men covered 1.2 % / 23.1 % (Commons); 2.1 % / 12.2 % (FairFace val) (232 Commons portraits; 10,919 FairFace val faces) | GPL-3.0 ⚠️ | 🔴 Rejected |
 | [SSR-Net gender](#ssr-net-gender) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 0.16 MB | — | Apache-2.0 | 🔴 Rejected |
+| [Chrome Prompt API with image input (Gemini Nano)](#chrome-prompt-api) 🧭 | Small vision-language models | ❌ | 🟡 | 🟡 | 🟡 | ❌ | 0 MB | — | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ Candidate |
 | [face-api.js age_gender_model](#face-api-js-age-gender) | From a face crop | 🟡 | ✅ | ✅ | ✅ | ✅ | 0.42 MB | accuracy (README) 95 % overall; 69 % at ages 0–3, 80 % at 4–8, 88 % at 9–18 (UTK, Chalearn, Wiki, CACD) | MIT / MIT (bundled) | ⚪ Candidate |
 | [Human (vladmandic) face description models](#human-js-gender) | From a face crop | 🟡 | ✅ | ✅ | ✅ | ✅ | 6.7 MB | — | MIT / inherited from each original model ❓ | 🔴 Rejected |
 | [Levi & Hassner gender_net (Caffe, Adience)](#levi-hassner-gender-net) | From a face crop | 🟡 | 🟡 | ✅ | ✅ | ✅ | 45.6 MB | accuracy (over-sample / single crop) 86.8 ± 1.4 % / 85.9 ± 1.4 % (Adience) | none stated ❓ | ⚪ Candidate |
@@ -142,7 +146,7 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 | [OpenPAR toolkit (PromptPAR, SequencePAR, LLM-PAR…)](#openpar) | From the body / person crop | ❌ | ❌ | ❌ | 🟡 | ✅ | — | — | MIT / not stated ❓ | ⚪ Candidate |
 | [MiVOLO v2 (face + body)](#mivolo-v2) | Face and body together | ❌ | ❌ | 🟡 | 🟡 | ✅ | 28.76M · 115 MB | gender accuracy with no face visible 95.61 % (NanoLAGENDA (faces hidden)) | Apache-2.0 / CC BY-NC 4.0 ⛔ | 🔴 Rejected |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -290,6 +294,28 @@ Sitr's own 17 MB face-gender model, distilled from the dima806 ViT on all of Fai
 
 > ⚠️ **Caveats**: Face only, with lower accuracy on children (81–90 %), profiles and blurry frames. It pays for few leaks by covering many men (15 % on Commons). Never measured on a phone. GPL-3.0, so embedding it in closed software is not allowed. An earlier 224 px Core ML fine-tune (sitr_mnv3, 8.5 MB, 0.8 ms on the M3 Neural Engine) was under-trained: 78.1 % on Commons with 42.5 % Unknown.
 
+<a id="apple-foundation-models-gender"></a>
+
+### Apple Foundation Models image input (gender question)
+
+Small vision-language models · Apple · 2026 · ⚪ Candidate
+
+The Apple Intelligence language model reads images from iOS 27, so technically you can show it a person crop and ask 'man or woman?' with a @Generable enum, with nothing to download. Apple's usage rules are the problem, not the API: read them before you build on it.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻❌ 🎮🟡 ☁️❌ |
+| Size | 0 MB (Built into the OS. The system downloads the on-device model with Apple Intelligence: AFM 3 Core (3B) or, on newer devices, AFM 3 Core Advanced (20B sparse). The app ships nothing.) |
+| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later) |
+| Input | person crop as an Attachment (CGImage, CIImage, CVPixelBuffer or image URL) plus a text prompt |
+| Formats | api |
+| Licence | Apple SDK 🔒 — Apple's acceptable-use requirements forbid classifying individuals from biometric data to infer sensitive attributes. |
+| Links | [docs](https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting) · [web](https://developer.apple.com/apple-intelligence/acceptable-use-requirements-for-the-foundation-models-framework/) |
+
+**Used in**: [Naqi (Apple)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md) (Rejected)
+
+> ⚠️ **Caveats**: Apple's acceptable-use requirements forbid using the framework to classify individuals based on biometric data to infer sensitive attributes, and Naqi's Apple plan excluded it for gender for that reason; check with App Review before shipping. Apart from that: Apple Intelligence devices only, after the model download, region and language limits, no published accuracy or latency, and the model may refuse or hedge on questions about a person. It changes with every OS update.
+
 <a id="face-gender-lcnet-050"></a>
 
 ### face-gender-lcnet-050 (kunkunlin1221)
@@ -308,6 +334,46 @@ A 2.4 MB permissive PP-LCNet face-gender ONNX. One of the few phone-sized models
 | Links | [weights](https://huggingface.co/kunkunlin1221/face-gender-lcnet-050) |
 
 > ⚠️ **Caveats**: No accuracy, no data description, no input size on the card. Listed in Naqi's benchmark plan but never run.
+
+<a id="mlkit-genai-image-description"></a>
+
+### ML Kit GenAI Image Description API
+
+Small vision-language models · Google · 2025 · ⚪ Candidate
+
+A fixed-prompt captioner on Gemini Nano that returns one short sentence per image (alt-text style). Captions often name 'a woman' or 'a man', so you can keyword-match them, but the Prompt API on the same devices gives you far more control.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Size | 0 MB (Uses Gemini Nano in AICore plus a small task adapter it downloads on first use.) |
+| Built in | 🤖 Android — In the OS; Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships) |
+| Input | One bitmap; no prompt |
+| Formats | api |
+| Licence | ML Kit GenAI terms / Proprietary (Gemini Nano + task LoRA) 🔒 — ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s. |
+| Links | [docs](https://developers.google.com/ml-kit/genai/image-description/android) · [code](https://github.com/googlesamples/mlkit/tree/master/android/genai) |
+
+> ⚠️ **Caveats**: Beta. You cannot ask a question, so the caption may simply say 'a person'. Same limits as the Prompt API: listed devices only, foreground only, per-app quotas, and terms that exclude apps likely used by under-18s. English captions; no published accuracy or speed.
+
+<a id="mlkit-genai-prompt"></a>
+
+### ML Kit GenAI Prompt API (Gemini Nano on AICore)
+
+Small vision-language models · Google · 2025 · ⚪ Candidate
+
+Direct prompting of the Gemini Nano model that Android ships in AICore, with image plus text input and JSON-structured output. On supported flagships it is a free on-device VLM: ask 'is this person a man or a woman?' about a person crop, with no model in your APK.
+
+| | |
+|---|---|
+| Runs on | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Size | 0 MB (Gemini Nano is managed and downloaded by Android AICore and shared by all apps; only the small genai-prompt library ships in the app.) |
+| Built in | 🤖 Android — In the OS; Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships) |
+| Input | Up to 10 images plus a text prompt; about 4,000 tokens of context in total |
+| Formats | api |
+| Licence | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 — ML Kit GenAI API Additional Terms: 18+ only, and apps must not be directed at or likely used by under-18s. Generative AI Prohibited Use Policy applies. |
+| Links | [docs](https://developers.google.com/ml-kit/genai/prompt/android) · [code](https://github.com/googlesamples/mlkit/tree/master/android/genai) |
+
+> ⚠️ **Caveats**: Beta. Works only on the devices Google lists (mostly 2024+ flagships), and the Gemini Nano version (2, 3 or 4) differs by device, so answers differ too; image support and quality must be checked on each target. Foreground only: calls from the background, including a foreground service with the UI hidden, can fail with BACKGROUND_USE_BLOCKED, which rules out long video jobs in the background. Per-app quotas (BUSY, PER_APP_BATTERY_USE_QUOTA_EXCEEDED) limit how many frames you can send. Not on devices with an unlocked bootloader. The terms forbid apps likely to be used by under-18s, which matters for family filters. Safety filters may refuse or hedge on gender questions; no published gender accuracy or latency.
 
 <a id="pulc-person-attribute"></a>
 
@@ -516,6 +582,26 @@ A tiny 64 px age and gender network. Useful only as the smallest possible baseli
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
 > ⚠️ **Caveats**: The author warns that the gender model is overfitted and 'not practical', and that the pretrained models are not meant for real-world images. Sitr rejected it on training-data licence.
+
+<a id="chrome-prompt-api"></a>
+
+### Chrome Prompt API with image input (Gemini Nano)
+
+Small vision-language models · Google · 2025 · ⚪ Candidate
+
+LanguageModel.create({expectedInputs: [{type: 'image'}]}) gives a web page or extension a free on-device VLM in desktop Chrome. You can pass the current frame of a <video> element and ask for the gender of a cropped person with a JSON responseConstraint.
+
+| | |
+|---|---|
+| Runs on | 📱❌ 🌐🟡 💻🟡 🎮🟡 ☁️❌ |
+| Size | 0 MB (Nothing to ship; Chrome downloads Gemini Nano once (several GB, see chrome://on-device-internals).) |
+| Built in | 🧭 Browser built-in — In the browser; Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk |
+| Input | Text plus images (Blob, canvas, ImageBitmap, VideoFrame, the current frame of a <video>, ...) |
+| Formats | api |
+| Licence | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 — The model is downloaded by Chrome on first use and shared across sites. |
+| Links | [docs](https://developer.chrome.com/docs/ai/prompt-api) · [demo](https://chrome.dev/web-ai-demos/canvas-image-prompt/) · [code](https://github.com/webmachinelearning/prompt-api) |
+
+> ⚠️ **Caveats**: Desktop only: no Chrome for Android or iOS, and Edge's own Prompt API (Aion Instruct) is text-only. The hardware bar (more than 4 GB VRAM, or 16 GB RAM on CPU, plus 22 GB free disk) excludes many laptops, and the first use waits for a multi-GB download on an unmetered connection. Not available in Web Workers. Inference with images is slow by Google's own note, so sample a few frames rather than every frame. Prompt languages: en, ja, es, de, fr. No published accuracy, latency or refusal rate for gender questions.
 
 <a id="face-api-js-age-gender"></a>
 

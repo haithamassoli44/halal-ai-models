@@ -2,6 +2,10 @@ id: apple-auaudiomix
 name: Apple AUAudioMix (system audio unit)
 category: music-removal
 subtask: dialogue-separation
+builtin:
+  platforms: [apple]
+  delivery: os
+  requires: "iOS 26+, macOS 26+"
 org: Apple
 year: 2025
 links:

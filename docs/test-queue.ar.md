@@ -48,8 +48,8 @@
 | 🚻 التعرف على الذكر والأنثى (صورة) | [CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)](../categories/03-gender-recognition/README.ar.md#openclip-zero-shot) | ⚪ مرشّح | 🟡 | 🟡 | 🟡 | ✅ | ✅ | MIT |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [Meta Perception Encoder (PE-Core) + linear probe](../categories/03-gender-recognition/README.ar.md#pe-core-linear-probe) | ⚪ مرشّح | ❔ | ❔ | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [MiVOLO v2 (face + body)](../categories/03-gender-recognition/README.ar.md#mivolo-v2) | 🔴 مرفوض | ❌ | ❌ | 🟡 | 🟡 | ✅ | Apache-2.0 / CC BY-NC 4.0 ⛔ |
-| 🙂 كشف الوجوه (لحجبها) | [Apple Vision face detection](../categories/04-face-detection/README.ar.md#apple-vision-face) | 🟢 مستخدم فعليًا | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple OS API 🔒 |
-| 🙂 كشف الوجوه (لحجبها) | [Google ML Kit Face Detection](../categories/04-face-detection/README.ar.md#mlkit-face) | 🟢 مستخدم فعليًا | ✅ | ❌ | ❌ | ❌ | ❌ | Proprietary (Google APIs ToS) 🔒 |
+| 🙂 كشف الوجوه (لحجبها) | [Apple Vision face detection](../categories/04-face-detection/README.ar.md#apple-vision-face) 🍎 | 🟢 مستخدم فعليًا | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple OS API 🔒 |
+| 🙂 كشف الوجوه (لحجبها) | [Google ML Kit Face Detection](../categories/04-face-detection/README.ar.md#mlkit-face) 🤖🍎 | 🟢 مستخدم فعليًا | ✅ | ❌ | ❌ | ❌ | ❌ | Proprietary (Google APIs ToS) 🔒 |
 | 🙂 كشف الوجوه (لحجبها) | [YuNet 2023mar (OpenCV Zoo)](../categories/04-face-detection/README.ar.md#yunet) | 🟢 مستخدم فعليًا | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🙂 كشف الوجوه (لحجبها) | [BlazeFace full-range (and sparse)](../categories/04-face-detection/README.ar.md#blazeface-full-range) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🙂 كشف الوجوه (لحجبها) | [CenterFace](../categories/04-face-detection/README.ar.md#centerface) | ⚪ مرشّح | ✅ | 🟡 | ✅ | ✅ | ✅ | MIT |
@@ -85,12 +85,12 @@
 | 🗣️ جنس الصوت | [inaSpeechSegmenter (speech / music / noise + female / male)](../categories/08-voice-gender/README.ar.md#ina-speech-segmenter-gender) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT |
 | 🗣️ جنس الصوت | [Speaker Gender (EmpirioLabs, XLS-R 300M)](../categories/08-voice-gender/README.ar.md#empiriolabs-speaker-gender) | ⚪ مرشّح | ❌ | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
 
-### الأولوية: متوسطة (89)
+### الأولوية: متوسطة (96)
 
 | الفئة | النموذج | الحالة | 📱 | 🌐 | 💻 | 🎮 | ☁️ | الترخيص |
 |---|---|---|---|---|---|---|---|---|
 | 🎵 إزالة الموسيقى | [Spleeter 2-stem (also 4- and 5-stem)](../categories/01-music-removal/README.ar.md#spleeter-2stems) | 🟢 مستخدم فعليًا | ✅ | ✅ | ✅ | ✅ | ✅ | MIT / MIT (released with the MIT repo) |
-| 🎵 إزالة الموسيقى | [Apple AUAudioMix (system audio unit)](../categories/01-music-removal/README.ar.md#apple-auaudiomix) | ⚪ مرشّح | 🟡 | ❌ | 🟡 | 🟡 | ❌ | proprietary OS API / proprietary, built into the OS 🔒 |
+| 🎵 إزالة الموسيقى | [Apple AUAudioMix (system audio unit)](../categories/01-music-removal/README.ar.md#apple-auaudiomix) 🍎 | ⚪ مرشّح | 🟡 | ❌ | 🟡 | 🟡 | ❌ | proprietary OS API / proprietary, built into the OS 🔒 |
 | 🎵 إزالة الموسيقى | [DeepFilterNet 2 / 3](../categories/01-music-removal/README.ar.md#deepfilternet) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | MIT OR Apache-2.0 |
 | 🎵 إزالة الموسيقى | [Musicless website model (band-split GRU)](../categories/01-music-removal/README.ar.md#musicless-website-model) | 🟢 مستخدم فعليًا | 🟡 | ✅ | ✅ | ✅ | ✅ | MIT (website) / not stated ❓ |
 | 🎵 إزالة الموسيقى | [UVR MDX-Net Kim Vocal 2 (and Kim Vocal 1)](../categories/01-music-removal/README.ar.md#uvr-mdx-net-kim-vocal-2) | 🔴 مرفوض | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT (UVR GUI) / none stated ❓ |
@@ -104,7 +104,7 @@
 | 🎵 إزالة الموسيقى | [SCNet large / XL / XL IHF](../categories/01-music-removal/README.ar.md#scnet-xl) | ⚪ مرشّح | ❌ | ❔ | 🟡 | ✅ | ✅ | MIT / none stated ❓ |
 | 🎵 إزالة الموسيقى | [HT-Demucs v4 fine-tuned (htdemucs_ft)](../categories/01-music-removal/README.ar.md#htdemucs-ft) | 🔴 مرفوض | ❌ | 🟡 | 🟡 | ✅ | ✅ | MIT / research only (maintainer statement) ⛔ |
 | 🎵 إزالة الموسيقى | [SAM Audio (small / base / large)](../categories/01-music-removal/README.ar.md#sam-audio) | ⚪ مرشّح | ❌ | ❌ | ❌ | 🟡 | ✅ | SAM License / SAM License (gated) 📜 |
-| 🔎 كشف الموسيقى | [Apple SoundAnalysis built-in classifier](../categories/02-music-detection/README.ar.md#apple-soundanalysis) | ⚪ مرشّح | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK terms 🔒 |
+| 🔎 كشف الموسيقى | [Apple SoundAnalysis built-in classifier](../categories/02-music-detection/README.ar.md#apple-soundanalysis) 🍎 | ⚪ مرشّح | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK terms 🔒 |
 | 🔎 كشف الموسيقى | [Silero VAD](../categories/02-music-detection/README.ar.md#silero-vad) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🔎 كشف الموسيقى | [CED-Mini / CED-Small](../categories/02-music-detection/README.ar.md#ced-mini) | ⚪ مرشّح | 🟡 | ✅ | ✅ | ✅ | ✅ | GPL-3.0 / Apache-2.0 |
 | 🔎 كشف الموسيقى | [inaVAMOS](../categories/02-music-detection/README.ar.md#inavamos) | 🔴 مرفوض | ❌ | ❌ | ✅ | ✅ | ✅ | Pantagruel Research-only License ⛔ |
@@ -112,7 +112,9 @@
 | 🔎 كشف الموسيقى | [MTUCI MusicDetection (WavLM)](../categories/02-music-detection/README.ar.md#mtuci-music-detection) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | CC-BY-NC-4.0 ⛔ |
 | 🔎 كشف الموسيقى | [Whisper-AT](../categories/02-music-detection/README.ar.md#whisper-at) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | BSD-2-Clause |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [face-gender-lcnet-050 (kunkunlin1221)](../categories/03-gender-recognition/README.ar.md#face-gender-lcnet-050) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
+| 🚻 التعرف على الذكر والأنثى (صورة) | [ML Kit GenAI Prompt API (Gemini Nano on AICore)](../categories/03-gender-recognition/README.ar.md#mlkit-genai-prompt) 🤖 | ⚪ مرشّح | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [MobileCLIP / MobileCLIP2 zero-shot (S0)](../categories/03-gender-recognition/README.ar.md#mobileclip-zero-shot) | 🔴 مرفوض | ✅ | ✅ | ✅ | ✅ | ✅ | Apple custom licence (repo LICENSE) / Apple AMLR (research use) ⛔ |
+| 🚻 التعرف على الذكر والأنثى (صورة) | [Chrome Prompt API with image input (Gemini Nano)](../categories/03-gender-recognition/README.ar.md#chrome-prompt-api) 🧭 | ⚪ مرشّح | ❌ | 🟡 | 🟡 | 🟡 | ❌ | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [face-api.js age_gender_model](../categories/03-gender-recognition/README.ar.md#face-api-js-age-gender) | ⚪ مرشّح | 🟡 | ✅ | ✅ | ✅ | ✅ | MIT / MIT (bundled) |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [Human (vladmandic) face description models](../categories/03-gender-recognition/README.ar.md#human-js-gender) | 🔴 مرفوض | 🟡 | ✅ | ✅ | ✅ | ✅ | MIT / inherited from each original model ❓ |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [FairFace ResNet-34 (official)](../categories/03-gender-recognition/README.ar.md#fairface-resnet34) | 🔴 مرفوض | 🟡 | 🟡 | ✅ | ✅ | ✅ | none stated ❓ |
@@ -136,8 +138,8 @@
 | 🙂 كشف الوجوه (لحجبها) | [DamoFD (0.5G / 2.5G / 10G / 34G)](../categories/04-face-detection/README.ar.md#damofd) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🙂 كشف الوجوه (لحجبها) | [RetinaFace ResNet-50](../categories/04-face-detection/README.ar.md#retinaface-r50) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | MIT |
 | 🙂 كشف الوجوه (لحجبها) | [YOLO Face+Person Detector (YOLOv8x)](../categories/04-face-detection/README.ar.md#yolo-face-person) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | AGPL-3.0 ⚠️ |
-| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-human-rectangles) | 🔵 مُقاس | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
-| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-person-segmentation) | 🔵 مُقاس | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision human rectangles (VNDetectHumanRectanglesRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-human-rectangles) 🍎 | 🔵 مُقاس | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision person segmentation (VNGeneratePersonSegmentationRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-person-segmentation) 🍎 | 🔵 مُقاس | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLO11n / s / m detect (Ultralytics)](../categories/05-person-segmentation/README.ar.md#yolo11n) | 🔵 مُقاس | ✅ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLO26n / s / m detect (Ultralytics)](../categories/05-person-segmentation/README.ar.md#yolo26n) | 🔵 مُقاس | ✅ | ✅ | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLO26n / s / m-seg (Ultralytics)](../categories/05-person-segmentation/README.ar.md#yolo26n-seg) | 🔵 مُقاس | ✅ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
@@ -155,15 +157,20 @@
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [RT-DETRv4 S / M / L / X](../categories/05-person-segmentation/README.ar.md#rt-detrv4) | ⚪ مرشّح | 🟡 | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLO-World v2.1 S / M / L / X](../categories/05-person-segmentation/README.ar.md#yolo-world) | ⚪ مرشّح | 🟡 | 🟡 | 🟡 | ✅ | ✅ | GPL-3.0 ⚠️ |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [SAM 3 / SAM 3.1](../categories/05-person-segmentation/README.ar.md#sam3) | ⚪ مرشّح | ❌ | ❌ | ❌ | 🟡 | ✅ | SAM License / SAM License (gated) 📜 |
-| 🎯 التتبع (ثبات التغطية في الفيديو) | [ML Kit face tracking IDs (enableTracking)](../categories/06-tracking/README.ar.md#mlkit-face-tracking) | 🟢 مستخدم فعليًا | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
+| 🎯 التتبع (ثبات التغطية في الفيديو) | [ML Kit face tracking IDs (enableTracking)](../categories/06-tracking/README.ar.md#mlkit-face-tracking) 🤖🍎 | 🟢 مستخدم فعليًا | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [Naqi IoU tracker with hold and track-level gender vote](../categories/06-tracking/README.ar.md#naqi-iou-tracker) | 🟢 مستخدم فعليًا | ✅ | ✅ | ✅ | ✅ | ✅ | GPL-3.0 (core, Android); Naqi Personal Non-Commercial (Apple app) ⛔ |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [OC-SORT (and Deep OC-SORT)](../categories/06-tracking/README.ar.md#oc-sort) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [BoT-SORT (optional Re-ID)](../categories/06-tracking/README.ar.md#bot-sort) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT / varies (Re-ID model) |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [EfficientTAM](../categories/06-tracking/README.ar.md#efficienttam) | ⚪ مرشّح | 🟡 | ❔ | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🚫 كشف المشاهد غير المحتشمة | [NudeNet v3 detector (320n)](../categories/07-nsfw/README.ar.md#nudenet-v3) | 🔵 مُقاس | ✅ | ✅ | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
+| 🚫 كشف المشاهد غير المحتشمة | [Apple Foundation Models image input (modesty check)](../categories/07-nsfw/README.ar.md#apple-foundation-models-modesty) 🍎 | ⚪ مرشّح | 🟡 | ❌ | ❌ | 🟡 | ❌ | Apple SDK 🔒 |
+| 🚫 كشف المشاهد غير المحتشمة | [Apple Vision image classifier (ClassifyImageRequest)](../categories/07-nsfw/README.ar.md#apple-vision-classify-image) 🍎 | ⚪ مرشّح | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🚫 كشف المشاهد غير المحتشمة | [ML Kit GenAI Prompt API as a modesty check (Gemini Nano)](../categories/07-nsfw/README.ar.md#mlkit-genai-prompt-nsfw) 🤖 | ⚪ مرشّح | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 |
+| 🚫 كشف المشاهد غير المحتشمة | [Chrome Prompt API as a modesty check (Gemini Nano)](../categories/07-nsfw/README.ar.md#chrome-prompt-api-nsfw) 🧭 | ⚪ مرشّح | ❌ | 🟡 | 🟡 | 🟡 | ❌ | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 |
 | 🚫 كشف المشاهد غير المحتشمة | [NSFWJS](../categories/07-nsfw/README.ar.md#nsfwjs) | ⚪ مرشّح | 🟡 | ✅ | ✅ | ✅ | 🟡 | MIT |
 | 🚫 كشف المشاهد غير المحتشمة | [SegFormer-B0 clothes (mattmdjaga)](../categories/07-nsfw/README.ar.md#segformer-b0-clothes) | ⚪ مرشّح | 🟡 | ✅ | ✅ | ✅ | ✅ | Apache-2.0 / MIT (card) ❓ |
 | 🚫 كشف المشاهد غير المحتشمة | [Falconsai nsfw_image_detection (ViT-B/16)](../categories/07-nsfw/README.ar.md#falconsai-nsfw-vit) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
+| 🚫 كشف المشاهد غير المحتشمة | [Windows AI Image Description (ImageDescriptionGenerator)](../categories/07-nsfw/README.ar.md#windows-image-description) 🪟 | ⚪ مرشّح | ❌ | ❌ | 🟡 | ❌ | ❌ | Windows App SDK / Windows OS component 🔒 |
 | 🚫 كشف المشاهد غير المحتشمة | [YOLO26s NSFW body-region detector (Pakaho-q1)](../categories/07-nsfw/README.ar.md#pakaho-yolo26s-nsfw) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🚫 كشف المشاهد غير المحتشمة | [NudeNet v3 detector (640m)](../categories/07-nsfw/README.ar.md#nudenet-v3-640m) | 🔵 مُقاس | 🟡 | 🟡 | 🟡 | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🚫 كشف المشاهد غير المحتشمة | [LAION CLIP-based NSFW Detector](../categories/07-nsfw/README.ar.md#laion-clip-nsfw) | ⚪ مرشّح | ❌ | 🟡 | 🟡 | ✅ | ✅ | MIT |
@@ -179,12 +186,12 @@
 | 🗣️ جنس الصوت | [wav2vec2-large-robust age & gender, 6 layers (audEERING)](../categories/08-voice-gender/README.ar.md#audeering-w2v2-age-gender-6) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT / CC-BY-NC-SA-4.0 ⛔ |
 | 🗣️ جنس الصوت | [wav2vec2-large-robust age & gender, 24 layers (audEERING)](../categories/08-voice-gender/README.ar.md#audeering-w2v2-age-gender-24) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | MIT / CC-BY-NC-SA-4.0 ⛔ |
 
-### الأولوية: منخفضة (120)
+### الأولوية: منخفضة (133)
 
 | الفئة | النموذج | الحالة | 📱 | 🌐 | 💻 | 🎮 | ☁️ | الترخيص |
 |---|---|---|---|---|---|---|---|---|
 | 🎵 إزالة الموسيقى | [RNNoise](../categories/01-music-removal/README.ar.md#rnnoise) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | BSD-3-Clause |
-| 🎵 إزالة الموسيقى | [Apple AUSoundIsolation (Voice Isolation)](../categories/01-music-removal/README.ar.md#apple-ausoundisolation) | 🔴 مرفوض | ✅ | ❌ | ✅ | ✅ | ❌ | proprietary OS API / proprietary, built into the OS 🔒 |
+| 🎵 إزالة الموسيقى | [Apple AUSoundIsolation (Voice Isolation)](../categories/01-music-removal/README.ar.md#apple-ausoundisolation) 🍎 | 🔴 مرفوض | ✅ | ❌ | ✅ | ✅ | ❌ | proprietary OS API / proprietary, built into the OS 🔒 |
 | 🎵 إزالة الموسيقى | [GTCRN](../categories/01-music-removal/README.ar.md#gtcrn) | 🔴 مرفوض | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🎵 إزالة الموسيقى | [HT-Demucs v4 six-stem (htdemucs_6s)](../categories/01-music-removal/README.ar.md#htdemucs-6s) | ⚪ مرشّح | ❔ | 🟡 | ✅ | ✅ | ✅ | MIT / research only (maintainer statement) ⛔ |
 | 🎵 إزالة الموسيقى | [Open-Unmix umxhq / umx](../categories/01-music-removal/README.ar.md#open-unmix-umxhq) | ⚪ مرشّح | ❔ | 🟡 | ✅ | ✅ | ✅ | MIT / none stated ❓ |
@@ -206,6 +213,7 @@
 | 🎵 إزالة الموسيقى | [HS-TasNet (real-time, low latency)](../categories/01-music-removal/README.ar.md#hs-tasnet) | ⚪ مرشّح | ❔ | ❔ | ❔ | ❔ | ❔ | MIT (community implementation) / none released ❓ |
 | 🔎 كشف الموسيقى | [TEN VAD](../categories/02-music-detection/README.ar.md#ten-vad) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 with Agora conditions 📜 |
 | 🔎 كشف الموسيقى | [WebRTC VAD](../categories/02-music-detection/README.ar.md#webrtc-vad) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | BSD-3-Clause |
+| 🔎 كشف الموسيقى | [Chrome Prompt API with audio input (Gemini Nano)](../categories/02-music-detection/README.ar.md#chrome-prompt-api-audio) 🧭 | ⚪ مرشّح | ❌ | 🟡 | ❌ | 🟡 | ❌ | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 |
 | 🔎 كشف الموسيقى | [Essentia models (voice/instrumental and others)](../categories/02-music-detection/README.ar.md#essentia-models) | ⚪ مرشّح | ❔ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 / CC-BY-NC-SA-4.0 ⛔ |
 | 🔎 كشف الموسيقى | [Opus encoder speech/music classifier](../categories/02-music-detection/README.ar.md#opus-speech-music) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | BSD-3-Clause |
 | 🔎 كشف الموسيقى | [PANNs MobileNetV1 / V2](../categories/02-music-detection/README.ar.md#panns-mobilenet) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | MIT / CC-BY-4.0 |
@@ -216,6 +224,8 @@
 | 🔎 كشف الموسيقى | [HTS-AT](../categories/02-music-detection/README.ar.md#hts-at) | ⚪ مرشّح | ❌ | ❔ | 🟡 | ✅ | ✅ | MIT / not stated ❓ |
 | 🔎 كشف الموسيقى | [MS-CLAP (Microsoft CLAP)](../categories/02-music-detection/README.ar.md#ms-clap) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | MIT / MS-PL ⚠️ |
 | 🔎 كشف الموسيقى | [PaSST](../categories/02-music-detection/README.ar.md#passt) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | Apache-2.0 |
+| 🚻 التعرف على الذكر والأنثى (صورة) | [Apple Foundation Models image input (gender question)](../categories/03-gender-recognition/README.ar.md#apple-foundation-models-gender) 🍎 | ⚪ مرشّح | 🟡 | ❌ | ❌ | 🟡 | ❌ | Apple SDK 🔒 |
+| 🚻 التعرف على الذكر والأنثى (صورة) | [ML Kit GenAI Image Description API](../categories/03-gender-recognition/README.ar.md#mlkit-genai-image-description) 🤖 | ⚪ مرشّح | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit GenAI terms / Proprietary (Gemini Nano + task LoRA) 🔒 |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [crangana/trained-gender (ResNet-50, FairFace)](../categories/03-gender-recognition/README.ar.md#crangana-trained-gender) | 🔴 مرفوض | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [OpenVINO age-gender-recognition-retail-0013](../categories/03-gender-recognition/README.ar.md#openvino-age-gender-retail-0013) | 🔴 مرفوض | ✅ | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🚻 التعرف على الذكر والأنثى (صورة) | [Sitr EdgeNeXt-XXS 160 (distilled face gender)](../categories/03-gender-recognition/README.ar.md#sitr-edgenext-xxs-160) | 🔴 مرفوض | ✅ | ✅ | ✅ | ✅ | ✅ | GPL-3.0 ⚠️ |
@@ -246,12 +256,12 @@
 | 🙂 كشف الوجوه (لحجبها) | [lbpcascade_animeface](../categories/04-face-detection/README.ar.md#lbpcascade-animeface) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | no licence file ❓ |
 | 🙂 كشف الوجوه (لحجبها) | [libfacedetection (CNN, C++)](../categories/04-face-detection/README.ar.md#libfacedetection) | ⚪ مرشّح | ✅ | 🟡 | ✅ | ✅ | ✅ | BSD-3-Clause |
 | 🙂 كشف الوجوه (لحجبها) | [OpenCV Haar cascade (frontal face)](../categories/04-face-detection/README.ar.md#opencv-haar-face) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 / Intel BSD-style licence |
-| 🙂 كشف الوجوه (لحجبها) | [Shape Detection API FaceDetector (browser)](../categories/04-face-detection/README.ar.md#shape-detection-face) | ⚪ مرشّح | 🟡 | 🟡 | ❌ | ❌ | ❌ | Browser API / OS-provided 🔒 |
+| 🙂 كشف الوجوه (لحجبها) | [Shape Detection API FaceDetector (browser)](../categories/04-face-detection/README.ar.md#shape-detection-face) 🧭 | ⚪ مرشّح | 🟡 | 🟡 | ❌ | ❌ | ❌ | Browser API / OS-provided 🔒 |
 | 🙂 كشف الوجوه (لحجبها) | [Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)](../categories/04-face-detection/README.ar.md#ulfg-1mb) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | MIT |
 | 🙂 كشف الوجوه (لحجبها) | [YOLO face detection 320 (wesjos)](../categories/04-face-detection/README.ar.md#yolo-face-320) | ⚪ مرشّح | ✅ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🙂 كشف الوجوه (لحجبها) | [face-api.js (TinyFaceDetector / SSD MobileNetV1)](../categories/04-face-detection/README.ar.md#face-api-js) | ⚪ مرشّح | 🟡 | ✅ | 🟡 | 🟡 | 🟡 | MIT |
 | 🙂 كشف الوجوه (لحجبها) | [vladmandic/human (BlazeFace-back + FaceMesh)](../categories/04-face-detection/README.ar.md#human-js) | ⚪ مرشّح | 🟡 | ✅ | 🟡 | 🟡 | 🟡 | MIT / various (bundled models) |
-| 🙂 كشف الوجوه (لحجبها) | [Windows.Media.FaceAnalysis FaceDetector](../categories/04-face-detection/README.ar.md#windows-face-analysis) | ⚪ مرشّح | ❌ | ❌ | ✅ | ✅ | ❌ | Windows OS API 🔒 |
+| 🙂 كشف الوجوه (لحجبها) | [Windows.Media.FaceAnalysis FaceDetector](../categories/04-face-detection/README.ar.md#windows-face-analysis) 🪟 | ⚪ مرشّح | ❌ | ❌ | ✅ | ✅ | ❌ | Windows OS API 🔒 |
 | 🙂 كشف الوجوه (لحجبها) | [anime-face-detector (hysts)](../categories/04-face-detection/README.ar.md#hysts-anime-face-detector) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | MIT |
 | 🙂 كشف الوجوه (لحجبها) | [dlib face detectors (HOG and MMOD CNN)](../categories/04-face-detection/README.ar.md#dlib-face) | ⚪ مرشّح | 🟡 | ❌ | 🟡 | ✅ | ✅ | BSL-1.0 / Public domain |
 | 🙂 كشف الوجوه (لحجبها) | [MTCNN](../categories/04-face-detection/README.ar.md#mtcnn) | ⚪ مرشّح | 🟡 | 🟡 | 🟡 | ✅ | ✅ | MIT / none stated ❓ |
@@ -260,17 +270,22 @@
 | 🙂 كشف الوجوه (لحجبها) | [DSFD (Dual Shot Face Detector)](../categories/04-face-detection/README.ar.md#dsfd) | ⚪ مرشّح | ❌ | ❌ | ❌ | 🟡 | ✅ | Tencent academic-research-only licence ⛔ |
 | 🙂 كشف الوجوه (لحجبها) | [FDLite](../categories/04-face-detection/README.ar.md#fdlite) | ⚪ مرشّح | ❔ | ❔ | ❔ | ❔ | ❔ | not published ❓ |
 | 🙂 كشف الوجوه (لحجبها) | [Niqab-Face detector and dataset](../categories/04-face-detection/README.ar.md#niqab-face-detector) | ⚪ مرشّح | ❔ | ❔ | ❔ | ❔ | ❔ | not published ❓ |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision human body pose (DetectHumanBodyPoseRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-body-pose) 🍎 | 🔵 مُقاس | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLOv8n detect / seg (Ultralytics)](../categories/05-person-segmentation/README.ar.md#yolov8n) | 🔵 مُقاس | ✅ | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
-| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [ML Kit Selfie Segmentation](../categories/05-person-segmentation/README.ar.md#mlkit-selfie-segmentation) | ⚪ مرشّح | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
-| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [ML Kit Subject Segmentation](../categories/05-person-segmentation/README.ar.md#mlkit-subject-segmentation) | ⚪ مرشّح | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision subject lifting (GenerateForegroundInstanceMaskRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-foreground-instance-mask) 🍎 | ⚪ مرشّح | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [ML Kit Pose Detection](../categories/05-person-segmentation/README.ar.md#mlkit-pose-detection) 🤖🍎 | ⚪ مرشّح | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [ML Kit Selfie Segmentation](../categories/05-person-segmentation/README.ar.md#mlkit-selfie-segmentation) 🤖🍎 | ⚪ مرشّح | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [ML Kit Subject Segmentation](../categories/05-person-segmentation/README.ar.md#mlkit-subject-segmentation) 🤖 | ⚪ مرشّح | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [MODNet (portrait matting)](../categories/05-person-segmentation/README.ar.md#modnet) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [NanoDet-Plus](../categories/05-person-segmentation/README.ar.md#nanodet-plus) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [RF-DETR Atto / Femto / Pico](../categories/05-person-segmentation/README.ar.md#rf-detr-atto-pico) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | PML-1.0 ⛔ |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLOv10 n / s / m](../categories/05-person-segmentation/README.ar.md#yolov10n) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
-| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-person-instance-mask) | 🔴 مرفوض | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision person instance masks (VNGeneratePersonInstanceMaskRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-person-instance-mask) 🍎 | 🔴 مرفوض | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [MediaPipe Pose Landmarker (lite / full) as a body detector](../categories/05-person-segmentation/README.ar.md#mediapipe-pose-landmarker) | 🔴 مرفوض | ✅ | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [BodyPix 2.0 (TensorFlow.js)](../categories/05-person-segmentation/README.ar.md#bodypix) | ⚪ مرشّح | 🟡 | ✅ | 🟡 | ✅ | 🟡 | Apache-2.0 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [DeepLabV3 MobileNet (MediaPipe / torchvision)](../categories/05-person-segmentation/README.ar.md#deeplabv3-mobilenet) | ⚪ مرشّح | 🟡 | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Windows AI Image Foreground Extractor (ImageForegroundExtractor)](../categories/05-person-segmentation/README.ar.md#windows-image-foreground-extractor) 🪟 | ⚪ مرشّح | ❌ | ❌ | 🟡 | ❌ | ❌ | Windows App SDK / Windows OS component 🔒 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Windows AI Image Object Extractor (ImageObjectExtractor)](../categories/05-person-segmentation/README.ar.md#windows-image-object-extractor) 🪟 | ⚪ مرشّح | ❌ | ❌ | 🟡 | ❌ | ❌ | Windows App SDK / Windows OS component 🔒 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [D-FINE-M](../categories/05-person-segmentation/README.ar.md#d-fine-m) | 🔵 مُقاس | ❌ | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [RT-DETRv2 R50](../categories/05-person-segmentation/README.ar.md#rt-detrv2-r50) | 🔵 مُقاس | ❌ | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [BiRefNet (general / lite / portrait / matting)](../categories/05-person-segmentation/README.ar.md#birefnet) | ⚪ مرشّح | ❌ | 🟡 | 🟡 | ✅ | ✅ | MIT |
@@ -281,13 +296,17 @@
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Segment Anything (SAM) ViT-B / L / H](../categories/05-person-segmentation/README.ar.md#sam-vit) | ⚪ مرشّح | ❌ | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLO12 n / s](../categories/05-person-segmentation/README.ar.md#yolo12n) | ⚪ مرشّح | 🟡 | 🟡 | 🟡 | ✅ | ✅ | AGPL-3.0 ⚠️ |
 | 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [YOLOX-M](../categories/05-person-segmentation/README.ar.md#yolox-m) | 🔴 مرفوض | 🟡 | 🟡 | 🟡 | ✅ | ✅ | Apache-2.0 |
+| 🧍 كشف الأشخاص وتقطيعهم (لحجب الجسم) | [Apple Vision tap-to-segment (GenerateIterativeSegmentationRequest)](../categories/05-person-segmentation/README.ar.md#apple-vision-iterative-segmentation) 🍎 | ⚪ مرشّح | ❔ | ❌ | ❔ | ❔ | ❌ | Apple SDK 🔒 |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [Sitr IoU tracker (Tracker.swift + JS port)](../categories/06-tracking/README.ar.md#sitr-iou-tracker) | 🟢 مستخدم فعليًا | ✅ | ✅ | ✅ | ✅ | ✅ | GPL-3.0 ⚠️ |
-| 🎯 التتبع (ثبات التغطية في الفيديو) | [Apple Vision object tracking (VNTrackObjectRequest)](../categories/06-tracking/README.ar.md#apple-vision-track-object) | ⚪ مرشّح | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🎯 التتبع (ثبات التغطية في الفيديو) | [Apple Vision object tracking (VNTrackObjectRequest)](../categories/06-tracking/README.ar.md#apple-vision-track-object) 🍎 | ⚪ مرشّح | ✅ | ❌ | 🟡 | ✅ | ❌ | Apple SDK 🔒 |
+| 🎯 التتبع (ثبات التغطية في الفيديو) | [ML Kit Object Detection & Tracking (STREAM_MODE IDs)](../categories/06-tracking/README.ar.md#mlkit-object-tracking) 🤖🍎 | ⚪ مرشّح | 🟡 | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [SORT](../categories/06-tracking/README.ar.md#sort) | ⚪ مرشّح | ✅ | ✅ | ✅ | ✅ | ✅ | GPL-3.0 ⚠️ |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [Norfair](../categories/06-tracking/README.ar.md#norfair) | ⚪ مرشّح | ❌ | ❌ | ✅ | ✅ | ✅ | BSD-3-Clause |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [BoxMOT (StrongSORT, Deep OC-SORT, BoostTrack, BoT-SORT…)](../categories/06-tracking/README.ar.md#boxmot) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | AGPL-3.0 / varies (Re-ID models) ⚠️ |
 | 🎯 التتبع (ثبات التغطية في الفيديو) | [DeepSORT](../categories/06-tracking/README.ar.md#deepsort) | ⚪ مرشّح | 🟡 | 🟡 | 🟡 | ✅ | ✅ | GPL-3.0 / GPL-3.0 (repo) ⚠️ |
-| 🚫 كشف المشاهد غير المحتشمة | [Apple SensitiveContentAnalysis](../categories/07-nsfw/README.ar.md#apple-sensitive-content-analysis) | ⚪ مرشّح | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
+| 🚫 كشف المشاهد غير المحتشمة | [Android ContentSafetyManager (SafetyCore)](../categories/07-nsfw/README.ar.md#android-content-safety) 🤖 | ⚪ مرشّح | 🟡 | ❌ | ❌ | ❌ | ❌ | Android platform API / Proprietary (provider app, e.g. SafetyCore) 🔒 |
+| 🚫 كشف المشاهد غير المحتشمة | [Apple SensitiveContentAnalysis](../categories/07-nsfw/README.ar.md#apple-sensitive-content-analysis) 🍎 | ⚪ مرشّح | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
+| 🚫 كشف المشاهد غير المحتشمة | [ML Kit Image Labeling (base model)](../categories/07-nsfw/README.ar.md#mlkit-image-labeling) 🤖🍎 | ⚪ مرشّح | ✅ | ❌ | ❌ | ❌ | ❌ | ML Kit terms 🔒 |
 | 🚫 كشف المشاهد غير المحتشمة | [Lucid nsfw-4class](../categories/07-nsfw/README.ar.md#lucid-nsfw-4class) | ⚪ مرشّح | 🟡 | ✅ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🚫 كشف المشاهد غير المحتشمة | [Bumble Private Detector](../categories/07-nsfw/README.ar.md#bumble-private-detector) | ⚪ مرشّح | 🟡 | ❔ | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🚫 كشف المشاهد غير المحتشمة | [EraX-NSFW / EraX-Anti-NSFW (YOLO11 n/s/m)](../categories/07-nsfw/README.ar.md#erax-nsfw) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | AGPL-3.0 ⚠️ |
@@ -301,6 +320,7 @@
 | 🚫 كشف المشاهد غير المحتشمة | [TostAI nsfw-image-detection-large (FocalNet)](../categories/07-nsfw/README.ar.md#tostai-nsfw-large) | ⚪ مرشّح | ❌ | ❔ | 🟡 | ✅ | ✅ | CC-BY-NC-SA-4.0 ⛔ |
 | 🚫 كشف المشاهد غير المحتشمة | [LlavaGuard v1.2 7B-OV](../categories/07-nsfw/README.ar.md#llavaguard-7b) | ⚪ مرشّح | ❌ | ❌ | ❌ | 🟡 | ✅ | unclear ❓ |
 | 🚫 كشف المشاهد غير المحتشمة | [Sapiens2 body-part segmentation (0.4B–5B)](../categories/07-nsfw/README.ar.md#sapiens2-seg) | ⚪ مرشّح | ❌ | ❌ | ❌ | 🟡 | ✅ | Sapiens2 License 📜 |
+| 🗣️ جنس الصوت | [Apple Speech voice analytics (SFVoiceAnalytics pitch)](../categories/08-voice-gender/README.ar.md#apple-speech-voice-analytics) 🍎 | ⚪ مرشّح | 🟡 | ❌ | 🟡 | 🟡 | ❌ | Apple SDK 🔒 |
 | 🗣️ جنس الصوت | [wav2vec2-base gender classification (7wolf)](../categories/08-voice-gender/README.ar.md#wav2vec2-base-gender-7wolf) | ⚪ مرشّح | 🟡 | 🟡 | ✅ | ✅ | ✅ | Apache-2.0 |
 | 🗣️ جنس الصوت | [Vox-Profile WavLM-Large age & sex](../categories/08-voice-gender/README.ar.md#vox-profile-wavlm-age-sex) | ⚪ مرشّح | ❌ | ❌ | 🟡 | ✅ | ✅ | unstated / OpenRAIL (no commercial use) ⛔ |
 <!-- END GENERATED: queue -->

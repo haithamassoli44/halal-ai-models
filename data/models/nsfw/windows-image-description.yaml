@@ -1,0 +1,42 @@
+id: windows-image-description
+name: Windows AI Image Description (ImageDescriptionGenerator)
+category: nsfw
+subtask: vlm-guard
+builtin:
+  platforms: [windows]
+  delivery: os
+  requires: "Windows 11 Copilot+ PC (NPU); Windows App SDK 1.7+; packaged app with the systemAIModels capability"
+org: Microsoft
+year: 2025
+links:
+  docs: https://learn.microsoft.com/en-us/windows/ai/apis/image-description
+  web: https://learn.microsoft.com/en-us/windows/ai/apis/content-moderation
+license:
+  code: Windows App SDK
+  weights: Windows OS component
+  class: proprietary
+  note: "The model is a Windows component on Copilot+ PCs; the app ships only the Windows App SDK."
+size:
+  file_mb: 0
+  note: "Built into the OS on Copilot+ PCs (Florence image encoder feeding Phi Silica)"
+input: "ImageBuffer; description kind Brief, Detailed, Diagram or Accessible; optional ContentFilterOptions"
+formats: [api]
+runs_on:
+  phone: "no"
+  browser: "no"
+  cpu: ok
+  gpu: "no"
+  server: "no"
+quality: []
+speed:
+  - device: "Copilot+ PC NPU (Microsoft, 2025)"
+    value: "about 4 s for a short description, about 7 s for a long one"
+    source: https://blogs.windows.com/windowsexperience/2025/04/25/enabling-multimodal-functionality-for-phi-silica/
+status: candidate
+test_priority: medium
+summary:
+  en: "The on-device captioner of Copilot+ PCs, open to Windows apps. Set the image filter (RacyContentLevel, AdultContentLevel) to a low level and an ImageBlockedByContentModeration status becomes a free racy-image flag; the caption text ('a woman in a swimsuit…') is a further hint for gender and dress."
+  ar: "مولّد أوصاف الصور الذي يعمل على أجهزة Copilot+ PC، وهو متاح لتطبيقات ويندوز. اضبط مرشح الصور (RacyContentLevel وAdultContentLevel) على مستوى منخفض، فتصبح الحالة ImageBlockedByContentModeration إشارة مجانية إلى الصور الخادشة؛ ونص الوصف («امرأة في ثوب سباحة…») تلميح إضافي عن الجنس واللباس."
+caveats:
+  en: "Copilot+ PCs with an NPU only, not available in China, and the app must be MSIX-packaged with the systemAIModels capability. You cannot ask your own question: only four fixed description kinds, tuned for English. Seconds per image, so sample frames. Microsoft does not define what its racy filter covers, and it was not built around modest-dress standards; captions can also be wrong, and Microsoft advises against using them where accuracy is critical. Phi Silica, the language model behind the captions, is being replaced by Aion Instruct from January 2027, so outputs may shift."
+  ar: "يعمل على أجهزة Copilot+ PC المزودة بمعالج عصبي (NPU) فقط، وغير متاح في الصين، ويجب أن يُحزَم التطبيق بصيغة MSIX مع صلاحية systemAIModels. لا يمكنك أن تطرح سؤالك الخاص: هناك أربعة أنواع ثابتة من الأوصاف فقط، ومضبوطة للإنجليزية. يستغرق ثوانيَ لكل صورة، فخذ عيّنات من الإطارات. لا تحدد Microsoft ما يشمله مرشح الصور الخادشة، ولم يُصمَّم على معايير اللباس المحتشم؛ وقد تخطئ الأوصاف أيضًا، وتنصح Microsoft بعدم الاعتماد عليها حيث تكون الدقة حاسمة. ويحل Aion Instruct محل Phi Silica، نموذج اللغة الذي يولّد الأوصاف، ابتداءً من يناير 2027، فقد تتغير النتائج."

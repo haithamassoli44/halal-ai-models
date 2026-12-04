@@ -52,19 +52,19 @@ flowchart LR
 <!-- BEGIN GENERATED: picks -->
 | الجهاز | المقترح |
 |---|---|
-| 📱 الهاتف | [Apple Vision face detection](#apple-vision-face), [Google ML Kit Face Detection](#mlkit-face) |
+| 📱 الهاتف | [Apple Vision face detection](#apple-vision-face) 🍎, [Google ML Kit Face Detection](#mlkit-face) 🤖🍎 |
 | 🌐 المتصفح | [YuNet 2023mar (OpenCV Zoo)](#yunet) |
 | 💻 معالج الحاسوب | [YuNet 2023mar (OpenCV Zoo)](#yunet) |
-| 🎮 بطاقة رسوميات / Apple silicon | [Apple Vision face detection](#apple-vision-face), [SCRFD-10G (InsightFace det_10g)](#scrfd-10g) |
+| 🎮 بطاقة رسوميات / Apple silicon | [Apple Vision face detection](#apple-vision-face) 🍎, [SCRFD-10G (InsightFace det_10g)](#scrfd-10g) |
 | ☁️ خادم | [SCRFD-10G (InsightFace det_10g)](#scrfd-10g) |
 <!-- END GENERATED: picks -->
 
 ## حسب أخف جهاز يعمل عليه النموذج جيدًا
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **الهاتف**: [Apple Vision face detection](#apple-vision-face), [Google ML Kit Face Detection](#mlkit-face), [YuNet 2023mar (OpenCV Zoo)](#yunet), [BlazeFace full-range (and sparse)](#blazeface-full-range), [BlazeFace short-range (MediaPipe)](#blazeface-short), [CenterFace](#centerface), [deepghs anime_face_detection (YOLOv8 n / s)](#deepghs-anime-face), [lbpcascade_animeface](#lbpcascade-animeface), [libfacedetection (CNN, C++)](#libfacedetection), [Lightweight-Face-Detection (Qualcomm AI Hub)](#qualcomm-lightweight-face), [MediaPipe Face Detector task](#mediapipe-face-detector), [OpenCV Haar cascade (frontal face)](#opencv-haar-face), [RetinaFace MobileNet-0.25](#retinaface-mnet025), [SCRFD-2.5G](#scrfd-2.5g), [SCRFD-500M](#scrfd-500m), [Shape Detection API FaceDetector (browser)](#shape-detection-face), [Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)](#ulfg-1mb), [YOLO face detection 320 (wesjos)](#yolo-face-320), [YOLO-face family (YOLO11 / 12 / 26, akanametov)](#yolo26n-face), [YOLOv5-Face (n-0.5 to l)](#yolov5-face), [YOLOv8n-face](#yolov8n-face), [YuNet 2026may (dynamic input)](#yunet-2026may)
+- 📱 **الهاتف**: [Apple Vision face detection](#apple-vision-face) 🍎, [Google ML Kit Face Detection](#mlkit-face) 🤖🍎, [YuNet 2023mar (OpenCV Zoo)](#yunet), [BlazeFace full-range (and sparse)](#blazeface-full-range), [BlazeFace short-range (MediaPipe)](#blazeface-short), [CenterFace](#centerface), [deepghs anime_face_detection (YOLOv8 n / s)](#deepghs-anime-face), [lbpcascade_animeface](#lbpcascade-animeface), [libfacedetection (CNN, C++)](#libfacedetection), [Lightweight-Face-Detection (Qualcomm AI Hub)](#qualcomm-lightweight-face), [MediaPipe Face Detector task](#mediapipe-face-detector), [OpenCV Haar cascade (frontal face)](#opencv-haar-face), [RetinaFace MobileNet-0.25](#retinaface-mnet025), [SCRFD-2.5G](#scrfd-2.5g), [SCRFD-500M](#scrfd-500m), [Shape Detection API FaceDetector (browser)](#shape-detection-face) 🧭, [Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)](#ulfg-1mb), [YOLO face detection 320 (wesjos)](#yolo-face-320), [YOLO-face family (YOLO11 / 12 / 26, akanametov)](#yolo26n-face), [YOLOv5-Face (n-0.5 to l)](#yolov5-face), [YOLOv8n-face](#yolov8n-face), [YuNet 2026may (dynamic input)](#yunet-2026may)
 - 🌐 **المتصفح**: [face-api.js (TinyFaceDetector / SSD MobileNetV1)](#face-api-js), [vladmandic/human (BlazeFace-back + FaceMesh)](#human-js)
-- 💻 **معالج الحاسوب**: [SCRFD-10G (InsightFace det_10g)](#scrfd-10g), [DamoFD (0.5G / 2.5G / 10G / 34G)](#damofd), [Windows.Media.FaceAnalysis FaceDetector](#windows-face-analysis)
+- 💻 **معالج الحاسوب**: [SCRFD-10G (InsightFace det_10g)](#scrfd-10g), [DamoFD (0.5G / 2.5G / 10G / 34G)](#damofd), [Windows.Media.FaceAnalysis FaceDetector](#windows-face-analysis) 🪟
 - 🎮 **بطاقة رسوميات / Apple silicon**: [anime-face-detector (hysts)](#hysts-anime-face-detector), [dlib face detectors (HOG and MMOD CNN)](#dlib-face), [MTCNN](#mtcnn), [RetinaFace ResNet-50](#retinaface-r50), [SCRFD-34G](#scrfd-34g), [YOLO Face+Person Detector (YOLOv8x)](#yolo-face-person), [yolov8_animeface (YOLOv8x6)](#yolov8-animeface)
 - ☁️ **خادم**: [DSFD (Dual Shot Face Detector)](#dsfd)
 - ❔ **غير معروف (لا أوزان منشورة أو لا تقارير بعد)**: [FDLite](#fdlite), [Niqab-Face detector and dataset](#niqab-face-detector)
@@ -75,8 +75,8 @@ flowchart LR
 <!-- BEGIN GENERATED: table -->
 | النموذج | النوع | 📱 | 🌐 | 💻 | 🎮 | ☁️ | الحجم | أبرز نتيجة | الترخيص | الحالة |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [Apple Vision face detection](#apple-vision-face) | واجهات مدمجة في النظام | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | smallest faces found 17–23 px long side (5.7% of a 360 px frame) (Naqi QA clip test-video.mp4, 360×640 detector buffer) | Apple OS API 🔒 | 🟢 مستخدم فعليًا |
-| [Google ML Kit Face Detection](#mlkit-face) | واجهات مدمجة في النظام | ✅ | ❌ | ❌ | ❌ | ❌ | 6.9 MB | returned boxes that were not faces ~23% (Naqi QA clips (two vlogs), FAST mode) | Proprietary (Google APIs ToS) 🔒 | 🟢 مستخدم فعليًا |
+| [Apple Vision face detection](#apple-vision-face) 🍎 | واجهات مدمجة في النظام | ✅ | ❌ | 🟡 | ✅ | ❌ | 0 MB | smallest faces found 17–23 px long side (5.7% of a 360 px frame) (Naqi QA clip test-video.mp4, 360×640 detector buffer) | Apple OS API 🔒 | 🟢 مستخدم فعليًا |
+| [Google ML Kit Face Detection](#mlkit-face) 🤖🍎 | واجهات مدمجة في النظام | ✅ | ❌ | ❌ | ❌ | ❌ | 6.9 MB | returned boxes that were not faces ~23% (Naqi QA clips (two vlogs), FAST mode) | Proprietary (Google APIs ToS) 🔒 | 🟢 مستخدم فعليًا |
 | [YuNet 2023mar (OpenCV Zoo)](#yunet) | كشف الوجوه | ✅ | ✅ | ✅ | ✅ | ✅ | 0.23 MB | WIDER FACE hard AP 0.750 (easy 0.884, medium 0.866) (WIDER FACE val (OpenCV Zoo table; the zoo intro gives 0.834 / 0.824 / 0.708)) | MIT | 🟢 مستخدم فعليًا |
 | [BlazeFace full-range (and sparse)](#blazeface-full-range) | كشف الوجوه | ✅ | ✅ | ✅ | ✅ | ✅ | 1.08 MB | average recall / precision (perceived gender groups) 98.9% / 99.8% (Google fairness set of consented images (model card); not WIDER FACE) | Apache-2.0 | ⚪ مرشّح |
 | [BlazeFace short-range (MediaPipe)](#blazeface-short) | كشف الوجوه | ✅ | ✅ | ✅ | ✅ | ✅ | 0.23 MB | average recall / precision (perceived gender groups) 98.4% / 99.9% (Google fairness set of consented selfie-style AR images (model card)) | Apache-2.0 | ⚪ مرشّح |
@@ -90,7 +90,7 @@ flowchart LR
 | [RetinaFace MobileNet-0.25](#retinaface-mnet025) | كشف الوجوه | ✅ | ✅ | ✅ | ✅ | ✅ | 1.7 MB | WIDER FACE hard AP 73.82 (easy 90.70, medium 88.16) (WIDER FACE val, original scale (biubug6 port)) | MIT | ⚪ مرشّح |
 | [SCRFD-2.5G](#scrfd-2.5g) | كشف الوجوه | ✅ | ✅ | ✅ | ✅ | ✅ | 0.67M · 2.8 MB | WIDER FACE hard AP 77.87 (easy 93.78, medium 92.16) (WIDER FACE val) | MIT / InsightFace non-commercial research only ⛔ | ⚪ مرشّح |
 | [SCRFD-500M](#scrfd-500m) | كشف الوجوه | ✅ | ✅ | ✅ | ✅ | ✅ | 0.57M · 2.5 MB | WIDER FACE hard AP 68.51 (easy 90.57, medium 88.12) (WIDER FACE val) | MIT / InsightFace non-commercial research only ⛔ | ⚪ مرشّح |
-| [Shape Detection API FaceDetector (browser)](#shape-detection-face) | واجهات مدمجة في النظام | 🟡 | 🟡 | ❌ | ❌ | ❌ | 0 MB | — | Browser API / OS-provided 🔒 | ⚪ مرشّح |
+| [Shape Detection API FaceDetector (browser)](#shape-detection-face) 🧭 | واجهات مدمجة في النظام | 🟡 | 🟡 | ❌ | ❌ | ❌ | 0 MB | — | Browser API / OS-provided 🔒 | ⚪ مرشّح |
 | [Ultra-Light-Fast-Generic-Face-Detector-1MB (slim / RFB)](#ulfg-1mb) | كشف الوجوه | ✅ | ✅ | ✅ | ✅ | ✅ | 1.04 MB | WIDER FACE hard AP (RFB, 640×480) 0.579 (easy 0.855, medium 0.822) (WIDER FACE val) | MIT | ⚪ مرشّح |
 | [YOLO face detection 320 (wesjos)](#yolo-face-320) | كشف الوجوه | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.53M · 5.5 MB | mAP50-95 0.914 (author's own auto-labelled validation set (5,797 images), not WIDER FACE) | AGPL-3.0 ⚠️ | ⚪ مرشّح |
 | [YOLO-face family (YOLO11 / 12 / 26, akanametov)](#yolo26n-face) | كشف الوجوه | ✅ | 🟡 | ✅ | ✅ | ✅ | 5.9 MB | — | GPL-3.0 / AGPL-3.0 ⚠️ | ⚪ مرشّح |
@@ -101,7 +101,7 @@ flowchart LR
 | [vladmandic/human (BlazeFace-back + FaceMesh)](#human-js) | كشف الوجوه | 🟡 | ✅ | 🟡 | 🟡 | 🟡 | — | — | MIT / various (bundled models) | ⚪ مرشّح |
 | [SCRFD-10G (InsightFace det_10g)](#scrfd-10g) | كشف الوجوه | 🟡 | 🟡 | ✅ | ✅ | ✅ | 4.23M · 16.9 MB | WIDER FACE hard AP (10G_KPS, the det_10g build) 82.80 (easy 95.40, medium 94.01) (WIDER FACE val) | MIT / InsightFace non-commercial research only ⛔ | 🟢 مستخدم فعليًا |
 | [DamoFD (0.5G / 2.5G / 10G / 34G)](#damofd) | كشف الوجوه | 🟡 | 🟡 | ✅ | ✅ | ✅ | 0.44M | WIDER FACE hard AP (2.5G) 78.70 (easy 92.82, medium 91.48) (WIDER FACE val) | Apache-2.0 | ⚪ مرشّح |
-| [Windows.Media.FaceAnalysis FaceDetector](#windows-face-analysis) | واجهات مدمجة في النظام | ❌ | ❌ | ✅ | ✅ | ❌ | 0 MB | — | Windows OS API 🔒 | ⚪ مرشّح |
+| [Windows.Media.FaceAnalysis FaceDetector](#windows-face-analysis) 🪟 | واجهات مدمجة في النظام | ❌ | ❌ | ✅ | ✅ | ❌ | 0 MB | — | Windows OS API 🔒 | ⚪ مرشّح |
 | [anime-face-detector (hysts)](#hysts-anime-face-detector) | وجوه الرسوم المتحركة | ❌ | ❌ | 🟡 | ✅ | ✅ | — | — | MIT | ⚪ مرشّح |
 | [dlib face detectors (HOG and MMOD CNN)](#dlib-face) | كشف الوجوه | 🟡 | ❌ | 🟡 | ✅ | ✅ | — | — | BSL-1.0 / Public domain | ⚪ مرشّح |
 | [MTCNN](#mtcnn) | كشف الوجوه | 🟡 | 🟡 | 🟡 | ✅ | ✅ | — | — | MIT / none stated ❓ | ⚪ مرشّح |
@@ -113,7 +113,7 @@ flowchart LR
 | [FDLite](#fdlite) | كشف الوجوه | ❔ | ❔ | ❔ | ❔ | ❔ | 0.26M | WIDER FACE hard AP 82.2 (easy 92.3, medium 89.8) (WIDER FACE val (paper; not re-checked)) | not published ❓ | ⚪ مرشّح |
 | [Niqab-Face detector and dataset](#niqab-face-detector) | كشف الوجوه | ❔ | ❔ | ❔ | ❔ | ❔ | — | — | not published ❓ | ⚪ مرشّح |
 
-<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
+<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>
 <!-- END GENERATED: table -->
 
 الأرقام مأخوذة من الورقة البحثية لكل نموذج أو بطاقته أو من مشاريعنا الشقيقة، على مجموعات بيانات وأجهزة مختلفة،
@@ -193,6 +193,7 @@ flowchart LR
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻🟡 🎮✅ ☁️❌ |
 | الحجم | 0 MB (Built into the OS) |
+| مدمج | 🍎 Apple (iOS وiPadOS وmacOS) — داخل نظام التشغيل; iOS 11+, macOS 10.13+ |
 | المدخلات | Any CVPixelBuffer or CGImage; no minimum-size setting |
 | الصيغ | api |
 | الترخيص | Apple OS API 🔒 — Part of iOS, iPadOS and macOS; nothing to download or redistribute. |
@@ -223,6 +224,7 @@ flowchart LR
 |---|---|
 | يعمل على | 📱✅ 🌐❌ 💻❌ 🎮❌ ☁️❌ |
 | الحجم | 6.9 MB (App-size increase for the bundled model; about 0.8 MB with the unbundled Play-services model) |
+| مدمج | 🤖 أندرويد · 🍎 Apple (iOS وiPadOS وmacOS) — مضمَّن في حزمة المطوّر; Android 5+ or iOS; optional unbundled model via Google Play services |
 | المدخلات | Any; Google asks for faces of at least 100×100 px (200×200 for contours). minFaceSize defaults to 0.1 of image width. |
 | الصيغ | api |
 | الترخيص | Proprietary (Google APIs ToS) 🔒 — Free to use, closed source; blocks F-Droid distribution. |
@@ -564,6 +566,7 @@ YuNet مترجمًا إلى C/C++ خالص مع SIMD ودون أي اعتماد�
 |---|---|
 | يعمل على | 📱🟡 🌐🟡 💻❌ 🎮❌ ☁️❌ |
 | الحجم | 0 MB (Nothing to download) |
+| مدمج | 🧭 مدمج في المتصفح — داخل المتصفح; Chrome behind an experimental flag; uses the OS face detector underneath |
 | الصيغ | api |
 | الترخيص | Browser API / OS-provided 🔒 — The browser forwards to the operating system's detector, so behaviour differs per OS. |
 | روابط | [docs](https://developer.chrome.com/docs/capabilities/shape-detection) |
@@ -814,6 +817,7 @@ YOLOv5 معدّل للوجوه مع نقاط المعالم، بخمسة أحج�
 |---|---|
 | يعمل على | 📱❌ 🌐❌ 💻✅ 🎮✅ ☁️❌ |
 | الحجم | 0 MB (Built into Windows 10 and 11) |
+| مدمج | 🪟 ويندوز — داخل نظام التشغيل; Windows 10+ |
 | المدخلات | SoftwareBitmap; settable min and max face size in pixels |
 | الصيغ | api |
 | الترخيص | Windows OS API 🔒 |
