@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -20,30 +21,45 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
+ICON_DIR = ROOT / "site" / "icons"
+ICON_ROOT = "@icons@/"  # replaced by the path from each generated file to site/icons/
+
 TIERS = ["phone", "browser", "cpu", "gpu", "server"]
-TIER_ICON = {"phone": "📱", "browser": "🌐", "cpu": "💻", "gpu": "🎮", "server": "☁️"}
+TIER_ICON = {"phone": "smartphone", "browser": "globe", "cpu": "cpu", "gpu": "gpu", "server": "server"}
 TIER_NAME = {
     "en": {"phone": "Phone", "browser": "Browser", "cpu": "Desktop CPU", "gpu": "GPU / Apple silicon", "server": "Server GPU"},
     "ar": {"phone": "الهاتف", "browser": "المتصفح", "cpu": "معالج الحاسوب", "gpu": "بطاقة رسوميات / Apple silicon", "server": "خادم"},
 }
-LEVELS = {"good": "✅", "ok": "🟡", "no": "❌", "?": "❔"}
+LEVELS = {"good": "circle-check", "ok": "circle-alert", "no": "circle-x", "?": "circle-help"}
+LEVEL_NAME = {
+    "en": {"good": "Practical", "ok": "Works with caveats", "no": "Not practical", "?": "Unknown"},
+    "ar": {"good": "عملي", "ok": "يعمل مع قيود", "no": "غير عملي", "?": "غير معروف"},
+}
 STATUSES = ["shipped", "measured", "candidate", "rejected"]
 STATUS_NAME = {
     "en": {"shipped": "Shipped", "measured": "Measured", "candidate": "Candidate", "rejected": "Rejected"},
     "ar": {"shipped": "مستخدم فعليًا", "measured": "مُقاس", "candidate": "مرشّح", "rejected": "مرفوض"},
 }
-STATUS_ICON = {"shipped": "🟢", "measured": "🔵", "candidate": "⚪", "rejected": "🔴"}
+STATUS_ICON = {"shipped": "package-check", "measured": "gauge", "candidate": "circle-dashed", "rejected": "ban"}
 PRIORITIES = ["high", "medium", "low"]
 PRIORITY_NAME = {"en": {"high": "High", "medium": "Medium", "low": "Low"}, "ar": {"high": "عالية", "medium": "متوسطة", "low": "منخفضة"}}
 LICENSE_CLASSES = ["permissive", "custom", "copyleft", "non-commercial", "unclear", "proprietary"]
-LICENSE_ICON = {"permissive": "", "custom": " 📜", "copyleft": " ⚠️", "non-commercial": " ⛔", "unclear": " ❓", "proprietary": " 🔒"}
+LICENSE_ICON = {"permissive": None, "custom": "file-text", "copyleft": "copyleft", "non-commercial": "no-commercial",
+                "unclear": "file-question", "proprietary": "lock"}
+LICENSE_NAME = {
+    "en": {"permissive": "Permissive", "custom": "Custom terms", "copyleft": "Copyleft", "non-commercial": "Non-commercial",
+           "unclear": "Unclear", "proprietary": "Proprietary"},
+    "ar": {"permissive": "متساهل", "custom": "شروط خاصة", "copyleft": "حقوق متروكة (copyleft)", "non-commercial": "غير تجاري",
+           "unclear": "غير واضح", "proprietary": "مغلق"},
+}
+CAVEAT_ICON = "triangle-alert"
 FORMATS = {
     "pytorch", "onnx", "tflite", "coreml", "tfjs", "transformers-js", "mediapipe", "openvino", "ncnn", "mnn",
     "ggml", "mlx", "caffe", "tensorflow", "paddle", "api", "cpp", "safetensors", "jax", "keras", "wasm",
 }
 LINK_KEYS = {"code", "weights", "paper", "demo", "onnx", "tflite", "coreml", "web", "docs"}
 PLATFORMS = ["apple", "android", "web", "windows"]
-PLATFORM_ICON = {"apple": "🍎", "android": "🤖", "web": "🧭", "windows": "🪟"}
+PLATFORM_ICON = {"apple": "apple", "android": "android", "web": "compass", "windows": "windows"}
 PLATFORM_NAME = {
     "en": {"apple": "Apple (iOS, iPadOS, macOS)", "android": "Android", "web": "Browser built-in", "windows": "Windows"},
     "ar": {"apple": "Apple (iOS وiPadOS وmacOS)", "android": "أندرويد", "web": "مدمج في المتصفح", "windows": "ويندوز"},
@@ -86,6 +102,8 @@ def load_categories() -> list[dict]:
     for c in cats:
         if not (ROOT / "categories" / c["dir"]).is_dir():
             raise Invalid(f"categories/{c['dir']} is missing")
+        if not (ICON_DIR / f"{c['icon']}.svg").is_file():
+            raise Invalid(f"category {c['id']}: icon site/icons/{c['icon']}.svg is missing")
     return cats
 
 
@@ -185,6 +203,31 @@ def cell(s) -> str:
     return str(s).replace("|", "\\|").replace("\n", " ").strip()
 
 
+def icon(name: str, label: str) -> str:
+    """An <img> for site/icons/<name>.svg; `label` is its alt text and tooltip."""
+    return f'<img src="{ICON_ROOT}{name}.svg" width="16" height="16" alt="{label}" title="{label}">'
+
+
+def tier_icon(t: str, lang: str) -> str:
+    return icon(TIER_ICON[t], TIER_NAME[lang][t])
+
+
+def level_icon(level: str, lang: str) -> str:
+    return icon(LEVELS[level], LEVEL_NAME[lang][level])
+
+
+def status_text(status: str, lang: str) -> str:
+    return f"{icon(STATUS_ICON[status], STATUS_NAME[lang][status])} {STATUS_NAME[lang][status]}"
+
+
+def platform_icon(p: str, lang: str) -> str:
+    return icon(PLATFORM_ICON[p], PLATFORM_NAME[lang][p])
+
+
+def cat_icon(c: dict, lang: str) -> str:
+    return icon(c["icon"], c["name"][lang])
+
+
 def fmt_size(m: dict) -> str:
     s = m.get("size") or {}
     parts = []
@@ -204,25 +247,26 @@ def fmt_quality(q: dict | None) -> str:
     return out
 
 
-def fmt_license(m: dict) -> str:
+def fmt_license(m: dict, lang: str) -> str:
     lic = m["license"]
     code, weights = lic.get("code"), lic.get("weights")
     text = code if (not weights or weights == code) else f"{code} / {weights}"
-    return f"{text or '?'}{LICENSE_ICON[lic['class']]}"
+    flag = LICENSE_ICON[lic["class"]]
+    return f"{text or '?'}" + (f" {icon(flag, LICENSE_NAME[lang][lic['class']])}" if flag else "")
 
 
-def badges(m: dict) -> str:
-    """Platform icons for built-in APIs, e.g. " 🍎🤖"."""
+def badges(m: dict, lang: str) -> str:
+    """Platform icons for built-in APIs, after the model name."""
     b = m.get("builtin")
-    return " " + "".join(PLATFORM_ICON[x] for x in b["platforms"]) if b else ""
+    return " " + "".join(platform_icon(x, lang) for x in b["platforms"]) if b else ""
 
 
 def name_link(m: dict, lang: str) -> str:
-    return f"[{cell(m['name'])}](#{m['id']}){badges(m)}"
+    return f"[{cell(m['name'])}](#{m['id']}){badges(m, lang)}"
 
 
-def tier_cells(m: dict) -> str:
-    return " | ".join(LEVELS[str(m["runs_on"][t])] for t in TIERS)
+def tier_cells(m: dict, lang: str) -> str:
+    return " | ".join(level_icon(str(m["runs_on"][t]), lang) for t in TIERS)
 
 
 def link_md(url: str) -> str:
@@ -233,17 +277,17 @@ def link_md(url: str) -> str:
 
 def category_table(models: list[dict], cat: dict, lang: str) -> str:
     t = T[lang]
-    head = [t["model"], t["type"], *[TIER_ICON[x] for x in TIERS], t["size"], t["quality"], t["license"], t["status"]]
+    head = [t["model"], t["type"], *[tier_icon(x, lang) for x in TIERS], t["size"], t["quality"], t["license"], t["status"]]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for m in sorted(models, key=sort_key):
         row = [
             name_link(m, lang),
             cell(cat["subtasks"][m["subtask"]][lang]),
-            tier_cells(m),
+            tier_cells(m, lang),
             cell(fmt_size(m)),
             cell(fmt_quality((m.get("quality") or [None])[0])),
-            cell(fmt_license(m)),
-            f"{STATUS_ICON[m['status']]} {STATUS_NAME[lang][m['status']]}",
+            cell(fmt_license(m, lang)),
+            status_text(m["status"], lang),
         ]
         lines.append("| " + " | ".join(row) + " |")
     return "\n".join(lines)
@@ -257,11 +301,11 @@ def by_tier_lists(models: list[dict], lang: str) -> str:
         if not group:
             continue
         names = ", ".join(name_link(m, lang) for m in group)
-        out.append(f"- {TIER_ICON[tier]} **{TIER_NAME[lang][tier]}**: {names}")
+        out.append(f"- {tier_icon(tier, lang)} **{TIER_NAME[lang][tier]}**: {names}")
     unknown = [m for m in sorted(models, key=sort_key) if lightest(m) is None]
     if unknown:
         label = "Unknown (no released weights or no reports yet)" if lang == "en" else "غير معروف (لا أوزان منشورة أو لا تقارير بعد)"
-        out.append(f"- ❔ **{label}**: " + ", ".join(name_link(m, lang) for m in unknown))
+        out.append(f"- {level_icon('?', lang)} **{label}**: " + ", ".join(name_link(m, lang) for m in unknown))
     return "\n".join(out)
 
 
@@ -271,7 +315,7 @@ def picks_table(models: list[dict], lang: str) -> str:
     for tier in TIERS:
         chosen = [m for m in models if tier in (m.get("pick") or [])]
         names = ", ".join(name_link(m, lang) for m in chosen) or t["none"]
-        lines.append(f"| {TIER_ICON[tier]} {TIER_NAME[lang][tier]} | {names} |")
+        lines.append(f"| {tier_icon(tier, lang)} {TIER_NAME[lang][tier]} | {names} |")
     return "\n".join(lines)
 
 
@@ -285,22 +329,22 @@ def details(models: list[dict], cat: dict, lang: str) -> str:
             meta.append(cell(m["org"]))
         if m.get("year"):
             meta.append(str(m["year"]))
-        meta.append(f"{STATUS_ICON[m['status']]} {STATUS_NAME[lang][m['status']]}")
+        meta.append(status_text(m["status"], lang))
         b.append(" · ".join(meta))
         b.append("")
         b.append(m["summary"][lang].strip())
         b.append("")
-        runs = " ".join(f"{TIER_ICON[x]}{LEVELS[str(m['runs_on'][x])]}" for x in TIERS)
+        runs = " · ".join(f"{tier_icon(x, lang)} {level_icon(str(m['runs_on'][x]), lang)}" for x in TIERS)
         rows = [(t["why"], runs), (t["size"], fmt_size(m) + (f" ({m['size']['note']})" if (m.get('size') or {}).get('note') else ""))]
         if m.get("builtin"):
             bi = m["builtin"]
-            rows.append((t["builtin"], " · ".join(f"{PLATFORM_ICON[x]} {PLATFORM_NAME[lang][x]}" for x in bi["platforms"])
+            rows.append((t["builtin"], " · ".join(f"{platform_icon(x, lang)} {PLATFORM_NAME[lang][x]}" for x in bi["platforms"])
                          + f" — {DELIVERY_NAME[lang][bi['delivery']]}; {bi['requires']}"))
         if m.get("input"):
             rows.append((t["input"], m["input"]))
         if m.get("formats"):
             rows.append((t["formats"], ", ".join(m["formats"])))
-        lic = fmt_license(m) + (f" — {m['license']['note']}" if m["license"].get("note") else "")
+        lic = fmt_license(m, lang) + (f" — {m['license']['note']}" if m["license"].get("note") else "")
         rows.append((t["license"], lic))
         rows.append((t["links"], " · ".join(f"[{k}]({v})" for k, v in m["links"].items())))
         b.append(f"| | |\n|---|---|")
@@ -330,7 +374,7 @@ def details(models: list[dict], cat: dict, lang: str) -> str:
                 for u in m["used_in"]))
             b.append("")
         if m.get("caveats"):
-            b.append(f"> ⚠️ **{t['caveats']}**: {m['caveats'][lang].strip()}")
+            b.append(f"> {icon(CAVEAT_ICON, t['caveats'])} **{t['caveats']}**: {m['caveats'][lang].strip()}")
             b.append("")
         blocks.append("\n".join(b))
     return "\n".join(blocks).rstrip()
@@ -338,13 +382,13 @@ def details(models: list[dict], cat: dict, lang: str) -> str:
 
 def root_overview(models: list[dict], cats: list[dict], lang: str) -> str:
     t = T[lang]
-    head = [t["category"], t["models"], *[TIER_ICON[x] for x in TIERS]]
+    head = [t["category"], t["models"], *[tier_icon(x, lang) for x in TIERS]]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for c in cats:
         ms = [m for m in models if m["category"] == c["id"]]
         counts = [str(sum(1 for m in ms if m["runs_on"][x] == "good")) for x in TIERS]
         readme = "README.md" if lang == "en" else "README.ar.md"
-        lines.append(f"| {c['icon']} [{c['name'][lang]}](categories/{c['dir']}/{readme}) | {len(ms)} | " + " | ".join(counts) + " |")
+        lines.append(f"| {cat_icon(c, lang)} [{c['name'][lang]}](categories/{c['dir']}/{readme}) | {len(ms)} | " + " | ".join(counts) + " |")
     total = len(models)
     lines.append(f"| **{'Total' if lang == 'en' else 'المجموع'}** | **{total}** |" + " |" * len(TIERS))
     return "\n".join(lines)
@@ -352,14 +396,14 @@ def root_overview(models: list[dict], cats: list[dict], lang: str) -> str:
 
 def root_picks(models: list[dict], cats: list[dict], lang: str) -> str:
     t = T[lang]
-    head = [t["category"], *[f"{TIER_ICON[x]} {TIER_NAME[lang][x]}" for x in TIERS]]
+    head = [t["category"], *[f"{tier_icon(x, lang)} {TIER_NAME[lang][x]}" for x in TIERS]]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     readme = "README.md" if lang == "en" else "README.ar.md"
     for c in cats:
-        row = [f"{c['icon']} {c['name'][lang]}"]
+        row = [f"{cat_icon(c, lang)} {c['name'][lang]}"]
         for x in TIERS:
             chosen = [m for m in models if m["category"] == c["id"] and x in (m.get("pick") or [])]
-            row.append(", ".join(f"[{cell(m['name'])}](categories/{c['dir']}/{readme}#{m['id']}){badges(m)}" for m in chosen) or "—")
+            row.append(", ".join(f"[{cell(m['name'])}](categories/{c['dir']}/{readme}#{m['id']}){badges(m, lang)}" for m in chosen) or "—")
         lines.append("| " + " | ".join(row) + " |")
     return "\n".join(lines)
 
@@ -375,13 +419,13 @@ def test_queue(models: list[dict], cats: list[dict], lang: str) -> str:
             continue
         out.append(f"### {t['priority']}: {PRIORITY_NAME[lang][p]} ({len(group)})")
         out.append("")
-        out.append(f"| {t['category']} | {t['model']} | {t['status']} | " + " | ".join(TIER_ICON[x] for x in TIERS) + f" | {t['license']} |")
+        out.append(f"| {t['category']} | {t['model']} | {t['status']} | " + " | ".join(tier_icon(x, lang) for x in TIERS) + f" | {t['license']} |")
         out.append("|" + "---|" * (4 + len(TIERS)))
         for m in sorted(group, key=lambda m: ([c["id"] for c in cats].index(m["category"]), sort_key(m))):
             c = cat_by[m["category"]]
             out.append(
-                f"| {c['icon']} {c['name'][lang]} | [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}){badges(m)} | "
-                f"{STATUS_ICON[m['status']]} {STATUS_NAME[lang][m['status']]} | {tier_cells(m)} | {cell(fmt_license(m))} |")
+                f"| {cat_icon(c, lang)} {c['name'][lang]} | [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}){badges(m, lang)} | "
+                f"{status_text(m['status'], lang)} | {tier_cells(m, lang)} | {cell(fmt_license(m, lang))} |")
         out.append("")
     return "\n".join(out).rstrip()
 
@@ -398,17 +442,17 @@ def builtin_lists(models: list[dict], cats: list[dict], lang: str) -> str:
             continue
         out.append(f'<a id="{pf}"></a>')
         out.append("")
-        out.append(f"### {PLATFORM_ICON[pf]} {PLATFORM_NAME[lang][pf]} ({len(group)})")
+        out.append(f"### {platform_icon(pf, lang)} {PLATFORM_NAME[lang][pf]} ({len(group)})")
         out.append("")
-        out.append(f"| {t['category']} | {t['model']} | {t['delivery']} | {t['requires']} | " + " | ".join(TIER_ICON[x] for x in TIERS)
+        out.append(f"| {t['category']} | {t['model']} | {t['delivery']} | {t['requires']} | " + " | ".join(tier_icon(x, lang) for x in TIERS)
                    + f" | {t['status']} |")
         out.append("|" + "---|" * (5 + len(TIERS)))
         for m in sorted(group, key=lambda m: (order.index(m["category"]), sort_key(m))):
             c = cat_by[m["category"]]
             bi = m["builtin"]
-            out.append(f"| {c['icon']} {c['name'][lang]} | [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}) | "
-                       f"{DELIVERY_NAME[lang][bi['delivery']]} | {cell(bi['requires'])} | {tier_cells(m)} | "
-                       f"{STATUS_ICON[m['status']]} {STATUS_NAME[lang][m['status']]} |")
+            out.append(f"| {cat_icon(c, lang)} {c['name'][lang]} | [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}) | "
+                       f"{DELIVERY_NAME[lang][bi['delivery']]} | {cell(bi['requires'])} | {tier_cells(m, lang)} | "
+                       f"{status_text(m['status'], lang)} |")
         out.append("")
     return "\n".join(out).rstrip()
 
@@ -417,10 +461,10 @@ def builtin_coverage(models: list[dict], cats: list[dict], lang: str) -> str:
     """Category x platform grid: links to the built-in models, or — when the platform ships nothing."""
     t = T[lang]
     readme = "README.md" if lang == "en" else "README.ar.md"
-    head = [t["category"], *[f"{PLATFORM_ICON[x]} {PLATFORM_NAME[lang][x]}" for x in PLATFORMS]]
+    head = [t["category"], *[f"{platform_icon(x, lang)} {PLATFORM_NAME[lang][x]}" for x in PLATFORMS]]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for c in cats:
-        row = [f"{c['icon']} {c['name'][lang]}"]
+        row = [f"{cat_icon(c, lang)} {c['name'][lang]}"]
         for pf in PLATFORMS:
             ms = sorted((m for m in models if m["category"] == c["id"] and pf in ((m.get("builtin") or {}).get("platforms") or [])),
                         key=sort_key)
@@ -440,8 +484,8 @@ def license_flags(models: list[dict], cats: list[dict], lang: str) -> str:
     lines = [f"| {t['model']} | {t['category']} | {t['license']} | {'Note' if lang == 'en' else 'ملاحظة'} |", "|---|---|---|---|"]
     for m in sorted(flagged, key=lambda m: (LICENSE_CLASSES.index(m["license"]["class"]), order.index(m["category"]), m["name"].lower())):
         c = cat_by[m["category"]]
-        lines.append(f"| [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}) | {c['icon']} {c['name'][lang]} | "
-                     f"{cell(fmt_license(m))} | {cell(m['license'].get('note') or '')} |")
+        lines.append(f"| [{cell(m['name'])}](../categories/{c['dir']}/{readme}#{m['id']}) | {cat_icon(c, lang)} {c['name'][lang]} | "
+                     f"{cell(fmt_license(m, lang))} | {cell(m['license'].get('note') or '')} |")
     return "\n".join(lines)
 
 
@@ -458,7 +502,9 @@ def fill(text: str, sections: dict[str, str], path: Path) -> str:
         if name not in sections:
             raise Invalid(f"{path.relative_to(ROOT)}: unknown generated section `{name}`")
         found.add(name)
-        return mo.group(1) + sections[name] + "\n" + mo.group(4)
+        return mo.group(1) + sections[name].replace(ICON_ROOT, icons) + "\n" + mo.group(4)
+
+    icons = os.path.relpath(ICON_DIR, path.parent).replace(os.sep, "/") + "/"
 
     new = MARK.sub(repl, text)
     missing = set(sections) - found
@@ -489,8 +535,13 @@ def main() -> int:
         return 1
 
     outputs: dict[Path, str] = {}
-    note = {"en": "<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>",
-            "ar": "<sub>مولَّد من `data/models/` بواسطة `scripts/build.py`. 🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الترخيص: 📜 شروط خاصة · ⚠️ حقوق متروكة (copyleft) · ⛔ غير تجاري · ❓ غير واضح · 🔒 مغلق.</sub>"}
+    note = {lang: "<sub>" + ("Generated from `data/models/` by `scripts/build.py`. " if lang == "en" else "مولَّد من `data/models/` بواسطة `scripts/build.py`. ")
+            + " ".join(platform_icon(x, lang) for x in PLATFORMS)
+            + (" built into Apple / Android / the browser / Windows. " if lang == "en" else " مدمج في Apple / أندرويد / المتصفح / ويندوز. ")
+            + " · ".join(f"{level_icon(x, lang)} {LEVEL_NAME[lang][x]}" for x in LEVELS)
+            + (". Licence: " if lang == "en" else ". الترخيص: ")
+            + " · ".join(f"{icon(LICENSE_ICON[x], LICENSE_NAME[lang][x])} {LICENSE_NAME[lang][x]}" for x in LICENSE_CLASSES if LICENSE_ICON[x])
+            + ".</sub>" for lang in ("en", "ar")}
     try:
         for c in cats:
             ms = [m for m in models if m["category"] == c["id"]]
@@ -526,6 +577,10 @@ def main() -> int:
         "platforms": [{"id": x, "icon": PLATFORM_ICON[x], "name": {l: PLATFORM_NAME[l][x] for l in ("en", "ar")}} for x in PLATFORMS],
         "deliveries": {l: DELIVERY_NAME[l] for l in ("en", "ar")},
         "tiers": [{"id": x, "icon": TIER_ICON[x], "name": {l: TIER_NAME[l][x] for l in ("en", "ar")}} for x in TIERS],
+        "levels": [{"id": x, "icon": LEVELS[x], "name": {l: LEVEL_NAME[l][x] for l in ("en", "ar")}} for x in LEVELS],
+        "statuses": [{"id": x, "icon": STATUS_ICON[x], "name": {l: STATUS_NAME[l][x] for l in ("en", "ar")}} for x in STATUSES],
+        "licenses": [{"id": x, "icon": LICENSE_ICON[x], "name": {l: LICENSE_NAME[l][x] for l in ("en", "ar")}} for x in LICENSE_CLASSES],
+        "caveat_icon": CAVEAT_ICON,
         "models": [dict(m, lightest=lightest(m)) for m in sorted(models, key=lambda m: (m["category"], sort_key(m)))],
     }
     outputs[ROOT / "site" / "models.json"] = json.dumps(site, ensure_ascii=False, indent=1, default=str) + "\n"

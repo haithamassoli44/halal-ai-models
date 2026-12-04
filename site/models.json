@@ -3,7 +3,7 @@
   {
    "id": "music-removal",
    "dir": "01-music-removal",
-   "icon": "🎵",
+   "icon": "music",
    "name": {
     "en": "Music removal",
     "ar": "إزالة الموسيقى"
@@ -34,7 +34,7 @@
   {
    "id": "music-detection",
    "dir": "02-music-detection",
-   "icon": "🔎",
+   "icon": "audio-waveform",
    "name": {
     "en": "Music detection",
     "ar": "كشف الموسيقى"
@@ -65,7 +65,7 @@
   {
    "id": "gender-recognition",
    "dir": "03-gender-recognition",
-   "icon": "🚻",
+   "icon": "users",
    "name": {
     "en": "Gender recognition (image)",
     "ar": "التعرف على الذكر والأنثى (صورة)"
@@ -100,7 +100,7 @@
   {
    "id": "face-detection",
    "dir": "04-face-detection",
-   "icon": "🙂",
+   "icon": "scan-face",
    "name": {
     "en": "Face detection (for face blurring)",
     "ar": "كشف الوجوه (لحجبها)"
@@ -127,7 +127,7 @@
   {
    "id": "person-segmentation",
    "dir": "05-person-segmentation",
-   "icon": "🧍",
+   "icon": "person-standing",
    "name": {
     "en": "Person detection & segmentation (for body blurring)",
     "ar": "كشف الأشخاص وتقطيعهم (لحجب الجسم)"
@@ -166,7 +166,7 @@
   {
    "id": "tracking",
    "dir": "06-tracking",
-   "icon": "🎯",
+   "icon": "crosshair",
    "name": {
     "en": "Tracking (keep covers stable in video)",
     "ar": "التتبع (ثبات التغطية في الفيديو)"
@@ -193,7 +193,7 @@
   {
    "id": "nsfw",
    "dir": "07-nsfw",
-   "icon": "🚫",
+   "icon": "eye-off",
    "name": {
     "en": "Immodest / NSFW scene detection",
     "ar": "كشف المشاهد غير المحتشمة"
@@ -224,7 +224,7 @@
   {
    "id": "voice-gender",
    "dir": "08-voice-gender",
-   "icon": "🗣️",
+   "icon": "mic",
    "name": {
     "en": "Voice gender",
     "ar": "جنس الصوت"
@@ -252,7 +252,7 @@
  "platforms": [
   {
    "id": "apple",
-   "icon": "🍎",
+   "icon": "apple",
    "name": {
     "en": "Apple (iOS, iPadOS, macOS)",
     "ar": "Apple (iOS وiPadOS وmacOS)"
@@ -260,7 +260,7 @@
   },
   {
    "id": "android",
-   "icon": "🤖",
+   "icon": "android",
    "name": {
     "en": "Android",
     "ar": "أندرويد"
@@ -268,7 +268,7 @@
   },
   {
    "id": "web",
-   "icon": "🧭",
+   "icon": "compass",
    "name": {
     "en": "Browser built-in",
     "ar": "مدمج في المتصفح"
@@ -276,7 +276,7 @@
   },
   {
    "id": "windows",
-   "icon": "🪟",
+   "icon": "windows",
    "name": {
     "en": "Windows",
     "ar": "ويندوز"
@@ -300,7 +300,7 @@
  "tiers": [
   {
    "id": "phone",
-   "icon": "📱",
+   "icon": "smartphone",
    "name": {
     "en": "Phone",
     "ar": "الهاتف"
@@ -308,7 +308,7 @@
   },
   {
    "id": "browser",
-   "icon": "🌐",
+   "icon": "globe",
    "name": {
     "en": "Browser",
     "ar": "المتصفح"
@@ -316,7 +316,7 @@
   },
   {
    "id": "cpu",
-   "icon": "💻",
+   "icon": "cpu",
    "name": {
     "en": "Desktop CPU",
     "ar": "معالج الحاسوب"
@@ -324,7 +324,7 @@
   },
   {
    "id": "gpu",
-   "icon": "🎮",
+   "icon": "gpu",
    "name": {
     "en": "GPU / Apple silicon",
     "ar": "بطاقة رسوميات / Apple silicon"
@@ -332,13 +332,132 @@
   },
   {
    "id": "server",
-   "icon": "☁️",
+   "icon": "server",
    "name": {
     "en": "Server GPU",
     "ar": "خادم"
    }
   }
  ],
+ "levels": [
+  {
+   "id": "good",
+   "icon": "circle-check",
+   "name": {
+    "en": "Practical",
+    "ar": "عملي"
+   }
+  },
+  {
+   "id": "ok",
+   "icon": "circle-alert",
+   "name": {
+    "en": "Works with caveats",
+    "ar": "يعمل مع قيود"
+   }
+  },
+  {
+   "id": "no",
+   "icon": "circle-x",
+   "name": {
+    "en": "Not practical",
+    "ar": "غير عملي"
+   }
+  },
+  {
+   "id": "?",
+   "icon": "circle-help",
+   "name": {
+    "en": "Unknown",
+    "ar": "غير معروف"
+   }
+  }
+ ],
+ "statuses": [
+  {
+   "id": "shipped",
+   "icon": "package-check",
+   "name": {
+    "en": "Shipped",
+    "ar": "مستخدم فعليًا"
+   }
+  },
+  {
+   "id": "measured",
+   "icon": "gauge",
+   "name": {
+    "en": "Measured",
+    "ar": "مُقاس"
+   }
+  },
+  {
+   "id": "candidate",
+   "icon": "circle-dashed",
+   "name": {
+    "en": "Candidate",
+    "ar": "مرشّح"
+   }
+  },
+  {
+   "id": "rejected",
+   "icon": "ban",
+   "name": {
+    "en": "Rejected",
+    "ar": "مرفوض"
+   }
+  }
+ ],
+ "licenses": [
+  {
+   "id": "permissive",
+   "icon": null,
+   "name": {
+    "en": "Permissive",
+    "ar": "متساهل"
+   }
+  },
+  {
+   "id": "custom",
+   "icon": "file-text",
+   "name": {
+    "en": "Custom terms",
+    "ar": "شروط خاصة"
+   }
+  },
+  {
+   "id": "copyleft",
+   "icon": "copyleft",
+   "name": {
+    "en": "Copyleft",
+    "ar": "حقوق متروكة (copyleft)"
+   }
+  },
+  {
+   "id": "non-commercial",
+   "icon": "no-commercial",
+   "name": {
+    "en": "Non-commercial",
+    "ar": "غير تجاري"
+   }
+  },
+  {
+   "id": "unclear",
+   "icon": "file-question",
+   "name": {
+    "en": "Unclear",
+    "ar": "غير واضح"
+   }
+  },
+  {
+   "id": "proprietary",
+   "icon": "lock",
+   "name": {
+    "en": "Proprietary",
+    "ar": "مغلق"
+   }
+  }
+ ],
+ "caveat_icon": "triangle-alert",
  "models": [
   {
    "id": "apple-vision-face",

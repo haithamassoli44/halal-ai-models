@@ -1,6 +1,6 @@
 <p align="center"><b>English</b> · <a href="README.ar.md">العربية</a></p>
 
-# 🚻 Gender recognition (image)
+# <img src="../../site/icons/users.svg" width="28" height="28" alt="Gender recognition (image)" title="Gender recognition (image)"> Gender recognition (image)
 
 > Decide whether a detected person is a woman or a man, from the face, the body, or both.
 
@@ -71,82 +71,82 @@ Our current recommendation for each device. "Candidate" picks are educated guess
 <!-- BEGIN GENERATED: picks -->
 | Device | Recommended |
 |---|---|
-| 📱 Phone | [InsightFace genderage (buffalo_l)](#insightface-genderage), [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute) |
-| 🌐 Browser | [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128) |
-| 💻 Desktop CPU | [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute), [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128) |
-| 🎮 GPU / Apple silicon | [FairFace gender ViT-B/16 (dima806)](#fairface-vit-dima806), [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot) |
-| ☁️ Server GPU | [MiVOLO v2 (face + body)](#mivolo-v2), [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot) |
+| <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> Phone | [InsightFace genderage (buffalo_l)](#insightface-genderage), [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute) |
+| <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> Browser | [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128) |
+| <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> Desktop CPU | [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute), [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128) |
+| <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> GPU / Apple silicon | [FairFace gender ViT-B/16 (dima806)](#fairface-vit-dima806), [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot) |
+| <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> Server GPU | [MiVOLO v2 (face + body)](#mivolo-v2), [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot) |
 <!-- END GENERATED: picks -->
 
 ## By the lightest device each model runs well on
 
 <!-- BEGIN GENERATED: by-tier -->
-- 📱 **Phone**: [InsightFace genderage (buffalo_l)](#insightface-genderage), [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128), [Apple Foundation Models image input (gender question)](#apple-foundation-models-gender) 🍎, [face-gender-lcnet-050 (kunkunlin1221)](#face-gender-lcnet-050), [ML Kit GenAI Image Description API](#mlkit-genai-image-description) 🤖, [ML Kit GenAI Prompt API (Gemini Nano on AICore)](#mlkit-genai-prompt) 🤖, [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute), [YOLO-Wholebody34 male/female classes (PINTO)](#yolo-wholebody34-gender), [crangana/trained-gender (ResNet-50, FairFace)](#crangana-trained-gender), [MobileCLIP / MobileCLIP2 zero-shot (S0)](#mobileclip-zero-shot), [OpenVINO age-gender-recognition-retail-0013](#openvino-age-gender-retail-0013), [Sitr EdgeNeXt-XXS 160 (distilled face gender)](#sitr-edgenext-xxs-160), [Sitr MobileNetV3-Small 128 (distilled face gender)](#sitr-mnv3s-128), [SSR-Net gender](#ssr-net-gender)
-- 🌐 **Browser**: [Chrome Prompt API with image input (Gemini Nano)](#chrome-prompt-api) 🧭, [face-api.js age_gender_model](#face-api-js-age-gender), [Human (vladmandic) face description models](#human-js-gender)
-- 💻 **Desktop CPU**: [Levi & Hassner gender_net (Caffe, Adience)](#levi-hassner-gender-net), [LFM2-VL 450M / 1.6B](#lfm2-vl-450m), [OpenVINO person-attributes-recognition-crossroad-0238](#openvino-person-attributes-0238), [SmolVLM 256M / 500M](#smolvlm-256m), [FairFace ResNet-34 (official)](#fairface-resnet34)
-- 🎮 **GPU / Apple silicon**: [FairFace gender ViT-B/16 (dima806)](#fairface-vit-dima806), [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot), [Awiros person-attribute-recognition (ConvNeXt V2 Tiny)](#awiros-person-attribute), [CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)](#openclip-zero-shot), [dima806/man_woman_face_image_detection (ViT-B/16)](#dima806-man-woman-face), [FastVLM 0.5B / 1.5B (Apple)](#fastvlm-0-5b), [Florence-2 (base / large)](#florence-2), [Gemma 4 E2B / E4B](#gemma-4-e2b), [inaFaceAnalyzer (ResNet-50 age + gender)](#inafaceanalyzer), [InternVL3.5-1B](#internvl3-5-1b), [Meta Perception Encoder (PE-Core) + linear probe](#pe-core-linear-probe), [MiVOLO v1 (mivolo_d1, 224)](#mivolo-v1), [Moondream 2](#moondream2), [NTQAI pedestrian_gender_recognition (BEiT-base)](#ntqai-pedestrian-gender), [PaliGemma 2 3B](#paligemma2-3b), [Qwen2.5-VL-3B](#qwen2-5-vl-3b), [Qwen3-VL-2B / 4B](#qwen3-vl-2b), [Qwen3.5-0.8B (multimodal)](#qwen3-5-0-8b), [Rethinking of PAR (strong baselines)](#rethinking-par), [syntheticbot/clip-face-attribute-classifier (CLIP ViT-L/14)](#syntheticbot-clip-face-attribute), [abhilash88/age-gender-prediction (ViT, UTKFace)](#abhilash88-age-gender), [DeepFace gender (VGG-Face)](#deepface-gender), [prithivMLmods Gender-Classifier-Mini (SigLIP2 fine-tune)](#prithivmlmods-gender-classifier-mini), [rizvandwiki/gender-classification (ViT, HuggingPics)](#rizvandwiki-gender-classification), [Sitr Create ML scene print + logistic regression](#sitr-createml-gender)
-- ☁️ **Server GPU**: [AWS Rekognition DetectFaces (Gender)](#aws-rekognition-gender), [FaceScanPaliGemma_Gender (NYU Abu Dhabi)](#facescan-paligemma-gender), [LLaVA-NeXT-34B (reference VLM)](#llava-next-34b), [OpenPAR toolkit (PromptPAR, SequencePAR, LLM-PAR…)](#openpar), [MiVOLO v2 (face + body)](#mivolo-v2)
+- <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> **Phone**: [InsightFace genderage (buffalo_l)](#insightface-genderage), [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128), [Apple Foundation Models image input (gender question)](#apple-foundation-models-gender) <img src="../../site/icons/apple.svg" width="16" height="16" alt="Apple (iOS, iPadOS, macOS)" title="Apple (iOS, iPadOS, macOS)">, [face-gender-lcnet-050 (kunkunlin1221)](#face-gender-lcnet-050), [ML Kit GenAI Image Description API](#mlkit-genai-image-description) <img src="../../site/icons/android.svg" width="16" height="16" alt="Android" title="Android">, [ML Kit GenAI Prompt API (Gemini Nano on AICore)](#mlkit-genai-prompt) <img src="../../site/icons/android.svg" width="16" height="16" alt="Android" title="Android">, [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute), [YOLO-Wholebody34 male/female classes (PINTO)](#yolo-wholebody34-gender), [crangana/trained-gender (ResNet-50, FairFace)](#crangana-trained-gender), [MobileCLIP / MobileCLIP2 zero-shot (S0)](#mobileclip-zero-shot), [OpenVINO age-gender-recognition-retail-0013](#openvino-age-gender-retail-0013), [Sitr EdgeNeXt-XXS 160 (distilled face gender)](#sitr-edgenext-xxs-160), [Sitr MobileNetV3-Small 128 (distilled face gender)](#sitr-mnv3s-128), [SSR-Net gender](#ssr-net-gender)
+- <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> **Browser**: [Chrome Prompt API with image input (Gemini Nano)](#chrome-prompt-api) <img src="../../site/icons/compass.svg" width="16" height="16" alt="Browser built-in" title="Browser built-in">, [face-api.js age_gender_model](#face-api-js-age-gender), [Human (vladmandic) face description models](#human-js-gender)
+- <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> **Desktop CPU**: [Levi & Hassner gender_net (Caffe, Adience)](#levi-hassner-gender-net), [LFM2-VL 450M / 1.6B](#lfm2-vl-450m), [OpenVINO person-attributes-recognition-crossroad-0238](#openvino-person-attributes-0238), [SmolVLM 256M / 500M](#smolvlm-256m), [FairFace ResNet-34 (official)](#fairface-resnet34)
+- <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> **GPU / Apple silicon**: [FairFace gender ViT-B/16 (dima806)](#fairface-vit-dima806), [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot), [Awiros person-attribute-recognition (ConvNeXt V2 Tiny)](#awiros-person-attribute), [CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)](#openclip-zero-shot), [dima806/man_woman_face_image_detection (ViT-B/16)](#dima806-man-woman-face), [FastVLM 0.5B / 1.5B (Apple)](#fastvlm-0-5b), [Florence-2 (base / large)](#florence-2), [Gemma 4 E2B / E4B](#gemma-4-e2b), [inaFaceAnalyzer (ResNet-50 age + gender)](#inafaceanalyzer), [InternVL3.5-1B](#internvl3-5-1b), [Meta Perception Encoder (PE-Core) + linear probe](#pe-core-linear-probe), [MiVOLO v1 (mivolo_d1, 224)](#mivolo-v1), [Moondream 2](#moondream2), [NTQAI pedestrian_gender_recognition (BEiT-base)](#ntqai-pedestrian-gender), [PaliGemma 2 3B](#paligemma2-3b), [Qwen2.5-VL-3B](#qwen2-5-vl-3b), [Qwen3-VL-2B / 4B](#qwen3-vl-2b), [Qwen3.5-0.8B (multimodal)](#qwen3-5-0-8b), [Rethinking of PAR (strong baselines)](#rethinking-par), [syntheticbot/clip-face-attribute-classifier (CLIP ViT-L/14)](#syntheticbot-clip-face-attribute), [abhilash88/age-gender-prediction (ViT, UTKFace)](#abhilash88-age-gender), [DeepFace gender (VGG-Face)](#deepface-gender), [prithivMLmods Gender-Classifier-Mini (SigLIP2 fine-tune)](#prithivmlmods-gender-classifier-mini), [rizvandwiki/gender-classification (ViT, HuggingPics)](#rizvandwiki-gender-classification), [Sitr Create ML scene print + logistic regression](#sitr-createml-gender)
+- <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> **Server GPU**: [AWS Rekognition DetectFaces (Gender)](#aws-rekognition-gender), [FaceScanPaliGemma_Gender (NYU Abu Dhabi)](#facescan-paligemma-gender), [LLaVA-NeXT-34B (reference VLM)](#llava-next-34b), [OpenPAR toolkit (PromptPAR, SequencePAR, LLM-PAR…)](#openpar), [MiVOLO v2 (face + body)](#mivolo-v2)
 <!-- END GENERATED: by-tier -->
 
 ## Comparison
 
 <!-- BEGIN GENERATED: table -->
-| Model | Type | 📱 | 🌐 | 💻 | 🎮 | ☁️ | Size | Headline result | Licence | Status |
+| Model | Type | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> | <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> | <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> | <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> | <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> | Size | Headline result | Licence | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [InsightFace genderage (buffalo_l)](#insightface-genderage) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 0.33M · 1.3 MB | female-track accuracy / women exposed (Women mode) 94.8 % (55/58) / 4.5 % (3/67) (Naqi vlog bench: 82 YuNet face tracks, mostly one woman, only 2 male tracks) | MIT / Non-commercial research only ⛔ | 🟢 Shipped |
-| [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 17 MB | women shown as men / men covered 1.2 % / 15.4 % (Commons); 2.3 % / 9.4 % (FairFace val) (232 Wikimedia Commons portraits (3-view rule); 10,919 FairFace val faces (2-view rule)) | GPL-3.0 ⚠️ | 🟢 Shipped |
-| [Apple Foundation Models image input (gender question)](#apple-foundation-models-gender) 🍎 | Small vision-language models | 🟡 | ❌ | ❌ | 🟡 | ❌ | 0 MB | — | Apple SDK 🔒 | ⚪ Candidate |
-| [face-gender-lcnet-050 (kunkunlin1221)](#face-gender-lcnet-050) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 2.4 MB | — | Apache-2.0 | ⚪ Candidate |
-| [ML Kit GenAI Image Description API](#mlkit-genai-image-description) 🤖 | Small vision-language models | 🟡 | ❌ | ❌ | ❌ | ❌ | 0 MB | — | ML Kit GenAI terms / Proprietary (Gemini Nano + task LoRA) 🔒 | ⚪ Candidate |
-| [ML Kit GenAI Prompt API (Gemini Nano on AICore)](#mlkit-genai-prompt) 🤖 | Small vision-language models | 🟡 | ❌ | ❌ | ❌ | ❌ | 0 MB | — | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ Candidate |
-| [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute) | From the body / person crop | ✅ | 🟡 | ✅ | ✅ | ✅ | 7.1 MB | mA over all 26 attributes 78.59 % (PA-100K) | Apache-2.0 | ⚪ Candidate |
-| [YOLO-Wholebody34 male/female classes (PINTO)](#yolo-wholebody34-gender) | From the body / person crop | ✅ | ✅ | ✅ | ✅ | ✅ | 2.4 MB | female AP / male AP T 0.717 / 0.768; S 0.887 / 0.894; N 0.430 / 0.593 (author's labels on COCO val) | MIT | ⚪ Candidate |
-| [crangana/trained-gender (ResNet-50, FairFace)](#crangana-trained-gender) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 23.7 MB | accuracy / Unknown (P < 0.80) 89.5 % / 15.3 % (Sitr Commons set, 334 single-face images) | Apache-2.0 | 🔴 Rejected |
-| [MobileCLIP / MobileCLIP2 zero-shot (S0)](#mobileclip-zero-shot) | Zero-shot (CLIP-style) | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | Apple custom licence (repo LICENSE) / Apple AMLR (research use) ⛔ | 🔴 Rejected |
-| [OpenVINO age-gender-recognition-retail-0013](#openvino-age-gender-retail-0013) | From a face crop | ✅ | 🟡 | ✅ | ✅ | ✅ | 2.138M · 8.6 MB | female-track accuracy / women exposed (Women mode) 62.0 % / 28.4 % (Naqi vlog bench, 82 face tracks (same set as InsightFace genderage: 94.8 % / 4.5 %)) | Apache-2.0 | 🔴 Rejected |
-| [Sitr EdgeNeXt-XXS 160 (distilled face gender)](#sitr-edgenext-xxs-160) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 4.8 MB | women shown as men / men covered 2.4 % / 15.4 % (Commons); 1.9 % / 8.4 % (FairFace val) (232 Commons portraits; 10,919 FairFace val faces) | GPL-3.0 ⚠️ | 🔴 Rejected |
-| [Sitr MobileNetV3-Small 128 (distilled face gender)](#sitr-mnv3s-128) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 6.1 MB | women shown as men / men covered 1.2 % / 23.1 % (Commons); 2.1 % / 12.2 % (FairFace val) (232 Commons portraits; 10,919 FairFace val faces) | GPL-3.0 ⚠️ | 🔴 Rejected |
-| [SSR-Net gender](#ssr-net-gender) | From a face crop | ✅ | ✅ | ✅ | ✅ | ✅ | 0.16 MB | — | Apache-2.0 | 🔴 Rejected |
-| [Chrome Prompt API with image input (Gemini Nano)](#chrome-prompt-api) 🧭 | Small vision-language models | ❌ | 🟡 | 🟡 | 🟡 | ❌ | 0 MB | — | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 | ⚪ Candidate |
-| [face-api.js age_gender_model](#face-api-js-age-gender) | From a face crop | 🟡 | ✅ | ✅ | ✅ | ✅ | 0.42 MB | accuracy (README) 95 % overall; 69 % at ages 0–3, 80 % at 4–8, 88 % at 9–18 (UTK, Chalearn, Wiki, CACD) | MIT / MIT (bundled) | ⚪ Candidate |
-| [Human (vladmandic) face description models](#human-js-gender) | From a face crop | 🟡 | ✅ | ✅ | ✅ | ✅ | 6.7 MB | — | MIT / inherited from each original model ❓ | 🔴 Rejected |
-| [Levi & Hassner gender_net (Caffe, Adience)](#levi-hassner-gender-net) | From a face crop | 🟡 | 🟡 | ✅ | ✅ | ✅ | 45.6 MB | accuracy (over-sample / single crop) 86.8 ± 1.4 % / 85.9 ± 1.4 % (Adience) | none stated ❓ | ⚪ Candidate |
-| [LFM2-VL 450M / 1.6B](#lfm2-vl-450m) | Small vision-language models | 🟡 | ❔ | ✅ | ✅ | ✅ | 450M | — | LFM Open License v1.0 📜 | ⚪ Candidate |
-| [OpenVINO person-attributes-recognition-crossroad-0238](#openvino-person-attributes-0238) | From the body / person crop | 🟡 | ❔ | ✅ | 🟡 | 🟡 | 21.8M | is_male F1 0.80 (Intel internal) | Apache-2.0 | ⚪ Candidate |
-| [SmolVLM 256M / 500M](#smolvlm-256m) | Small vision-language models | 🟡 | 🟡 | ✅ | ✅ | ✅ | 256M | — | Apache-2.0 | ⚪ Candidate |
-| [FairFace ResNet-34 (official)](#fairface-resnet34) | From a face crop | 🟡 | 🟡 | ✅ | ✅ | ✅ | — | gender accuracy 94.2–94.4 % (FairFace test) | none stated ❓ | 🔴 Rejected |
-| [FairFace gender ViT-B/16 (dima806)](#fairface-vit-dima806) | From a face crop | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 85.8M · 86 MB | accuracy / Unknown (P < 0.80), Sitr Commons faces 93.7 % / 3.6 % (Sitr Commons set, 334 single-face images (general, hijab, child, low-light, profile)) | Apache-2.0 | 🟢 Shipped |
-| [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot) | Zero-shot (CLIP-style) | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 375M | women/non-male shown / men passed (fail-safe gate, p_male > 0.85) 0 leaks / 100 % men passed (Mubah calibration set: 35 Wikimedia Commons portraits (16 male, 19 non-male); also 0 leaks on 96 px and 48 px JPEG-q30 copies) | Apache-2.0 | 🟢 Shipped |
-| [Awiros person-attribute-recognition (ConvNeXt V2 Tiny)](#awiros-person-attribute) | From the body / person crop | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 112 MB | gender accuracy 91.57 % (Awiros real-world CCTV benchmark, 35,831 person crops, indoor and night) | other / other (custom terms) ❓ | ⚪ Candidate |
-| [CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)](#openclip-zero-shot) | Zero-shot (CLIP-style) | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 151M | zero-shot gender accuracy, full face / eyes only 95.54 % / up to 85.29 % after threshold re-alignment (Adience frontal faces (full and periocular crops)) | MIT | ⚪ Candidate |
-| [dima806/man_woman_face_image_detection (ViT-B/16)](#dima806-man-woman-face) | From a face crop | ❌ | 🟡 | 🟡 | ✅ | ✅ | 85.8M · 343 MB | accuracy (model card) 98.71 % (author's own split, 102,124 images) | Apache-2.0 | ⚪ Candidate |
-| [FastVLM 0.5B / 1.5B (Apple)](#fastvlm-0-5b) | Small vision-language models | 🟡 | ❔ | 🟡 | ✅ | ✅ | 760M | — | Apple AMLR / Apple AMLR (research use) ⛔ | ⚪ Candidate |
-| [Florence-2 (base / large)](#florence-2) | Small vision-language models | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 230M | — | MIT | ⚪ Candidate |
-| [Gemma 4 E2B / E4B](#gemma-4-e2b) | Small vision-language models | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 5120M | — | Apache-2.0 | ⚪ Candidate |
-| [inaFaceAnalyzer (ResNet-50 age + gender)](#inafaceanalyzer) | From a face crop | ❌ | ❌ | 🟡 | ✅ | ✅ | — | — | MIT / shipped with the package (licence not stated separately; unverified) ❓ | ⚪ Candidate |
-| [InternVL3.5-1B](#internvl3-5-1b) | Small vision-language models | ❌ | ❌ | 🟡 | ✅ | ✅ | 1060M | — | Apache-2.0 | ⚪ Candidate |
-| [Meta Perception Encoder (PE-Core) + linear probe](#pe-core-linear-probe) | Zero-shot (CLIP-style) | ❔ | ❔ | 🟡 | ✅ | ✅ | — | gender accuracy, frozen G14 + linear probe 96.00 % (Awiros real-world CCTV benchmark, 35,831 person crops, indoor and night) | Apache-2.0 | ⚪ Candidate |
-| [MiVOLO v1 (mivolo_d1, 224)](#mivolo-v1) | Face and body together | ❌ | ❌ | 🟡 | ✅ | ✅ | — | gender accuracy, body only 96.48 % (IMDB-clean) | Apache-2.0 / none stated (Google Drive release) ❓ | ⚪ Candidate |
-| [Moondream 2](#moondream2) | Small vision-language models | ❌ | ❌ | 🟡 | ✅ | ✅ | 1930M | — | Apache-2.0 | ⚪ Candidate |
-| [NTQAI pedestrian_gender_recognition (BEiT-base)](#ntqai-pedestrian-gender) | From the body / person crop | ❌ | 🟡 | 🟡 | ✅ | ✅ | 86.2M · 365.3 MB | accuracy 91.07 % (PETA eval) | Apache-2.0 | ⚪ Candidate |
-| [PaliGemma 2 3B](#paligemma2-3b) | Small vision-language models | ❌ | ❌ | 🟡 | ✅ | ✅ | 3030M | — | Gemma Terms of Use 📜 | ⚪ Candidate |
-| [Qwen2.5-VL-3B](#qwen2-5-vl-3b) | Small vision-language models | ❌ | ❌ | 🟡 | ✅ | ✅ | 3750M | — | Qwen Research License ⛔ | ⚪ Candidate |
-| [Qwen3-VL-2B / 4B](#qwen3-vl-2b) | Small vision-language models | ❌ | ❌ | 🟡 | ✅ | ✅ | 2130M | — | Apache-2.0 | ⚪ Candidate |
-| [Qwen3.5-0.8B (multimodal)](#qwen3-5-0-8b) | Small vision-language models | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 870M | — | Apache-2.0 | ⚪ Candidate |
-| [Rethinking of PAR (strong baselines)](#rethinking-par) | From the body / person crop | ❔ | ❔ | 🟡 | ✅ | ✅ | — | — | none stated ❓ | ⚪ Candidate |
-| [syntheticbot/clip-face-attribute-classifier (CLIP ViT-L/14)](#syntheticbot-clip-face-attribute) | From a face crop | ❌ | ❌ | 🟡 | ✅ | ✅ | 303M · 1210 MB | gender accuracy (model card) 96.38 % (FairFace) | Apache-2.0 | ⚪ Candidate |
-| [abhilash88/age-gender-prediction (ViT, UTKFace)](#abhilash88-age-gender) | From a face crop | ❌ | 🟡 | 🟡 | ✅ | ✅ | 345 MB | gender accuracy (model card) 94.3 % (age MAE 4.5) (UTKFace) | Apache-2.0 | 🔴 Rejected |
-| [DeepFace gender (VGG-Face)](#deepface-gender) | From a face crop | ❌ | ❌ | 🟡 | ✅ | ✅ | 537 MB | accuracy / precision / recall (author's tutorial) 97.44 % / 96.29 % / 95.05 % (author's test split) | MIT / inherited from training data (IMDB-WIKI, academic only) ⛔ | 🔴 Rejected |
-| [prithivMLmods Gender-Classifier-Mini (SigLIP2 fine-tune)](#prithivmlmods-gender-classifier-mini) | From a face crop | ❌ | 🟡 | 🟡 | ✅ | ✅ | 92.9M · 371.6 MB | accuracy (model card) 97.20 % (5,000 images of myvision/gender-classification) | Apache-2.0 | 🔴 Rejected |
-| [rizvandwiki/gender-classification (ViT, HuggingPics)](#rizvandwiki-gender-classification) | From a face crop | 🟡 | 🟡 | 🟡 | ✅ | ✅ | 85.8M · 49.7 MB | accuracy (model card) 92.44 % (HuggingPics web-scraped val set) | none stated ❓ | 🔴 Rejected |
-| [Sitr Create ML scene print + logistic regression](#sitr-createml-gender) | From a face crop | 🟡 | ❌ | 🟡 | ✅ | ❌ | — | accuracy / Unknown (P < 0.80) 88.9 % / 17.7 % (Sitr Commons set, 334 single-face images) | GPL-3.0 ⚠️ | 🔴 Rejected |
-| [AWS Rekognition DetectFaces (Gender)](#aws-rekognition-gender) | From a face crop | ❌ | ❌ | ❌ | ❌ | 🟡 | — | average accuracy (third-party study) 79.49 % (arXiv 2305.03881 (worse on non-frontal faces)) | proprietary 🔒 | ⚪ Candidate |
-| [FaceScanPaliGemma_Gender (NYU Abu Dhabi)](#facescan-paligemma-gender) | Small vision-language models | ❌ | ❌ | ❌ | 🟡 | ✅ | 2920M · 5850 MB | accuracy / F1 95.8 % / 96 % (FairFace) | Gemma Terms of Use 📜 | ⚪ Candidate |
-| [LLaVA-NeXT-34B (reference VLM)](#llava-next-34b) | Small vision-language models | ❌ | ❌ | ❌ | ❌ | ✅ | 34000M | gender accuracy with the face hidden 97.82 % (NanoLAGENDA (faces hidden)) | Apache-2.0 / depends on the Yi-34B base model licence ❓ | ⚪ Candidate |
-| [OpenPAR toolkit (PromptPAR, SequencePAR, LLM-PAR…)](#openpar) | From the body / person crop | ❌ | ❌ | ❌ | 🟡 | ✅ | — | — | MIT / not stated ❓ | ⚪ Candidate |
-| [MiVOLO v2 (face + body)](#mivolo-v2) | Face and body together | ❌ | ❌ | 🟡 | 🟡 | ✅ | 28.76M · 115 MB | gender accuracy with no face visible 95.61 % (NanoLAGENDA (faces hidden)) | Apache-2.0 / CC BY-NC 4.0 ⛔ | 🔴 Rejected |
+| [InsightFace genderage (buffalo_l)](#insightface-genderage) | From a face crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 0.33M · 1.3 MB | female-track accuracy / women exposed (Women mode) 94.8 % (55/58) / 4.5 % (3/67) (Naqi vlog bench: 82 YuNet face tracks, mostly one woman, only 2 male tracks) | MIT / Non-commercial research only <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> | <img src="../../site/icons/package-check.svg" width="16" height="16" alt="Shipped" title="Shipped"> Shipped |
+| [Sitr MobileNetV3-Large 128 (distilled face gender)](#sitr-mnv3l-128) | From a face crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 17 MB | women shown as men / men covered 1.2 % / 15.4 % (Commons); 2.3 % / 9.4 % (FairFace val) (232 Wikimedia Commons portraits (3-view rule); 10,919 FairFace val faces (2-view rule)) | GPL-3.0 <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> | <img src="../../site/icons/package-check.svg" width="16" height="16" alt="Shipped" title="Shipped"> Shipped |
+| [Apple Foundation Models image input (gender question)](#apple-foundation-models-gender) <img src="../../site/icons/apple.svg" width="16" height="16" alt="Apple (iOS, iPadOS, macOS)" title="Apple (iOS, iPadOS, macOS)"> | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | 0 MB | — | Apple SDK <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [face-gender-lcnet-050 (kunkunlin1221)](#face-gender-lcnet-050) | From a face crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 2.4 MB | — | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [ML Kit GenAI Image Description API](#mlkit-genai-image-description) <img src="../../site/icons/android.svg" width="16" height="16" alt="Android" title="Android"> | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | 0 MB | — | ML Kit GenAI terms / Proprietary (Gemini Nano + task LoRA) <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [ML Kit GenAI Prompt API (Gemini Nano on AICore)](#mlkit-genai-prompt) <img src="../../site/icons/android.svg" width="16" height="16" alt="Android" title="Android"> | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | 0 MB | — | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [PaddleClas PULC person_attribute (PP-LCNet)](#pulc-person-attribute) | From the body / person crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 7.1 MB | mA over all 26 attributes 78.59 % (PA-100K) | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [YOLO-Wholebody34 male/female classes (PINTO)](#yolo-wholebody34-gender) | From the body / person crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 2.4 MB | female AP / male AP T 0.717 / 0.768; S 0.887 / 0.894; N 0.430 / 0.593 (author's labels on COCO val) | MIT | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [crangana/trained-gender (ResNet-50, FairFace)](#crangana-trained-gender) | From a face crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 23.7 MB | accuracy / Unknown (P < 0.80) 89.5 % / 15.3 % (Sitr Commons set, 334 single-face images) | Apache-2.0 | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [MobileCLIP / MobileCLIP2 zero-shot (S0)](#mobileclip-zero-shot) | Zero-shot (CLIP-style) | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | — | — | Apple custom licence (repo LICENSE) / Apple AMLR (research use) <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [OpenVINO age-gender-recognition-retail-0013](#openvino-age-gender-retail-0013) | From a face crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 2.138M · 8.6 MB | female-track accuracy / women exposed (Women mode) 62.0 % / 28.4 % (Naqi vlog bench, 82 face tracks (same set as InsightFace genderage: 94.8 % / 4.5 %)) | Apache-2.0 | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [Sitr EdgeNeXt-XXS 160 (distilled face gender)](#sitr-edgenext-xxs-160) | From a face crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 4.8 MB | women shown as men / men covered 2.4 % / 15.4 % (Commons); 1.9 % / 8.4 % (FairFace val) (232 Commons portraits; 10,919 FairFace val faces) | GPL-3.0 <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [Sitr MobileNetV3-Small 128 (distilled face gender)](#sitr-mnv3s-128) | From a face crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 6.1 MB | women shown as men / men covered 1.2 % / 23.1 % (Commons); 2.1 % / 12.2 % (FairFace val) (232 Commons portraits; 10,919 FairFace val faces) | GPL-3.0 <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [SSR-Net gender](#ssr-net-gender) | From a face crop | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 0.16 MB | — | Apache-2.0 | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [Chrome Prompt API with image input (Gemini Nano)](#chrome-prompt-api) <img src="../../site/icons/compass.svg" width="16" height="16" alt="Browser built-in" title="Browser built-in"> | Small vision-language models | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | 0 MB | — | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [face-api.js age_gender_model](#face-api-js-age-gender) | From a face crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 0.42 MB | accuracy (README) 95 % overall; 69 % at ages 0–3, 80 % at 4–8, 88 % at 9–18 (UTK, Chalearn, Wiki, CACD) | MIT / MIT (bundled) | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Human (vladmandic) face description models](#human-js-gender) | From a face crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 6.7 MB | — | MIT / inherited from each original model <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [Levi & Hassner gender_net (Caffe, Adience)](#levi-hassner-gender-net) | From a face crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 45.6 MB | accuracy (over-sample / single crop) 86.8 ± 1.4 % / 85.9 ± 1.4 % (Adience) | none stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [LFM2-VL 450M / 1.6B](#lfm2-vl-450m) | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 450M | — | LFM Open License v1.0 <img src="../../site/icons/file-text.svg" width="16" height="16" alt="Custom terms" title="Custom terms"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [OpenVINO person-attributes-recognition-crossroad-0238](#openvino-person-attributes-0238) | From the body / person crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | 21.8M | is_male F1 0.80 (Intel internal) | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [SmolVLM 256M / 500M](#smolvlm-256m) | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 256M | — | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [FairFace ResNet-34 (official)](#fairface-resnet34) | From a face crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | — | gender accuracy 94.2–94.4 % (FairFace test) | none stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [FairFace gender ViT-B/16 (dima806)](#fairface-vit-dima806) | From a face crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 85.8M · 86 MB | accuracy / Unknown (P < 0.80), Sitr Commons faces 93.7 % / 3.6 % (Sitr Commons set, 334 single-face images (general, hijab, child, low-light, profile)) | Apache-2.0 | <img src="../../site/icons/package-check.svg" width="16" height="16" alt="Shipped" title="Shipped"> Shipped |
+| [SigLIP2 zero-shot on body crops (base-patch16-256)](#siglip2-zero-shot) | Zero-shot (CLIP-style) | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 375M | women/non-male shown / men passed (fail-safe gate, p_male > 0.85) 0 leaks / 100 % men passed (Mubah calibration set: 35 Wikimedia Commons portraits (16 male, 19 non-male); also 0 leaks on 96 px and 48 px JPEG-q30 copies) | Apache-2.0 | <img src="../../site/icons/package-check.svg" width="16" height="16" alt="Shipped" title="Shipped"> Shipped |
+| [Awiros person-attribute-recognition (ConvNeXt V2 Tiny)](#awiros-person-attribute) | From the body / person crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 112 MB | gender accuracy 91.57 % (Awiros real-world CCTV benchmark, 35,831 person crops, indoor and night) | other / other (custom terms) <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)](#openclip-zero-shot) | Zero-shot (CLIP-style) | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 151M | zero-shot gender accuracy, full face / eyes only 95.54 % / up to 85.29 % after threshold re-alignment (Adience frontal faces (full and periocular crops)) | MIT | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [dima806/man_woman_face_image_detection (ViT-B/16)](#dima806-man-woman-face) | From a face crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 85.8M · 343 MB | accuracy (model card) 98.71 % (author's own split, 102,124 images) | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [FastVLM 0.5B / 1.5B (Apple)](#fastvlm-0-5b) | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 760M | — | Apple AMLR / Apple AMLR (research use) <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Florence-2 (base / large)](#florence-2) | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 230M | — | MIT | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Gemma 4 E2B / E4B](#gemma-4-e2b) | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 5120M | — | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [inaFaceAnalyzer (ResNet-50 age + gender)](#inafaceanalyzer) | From a face crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | — | — | MIT / shipped with the package (licence not stated separately; unverified) <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [InternVL3.5-1B](#internvl3-5-1b) | Small vision-language models | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 1060M | — | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Meta Perception Encoder (PE-Core) + linear probe](#pe-core-linear-probe) | Zero-shot (CLIP-style) | <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> | <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | — | gender accuracy, frozen G14 + linear probe 96.00 % (Awiros real-world CCTV benchmark, 35,831 person crops, indoor and night) | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [MiVOLO v1 (mivolo_d1, 224)](#mivolo-v1) | Face and body together | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | — | gender accuracy, body only 96.48 % (IMDB-clean) | Apache-2.0 / none stated (Google Drive release) <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Moondream 2](#moondream2) | Small vision-language models | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 1930M | — | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [NTQAI pedestrian_gender_recognition (BEiT-base)](#ntqai-pedestrian-gender) | From the body / person crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 86.2M · 365.3 MB | accuracy 91.07 % (PETA eval) | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [PaliGemma 2 3B](#paligemma2-3b) | Small vision-language models | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 3030M | — | Gemma Terms of Use <img src="../../site/icons/file-text.svg" width="16" height="16" alt="Custom terms" title="Custom terms"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Qwen2.5-VL-3B](#qwen2-5-vl-3b) | Small vision-language models | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 3750M | — | Qwen Research License <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Qwen3-VL-2B / 4B](#qwen3-vl-2b) | Small vision-language models | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 2130M | — | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Qwen3.5-0.8B (multimodal)](#qwen3-5-0-8b) | Small vision-language models | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 870M | — | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [Rethinking of PAR (strong baselines)](#rethinking-par) | From the body / person crop | <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> | <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | — | — | none stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [syntheticbot/clip-face-attribute-classifier (CLIP ViT-L/14)](#syntheticbot-clip-face-attribute) | From a face crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 303M · 1210 MB | gender accuracy (model card) 96.38 % (FairFace) | Apache-2.0 | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [abhilash88/age-gender-prediction (ViT, UTKFace)](#abhilash88-age-gender) | From a face crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 345 MB | gender accuracy (model card) 94.3 % (age MAE 4.5) (UTKFace) | Apache-2.0 | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [DeepFace gender (VGG-Face)](#deepface-gender) | From a face crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 537 MB | accuracy / precision / recall (author's tutorial) 97.44 % / 96.29 % / 95.05 % (author's test split) | MIT / inherited from training data (IMDB-WIKI, academic only) <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [prithivMLmods Gender-Classifier-Mini (SigLIP2 fine-tune)](#prithivmlmods-gender-classifier-mini) | From a face crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 92.9M · 371.6 MB | accuracy (model card) 97.20 % (5,000 images of myvision/gender-classification) | Apache-2.0 | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [rizvandwiki/gender-classification (ViT, HuggingPics)](#rizvandwiki-gender-classification) | From a face crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 85.8M · 49.7 MB | accuracy (model card) 92.44 % (HuggingPics web-scraped val set) | none stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [Sitr Create ML scene print + logistic regression](#sitr-createml-gender) | From a face crop | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | — | accuracy / Unknown (P < 0.80) 88.9 % / 17.7 % (Sitr Commons set, 334 single-face images) | GPL-3.0 <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
+| [AWS Rekognition DetectFaces (Gender)](#aws-rekognition-gender) | From a face crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | — | average accuracy (third-party study) 79.49 % (arXiv 2305.03881 (worse on non-frontal faces)) | proprietary <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [FaceScanPaliGemma_Gender (NYU Abu Dhabi)](#facescan-paligemma-gender) | Small vision-language models | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 2920M · 5850 MB | accuracy / F1 95.8 % / 96 % (FairFace) | Gemma Terms of Use <img src="../../site/icons/file-text.svg" width="16" height="16" alt="Custom terms" title="Custom terms"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [LLaVA-NeXT-34B (reference VLM)](#llava-next-34b) | Small vision-language models | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 34000M | gender accuracy with the face hidden 97.82 % (NanoLAGENDA (faces hidden)) | Apache-2.0 / depends on the Yi-34B base model licence <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [OpenPAR toolkit (PromptPAR, SequencePAR, LLM-PAR…)](#openpar) | From the body / person crop | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | — | — | MIT / not stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> | <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate |
+| [MiVOLO v2 (face + body)](#mivolo-v2) | Face and body together | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> | <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> | 28.76M · 115 MB | gender accuracy with no face visible 95.61 % (NanoLAGENDA (faces hidden)) | Apache-2.0 / CC BY-NC 4.0 <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> | <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected |
 
-<sub>Generated from `data/models/` by `scripts/build.py`. 🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Licence: 📜 custom terms · ⚠️ copyleft · ⛔ non-commercial · ❓ unclear · 🔒 proprietary.</sub>
+<sub>Generated from `data/models/` by `scripts/build.py`. <img src="../../site/icons/apple.svg" width="16" height="16" alt="Apple (iOS, iPadOS, macOS)" title="Apple (iOS, iPadOS, macOS)"> <img src="../../site/icons/android.svg" width="16" height="16" alt="Android" title="Android"> <img src="../../site/icons/compass.svg" width="16" height="16" alt="Browser built-in" title="Browser built-in"> <img src="../../site/icons/windows.svg" width="16" height="16" alt="Windows" title="Windows"> built into Apple / Android / the browser / Windows. <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> Practical · <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> Works with caveats · <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> Not practical · <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> Unknown. Licence: <img src="../../site/icons/file-text.svg" width="16" height="16" alt="Custom terms" title="Custom terms"> Custom terms · <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> Copyleft · <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> Non-commercial · <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> Unclear · <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> Proprietary.</sub>
 <!-- END GENERATED: table -->
 
 Numbers come from each model's paper, model card or from our sibling projects, on different datasets and devices,
@@ -164,16 +164,16 @@ face model when a face is clearly visible, vote per track, and keep **unknown �
 
 | Device | Face vote | Body vote | Notes |
 |---|---|---|---|
-| 📱 Phone | [InsightFace genderage](#insightface-genderage): shipped in every Naqi app, 0.43 ms per crop on a Galaxy S23 CPU, 1.3 MB | [PULC person_attribute](#pulc-person-attribute) (candidate, 7 MB, has a Back/Side/Front output) | genderage weights are **non-commercial**; fine for this non-commercial use, flag it if you redistribute. [YOLO-Wholebody34](#yolo-wholebody34-gender) could do detection and body gender in one pass and needs testing. |
-| 🌐 Browser | [Sitr MobileNetV3-Large 128](#sitr-mnv3l-128): 6–18 ms in WASM, 1.2 % of women shown as men on real photos | none measured yet | GPL-3.0. Without a body model, people with no usable face stay covered, which is the safe outcome. |
-| 💻 Desktop CPU | Sitr MobileNetV3-Large 128 | PULC person_attribute (candidate) | Same as browser; ONNX Runtime on a CPU is at least as fast as WASM. |
+| <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> Phone | [InsightFace genderage](#insightface-genderage): shipped in every Naqi app, 0.43 ms per crop on a Galaxy S23 CPU, 1.3 MB | [PULC person_attribute](#pulc-person-attribute) (candidate, 7 MB, has a Back/Side/Front output) | genderage weights are **non-commercial**; fine for this non-commercial use, flag it if you redistribute. [YOLO-Wholebody34](#yolo-wholebody34-gender) could do detection and body gender in one pass and needs testing. |
+| <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> Browser | [Sitr MobileNetV3-Large 128](#sitr-mnv3l-128): 6–18 ms in WASM, 1.2 % of women shown as men on real photos | none measured yet | GPL-3.0. Without a body model, people with no usable face stay covered, which is the safe outcome. |
+| <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> Desktop CPU | Sitr MobileNetV3-Large 128 | PULC person_attribute (candidate) | Same as browser; ONNX Runtime on a CPU is at least as fast as WASM. |
 
 **Offline (cleaning a file before watching it):** time matters less, so use the stronger body models.
 
 | Device | Pick | Why |
 |---|---|---|
-| 🎮 GPU / Apple silicon | [SigLIP2 zero-shot on body crops](#siglip2-zero-shot) + [FairFace ViT](#fairface-vit-dima806) for faces | Both shipped (Mubah, Sitr) and Apache-2.0. SigLIP2 runs about 29 body crops/s on an M3; the ViT about 6 ms per face on the M3 Neural Engine. |
-| ☁️ Server GPU | [MiVOLO v2](#mivolo-v2), with SigLIP2 as a second vote | 95.6 % with faces hidden, the best published body-only number for a dedicated model. Naqi rejected it on iPhone (Core ML export fails, about 80 ms per crop on an M3) but those limits do not apply to a server. Weights are CC BY-NC 4.0. |
+| <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> GPU / Apple silicon | [SigLIP2 zero-shot on body crops](#siglip2-zero-shot) + [FairFace ViT](#fairface-vit-dima806) for faces | Both shipped (Mubah, Sitr) and Apache-2.0. SigLIP2 runs about 29 body crops/s on an M3; the ViT about 6 ms per face on the M3 Neural Engine. |
+| <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> Server GPU | [MiVOLO v2](#mivolo-v2), with SigLIP2 as a second vote | 95.6 % with faces hidden, the best published body-only number for a dedicated model. Naqi rejected it on iPhone (Core ML export fails, about 80 ms per crop on an M3) but those limits do not apply to a server. Weights are CC BY-NC 4.0. |
 
 On a server, a small VLM ([Qwen3-VL-2B/4B](#qwen3-vl-2b), [Moondream 2](#moondream2)) can act as a third opinion on the
 few tracks the fast models disagree about. Ask "man, woman or unclear?" and treat "unclear" or a refusal as cover.
@@ -235,17 +235,17 @@ picked because it is small, permissive and works without a face. Measure it befo
 
 ### InsightFace genderage (buffalo_l)
 
-From a face crop · InsightFace (deepinsight) · 2021 · 🟢 Shipped
+From a face crop · InsightFace (deepinsight) · 2021 · <img src="../../site/icons/package-check.svg" width="16" height="16" alt="Shipped" title="Shipped"> Shipped
 
 A 1.3 MB face-gender model that runs in under a millisecond on a phone and is shipped in every Naqi app. Choose it for live face voting on weak devices if a non-commercial licence is acceptable.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 0.33M · 1.3 MB (genderage.onnx (1,322,532 B), shipped as-is without quantization. Comes inside buffalo_l / buffalo_m / buffalo_s / antelopev2 packs (not buffalo_sc).) |
 | Input | 96×96 face crop, RGB 0–255 unscaled; output fc1 = [female logit, male logit, age/100]. Naqi crops a 1.5× square around the detector box, no landmarks. |
 | Formats | onnx |
-| Licence | MIT / Non-commercial research only ⛔ — InsightFace states that all its models are for non-commercial research only. Trained on CelebA, which is itself non-commercial research data. Naqi records an owner 'waiver' in its NOTICE but its own plan says that waiver has no legal effect. |
+| Licence | MIT / Non-commercial research only <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> — InsightFace states that all its models are for non-commercial research only. Trained on CelebA, which is itself non-commercial research data. Naqi records an owner 'waiver' in its NOTICE but its own plan says that waiver has no legal effect. |
 | Links | [code](https://github.com/deepinsight/insightface/tree/master/python-package) · [weights](https://github.com/deepinsight/insightface/tree/master/model_zoo) |
 
 **Reported results**
@@ -261,23 +261,23 @@ A 1.3 MB face-gender model that runs in under a millisecond on a phone and is sh
 
 **Used in**: [Naqi (Android)](https://github.com/haithamassoli/NaqiHalalVideoFilter) (Shipped), [Naqi (Apple)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/decision-ios.md) (Shipped), [Naqi (Windows)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/windows/README.md) (Shipped), [Naqi (web)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/web/src/vision/genderage.ts) (Shipped), [Naqi (server)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/server/naqi_analyze.py) (Shipped), [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: Face only: it has nothing to say about back views, niqab, far people or anyone without a clear face, and it gets worse below 80 px. Weak on children and partial faces. It votes on non-faces too (a dog scored p(male) = 1.00), so a detector false positive can spare a crop. No published accuracy from the authors. Sitr and Mubah rejected it for its non-commercial weights.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Face only: it has nothing to say about back views, niqab, far people or anyone without a clear face, and it gets worse below 80 px. Weak on children and partial faces. It votes on non-faces too (a dog scored p(male) = 1.00), so a detector false positive can spare a crop. No published accuracy from the authors. Sitr and Mubah rejected it for its non-commercial weights.
 
 <a id="sitr-mnv3l-128"></a>
 
 ### Sitr MobileNetV3-Large 128 (distilled face gender)
 
-From a face crop · Sitr project · 2026 · 🟢 Shipped
+From a face crop · Sitr project · 2026 · <img src="../../site/icons/package-check.svg" width="16" height="16" alt="Shipped" title="Shipped"> Shipped
 
 Sitr's own 17 MB face-gender model, distilled from the dima806 ViT on all of FairFace and tuned so that a woman is rarely shown as a man. Choose it for browsers and plain CPUs: it is fast in WASM and has the best directional error numbers we have.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 17 MB (fp32 ONNX (16,806,706 B). An int8 build is 4.7 MB but ran slower in ONNX Runtime Web WASM 1.31, so fp32 ships.) |
 | Input | 128×128 face crop (YuNet box, 1.4× square), RGB 0–255 normalised in the graph; output logits [woman, man], P(woman) = sigmoid(l0 − l1); below 0.80 either way = Unknown |
 | Formats | onnx |
-| Licence | GPL-3.0 ⚠️ — Weights are Sitr's own and share its GPL-3.0 licence. Backbone timm mobilenetv3_large_100.ra_in1k (Apache-2.0); data FairFace 1.25 (CC BY 4.0); teacher dima806 ViT (Apache-2.0). |
+| Licence | GPL-3.0 <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> — Weights are Sitr's own and share its GPL-3.0 licence. Backbone timm mobilenetv3_large_100.ra_in1k (Apache-2.0); data FairFace 1.25 (CC BY 4.0); teacher dima806 ViT (Apache-2.0). |
 | Links | [code](https://github.com/haithamassoli/Sitr/tree/main/blur-extension) · [weights](https://github.com/haithamassoli/Sitr/blob/main/blur-extension/models/classifier.onnx) · [docs](https://github.com/haithamassoli/Sitr/blob/main/blur-extension/licenses/SOURCE-classifier.md) |
 
 **Reported results**
@@ -292,100 +292,100 @@ Sitr's own 17 MB face-gender model, distilled from the dima806 ViT on all of Fai
 
 **Used in**: [Sitr (browser extension)](https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md) (Shipped)
 
-> ⚠️ **Caveats**: Face only, with lower accuracy on children (81–90 %), profiles and blurry frames. It pays for few leaks by covering many men (15 % on Commons). Never measured on a phone. GPL-3.0, so embedding it in closed software is not allowed. An earlier 224 px Core ML fine-tune (sitr_mnv3, 8.5 MB, 0.8 ms on the M3 Neural Engine) was under-trained: 78.1 % on Commons with 42.5 % Unknown.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Face only, with lower accuracy on children (81–90 %), profiles and blurry frames. It pays for few leaks by covering many men (15 % on Commons). Never measured on a phone. GPL-3.0, so embedding it in closed software is not allowed. An earlier 224 px Core ML fine-tune (sitr_mnv3, 8.5 MB, 0.8 ms on the M3 Neural Engine) was under-trained: 78.1 % on Commons with 42.5 % Unknown.
 
 <a id="apple-foundation-models-gender"></a>
 
 ### Apple Foundation Models image input (gender question)
 
-Small vision-language models · Apple · 2026 · ⚪ Candidate
+Small vision-language models · Apple · 2026 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 The Apple Intelligence language model reads images from iOS 27, so technically you can show it a person crop and ask 'man or woman?' with a @Generable enum, with nothing to download. Apple's usage rules are the problem, not the API: read them before you build on it.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐❌ 💻❌ 🎮🟡 ☁️❌ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> |
 | Size | 0 MB (Built into the OS. The system downloads the on-device model with Apple Intelligence: AFM 3 Core (3B) or, on newer devices, AFM 3 Core Advanced (20B sparse). The app ships nothing.) |
-| Built in | 🍎 Apple (iOS, iPadOS, macOS) — In the OS; iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later) |
+| Built in | <img src="../../site/icons/apple.svg" width="16" height="16" alt="Apple (iOS, iPadOS, macOS)" title="Apple (iOS, iPadOS, macOS)"> Apple (iOS, iPadOS, macOS) — In the OS; iOS 27+, iPadOS 27+, macOS 27+; Apple Intelligence device (iPhone 15 Pro or later, iPad or Mac with M1 or later) |
 | Input | person crop as an Attachment (CGImage, CIImage, CVPixelBuffer or image URL) plus a text prompt |
 | Formats | api |
-| Licence | Apple SDK 🔒 — Apple's acceptable-use requirements forbid classifying individuals from biometric data to infer sensitive attributes. |
+| Licence | Apple SDK <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> — Apple's acceptable-use requirements forbid classifying individuals from biometric data to infer sensitive attributes. |
 | Links | [docs](https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting) · [web](https://developer.apple.com/apple-intelligence/acceptable-use-requirements-for-the-foundation-models-framework/) |
 
 **Used in**: [Naqi (Apple)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/model-benchmark-plan.md) (Rejected)
 
-> ⚠️ **Caveats**: Apple's acceptable-use requirements forbid using the framework to classify individuals based on biometric data to infer sensitive attributes, and Naqi's Apple plan excluded it for gender for that reason; check with App Review before shipping. Apart from that: Apple Intelligence devices only, after the model download, region and language limits, no published accuracy or latency, and the model may refuse or hedge on questions about a person. It changes with every OS update.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Apple's acceptable-use requirements forbid using the framework to classify individuals based on biometric data to infer sensitive attributes, and Naqi's Apple plan excluded it for gender for that reason; check with App Review before shipping. Apart from that: Apple Intelligence devices only, after the model download, region and language limits, no published accuracy or latency, and the model may refuse or hedge on questions about a person. It changes with every OS update.
 
 <a id="face-gender-lcnet-050"></a>
 
 ### face-gender-lcnet-050 (kunkunlin1221)
 
-From a face crop · kunkunlin1221 (Hugging Face) · ⚪ Candidate
+From a face crop · kunkunlin1221 (Hugging Face) · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A 2.4 MB permissive PP-LCNet face-gender ONNX. One of the few phone-sized models with a clean licence; it needs our own benchmark because the card reports nothing.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 2.4 MB (ONNX) |
 | Input | Face crop (size not documented) |
 | Formats | onnx |
 | Licence | Apache-2.0 — Empty model card: training data unknown. |
 | Links | [weights](https://huggingface.co/kunkunlin1221/face-gender-lcnet-050) |
 
-> ⚠️ **Caveats**: No accuracy, no data description, no input size on the card. Listed in Naqi's benchmark plan but never run.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No accuracy, no data description, no input size on the card. Listed in Naqi's benchmark plan but never run.
 
 <a id="mlkit-genai-image-description"></a>
 
 ### ML Kit GenAI Image Description API
 
-Small vision-language models · Google · 2025 · ⚪ Candidate
+Small vision-language models · Google · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A fixed-prompt captioner on Gemini Nano that returns one short sentence per image (alt-text style). Captions often name 'a woman' or 'a man', so you can keyword-match them, but the Prompt API on the same devices gives you far more control.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> |
 | Size | 0 MB (Uses Gemini Nano in AICore plus a small task adapter it downloads on first use.) |
-| Built in | 🤖 Android — In the OS; Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships) |
+| Built in | <img src="../../site/icons/android.svg" width="16" height="16" alt="Android" title="Android"> Android — In the OS; Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships) |
 | Input | One bitmap; no prompt |
 | Formats | api |
-| Licence | ML Kit GenAI terms / Proprietary (Gemini Nano + task LoRA) 🔒 — ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s. |
+| Licence | ML Kit GenAI terms / Proprietary (Gemini Nano + task LoRA) <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> — ML Kit GenAI API Additional Terms: 18+ only, no apps likely used by under-18s. |
 | Links | [docs](https://developers.google.com/ml-kit/genai/image-description/android) · [code](https://github.com/googlesamples/mlkit/tree/master/android/genai) |
 
-> ⚠️ **Caveats**: Beta. You cannot ask a question, so the caption may simply say 'a person'. Same limits as the Prompt API: listed devices only, foreground only, per-app quotas, and terms that exclude apps likely used by under-18s. English captions; no published accuracy or speed.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Beta. You cannot ask a question, so the caption may simply say 'a person'. Same limits as the Prompt API: listed devices only, foreground only, per-app quotas, and terms that exclude apps likely used by under-18s. English captions; no published accuracy or speed.
 
 <a id="mlkit-genai-prompt"></a>
 
 ### ML Kit GenAI Prompt API (Gemini Nano on AICore)
 
-Small vision-language models · Google · 2025 · ⚪ Candidate
+Small vision-language models · Google · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 Direct prompting of the Gemini Nano model that Android ships in AICore, with image plus text input and JSON-structured output. On supported flagships it is a free on-device VLM: ask 'is this person a man or a woman?' about a person crop, with no model in your APK.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐❌ 💻❌ 🎮❌ ☁️❌ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> |
 | Size | 0 MB (Gemini Nano is managed and downloaded by Android AICore and shared by all apps; only the small genai-prompt library ships in the app.) |
-| Built in | 🤖 Android — In the OS; Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships) |
+| Built in | <img src="../../site/icons/android.svg" width="16" height="16" alt="Android" title="Android"> Android — In the OS; Android 8+ (API 26) on an AICore device with Gemini Nano (Pixel 9/10/11, Galaxy S25/S26, other recent flagships) |
 | Input | Up to 10 images plus a text prompt; about 4,000 tokens of context in total |
 | Formats | api |
-| Licence | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) 🔒 — ML Kit GenAI API Additional Terms: 18+ only, and apps must not be directed at or likely used by under-18s. Generative AI Prohibited Use Policy applies. |
+| Licence | ML Kit GenAI terms / Proprietary (Gemini Nano, not downloadable) <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> — ML Kit GenAI API Additional Terms: 18+ only, and apps must not be directed at or likely used by under-18s. Generative AI Prohibited Use Policy applies. |
 | Links | [docs](https://developers.google.com/ml-kit/genai/prompt/android) · [code](https://github.com/googlesamples/mlkit/tree/master/android/genai) |
 
-> ⚠️ **Caveats**: Beta. Works only on the devices Google lists (mostly 2024+ flagships), and the Gemini Nano version (2, 3 or 4) differs by device, so answers differ too; image support and quality must be checked on each target. Foreground only: calls from the background, including a foreground service with the UI hidden, can fail with BACKGROUND_USE_BLOCKED, which rules out long video jobs in the background. Per-app quotas (BUSY, PER_APP_BATTERY_USE_QUOTA_EXCEEDED) limit how many frames you can send. Not on devices with an unlocked bootloader. The terms forbid apps likely to be used by under-18s, which matters for family filters. Safety filters may refuse or hedge on gender questions; no published gender accuracy or latency.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Beta. Works only on the devices Google lists (mostly 2024+ flagships), and the Gemini Nano version (2, 3 or 4) differs by device, so answers differ too; image support and quality must be checked on each target. Foreground only: calls from the background, including a foreground service with the UI hidden, can fail with BACKGROUND_USE_BLOCKED, which rules out long video jobs in the background. Per-app quotas (BUSY, PER_APP_BATTERY_USE_QUOTA_EXCEEDED) limit how many frames you can send. Not on devices with an unlocked bootloader. The terms forbid apps likely to be used by under-18s, which matters for family filters. Safety filters may refuse or hedge on gender questions; no published gender accuracy or latency.
 
 <a id="pulc-person-attribute"></a>
 
 ### PaddleClas PULC person_attribute (PP-LCNet)
 
-From the body / person crop · Baidu PaddlePaddle · 2022 · ⚪ Candidate
+From the body / person crop · Baidu PaddlePaddle · 2022 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A 7 MB whole-person attribute model that outputs Female plus a Back/Side/Front orientation, so it works when the face is hidden. Our candidate pick for a body vote on phones and CPUs; it must be measured first.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐🟡 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 7.1 MB (PPLCNet_x1_0 distilled. Variants: MobileNetV3_small_x0_35 1.7 MB, SwinT 111 MB, Res2Net200 293 MB.) |
 | Input | Pedestrian (whole person) crop, 256×192; 26 attributes incl. Female, orientation Front/Side/Back, hat, skirt/dress |
 | Formats | paddle, onnx |
@@ -400,19 +400,19 @@ A 7 MB whole-person attribute model that outputs Female plus a Back/Side/Front o
 
 - Intel Xeon CPU (PaddleClas docs): 2.01 ms per crop · [source](https://github.com/PaddlePaddle/PaddleClas/blob/release/2.5/docs/en/PULC/PULC_person_attribute_en.md)
 
-> ⚠️ **Caveats**: Trained on surveillance-style pedestrian photos from China, not on hijab, abaya or thobe, and not on video frames from social media. No per-attribute Female accuracy is published. Needs Paddle2ONNX to leave the Paddle runtime. Listed in Naqi's plan, never run.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Trained on surveillance-style pedestrian photos from China, not on hijab, abaya or thobe, and not on video frames from social media. No per-attribute Female accuracy is published. Needs Paddle2ONNX to leave the Paddle runtime. Listed in Naqi's plan, never run.
 
 <a id="yolo-wholebody34-gender"></a>
 
 ### YOLO-Wholebody34 male/female classes (PINTO)
 
-From the body / person crop · Katsuya Hyodo (PINTO0309) · 2025 · ⚪ Candidate
+From the body / person crop · Katsuya Hyodo (PINTO0309) · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 The male and female classes of PINTO's whole-body detector, which labels each detected body from its whole appearance (a child class too). Could merge person detection and gender in one pass; the detector itself is described under person segmentation.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 2.4 MB (N variant; T, S, C and E are larger (sizes not listed)) |
 | Input | Whole frame; one detector returns body, adult/child, male/female, face, head and more (34 classes) |
 | Formats | onnx |
@@ -423,19 +423,19 @@ The male and female classes of PINTO's whole-body detector, which labels each de
 
 - female AP / male AP T 0.717 / 0.768; S 0.887 / 0.894; N 0.430 / 0.593 (author's labels on COCO val) · [source](https://github.com/PINTO0309/PINTO_model_zoo/tree/main/471_YOLO-Wholebody34)
 
-> ⚠️ **Caveats**: Female AP is lower than male AP in every variant, the wrong direction for a women filter; the N model's 0.43 is too weak. Detection AP is not the same as 'women shown', so it needs our directional test. Listed in Naqi's plan, never run.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Female AP is lower than male AP in every variant, the wrong direction for a women filter; the N model's 0.43 is too weak. Detection AP is not the same as 'women shown', so it needs our directional test. Listed in Naqi's plan, never run.
 
 <a id="crangana-trained-gender"></a>
 
 ### crangana/trained-gender (ResNet-50, FairFace)
 
-From a face crop · crangana (Hugging Face) · 2023 · 🔴 Rejected
+From a face crop · crangana (Hugging Face) · 2023 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 The smallest permissive face-gender model ready for transformers.js (23.7 MB int8). Easy to drop into a web page, but clearly less accurate than the FairFace ViT.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 23.7 MB (onnx-community int8/uint8 ONNX; fp16 47 MB; original 94.4 MB) |
 | Input | 224×224 face crop |
 | Formats | pytorch, onnx, transformers-js, coreml |
@@ -453,40 +453,40 @@ The smallest permissive face-gender model ready for transformers.js (23.7 MB int
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: Sitr rejected it on quality: 89.5 % accuracy and many Unknown answers, worst on children, low light and profiles.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Sitr rejected it on quality: 89.5 % accuracy and many Unknown answers, worst on children, low light and profiles.
 
 <a id="mobileclip-zero-shot"></a>
 
 ### MobileCLIP / MobileCLIP2 zero-shot (S0)
 
-Zero-shot (CLIP-style) · Apple · 2025 · 🔴 Rejected
+Zero-shot (CLIP-style) · Apple · 2025 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 The fastest CLIP-style encoder for phones, with an 11M image tower. Technically the best zero-shot option on a phone, but its licence is research-only.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | — (MobileCLIP2-S0: 11.4M image encoder + 63.4M text encoder; S1–S4, B and L are larger) |
 | Input | Image or person crop with text prompts |
 | Formats | pytorch, onnx, transformers-js |
-| Licence | Apple custom licence (repo LICENSE) / Apple AMLR (research use) ⛔ — Apple's Machine Learning Research licence allows research use only. |
+| Licence | Apple custom licence (repo LICENSE) / Apple AMLR (research use) <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> — Apple's Machine Learning Research licence allows research use only. |
 | Links | [code](https://github.com/apple/ml-mobileclip) · [weights](https://huggingface.co/apple/MobileCLIP2-S0) · [onnx](https://huggingface.co/Xenova/mobileclip_s0) |
 
 **Used in**: [Naqi (Android)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/perf-plan-v4.md) (Rejected), [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected), [Mubah](https://github.com/haithamassoli/mubah/blob/main/docs/decisions.md) (Rejected)
 
-> ⚠️ **Caveats**: Sitr and Mubah rejected it for its research-only licence. Naqi rejected CLIP-style zero-shot on Android because transformer glue ran poorly on ARM CPUs and because of documented demographic bias. No gender numbers are published.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Sitr and Mubah rejected it for its research-only licence. Naqi rejected CLIP-style zero-shot on Android because transformer glue ran poorly on ARM CPUs and because of documented demographic bias. No gender numbers are published.
 
 <a id="openvino-age-gender-retail-0013"></a>
 
 ### OpenVINO age-gender-recognition-retail-0013
 
-From a face crop · Intel (Open Model Zoo) · 2018 · 🔴 Rejected
+From a face crop · Intel (Open Model Zoo) · 2018 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 A tiny Apache-licensed age and gender model from Intel, built for retail cameras. Looks ideal on paper, but it failed badly on real video of a woman.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐🟡 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 2.138M · 8.6 MB (Naqi's ONNX (opset 12) conversion: fp32 8,555,017 B; dynamic int8 2.2 MB (slower on CPU)) |
 | Input | 62×62 BGR face crop; adults 18–75; yaw/pitch within ±45° |
 | Formats | openvino, onnx |
@@ -500,23 +500,23 @@ A tiny Apache-licensed age and gender model from Intel, built for retail cameras
 
 **Used in**: [Naqi (Android)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/docs/bench/gen-t0.md) (Rejected), [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: Rejected by Naqi: it showed 28 % of women in Women mode, and 11 of 12 non-face crops voted male. Intel says it is not for children. Sitr also rejected it for undisclosed data.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Rejected by Naqi: it showed 28 % of women in Women mode, and 11 of 12 non-face crops voted male. Intel says it is not for children. Sitr also rejected it for undisclosed data.
 
 <a id="sitr-edgenext-xxs-160"></a>
 
 ### Sitr EdgeNeXt-XXS 160 (distilled face gender)
 
-From a face crop · Sitr project · 2026 · 🔴 Rejected
+From a face crop · Sitr project · 2026 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 The smallest of Sitr's distilled face models and the best on FairFace, but on real web photos it showed twice as many women as men as the shipped model did. A lesson that a benchmark win can hide the error that matters.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 4.8 MB (fp32 ONNX) |
 | Input | 160×160 face crop |
 | Formats | onnx |
-| Licence | GPL-3.0 ⚠️ — Trained like sitr-mnv3l-128 on FairFace (CC BY 4.0) with the dima806 ViT as teacher. Weights were not shipped. |
+| Licence | GPL-3.0 <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> — Trained like sitr-mnv3l-128 on FairFace (CC BY 4.0) with the dima806 ViT as teacher. Weights were not shipped. |
 | Links | [docs](https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md) |
 
 **Reported results**
@@ -530,23 +530,23 @@ The smallest of Sitr's distilled face models and the best on FairFace, but on re
 
 **Used in**: [Sitr (browser extension)](https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md) (Rejected)
 
-> ⚠️ **Caveats**: Rejected: on the Commons photos it showed 2.4 % of women as men, double the shipped MobileNetV3-Large, even though its FairFace numbers were slightly better.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Rejected: on the Commons photos it showed 2.4 % of women as men, double the shipped MobileNetV3-Large, even though its FairFace numbers were slightly better.
 
 <a id="sitr-mnv3s-128"></a>
 
 ### Sitr MobileNetV3-Small 128 (distilled face gender)
 
-From a face crop · Sitr project · 2026 · 🔴 Rejected
+From a face crop · Sitr project · 2026 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 A smaller sibling of Sitr's shipped face model. As safe for women, but it covers far more men; only worth it where every millisecond counts.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 6.1 MB (fp32 ONNX; int8 1.9 MB, but int8 fell to 53 % accuracy.) |
 | Input | 128×128 face crop, same pipeline as sitr-mnv3l-128 |
 | Formats | onnx |
-| Licence | GPL-3.0 ⚠️ — Trained like sitr-mnv3l-128 (timm Apache-2.0 backbone, FairFace CC BY 4.0, dima806 ViT teacher). Weights were not shipped. |
+| Licence | GPL-3.0 <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> — Trained like sitr-mnv3l-128 (timm Apache-2.0 backbone, FairFace CC BY 4.0, dima806 ViT teacher). Weights were not shipped. |
 | Links | [docs](https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md) |
 
 **Reported results**
@@ -560,19 +560,19 @@ A smaller sibling of Sitr's shipped face model. As safe for women, but it covers
 
 **Used in**: [Sitr (browser extension)](https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md) (Rejected)
 
-> ⚠️ **Caveats**: Rejected by Sitr because 23 % of men were covered on real web photos, against 15 % for the Large model at a similar speed in 4-thread WASM.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Rejected by Sitr because 23 % of men were covered on real web photos, against 15 % for the Large model at a similar speed in 4-thread WASM.
 
 <a id="ssr-net-gender"></a>
 
 ### SSR-Net gender
 
-From a face crop · Tsun-Yi Yang et al. · 2018 · 🔴 Rejected
+From a face crop · Tsun-Yi Yang et al. · 2018 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 A tiny 64 px age and gender network. Useful only as the smallest possible baseline.
 
 | | |
 |---|---|
-| Runs on | 📱✅ 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 0.16 MB (158 KB TF.js port inside vladmandic/human) |
 | Input | 64×64 face crop |
 | Formats | keras, tfjs |
@@ -581,39 +581,39 @@ A tiny 64 px age and gender network. Useful only as the smallest possible baseli
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: The author warns that the gender model is overfitted and 'not practical', and that the pretrained models are not meant for real-world images. Sitr rejected it on training-data licence.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: The author warns that the gender model is overfitted and 'not practical', and that the pretrained models are not meant for real-world images. Sitr rejected it on training-data licence.
 
 <a id="chrome-prompt-api"></a>
 
 ### Chrome Prompt API with image input (Gemini Nano)
 
-Small vision-language models · Google · 2025 · ⚪ Candidate
+Small vision-language models · Google · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 LanguageModel.create({expectedInputs: [{type: 'image'}]}) gives a web page or extension a free on-device VLM in desktop Chrome. You can pass the current frame of a <video> element and ask for the gender of a cropped person with a JSON responseConstraint.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐🟡 💻🟡 🎮🟡 ☁️❌ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> |
 | Size | 0 MB (Nothing to ship; Chrome downloads Gemini Nano once (several GB, see chrome://on-device-internals).) |
-| Built in | 🧭 Browser built-in — In the browser; Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk |
+| Built in | <img src="../../site/icons/compass.svg" width="16" height="16" alt="Browser built-in" title="Browser built-in"> Browser built-in — In the browser; Desktop Chrome 148+ on Windows 10/11, macOS 13+, Linux or Chromebook Plus; GPU with >4 GB VRAM or 16 GB RAM and 4 cores; 22 GB free disk |
 | Input | Text plus images (Blob, canvas, ImageBitmap, VideoFrame, the current frame of a <video>, ...) |
 | Formats | api |
-| Licence | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) 🔒 — The model is downloaded by Chrome on first use and shared across sites. |
+| Licence | Browser API (W3C WebML CG draft) / Proprietary (Gemini Nano, not downloadable) <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> — The model is downloaded by Chrome on first use and shared across sites. |
 | Links | [docs](https://developer.chrome.com/docs/ai/prompt-api) · [demo](https://chrome.dev/web-ai-demos/canvas-image-prompt/) · [code](https://github.com/webmachinelearning/prompt-api) |
 
-> ⚠️ **Caveats**: Desktop only: no Chrome for Android or iOS, and Edge's own Prompt API (Aion Instruct) is text-only. The hardware bar (more than 4 GB VRAM, or 16 GB RAM on CPU, plus 22 GB free disk) excludes many laptops, and the first use waits for a multi-GB download on an unmetered connection. Not available in Web Workers. Inference with images is slow by Google's own note, so sample a few frames rather than every frame. Prompt languages: en, ja, es, de, fr. No published accuracy, latency or refusal rate for gender questions.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Desktop only: no Chrome for Android or iOS, and Edge's own Prompt API (Aion Instruct) is text-only. The hardware bar (more than 4 GB VRAM, or 16 GB RAM on CPU, plus 22 GB free disk) excludes many laptops, and the first use waits for a multi-GB download on an unmetered connection. Not available in Web Workers. Inference with images is slow by Google's own note, so sample a few frames rather than every frame. Prompt languages: en, ja, es, de, fr. No published accuracy, latency or refusal rate for gender questions.
 
 <a id="face-api-js-age-gender"></a>
 
 ### face-api.js age_gender_model
 
-From a face crop · Vincent Mühler (justadudewhohacks) · 2019 · ⚪ Candidate
+From a face crop · Vincent Mühler (justadudewhohacks) · 2019 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A 0.4 MB TensorFlow.js age and gender model with detectors in the same library. A cheap per-face prefilter for web pages; pair it with strict mode.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 0.42 MB (429,708 B) |
 | Input | Face crop, about 112×112 (unverified) |
 | Formats | tfjs |
@@ -624,82 +624,82 @@ A 0.4 MB TensorFlow.js age and gender model with detectors in the same library. 
 
 - accuracy (README) 95 % overall; 69 % at ages 0–3, 80 % at 4–8, 88 % at 9–18 (UTK, Chalearn, Wiki, CACD) · [source](https://github.com/justadudewhohacks/face-api.js)
 
-> ⚠️ **Caveats**: Very weak on children (69 % at ages 0–3). Unmaintained.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Very weak on children (69 % at ages 0–3). Unmaintained.
 
 <a id="human-js-gender"></a>
 
 ### Human (vladmandic) face description models
 
-From a face crop · Vladimir Mandic · 2025 · 🔴 Rejected
+From a face crop · Vladimir Mandic · 2025 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 An all-in-one browser SDK (version 3.3.6) with face detection, several gender heads and body pose, on WebGPU, WebGL or WASM. The quickest way to try face gender in a web page.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐✅ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 6.7 MB (FaceRes (default, age + gender + descriptor, 224 px); FaceRes-deep 13.9 MB; GEAR 1.5 MB; SSR-Net gender 158 KB; Oarriaga gender 198 KB) |
 | Input | Face crop from Human's own detector |
 | Formats | tfjs |
-| Licence | MIT / inherited from each original model ❓ — Models were not re-trained, so each inherits its source's licence and bias. The gender and SSR-Net heads were trained on IMDB-WIKI (academic only). |
+| Licence | MIT / inherited from each original model <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — Models were not re-trained, so each inherits its source's licence and bias. The gender and SSR-Net heads were trained on IMDB-WIKI (academic only). |
 | Links | [code](https://github.com/vladmandic/human) · [docs](https://github.com/vladmandic/human/wiki/Models) |
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: No published accuracy. Sitr rejected its gender and gender-ssrnet-imdb heads because of IMDB-WIKI data; FaceRes and GEAR were not tested.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published accuracy. Sitr rejected its gender and gender-ssrnet-imdb heads because of IMDB-WIKI data; FaceRes and GEAR were not tested.
 
 <a id="levi-hassner-gender-net"></a>
 
 ### Levi & Hassner gender_net (Caffe, Adience)
 
-From a face crop · Gil Levi, Tal Hassner · 2015 · ⚪ Candidate
+From a face crop · Gil Levi, Tal Hassner · 2015 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 The classic 2015 baseline that OpenCV tutorials load with cv2.dnn. Use it only as a floor to compare newer models against.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 45.6 MB (gender_net.caffemodel) |
 | Input | 227×227 crop from a 256 px face |
 | Formats | caffe |
-| Licence | none stated ❓ — No licence in the release; trained on Adience (research use). |
+| Licence | none stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — No licence in the release; trained on Adience (research use). |
 | Links | [paper](https://www.cv-foundation.org/openaccess/content_cvpr_workshops_2015/W08/papers/Levi_Age_and_Gender_2015_CVPR_paper.pdf) · [docs](https://talhassner.github.io/home/publication/2015_CVPR) |
 
 **Reported results**
 
 - accuracy (over-sample / single crop) 86.8 ± 1.4 % / 85.9 ± 1.4 % (Adience) · [source](https://www.cv-foundation.org/openaccess/content_cvpr_workshops_2015/W08/papers/Levi_Age_and_Gender_2015_CVPR_paper.pdf)
 
-> ⚠️ **Caveats**: The paper says most errors come from blur, low resolution, occlusion and babies or young children. Outdated and unlicensed.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: The paper says most errors come from blur, low resolution, occlusion and babies or young children. Outdated and unlicensed.
 
 <a id="lfm2-vl-450m"></a>
 
 ### LFM2-VL 450M / 1.6B
 
-Small vision-language models · Liquid AI · 2025 · ⚪ Candidate
+Small vision-language models · Liquid AI · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A small VLM built for phones and laptops. Another on-device verifier to try, under a custom licence.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐❔ 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 450M (450M; 1.6B (1.58B) also exists) |
 | Input | Image + question |
 | Formats | safetensors, ggml |
-| Licence | LFM Open License v1.0 📜 — Free use below a company revenue threshold (unverified wording); read the terms. |
+| Licence | LFM Open License v1.0 <img src="../../site/icons/file-text.svg" width="16" height="16" alt="Custom terms" title="Custom terms"> — Free use below a company revenue threshold (unverified wording); read the terms. |
 | Links | [weights](https://huggingface.co/LiquidAI/LFM2-VL-450M) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="openvino-person-attributes-0238"></a>
 
 ### OpenVINO person-attributes-recognition-crossroad-0238
 
-From the body / person crop · Intel (Open Model Zoo) · ⚪ Candidate
+From the body / person crop · Intel (Open Model Zoo) · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A permissive Intel person-attribute model with an is_male output. Easy on CPUs, but its published gender F1 is weak.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐❔ 💻✅ 🎮🟡 ☁️🟡 |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> |
 | Size | 21.8M |
 | Input | 160×80 BGR person crop; standing people, under 20 % occlusion, at least 80 px wide; outputs is_male, has_bag, has_hat, has_longhair… |
 | Formats | openvino |
@@ -710,42 +710,42 @@ A permissive Intel person-attribute model with an is_male output. Easy on CPUs, 
 
 - is_male F1 0.80 (Intel internal) · [source](https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/person-attributes-recognition-crossroad-0238/README.md)
 
-> ⚠️ **Caveats**: is_male F1 of 0.80 is far below what a filter needs. Naqi's experience with Intel's face model (0013) was poor on real video. Open Model Zoo is in maintenance mode.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: is_male F1 of 0.80 is far below what a filter needs. Naqi's experience with Intel's face model (0013) was poor on real video. Open Model Zoo is in maintenance mode.
 
 <a id="smolvlm-256m"></a>
 
 ### SmolVLM 256M / 500M
 
-Small vision-language models · Hugging Face · 2025 · ⚪ Candidate
+Small vision-language models · Hugging Face · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 The cheapest VLM there is, small enough for a browser. Likely too weak for a fine call like gender on a small crop, but cheap to rule in or out.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 256M (256M; 500M (0.51B) and SmolVLM2-2.2B also exist. ONNX files are in the repo.) |
 | Input | Image + question |
 | Formats | safetensors, onnx, transformers-js |
 | Licence | Apache-2.0 |
 | Links | [weights](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="fairface-resnet34"></a>
 
 ### FairFace ResNet-34 (official)
 
-From a face crop · Kimmo Kärkkäinen, Jungseock Joo (UCLA) · 2021 · 🔴 Rejected
+From a face crop · Kimmo Kärkkäinen, Jungseock Joo (UCLA) · 2021 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 The reference model from the FairFace paper, trained on race-balanced faces and tested across datasets. A good research baseline, but the code has no licence.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻✅ 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | — |
 | Input | 224×224 dlib-aligned face, padding 0.25 |
 | Formats | pytorch |
-| Licence | none stated ❓ — The repo has no licence (all rights reserved by default). The FairFace dataset itself is CC BY 4.0. |
+| Licence | none stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — The repo has no licence (all rights reserved by default). The FairFace dataset itself is CC BY 4.0. |
 | Links | [code](https://github.com/dchen236/FairFace) · [paper](https://arxiv.org/abs/1908.04913) |
 
 **Reported results**
@@ -754,19 +754,19 @@ The reference model from the FairFace paper, trained on race-balanced faces and 
 
 **Used in**: [Naqi (Android)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/android/docs/plan-censor-who.md) (Rejected)
 
-> ⚠️ **Caveats**: Naqi set it aside before testing because a roughly 90 MB model was five times its per-frame budget on a phone. Needs a dlib-detectable frontal face.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Naqi set it aside before testing because a roughly 90 MB model was five times its per-frame budget on a phone. Needs a dlib-detectable frontal face.
 
 <a id="fairface-vit-dima806"></a>
 
 ### FairFace gender ViT-B/16 (dima806)
 
-From a face crop · dima806 (Hugging Face) · 2024 · 🟢 Shipped
+From a face crop · dima806 (Hugging Face) · 2024 · <img src="../../site/icons/package-check.svg" width="16" height="16" alt="Shipped" title="Shipped"> Shipped
 
 A permissive FairFace-trained ViT, shipped in Sitr for macOS as an 86 MB Core ML int8 model at about 6 ms per face on the Neural Engine. The best measured face classifier on hijab faces; choose it on Apple silicon or a GPU.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 85.8M · 86 MB (Sitr's Core ML int8-weight build is 86.2 MB (fp16 171.7 MB, fp32 safetensors 343 MB). onnx-community ONNX: int8 87.3 MB, q4f16 49.7 MB.) |
 | Input | 224×224 face crop (Sitr: largest face box, 1.4× square), RGB; output [P(woman), P(man)] |
 | Formats | safetensors, onnx, transformers-js, coreml |
@@ -787,19 +787,19 @@ A permissive FairFace-trained ViT, shipped in Sitr for macOS as an 86 MB Core ML
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/Models/dist/SOURCE.md) (Shipped), [Sitr (browser extension)](https://github.com/haithamassoli/Sitr/blob/main/blur-extension/README.md) (Rejected)
 
-> ⚠️ **Caveats**: Misses about 1 woman in 10 on its own model card (female recall 0.905), and its errors are confident. Face only. Too slow in browser WASM (0.4–1.7 s per face), so Sitr's extension replaced it with a distilled MobileNetV3. Part of the int8 graph falls back to the CPU on Apple silicon.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Misses about 1 woman in 10 on its own model card (female recall 0.905), and its errors are confident. Face only. Too slow in browser WASM (0.4–1.7 s per face), so Sitr's extension replaced it with a distilled MobileNetV3. Part of the int8 graph falls back to the CPU on Apple silicon.
 
 <a id="siglip2-zero-shot"></a>
 
 ### SigLIP2 zero-shot on body crops (base-patch16-256)
 
-Zero-shot (CLIP-style) · Google DeepMind · 2025 · 🟢 Shipped
+Zero-shot (CLIP-style) · Google DeepMind · 2025 · <img src="../../site/icons/package-check.svg" width="16" height="16" alt="Shipped" title="Shipped"> Shipped
 
 A general Apache-licensed image-text encoder asked 'man or not?' on whole-person crops, so it still works for back views and hidden faces. Shipped in Mubah as a fail-safe gate; our pick on Apple silicon, GPUs and servers.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 375M (image + text towers; the image tower is about 93M. Text prompts are embedded once, so only the image tower runs per crop. Larger so400m and giant variants exist.) |
 | Input | Person (body) crop, 256 px; 12 prompts: 3 male ('a photo of a man', 'a man', 'an adult man') vs 9 non-male (woman, girl, boy, child, elderly woman, person seen from behind…) |
 | Formats | pytorch, safetensors, onnx, transformers-js |
@@ -817,23 +817,23 @@ A general Apache-licensed image-text encoder asked 'man or not?' on whole-person
 
 **Used in**: [Mubah](https://github.com/haithamassoli/mubah/blob/main/docs/decisions.md) (Shipped)
 
-> ⚠️ **Caveats**: Calibrated on only 35 images, so real-world leak rates are unknown. By design it covers back-turned men too. Unreliable on cartoons. The threshold was set in fp32; re-check it before switching to fp16. Naqi's plan also lists a SigLIP2 B/32 + linear probe (estimated 21 ms int8 on a host CPU), never built.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Calibrated on only 35 images, so real-world leak rates are unknown. By design it covers back-turned men too. Unreliable on cartoons. The threshold was set in fp32; re-check it before switching to fp16. Naqi's plan also lists a SigLIP2 B/32 + linear probe (estimated 21 ms int8 on a host CPU), never built.
 
 <a id="awiros-person-attribute"></a>
 
 ### Awiros person-attribute-recognition (ConvNeXt V2 Tiny)
 
-From the body / person crop · Awiros · ⚪ Candidate
+From the body / person crop · Awiros · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A body-attribute model measured on hard real CCTV crops, including night scenes. Useful mostly for its benchmark, which shows a general encoder plus a probe beating it.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 112 MB (ONNX) |
 | Input | Person crop from CCTV; 17 attributes including gender |
 | Formats | onnx |
-| Licence | other / other (custom terms) ❓ — The model card licence is 'other'; read the terms before use. The 35,831-crop benchmark is gated. |
+| Licence | other / other (custom terms) <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — The model card licence is 'other'; read the terms before use. The 35,831-crop benchmark is gated. |
 | Links | [weights](https://huggingface.co/Awiros/person-attribute-recognition) |
 
 **Reported results**
@@ -844,13 +844,13 @@ A body-attribute model measured on hard real CCTV crops, including night scenes.
 
 ### CLIP / OpenCLIP zero-shot (ViT-B/32, ViT-L/14)
 
-Zero-shot (CLIP-style) · OpenAI; LAION / OpenCLIP · 2021 · ⚪ Candidate
+Zero-shot (CLIP-style) · OpenAI; LAION / OpenCLIP · 2021 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 The original image-text encoder, usable as a training-free 'woman or man' classifier with a ready transformers.js port. A baseline for the zero-shot family; prefer SigLIP2 or PE-Core for new work.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 151M (ViT-B/32, image + text; ViT-L/14 is larger) |
 | Input | Image or person crop with text prompts such as 'a photo of a woman' / 'a photo of a man' |
 | Formats | pytorch, onnx, transformers-js |
@@ -862,19 +862,19 @@ The original image-text encoder, usable as a training-free 'woman or man' classi
 - zero-shot gender accuracy, full face / eyes only 95.54 % / up to 85.29 % after threshold re-alignment (Adience frontal faces (full and periocular crops)) — eyes-only predictions are strongly biased toward 'male', i.e. niqab-wearing women risk being labelled men · [source](https://arxiv.org/abs/2610.06102)
 - linear-probe gender accuracy above 95 % for every race group (FairFace) · [source](https://arxiv.org/abs/2103.00020)
 
-> ⚠️ **Caveats**: On eyes-only crops it leans strongly toward 'male', the worst failure for veiled women. Scaling OpenCLIP data did not make gender predictions fairer. Calibrate the threshold per domain and use a prompt ensemble. Naqi set CLIP-style zero-shot aside on Android for ARM speed and bias, without measuring it.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: On eyes-only crops it leans strongly toward 'male', the worst failure for veiled women. Scaling OpenCLIP data did not make gender predictions fairer. Calibrate the threshold per domain and use a prompt ensemble. Naqi set CLIP-style zero-shot aside on Android for ARM speed and bias, without measuring it.
 
 <a id="dima806-man-woman-face"></a>
 
 ### dima806/man_woman_face_image_detection (ViT-B/16)
 
-From a face crop · dima806 (Hugging Face) · 2024 · ⚪ Candidate
+From a face crop · dima806 (Hugging Face) · 2024 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A sibling of the FairFace ViT trained on an undocumented dataset. Only worth benchmarking against it; its high self-reported score is on its own split.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 85.8M · 343 MB (fp32 safetensors; no official ONNX) |
 | Input | 224×224 face crop |
 | Formats | safetensors |
@@ -889,108 +889,108 @@ A sibling of the FairFace ViT trained on an undocumented dataset. Only worth ben
 
 ### FastVLM 0.5B / 1.5B (Apple)
 
-Small vision-language models · Apple · 2025 · ⚪ Candidate
+Small vision-language models · Apple · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 Apple's VLM tuned for fast image encoding on iPhone and Mac, with MLX support. Research-only licence.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐❔ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 760M |
 | Input | Image + question |
 | Formats | pytorch, mlx, tflite |
-| Licence | Apple AMLR / Apple AMLR (research use) ⛔ |
+| Licence | Apple AMLR / Apple AMLR (research use) <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> |
 | Links | [weights](https://huggingface.co/apple/FastVLM-0.5B) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="florence-2"></a>
 
 ### Florence-2 (base / large)
 
-Small vision-language models · Microsoft · 2024 · ⚪ Candidate
+Small vision-language models · Microsoft · 2024 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A small MIT vision model that captions images and grounds phrases to boxes. It cannot answer questions, but a caption like 'a woman wearing a hijab' plus grounding can serve as an offline second opinion.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 230M (base 0.23B; large 0.78B) |
 | Input | Image + task token (caption, detailed caption, phrase grounding); no free-form questions |
 | Formats | pytorch, onnx, transformers-js |
 | Licence | MIT |
 | Links | [weights](https://huggingface.co/microsoft/Florence-2-base) · [onnx](https://huggingface.co/onnx-community/Florence-2-base-ft) |
 
-> ⚠️ **Caveats**: Gender must be parsed from captions, which is fragile. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Gender must be parsed from captions, which is fragile. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="gemma-4-e2b"></a>
 
 ### Gemma 4 E2B / E4B
 
-Small vision-language models · Google · 2026 · ⚪ Candidate
+Small vision-language models · Google · 2026 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 Google's on-device multimodal model, now Apache-licensed, with a transformers.js port. A candidate verifier for phones and browsers in offline jobs.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 5120M (E2B, including embeddings (about 2B effective)) |
 | Input | Image + question |
 | Formats | safetensors, onnx, transformers-js |
 | Licence | Apache-2.0 — Its predecessor Gemma 3n E2B used the Gemma licence. |
 | Links | [weights](https://huggingface.co/google/gemma-4-E2B-it) · [onnx](https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="inafaceanalyzer"></a>
 
 ### inaFaceAnalyzer (ResNet-50 age + gender)
 
-From a face crop · INA (French National Audiovisual Institute) · 2022 · ⚪ Candidate
+From a face crop · INA (French National Audiovisual Institute) · 2022 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A face-gender toolkit built for analysing TV archives, with a full video pipeline and tracking. A useful reference design for offline video jobs.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | — (ResNet-50 backbone) |
 | Input | Face crops from video, with face tracking |
 | Formats | keras, onnx |
-| Licence | MIT / shipped with the package (licence not stated separately; unverified) ❓ |
+| Licence | MIT / shipped with the package (licence not stated separately; unverified) <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> |
 | Links | [code](https://github.com/ina-foss/inaFaceAnalyzer) |
 
-> ⚠️ **Caveats**: The README claims competitive results with reduced bias, but we did not verify the numbers.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: The README claims competitive results with reduced bias, but we did not verify the numbers.
 
 <a id="internvl3-5-1b"></a>
 
 ### InternVL3.5-1B
 
-Small vision-language models · Shanghai AI Lab (OpenGVLab) · 2025 · ⚪ Candidate
+Small vision-language models · Shanghai AI Lab (OpenGVLab) · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A 1B Apache VLM. An alternative desktop verifier to Moondream and Qwen3-VL.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 1060M |
 | Input | Image + question |
 | Formats | pytorch, safetensors |
 | Licence | Apache-2.0 |
 | Links | [weights](https://huggingface.co/OpenGVLab/InternVL3_5-1B) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="pe-core-linear-probe"></a>
 
 ### Meta Perception Encoder (PE-Core) + linear probe
 
-Zero-shot (CLIP-style) · Meta FAIR · 2025 · ⚪ Candidate
+Zero-shot (CLIP-style) · Meta FAIR · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 An Apache-licensed image encoder family (T16 to G14) whose frozen features reach 96 % gender accuracy on hard body crops with only a linear head. The strongest evidence that encoder + probe works without faces.
 
 | | |
 |---|---|
-| Runs on | 📱❔ 🌐❔ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | — |
 | Input | Person crop; a small linear head trained on frozen image features (or zero-shot with text prompts) |
 | Formats | pytorch |
@@ -1001,23 +1001,23 @@ An Apache-licensed image encoder family (T16 to G14) whose frozen features reach
 
 - gender accuracy, frozen G14 + linear probe 96.00 % (Awiros real-world CCTV benchmark, 35,831 person crops, indoor and night) · [source](https://huggingface.co/Awiros/person-attribute-recognition)
 
-> ⚠️ **Caveats**: The 96 % is for the huge G14 model; the small T16/S16/B16 variants have no gender numbers and need our own probe and test. The probe has to be trained, ideally on LAGENDA (CC BY 2.0) bodies plus veiled examples.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: The 96 % is for the huge G14 model; the small T16/S16/B16 variants have no gender numbers and need our own probe and test. The probe has to be trained, ideally on LAGENDA (CC BY 2.0) bodies plus veiled examples.
 
 <a id="mivolo-v1"></a>
 
 ### MiVOLO v1 (mivolo_d1, 224)
 
-Face and body together · Layer Team, SaluteDevices (Kuprashevich, Tolstykh) · 2023 · ⚪ Candidate
+Face and body together · Layer Team, SaluteDevices (Kuprashevich, Tolstykh) · 2023 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 The first MiVOLO, at 224 px, lighter than v2 and published with body-only results. Try it where v2 is too slow; MiVOLO-Next has no released weights yet.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | — |
 | Input | 224×224 face and body crops |
 | Formats | pytorch |
-| Licence | Apache-2.0 / none stated (Google Drive release) ❓ — Treat the weights as non-commercial like v2. Trained on LAGENDA (CC BY 2.0) and IMDB-clean (academic). |
+| Licence | Apache-2.0 / none stated (Google Drive release) <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — Treat the weights as non-commercial like v2. Trained on LAGENDA (CC BY 2.0) and IMDB-clean (academic). |
 | Links | [code](https://github.com/WildChlamydia/MiVOLO) · [paper](https://arxiv.org/abs/2307.04616) |
 
 **Reported results**
@@ -1028,32 +1028,32 @@ The first MiVOLO, at 224 px, lighter than v2 and published with body-only result
 
 ### Moondream 2
 
-Small vision-language models · Vikhyat Korrapati (M87 Labs) · 2024 · ⚪ Candidate
+Small vision-language models · Vikhyat Korrapati (M87 Labs) · 2024 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A 1.9B Apache VLM that answers questions and can point at or detect objects. A cheap desktop verifier for tracks the fast models are unsure about.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 1930M |
 | Input | Image + question; also has point and detect skills |
 | Formats | pytorch, safetensors, ggml |
 | Licence | Apache-2.0 — Moondream 3 preview (9.27B MoE) uses a custom licence. |
 | Links | [weights](https://huggingface.co/vikhyatk/moondream2) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="ntqai-pedestrian-gender"></a>
 
 ### NTQAI pedestrian_gender_recognition (BEiT-base)
 
-From the body / person crop · NTQ AI · ⚪ Candidate
+From the body / person crop · NTQ AI · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A permissive whole-body gender classifier with a ready ONNX file, trained on far-away pedestrians. A good offline body vote for desktops.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 86.2M · 365.3 MB (model.onnx fp32 (safetensors 346.8 MB); int8 quantization should bring it near 90 MB (not done)) |
 | Input | 224×224 pedestrian crop |
 | Formats | safetensors, onnx |
@@ -1064,114 +1064,114 @@ A permissive whole-body gender classifier with a ready ONNX file, trained on far
 
 - accuracy 91.07 % (PETA eval) · [source](https://huggingface.co/NTQAI/pedestrian_gender_recognition)
 
-> ⚠️ **Caveats**: PETA is surveillance footage; no veiled people or social-media video. 365 MB is heavy for a browser until quantized.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: PETA is surveillance footage; no veiled people or social-media video. 365 MB is heavy for a browser until quantized.
 
 <a id="paligemma2-3b"></a>
 
 ### PaliGemma 2 3B
 
-Small vision-language models · Google · 2024 · ⚪ Candidate
+Small vision-language models · Google · 2024 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A 3B vision-language base model meant for fine-tuning. Its FaceScan gender fine-tune shows what it can do; use it as a base for a body-gender fine-tune, not as-is.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 3030M |
 | Input | 224 px image + text prompt |
 | Formats | pytorch, safetensors |
-| Licence | Gemma Terms of Use 📜 — Custom Gemma terms with a prohibited-use policy; read them before redistribution. |
+| Licence | Gemma Terms of Use <img src="../../site/icons/file-text.svg" width="16" height="16" alt="Custom terms" title="Custom terms"> — Custom Gemma terms with a prohibited-use policy; read them before redistribution. |
 | Links | [weights](https://huggingface.co/google/paligemma2-3b-pt-224) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="qwen2-5-vl-3b"></a>
 
 ### Qwen2.5-VL-3B
 
-Small vision-language models · Alibaba Qwen · 2025 · ⚪ Candidate
+Small vision-language models · Alibaba Qwen · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A capable small VLM with grounding, but the 3B size carries a research-only licence. Use Qwen3-VL-2B/4B (Apache) instead.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 3750M |
 | Input | Image + question; can return boxes |
 | Formats | pytorch, safetensors, ggml, mlx |
-| Licence | Qwen Research License ⛔ |
+| Licence | Qwen Research License <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> |
 | Links | [weights](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="qwen3-vl-2b"></a>
 
 ### Qwen3-VL-2B / 4B
 
-Small vision-language models · Alibaba Qwen · 2025 · ⚪ Candidate
+Small vision-language models · Alibaba Qwen · 2025 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 An Apache VLM with strong grounding that can be asked 'is the person in the box a man, a woman, or unclear?'. A good GPU verifier for uncertain tracks in offline jobs.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 2130M (2B; the 4B is 4.44B) |
 | Input | Image or video + question; can return boxes |
 | Formats | pytorch, safetensors, ggml, mlx |
 | Licence | Apache-2.0 |
 | Links | [weights](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="qwen3-5-0-8b"></a>
 
 ### Qwen3.5-0.8B (multimodal)
 
-Small vision-language models · Alibaba Qwen · 2026 · ⚪ Candidate
+Small vision-language models · Alibaba Qwen · 2026 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A sub-1B natively multimodal Apache model with a transformers.js ONNX port. The smallest VLM worth testing as an on-device second opinion.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 870M (0.8B; 2B (2.27B) and 4B sizes exist) |
 | Input | Image + question |
 | Formats | safetensors, onnx, transformers-js, ggml |
 | Licence | Apache-2.0 |
 | Links | [weights](https://huggingface.co/Qwen/Qwen3.5-0.8B) · [onnx](https://huggingface.co/onnx-community/Qwen3.5-0.8B-ONNX) |
 
-> ⚠️ **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="rethinking-par"></a>
 
 ### Rethinking of PAR (strong baselines)
 
-From the body / person crop · Jian Jia et al. (valencebond) · 2021 · ⚪ Candidate
+From the body / person crop · Jian Jia et al. (valencebond) · 2021 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 The standard research baseline for pedestrian attribute recognition, including a Female attribute. Useful for training a body-gender head of our own, not for shipping.
 
 | | |
 |---|---|
-| Runs on | 📱❔ 🌐❔ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-help.svg" width="16" height="16" alt="Unknown" title="Unknown"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | — |
 | Input | Pedestrian crop, about 256×192 (unverified); ResNet-50 or ViT backbones |
 | Formats | pytorch |
-| Licence | none stated ❓ — No licence in the repo; weights on Google Drive; trained on PA-100K / RAP / PETA (research only). |
+| Licence | none stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — No licence in the repo; weights on Google Drive; trained on PA-100K / RAP / PETA (research only). |
 | Links | [code](https://github.com/valencebond/Rethinking_of_PAR) · [paper](https://arxiv.org/abs/2107.03576) |
 
-> ⚠️ **Caveats**: No licence, so the weights cannot be redistributed. Only aggregate mA is reported, not Female accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: No licence, so the weights cannot be redistributed. Only aggregate mA is reported, not Female accuracy.
 
 <a id="syntheticbot-clip-face-attribute"></a>
 
 ### syntheticbot/clip-face-attribute-classifier (CLIP ViT-L/14)
 
-From a face crop · syntheticbot (Hugging Face) · ⚪ Candidate
+From a face crop · syntheticbot (Hugging Face) · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A large CLIP ViT-L/14 fine-tune with the highest permissive FairFace gender score we found. An offline teacher or reference, not a live model.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 303M · 1210 MB (safetensors) |
 | Input | 224×224 face crop |
 | Formats | safetensors |
@@ -1186,13 +1186,13 @@ A large CLIP ViT-L/14 fine-tune with the highest permissive FairFace gender scor
 
 ### abhilash88/age-gender-prediction (ViT, UTKFace)
 
-From a face crop · abhilash88 (Hugging Face) · 2025 · 🔴 Rejected
+From a face crop · abhilash88 (Hugging Face) · 2025 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 A ViT that predicts age and gender, with a transformers.js port. UTKFace covers children and old people, but the data licence makes the weights hard to rely on.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 345 MB (fp32 ONNX (347 MB safetensors)) |
 | Input | 224×224 face crop |
 | Formats | pytorch, onnx, transformers-js |
@@ -1205,23 +1205,23 @@ A ViT that predicts age and gender, with a transformers.js port. UTKFace covers 
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: Sitr rejected it because UTKFace is non-commercial. Large for a face model (345 MB).
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Sitr rejected it because UTKFace is non-commercial. Large for a face model (345 MB).
 
 <a id="deepface-gender"></a>
 
 ### DeepFace gender (VGG-Face)
 
-From a face crop · Sefik Ilkin Serengil · 2020 · 🔴 Rejected
+From a face crop · Sefik Ilkin Serengil · 2020 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 A convenient Python wrapper that bundles detection, alignment and a VGG-Face gender head. Handy for quick offline experiments on a desktop, too heavy for anything else.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 537 MB (gender_model_weights.h5; .onnx and .pth copies exist) |
 | Input | 224×224 face crop; DeepFace can call many detectors (RetinaFace, MediaPipe, YuNet, YOLO…) |
 | Formats | keras, onnx, pytorch |
-| Licence | MIT / inherited from training data (IMDB-WIKI, academic only) ⛔ — The README says model licences are inherited from their sources; IMDB-WIKI is for academic research only. |
+| Licence | MIT / inherited from training data (IMDB-WIKI, academic only) <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> — The README says model licences are inherited from their sources; IMDB-WIKI is for academic research only. |
 | Links | [code](https://github.com/serengil/deepface) · [weights](https://github.com/serengil/deepface_models/releases) |
 
 **Reported results**
@@ -1230,19 +1230,19 @@ A convenient Python wrapper that bundles detection, alignment and a VGG-Face gen
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: Old (VGG-16, 537 MB) and trained on academic-only data. Sitr rejected VGG-Face derivatives on licence.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Old (VGG-16, 537 MB) and trained on academic-only data. Sitr rejected VGG-Face derivatives on licence.
 
 <a id="prithivmlmods-gender-classifier-mini"></a>
 
 ### prithivMLmods Gender-Classifier-Mini (SigLIP2 fine-tune)
 
-From a face crop · prithivMLmods (Hugging Face) · 2025 · 🔴 Rejected
+From a face crop · prithivMLmods (Hugging Face) · 2025 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 A fine-tuned SigLIP2-base image tower with a gender head. Shows that SigLIP2 features carry gender well; a home-made probe on body crops is the more useful version.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 92.9M · 371.6 MB (fp32 safetensors (SigLIP2-base vision tower + head). The sibling Realistic-Gender-Classification is the same size (97.06 % on 3,200 portraits).) |
 | Input | 224×224 image |
 | Formats | safetensors |
@@ -1255,23 +1255,23 @@ A fine-tuned SigLIP2-base image tower with a gender head. Shows that SigLIP2 fea
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: Sitr rejected both prithivMLmods models: 372 MB is six times its 60 MB limit, and the training data is unverifiable. Trained on portraits, so full-body and video frames are untested.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Sitr rejected both prithivMLmods models: 372 MB is six times its 60 MB limit, and the training data is unverifiable. Trained on portraits, so full-body and video frames are untested.
 
 <a id="rizvandwiki-gender-classification"></a>
 
 ### rizvandwiki/gender-classification (ViT, HuggingPics)
 
-From a face crop · rizvandwiki (Hugging Face) · 2022 · 🔴 Rejected
+From a face crop · rizvandwiki (Hugging Face) · 2022 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 The most downloaded gender model on Hugging Face, with ready ONNX and TFLite ports. Avoid it as a default: it has no licence and unknown, scraped training data.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐🟡 💻🟡 🎮✅ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 85.8M · 49.7 MB (onnx-community q4f16 ONNX; fp32 343 MB; TFLite fp16 port of the -2 model 171.8 MB) |
 | Input | 224×224 image |
 | Formats | safetensors, onnx, transformers-js, tflite |
-| Licence | none stated ❓ — No licence on the model card; trained on images scraped from web search (HuggingPics). The TFLite port is of gender-classification-2 (99.11 % on its own small val set). |
+| Licence | none stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — No licence on the model card; trained on images scraped from web search (HuggingPics). The TFLite port is of gender-classification-2 (99.11 % on its own small val set). |
 | Links | [weights](https://huggingface.co/rizvandwiki/gender-classification) · [onnx](https://huggingface.co/onnx-community/gender-classification-ONNX) · [tflite](https://huggingface.co/SynthAIzer/gender-classification-tflite) |
 
 **Reported results**
@@ -1280,23 +1280,23 @@ The most downloaded gender model on Hugging Face, with ready ONNX and TFLite por
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: Sitr rejected it on licence and data grounds. Its score is on its own scraped validation set.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Sitr rejected it on licence and data grounds. Its score is on its own scraped validation set.
 
 <a id="sitr-createml-gender"></a>
 
 ### Sitr Create ML scene print + logistic regression
 
-From a face crop · Sitr project · 2026 · 🔴 Rejected
+From a face crop · Sitr project · 2026 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 A home-grown Apple-only classifier made with Create ML on top of the OS image features. Tiny to ship, but clearly weaker than a trained network.
 
 | | |
 |---|---|
-| Runs on | 📱🟡 🌐❌ 💻🟡 🎮✅ ☁️❌ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> |
 | Size | — (6.8 KB head plus the feature extractor built into the OS) |
 | Input | 360×360 face crop, Apple platforms only |
 | Formats | coreml |
-| Licence | GPL-3.0 ⚠️ — A 6.8 KB logistic-regression head of Sitr's own on top of Apple's built-in Vision feature print, which ships with macOS/iOS and cannot be taken elsewhere. Trained on FairFace 1.25 (CC BY 4.0). |
+| Licence | GPL-3.0 <img src="../../site/icons/copyleft.svg" width="16" height="16" alt="Copyleft" title="Copyleft"> — A 6.8 KB logistic-regression head of Sitr's own on top of Apple's built-in Vision feature print, which ships with macOS/iOS and cannot be taken elsewhere. Trained on FairFace 1.25 (CC BY 4.0). |
 | Links | [docs](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) |
 
 **Reported results**
@@ -1309,109 +1309,109 @@ A home-grown Apple-only classifier made with Create ML on top of the OS image fe
 
 **Used in**: [Sitr (macOS)](https://github.com/haithamassoli/Sitr/blob/main/docs/spike/classifier.md) (Rejected)
 
-> ⚠️ **Caveats**: Rejected by Sitr: 88.9 % accuracy with 17.7 % Unknown, and only 73 % on profile faces. Runs only where Apple's feature extractor exists.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Rejected by Sitr: 88.9 % accuracy with 17.7 % Unknown, and only 73 % on profile faces. Runs only where Apple's feature extractor exists.
 
 <a id="aws-rekognition-gender"></a>
 
 ### AWS Rekognition DetectFaces (Gender)
 
-From a face crop · Amazon Web Services · ⚪ Candidate
+From a face crop · Amazon Web Services · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 The last big cloud API that still returns a gender label (Azure retired its own in 2023). A proprietary reference only; uploading private media defeats the point of an on-device filter.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻❌ 🎮❌ ☁️🟡 |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> |
 | Size | — |
 | Input | Any image; returns Male/Female with a 0–100 confidence per detected face |
 | Formats | api |
-| Licence | proprietary 🔒 — Paid cloud API: every image leaves the device. |
+| Licence | proprietary <img src="../../site/icons/lock.svg" width="16" height="16" alt="Proprietary" title="Proprietary"> — Paid cloud API: every image leaves the device. |
 | Links | [docs](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_Gender.html) |
 
 **Reported results**
 
 - average accuracy (third-party study) 79.49 % (arXiv 2305.03881 (worse on non-frontal faces)) — unverified · [source](https://arxiv.org/pdf/2305.03881)
 
-> ⚠️ **Caveats**: AWS says the label reflects appearance only and recommends a 99 % threshold for sensitive uses; its own docs show a long-haired man predicted female. Face only.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: AWS says the label reflects appearance only and recommends a 99 % threshold for sensitive uses; its own docs show a long-haired man predicted female. Face only.
 
 <a id="facescan-paligemma-gender"></a>
 
 ### FaceScanPaliGemma_Gender (NYU Abu Dhabi)
 
-Small vision-language models · NYUAD ComNets · 2024 · ⚪ Candidate
+Small vision-language models · NYUAD ComNets · 2024 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 PaliGemma fine-tuned to answer face gender, from a university in the Gulf. Accurate on FairFace but a 3B model for a job a 17 MB CNN does nearly as well.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻❌ 🎮🟡 ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 2920M · 5850 MB (bf16 safetensors) |
 | Input | 224 px face image + prompt |
 | Formats | safetensors |
-| Licence | Gemma Terms of Use 📜 — Gemma terms; the card says research purposes. |
+| Licence | Gemma Terms of Use <img src="../../site/icons/file-text.svg" width="16" height="16" alt="Custom terms" title="Custom terms"> — Gemma terms; the card says research purposes. |
 | Links | [weights](https://huggingface.co/NYUAD-ComNets/FaceScanPaliGemma_Gender) |
 
 **Reported results**
 
 - accuracy / F1 95.8 % / 96 % (FairFace) · [source](https://huggingface.co/NYUAD-ComNets/FaceScanPaliGemma_Gender)
 
-> ⚠️ **Caveats**: Face only, so it shares the face-model blind spots. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Face only, so it shares the face-model blind spots. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="llava-next-34b"></a>
 
 ### LLaVA-NeXT-34B (reference VLM)
 
-Small vision-language models · LLaVA team · 2024 · ⚪ Candidate
+Small vision-language models · LLaVA team · 2024 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A large open VLM that, in a 2024 study, judged gender better than any specialised model when faces were hidden. Proof that whole-body context works; a server-only verifier or labeller.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻❌ 🎮❌ ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 34000M |
 | Input | Image + question |
 | Formats | pytorch |
-| Licence | Apache-2.0 / depends on the Yi-34B base model licence ❓ — unverified; check the base model terms |
+| Licence | Apache-2.0 / depends on the Yi-34B base model licence <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — unverified; check the base model terms |
 | Links | [weights](https://huggingface.co/liuhaotian/llava-v1.6-34b) · [paper](https://arxiv.org/abs/2403.02302) |
 
 **Reported results**
 
 - gender accuracy with the face hidden 97.82 % (NanoLAGENDA (faces hidden)) — same study: fine-tuned ShareGPT4V-13B 98.10 %, GPT-4o 96.92 %, MiVOLO v2 95.61 %; ChatGPT refused over 21 % of images and Gemini refused images of people · [source](https://arxiv.org/abs/2403.02302)
 
-> ⚠️ **Caveats**: Errors in that study clustered on long-haired men. Server GPU only. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Errors in that study clustered on long-haired men. Server GPU only. No published gender numbers on veiled people, back views or video. Safety-tuned VLMs may refuse or hedge on 'what is this person's gender', so measure the refusal rate as well as accuracy.
 
 <a id="openpar"></a>
 
 ### OpenPAR toolkit (PromptPAR, SequencePAR, LLM-PAR…)
 
-From the body / person crop · Event-AHU (Xiao Wang et al.) · 2024 · ⚪ Candidate
+From the body / person crop · Event-AHU (Xiao Wang et al.) · 2024 · <img src="../../site/icons/circle-dashed.svg" width="16" height="16" alt="Candidate" title="Candidate"> Candidate
 
 A research toolkit with the newest pedestrian-attribute methods, many built on CLIP. Worth a look for ideas, too heavy and too loosely licensed to ship.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻❌ 🎮🟡 ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | — |
 | Input | Pedestrian crop, 224 px; mostly CLIP ViT-L/14 backbones |
 | Formats | pytorch |
-| Licence | MIT / not stated ❓ — Checkpoints are partly on BaiduDrive/Dropbox without a stated licence; trained on research-only PAR datasets. |
+| Licence | MIT / not stated <img src="../../site/icons/file-question.svg" width="16" height="16" alt="Unclear" title="Unclear"> — Checkpoints are partly on BaiduDrive/Dropbox without a stated licence; trained on research-only PAR datasets. |
 | Links | [code](https://github.com/Event-AHU/OpenPAR) |
 
 <a id="mivolo-v2"></a>
 
 ### MiVOLO v2 (face + body)
 
-Face and body together · Layer Team, SaluteDevices (Kuprashevich, Tolstykh) · 2024 · 🔴 Rejected
+Face and body together · Layer Team, SaluteDevices (Kuprashevich, Tolstykh) · 2024 · <img src="../../site/icons/ban.svg" width="16" height="16" alt="Rejected" title="Rejected"> Rejected
 
 The strongest open model that decides from the body when no face is visible (95.6 % with faces hidden). Our pick for server GPUs, if non-commercial weights are acceptable.
 
 | | |
 |---|---|
-| Runs on | 📱❌ 🌐❌ 💻🟡 🎮🟡 ☁️✅ |
+| Runs on | <img src="../../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> <img src="../../site/icons/circle-x.svg" width="16" height="16" alt="Not practical" title="Not practical"> · <img src="../../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> <img src="../../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> · <img src="../../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> <img src="../../site/icons/circle-check.svg" width="16" height="16" alt="Practical" title="Practical"> |
 | Size | 28.76M · 115 MB (fp32 safetensors; fp16 supported) |
 | Input | 384×384 face crop and body crop stacked as 6 channels; either may be missing (body only works) |
 | Formats | pytorch, safetensors |
-| Licence | Apache-2.0 / CC BY-NC 4.0 ⛔ — The matching person + face detector (yolov8x_person_face, 136.7 MB) is AGPL-3.0. A community ONNX (Sam-Apostel/mivolo-v2-age-onnx) exports the age head only and its Apache-2.0 tag conflicts with upstream. |
+| Licence | Apache-2.0 / CC BY-NC 4.0 <img src="../../site/icons/no-commercial.svg" width="16" height="16" alt="Non-commercial" title="Non-commercial"> — The matching person + face detector (yolov8x_person_face, 136.7 MB) is AGPL-3.0. A community ONNX (Sam-Apostel/mivolo-v2-age-onnx) exports the age head only and its Apache-2.0 tag conflicts with upstream. |
 | Links | [code](https://github.com/WildChlamydia/MiVOLO) · [weights](https://huggingface.co/iitolstykh/mivolo_v2) · [paper](https://arxiv.org/abs/2403.02302) |
 
 **Reported results**
@@ -1425,5 +1425,5 @@ The strongest open model that decides from the body when no face is visible (95.
 
 **Used in**: [Naqi (Apple)](https://github.com/haithamassoli/NaqiHalalVideoFilter/blob/main/apps/apple/docs/benchmarks/decision-ios.md) (Rejected)
 
-> ⚠️ **Caveats**: Naqi rejected it for iPhone: Core ML export fails (col2im), and on an M3 it was about 130 times slower than genderage per video. Upstream says ONNX works poorly with batches and TensorRT/OpenVINO export is impossible. Known weak spots: hair-length cues, children, small crops. Not yet measured on hijab or niqab.
+> <img src="../../site/icons/triangle-alert.svg" width="16" height="16" alt="Caveats" title="Caveats"> **Caveats**: Naqi rejected it for iPhone: Core ML export fails (col2im), and on an M3 it was about 130 times slower than genderage per video. Upstream says ONNX works poorly with batches and TensorRT/OpenVINO export is impossible. Known weak spots: hair-length cues, children, small crops. Not yet measured on hijab or niqab.
 <!-- END GENERATED: details -->

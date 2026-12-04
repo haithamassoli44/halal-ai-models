@@ -84,11 +84,11 @@ builtin:
 
 | Key | Icon | English | العربية |
 | --- | --- | --- | --- |
-| `phone` | 📱 | Mid-range phone, on device (Android/iOS) | هاتف متوسط، على الجهاز نفسه |
-| `browser` | 🌐 | Web page or extension (WASM / WebGPU) | صفحة ويب أو إضافة متصفح |
-| `cpu` | 💻 | Laptop or desktop CPU, no GPU | معالج حاسوب بلا بطاقة رسوميات |
-| `gpu` | 🎮 | Consumer GPU or Apple silicon | بطاقة رسوميات منزلية أو Apple silicon |
-| `server` | ☁️ | Data-centre GPU (more than 16 GB) | خادم بمعالج رسوميات كبير |
+| `phone` | <img src="../site/icons/smartphone.svg" width="16" height="16" alt="Phone" title="Phone"> | Mid-range phone, on device (Android/iOS) | هاتف متوسط، على الجهاز نفسه |
+| `browser` | <img src="../site/icons/globe.svg" width="16" height="16" alt="Browser" title="Browser"> | Web page or extension (WASM / WebGPU) | صفحة ويب أو إضافة متصفح |
+| `cpu` | <img src="../site/icons/cpu.svg" width="16" height="16" alt="Desktop CPU" title="Desktop CPU"> | Laptop or desktop CPU, no GPU | معالج حاسوب بلا بطاقة رسوميات |
+| `gpu` | <img src="../site/icons/gpu.svg" width="16" height="16" alt="GPU / Apple silicon" title="GPU / Apple silicon"> | Consumer GPU or Apple silicon | بطاقة رسوميات منزلية أو Apple silicon |
+| `server` | <img src="../site/icons/server.svg" width="16" height="16" alt="Server GPU" title="Server GPU"> | Data-centre GPU (more than 16 GB) | خادم بمعالج رسوميات كبير |
 
 `status` describes what *we* know: `shipped` = used in a released app, `measured` = benchmarked in a sibling project
 but not shipped, `rejected` = benchmarked and turned down (say why in `caveats`), `candidate` = not tested yet.

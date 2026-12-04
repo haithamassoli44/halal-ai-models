@@ -1,9 +1,9 @@
-# Categories, in display order. `dir` is the folder under categories/.
+# Categories, in display order. `dir` is the folder under categories/. `icon` is an SVG in site/icons/, without `.svg`.
 # Subtask ids are the allowed values of a model's `subtask` field.
 
 - id: music-removal
   dir: 01-music-removal
-  icon: "🎵"
+  icon: music
   name: {en: "Music removal", ar: "إزالة الموسيقى"}
   blurb:
     en: "Keep speech (and vocals), drop the instruments."
@@ -16,7 +16,7 @@
 
 - id: music-detection
   dir: 02-music-detection
-  icon: "🔎"
+  icon: audio-waveform
   name: {en: "Music detection", ar: "كشف الموسيقى"}
   blurb:
     en: "Find where music plays, to mute it or to run separation only there."
@@ -29,7 +29,7 @@
 
 - id: gender-recognition
   dir: 03-gender-recognition
-  icon: "🚻"
+  icon: users
   name: {en: "Gender recognition (image)", ar: "التعرف على الذكر والأنثى (صورة)"}
   blurb:
     en: "Decide whether a detected person is a woman or a man, from the face, the body, or both."
@@ -43,7 +43,7 @@
 
 - id: face-detection
   dir: 04-face-detection
-  icon: "🙂"
+  icon: scan-face
   name: {en: "Face detection (for face blurring)", ar: "كشف الوجوه (لحجبها)"}
   blurb:
     en: "Find every face in a frame so it can be blurred or covered."
@@ -55,7 +55,7 @@
 
 - id: person-segmentation
   dir: 05-person-segmentation
-  icon: "🧍"
+  icon: person-standing
   name: {en: "Person detection & segmentation (for body blurring)", ar: "كشف الأشخاص وتقطيعهم (لحجب الجسم)"}
   blurb:
     en: "Find whole people, as a box or as an outline, so the entire body can be covered."
@@ -70,7 +70,7 @@
 
 - id: tracking
   dir: 06-tracking
-  icon: "🎯"
+  icon: crosshair
   name: {en: "Tracking (keep covers stable in video)", ar: "التتبع (ثبات التغطية في الفيديو)"}
   blurb:
     en: "Follow each person across frames so a cover does not flicker or slip."
@@ -82,7 +82,7 @@
 
 - id: nsfw
   dir: 07-nsfw
-  icon: "🚫"
+  icon: eye-off
   name: {en: "Immodest / NSFW scene detection", ar: "كشف المشاهد غير المحتشمة"}
   blurb:
     en: "Flag frames that should be covered entirely, or find exposed regions."
@@ -95,7 +95,7 @@
 
 - id: voice-gender
   dir: 08-voice-gender
-  icon: "🗣️"
+  icon: mic
   name: {en: "Voice gender", ar: "جنس الصوت"}
   blurb:
     en: "Tell a woman's voice from a man's, for users who want to mute or flag one of them."

@@ -9,13 +9,13 @@
   :root {
     --bg: #f7f6f2; --panel: #ffffff; --ink: #1c1f1d; --muted: #5d655f; --line: #dfe2dc;
     --accent: #0f766e; --accent-ink: #ffffff; --chip: #eef1ec; --warn: #9a3412; --row: #f1f4ef;
-    --good: #15803d; --ok: #a16207; --no: #b91c1c;
+    --good: #15803d; --ok: #a16207; --no: #b91c1c; --info: #1d4ed8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #121513; --panel: #1a1e1b; --ink: #e8ece8; --muted: #9aa49c; --line: #2c322e;
       --accent: #2dd4bf; --accent-ink: #062b27; --chip: #232925; --warn: #fdba74; --row: #1f2420;
-      --good: #4ade80; --ok: #facc15; --no: #f87171;
+      --good: #4ade80; --ok: #facc15; --no: #f87171; --info: #60a5fa;
     }
   }
   * { box-sizing: border-box; }
@@ -56,6 +56,11 @@
   #compare .tablewrap table { min-width: 0; }
   .legend { color: var(--muted); font-size: .85rem; margin-top: 8px; }
   input[type=checkbox] { accent-color: var(--accent); }
+  .ic { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; background-color: currentColor;
+        -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+  .chip .ic { margin-inline-end: 4px; }
+  .c-good { color: var(--good); } .c-ok { color: var(--ok); } .c-no { color: var(--no); }
+  .c-info { color: var(--info); } .c-muted { color: var(--muted); } .c-accent { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -88,7 +93,7 @@
     <thead><tr id="head"></tr></thead>
     <tbody id="body"></tbody>
   </table></div>
-  <p class="legend" data-i18n="legend"></p>
+  <p class="legend" id="legend"></p>
   <section id="compare" hidden>
     <div class="row"><h2 data-i18n="compare" style="margin:0"></h2>
       <button class="btn" id="clear" type="button" data-i18n="clear"></button></div>
@@ -105,8 +110,8 @@ const I18N = {
     compareCol: "Compare", count: n => `${n} models`, compare: "Side by side", clear: "Clear",
     summary: "Summary", caveats: "Caveats", results: "Reported results", speed: "Speed", links: "Links",
     formats: "Formats", input: "Input", usedIn: "Used in", category: "Category", type: "Type", runsOn: "Runs on",
-    legend: "🍎🤖🧭🪟 built into Apple / Android / the browser / Windows. ✅ practical · 🟡 works with caveats · ❌ not practical · ❔ unknown. Numbers come from different sources and datasets: compare within a source.",
-    statuses: { shipped: "Shipped", measured: "Measured", candidate: "Candidate", rejected: "Rejected" },
+    builtInto: "built into Apple / Android / the browser / Windows.", licenceFlags: "Licence:",
+    numbers: "Numbers come from different sources and datasets: compare within a source.", source: "Source",
     builtinF: "Built into", anyOrNone: "Any model", anyBuiltin: "Any platform", builtin: "Built in", requires: "Requires",
   },
   ar: {
@@ -117,14 +122,14 @@ const I18N = {
     compareCol: "قارن", count: n => `${n} نموذجًا`, compare: "مقارنة جنبًا إلى جنب", clear: "مسح",
     summary: "الملخص", caveats: "تنبيهات", results: "نتائج منشورة", speed: "السرعة", links: "روابط",
     formats: "الصيغ", input: "المدخلات", usedIn: "استُخدم في", category: "الفئة", type: "النوع", runsOn: "يعمل على",
-    legend: "🍎🤖🧭🪟 مدمج في Apple / أندرويد / المتصفح / ويندوز. ✅ عملي · 🟡 يعمل مع قيود · ❌ غير عملي · ❔ غير معروف. الأرقام من مصادر ومجموعات بيانات مختلفة: قارن داخل المصدر الواحد.",
-    statuses: { shipped: "مستخدم فعليًا", measured: "مُقاس", candidate: "مرشّح", rejected: "مرفوض" },
+    builtInto: "مدمج في Apple / أندرويد / المتصفح / ويندوز.", licenceFlags: "الترخيص:",
+    numbers: "الأرقام من مصادر ومجموعات بيانات مختلفة: قارن داخل المصدر الواحد.", source: "المصدر",
     builtinF: "مدمج في", anyOrNone: "كل النماذج", anyBuiltin: "أي منصة", builtin: "مدمج", requires: "يتطلب",
   },
 };
-const LEVEL = { good: "✅", ok: "🟡", no: "❌", "?": "❔" };
-const STATUS_ICON = { shipped: "🟢", measured: "🔵", candidate: "⚪", rejected: "🔴" };
-const LIC_ICON = { permissive: "", custom: " 📜", copyleft: " ⚠️", "non-commercial": " ⛔", unclear: " ❓", proprietary: " 🔒" };
+const LEVEL_COLOR = { good: "c-good", ok: "c-ok", no: "c-no", "?": "c-muted" };
+const STATUS_COLOR = { shipped: "c-good", measured: "c-info", candidate: "c-muted", rejected: "c-no" };
+const LIC_COLOR = { custom: "c-muted", copyleft: "c-ok", "non-commercial": "c-no", unclear: "c-ok", proprietary: "c-muted" };
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -140,6 +145,15 @@ let DATA = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const t = k => I18N[state.lang][k];
+const ic = (name, label, cls = "") =>
+  `<i class="ic ${cls}" style="--i:url(icons/${name}.svg)" role="img" aria-label="${esc(label)}" title="${esc(label)}"></i>`;
+const byId = (list, id) => DATA[list].find(x => x.id === id);
+const nameOf = (list, id) => byId(list, id).name[state.lang];
+const tierIcon = x => ic(x.icon, x.name[state.lang]);
+const levelIcon = id => ic(byId("levels", id).icon, nameOf("levels", id), LEVEL_COLOR[id]);
+const statusHtml = id => `${ic(byId("statuses", id).icon, nameOf("statuses", id), STATUS_COLOR[id])} ${esc(nameOf("statuses", id))}`;
+const platformIcon = id => ic(byId("platforms", id).icon, nameOf("platforms", id));
+const catIcon = c => ic(c.icon, c.name[state.lang]);
 
 function size(m) {
   const s = m.size || {}, out = [];
@@ -154,16 +168,20 @@ function headline(m) {
 }
 function licence(m) {
   const l = m.license, txt = !l.weights || l.weights === l.code ? l.code : `${l.code} / ${l.weights}`;
-  return `${txt || "?"}${LIC_ICON[l.class]}`;
+  const flag = byId("licenses", l.class);
+  return esc(txt || "?") + (flag.icon ? " " + ic(flag.icon, flag.name[state.lang], LIC_COLOR[l.class]) : "");
 }
 function badges(m) {
   if (!m.builtin) return "";
-  return " " + m.builtin.platforms.map(p => DATA.platforms.find(x => x.id === p).icon).join("");
+  return " " + m.builtin.platforms.map(platformIcon).join("");
 }
-function builtinText(m) {
+function builtinHtml(m) {
   const b = m.builtin, L = state.lang;
-  return b.platforms.map(p => { const x = DATA.platforms.find(y => y.id === p); return `${x.icon} ${x.name[L]}`; }).join(" · ") +
-    ` — ${DATA.deliveries[L][b.delivery]}; ${b.requires}`;
+  return b.platforms.map(p => `${platformIcon(p)} ${esc(nameOf("platforms", p))}`).join(" · ") +
+    ` — ${esc(DATA.deliveries[L][b.delivery])}; ${esc(b.requires)}`;
+}
+function runsOn(m) {
+  return DATA.tiers.map(x => `${tierIcon(x)}${levelIcon(m.runs_on[x.id])}`).join(" · ");
 }
 function catOf(m) { return DATA.categories.find(c => c.id === m.category); }
 
@@ -186,27 +204,31 @@ function renderStatic() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   $("#lang").textContent = t("lang");
   $("#cats").innerHTML = DATA.categories.map(c =>
-    `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${state.cats.has(c.id)}">${c.icon} ${esc(c.name[state.lang])}</button>`).join("");
+    `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${state.cats.has(c.id)}">${catIcon(c)}${esc(c.name[state.lang])}</button>`).join("");
   $("#tier").innerHTML = `<option value="">${t("any")}</option>` + DATA.tiers.map(x =>
-    `<option value="${x.id}" ${state.tier === x.id ? "selected" : ""}>${x.icon} ${esc(x.name[state.lang])}</option>`).join("");
-  $("#status").innerHTML = `<option value="">${t("all")}</option>` + Object.entries(t("statuses")).map(([k, v]) =>
-    `<option value="${k}" ${state.status === k ? "selected" : ""}>${STATUS_ICON[k]} ${v}</option>`).join("");
+    `<option value="${x.id}" ${state.tier === x.id ? "selected" : ""}>${esc(x.name[state.lang])}</option>`).join("");
+  $("#status").innerHTML = `<option value="">${t("all")}</option>` + DATA.statuses.map(x =>
+    `<option value="${x.id}" ${state.status === x.id ? "selected" : ""}>${esc(x.name[state.lang])}</option>`).join("");
   $("#platform").innerHTML = `<option value="">${t("anyOrNone")}</option><option value="*" ${state.platform === "*" ? "selected" : ""}>${t("anyBuiltin")}</option>` +
-    DATA.platforms.map(x => `<option value="${x.id}" ${state.platform === x.id ? "selected" : ""}>${x.icon} ${esc(x.name[state.lang])}</option>`).join("");
+    DATA.platforms.map(x => `<option value="${x.id}" ${state.platform === x.id ? "selected" : ""}>${esc(x.name[state.lang])}</option>`).join("");
   $("#head").innerHTML = `<th>${t("compareCol")}</th><th>${t("model")}</th>` +
-    DATA.tiers.map(x => `<th class="t" title="${esc(x.name[state.lang])}">${x.icon}</th>`).join("") +
+    DATA.tiers.map(x => `<th class="t">${tierIcon(x)}</th>`).join("") +
     `<th>${t("size")}</th><th>${t("result")}</th><th>${t("licence")}</th><th>${t("status")}</th>`;
+  $("#legend").innerHTML = DATA.platforms.map(x => platformIcon(x.id)).join("") + ` ${t("builtInto")} ` +
+    DATA.levels.map(x => `${levelIcon(x.id)} ${esc(x.name[state.lang])}`).join(" · ") + `. ${t("licenceFlags")} ` +
+    DATA.licenses.filter(x => x.icon).map(x => `${ic(x.icon, x.name[state.lang], LIC_COLOR[x.id])} ${esc(x.name[state.lang])}`).join(" · ") +
+    `. ${t("numbers")}`;
 }
 
 function detailHtml(m) {
   const L = state.lang, parts = [`<div>${esc(m.summary[L])}</div>`];
-  if (m.caveats) parts.push(`<div class="caveat">⚠️ ${esc(m.caveats[L])}</div>`);
+  if (m.caveats) parts.push(`<div class="caveat">${ic(DATA.caveat_icon, t("caveats"))} ${esc(m.caveats[L])}</div>`);
   const list = (title, items, fmt) => items && items.length ? `<div><b>${title}</b><ul>${items.map(i => `<li>${fmt(i)}</li>`).join("")}</ul></div>` : "";
-  const src = i => i.source ? ` · <a href="${esc(i.source)}" target="_blank" rel="noopener">↗</a>` : "";
+  const src = i => i.source ? ` · <a href="${esc(i.source)}" target="_blank" rel="noopener">${ic("external-link", t("source"))}</a>` : "";
   parts.push(list(t("results"), m.quality, q => `${esc(q.metric || "")} ${esc(q.value)}${q.dataset ? ` (${esc(q.dataset)})` : ""}${q.note ? ` — ${esc(q.note)}` : ""}${src(q)}`));
   parts.push(list(t("speed"), m.speed, s => `${esc(s.device || "?")}: ${esc(s.value)}${s.note ? ` — ${esc(s.note)}` : ""}${src(s)}`));
   const meta = [];
-  if (m.builtin) meta.push(`<b>${t("builtin")}</b>: ${esc(builtinText(m))}`);
+  if (m.builtin) meta.push(`<b>${t("builtin")}</b>: ${builtinHtml(m)}`);
   if (m.input) meta.push(`<b>${t("input")}</b>: ${esc(m.input)}`);
   if (m.formats) meta.push(`<b>${t("formats")}</b>: ${esc(m.formats.join(", "))}`);
   if (m.license.note) meta.push(`<b>${t("licence")}</b>: ${esc(m.license.note)}`);
@@ -223,11 +245,11 @@ function renderTable() {
     const c = catOf(m);
     const main = `<tr class="model" data-id="${m.id}">
       <td><input type="checkbox" data-pick="${m.id}" ${state.picked.includes(m.id) ? "checked" : ""} aria-label="${t("compareCol")} ${esc(m.name)}"></td>
-      <td><div class="name">${esc(m.name)}${badges(m)}</div><div class="muted">${c.icon} ${esc(c.subtasks[m.subtask][L])}${m.org ? " · " + esc(m.org) : ""}</div></td>
-      ${DATA.tiers.map(x => `<td class="t">${LEVEL[m.runs_on[x.id]]}</td>`).join("")}
+      <td><div class="name">${esc(m.name)}${badges(m)}</div><div class="muted">${catIcon(c)} ${esc(c.subtasks[m.subtask][L])}${m.org ? " · " + esc(m.org) : ""}</div></td>
+      ${DATA.tiers.map(x => `<td class="t">${levelIcon(m.runs_on[x.id])}</td>`).join("")}
       <td>${esc(size(m))}</td><td>${esc(headline(m))}</td>
-      <td class="${m.license.class !== "permissive" ? "lic-flag" : ""}">${esc(licence(m))}</td>
-      <td>${STATUS_ICON[m.status]} ${t("statuses")[m.status]}</td></tr>`;
+      <td class="${m.license.class !== "permissive" ? "lic-flag" : ""}">${licence(m)}</td>
+      <td>${statusHtml(m.status)}</td></tr>`;
     const det = state.open === m.id ? `<tr class="detail"><td colspan="${5 + DATA.tiers.length}">${detailHtml(m)}</td></tr>` : "";
     return main + det;
   }).join("");
@@ -240,15 +262,15 @@ function renderCompare() {
   if (ms.length < 2) return;
   const L = state.lang;
   const rows = [
-    [t("category"), m => `${catOf(m).icon} ${esc(catOf(m).name[L])}`],
+    [t("category"), m => `${catIcon(catOf(m))} ${esc(catOf(m).name[L])}`],
     [t("type"), m => esc(catOf(m).subtasks[m.subtask][L])],
-    [t("runsOn"), m => DATA.tiers.map(x => `${x.icon}${LEVEL[m.runs_on[x.id]]}`).join(" ")],
-    [t("builtin"), m => m.builtin ? esc(builtinText(m)) : "—"],
+    [t("runsOn"), m => runsOn(m)],
+    [t("builtin"), m => m.builtin ? builtinHtml(m) : "—"],
     [t("size"), m => esc(size(m))],
     [t("result"), m => esc(headline(m))],
     [t("speed"), m => esc((m.speed || []).map(s => `${s.device}: ${s.value}`).join("; ") || "—")],
-    [t("licence"), m => esc(licence(m))],
-    [t("status"), m => `${STATUS_ICON[m.status]} ${t("statuses")[m.status]}`],
+    [t("licence"), m => licence(m)],
+    [t("status"), m => statusHtml(m.status)],
     [t("summary"), m => esc(m.summary[L])],
     [t("caveats"), m => esc(m.caveats ? m.caveats[L] : "—")],
   ];

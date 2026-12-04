@@ -91,6 +91,6 @@ speaks when. Children's voices are often classified as female. Test on your own 
 
 ## When nothing fits
 
-- Look at the 🟡 entries for your device: many work offline even when they are too slow for live use.
+- Look at the <img src="../site/icons/circle-alert.svg" width="16" height="16" alt="Works with caveats" title="Works with caveats"> entries for your device: many work offline even when they are too slow for live use.
 - Check the [test queue](test-queue.md): the model you need may be listed and untested.
 - [Open an issue](https://github.com/haithamassoli44/halal-ai-models/issues/new/choose) to suggest a model.
